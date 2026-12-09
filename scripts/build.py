@@ -142,17 +142,15 @@ def tile_svg(seed: str, label: str, fmt: str) -> str:
     glow = rng.uniform(0.2, 0.5)
     return f"""<svg viewBox="0 0 {w} {ht}" class="tile-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="g{seed[:4]}" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#0f1916"/><stop offset="1" stop-color="#0a0f0d"/></linearGradient></defs>
+<stop offset="0" stop-color="#f3efe4"/><stop offset="1" stop-color="#e8e2d3"/></linearGradient></defs>
 <rect width="{w}" height="{ht}" fill="url(#g{seed[:4]})"/>
-<g fill="none" stroke="#6fb3a4" stroke-opacity="{glow:.2f}" stroke-width="1">
+<g fill="none" stroke="#2b5a53" stroke-opacity="{glow:.2f}" stroke-width="1">
 {''.join(f'<path d="{p}"/>' for p in paths)}
 </g>
-<g fill="none" stroke="#d8a24a" stroke-opacity="0.28" stroke-width="1">
+<g fill="none" stroke="#a83a28" stroke-opacity="0.30" stroke-width="1">
 <circle cx="{rng.uniform(120, 520):.0f}" cy="{rng.uniform(80, 280):.0f}" r="{rng.uniform(16, 70):.0f}"/>
 <circle cx="{rng.uniform(120, 520):.0f}" cy="{rng.uniform(80, 280):.0f}" r="{rng.uniform(40, 120):.0f}"/>
 </g>
-<text x="28" y="42" fill="#e8e3d5" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">{label}</text>
-<text x="28" y="{ht - 24}" fill="#93a29b" font-family="ui-monospace, monospace" font-size="11" letter-spacing="3">{fmt}</text>
 </svg>"""
 
 

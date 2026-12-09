@@ -48,7 +48,7 @@
 
 <p class="result-count mono" id="count">{{ items|length }} entries</p>
 
-<section class="card-grid" id="issue-grid">
+<section class="entry-grid" id="issue-grid">
   {% for item in items|sort(attribute='date', reverse=True) %}{{ item_card(item) }}{% endfor %}
 </section>
 

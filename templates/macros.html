@@ -58,7 +58,7 @@
     <p class="card-summary">{{ bi(c.summary_zh, c.summary_en) }}</p>
     <div class="config-stats mono">
       <span>★ {{ c.stars }}</span>
-      <span>{{ c.format_en }}</span>
+      <span>{{ bi(c.format_zh, c.format_en) }}</span>
       <span>{{ c.license or 'no license' }}</span>
       <span>{{ c.pushed_at }}</span>
     </div>

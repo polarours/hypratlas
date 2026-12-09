@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}HyprAtlas{% endblock %}</title>
 <meta name="description" content="{{ site.tagline_zh }} A daily, sourced, bilingual index of Hyprland configs, bugs, releases and migration notes.">
-<meta name="theme-color" content="#0a0d0c">
+<meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 {% block head %}{% endblock %}
@@ -16,43 +16,49 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <a class="brand" href="index.html" aria-label="HyprAtlas home">
-      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
-        <path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="0.8" opacity=".55"/>
-        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
-        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
-      </svg>
-      <span class="brand-text">
-        <span class="brand-name">HyprAtlas</span>
-        <span class="brand-sub">
-        <span class="zh">Hyprland 生态地图</span><span class="en">Hyprland ecosystem map</span>
-      </span>
-      </span>
-    </a>
-    <nav class="nav" aria-label="Sections">
-      {% for href, zh, en in nav %}
-      <a href="{{ href }}" class="nav-link{% if (active|default('')) == href %} active{% endif %}">
-        <span class="zh">{{ zh }}</span><span class="en">{{ en }}</span>
-      </a>
-      {% endfor %}
-    </nav>
-    <div class="tools">
-      <button class="lang-toggle mono" id="lang-toggle" type="button" aria-label="Toggle language">
-        <span class="zh">EN</span><span class="en">中文</span>
-      </button>
+    <div class="masthead-top">
+      <span class="left">{{ bi('Hyprland 生态 · 每日调查', 'Field notes on the Hyprland ecosystem') }}</span>
+      <span class="right">No. {{ '%03d'|format(edition.edition) if edition and edition.edition else '001' }} · {{ edition.date if edition else today }} · HKT</span>
     </div>
-  </div>
-  <div class="edition-strip mono">
-    <span>ED. {{ '%03d'|format(edition.edition) if edition and edition.edition else '001' }}</span>
-    <span class="dot">·</span>
-    <span>{{ today }}</span>
-    <span class="dot">·</span>
-    <span class="zh">每日测绘 · 北京时间 {{ '%02d'|format(site.update_hour) }}:00 开始</span>
-    <span class="en">survey starts daily · {{ '%02d'|format(site.update_hour) }}:00 HKT</span>
-    <span class="spacer"></span>
-    <a href="{{ site.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="masthead-main">
+      <a class="brand" href="index.html" aria-label="HyprAtlas home">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+          <path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="0.8" opacity=".55"/>
+          <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+          <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">HyprAtlas</span>
+          <span class="brand-sub">
+            <span class="zh">Hyprland 生态地图</span><span class="en">Hyprland field survey</span>
+          </span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        {% for href, zh, en in nav %}
+        <a href="{{ href }}" class="nav-link{% if (active|default('')) == href %} active{% endif %}">
+          <span class="zh">{{ zh }}</span><span class="en">{{ en }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+      <div class="tools">
+        <a class="nav-link" href="{{ site.repo }}" target="_blank" rel="noopener"><span class="zh">仓库 ↗</span><span class="en">GitHub ↗</span></a>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Toggle language">
+          <span class="zh">EN</span><span class="en">中文</span>
+        </button>
+      </div>
+    </div>
+    <div class="edition-strip">
+      <span>{{ bi('每日测绘', 'Surveyed daily') }}</span>
+      <span class="dot">·</span>
+      <span>{{ bi('北京时间', 'HKT') }} {{ '%02d'|format(site.update_hour) }}:00</span>
+      <span class="dot">·</span>
+      <span>{{ bi('全部条目均有来源', 'every entry sourced') }}</span>
+      <span class="spacer"></span>
+      <a href="about.html">{{ bi('方法与来源', 'Method') }}</a>
+    </div>
   </div>
 </header>
 
@@ -62,20 +68,21 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <div class="footer-brand">
-      <svg class="mark small" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
-        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
-      </svg>
-      <div>
+    <div>
+      <div class="footer-brand">
+        <svg class="mark small" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+          <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+        </svg>
         <strong>HyprAtlas</strong>
-        <p class="mono">LAT 22°19′N · LON 114°10′E</p>
       </div>
+      <p class="mono">22°19′N · 114°10′E</p>
+      <p class="colophon">{{ bi('纸面调查，每日一版。', 'A paper survey, one edition a day.') }}</p>
     </div>
     <div class="footer-note">
       <p>{{ bi(site.tagline_zh, site.tagline_en) }}</p>
-      <p class="muted">Every entry is sourced and dated. Not affiliated with Hypr Development. Built from <a href="{{ site.repo }}" target="_blank" rel="noopener">public sources</a>; editorial text CC BY 4.0.</p>
+      <p class="muted">{{ bi('每条都有来源与日期；不做没有出处的断言。本站与 Hypr Development 无隶属关系。', 'Every entry carries a source and a date; no unsourced claims. Not affiliated with Hypr Development.') }}</p>
     </div>
     <div class="footer-links mono">
       <a href="issues.html">{{ bi('问题库', 'Issues') }}</a>
