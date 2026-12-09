@@ -29,8 +29,8 @@
   "kind": "release",
   "title": "v0.55.3",
   "title_zh": "v0.55.3",
-  "summary_en": "First patch line after the Lua switch became optional. At this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window.",
-  "summary_zh": "Lua 配置尚属可选阶段的首个补丁版本。此时只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。",
+  "summary_en": "A patch release in the 0.55 line, after Lua became an accepted config format. At this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window.",
+  "summary_zh": "0.55 版本线上的补丁版本，此时 Lua 已成为可用的配置格式。只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。",
   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3",
   "source": "hyprwm/Hyprland",
   "tags": [
