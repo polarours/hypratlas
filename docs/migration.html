@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua 迁移手册 — HyprAtlas</title>
+<meta name="description" content="Hyprland 生态的活地图，每天重新测绘一次。 A daily, sourced, bilingual index of Hyprland configs, bugs, releases and migration notes.">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html" aria-label="HyprAtlas home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+        <path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="0.8" opacity=".55"/>
+        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">HyprAtlas</span>
+        <span class="brand-sub">Hyprland 生态地图</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html" class="nav-link">
+        <span class="zh">测绘</span><span class="en">Survey</span>
+      </a>
+      <a href="issues.html" class="nav-link">
+        <span class="zh">问题库</span><span class="en">Issues</span>
+      </a>
+      <a href="configs.html" class="nav-link">
+        <span class="zh">配置库</span><span class="en">Configs</span>
+      </a>
+      <a href="migration.html" class="nav-link">
+        <span class="zh">迁移</span><span class="en">Migration</span>
+      </a>
+      <a href="briefs.html" class="nav-link">
+        <span class="zh">日报</span><span class="en">Editions</span>
+      </a>
+      <a href="about.html" class="nav-link">
+        <span class="zh">关于</span><span class="en">About</span>
+      </a>
+    </nav>
+    <div class="tools">
+      <button class="lang-toggle mono" id="lang-toggle" type="button" aria-label="Toggle language">
+        <span class="zh">EN</span><span class="en">中文</span>
+      </button>
+    </div>
+  </div>
+  <div class="edition-strip mono">
+    <span>ED. 001</span>
+    <span class="dot">·</span>
+    <span>2026-12-09</span>
+    <span class="dot">·</span>
+    <span class="zh">每日测绘 · 北京时间 08:00 更新</span>
+    <span class="en">surveyed daily · 08:00 HKT</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/polarours/hypratlas" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <p class="eyebrow mono">04 / MIGRATION</p>
+  <h1><span class="zh">hyprlang → Lua<br>迁移工作台</span><span class="en">hyprlang → Lua<br>migration desk</span></h1>
+  <p class="lede"><span class="bi zh">0.55 引入 Lua 配置，0.57 起彻底停止读取 ~/.config/hypr/hyprland.conf。旧的 hyprland.conf 会被静默忽略，hyprctl configerrors 也不会报错——桌面会直接用自动生成的示例配置启动。下表逐条对照 2026-12 的官方 wiki 验证。</span><span class="bi en">0.55 introduced Lua configuration and 0.57 stopped reading ~/.config/hypr/hyprland.conf entirely. A legacy file is ignored silently, hyprctl configerrors stays empty, and the desktop starts on the generated example config. Each row below was checked against the official wiki as of Dec 2026.</span></p>
+  <div class="migration-stats mono">
+    <span>13 directives</span>
+    <span class="dot">·</span>
+    <span>verified against wiki.hypr.land</span>
+    <span class="dot">·</span>
+    <span>target: 0.57+</span>
+  </div>
+</section>
+
+<section class="filter-bar">
+  <label class="search">
+    <span class="mono">SEARCH</span>
+    <input type="search" id="q" placeholder="Search directive, syntax, note…" autocomplete="off">
+  </label>
+  <div class="tag-filter" id="mig-filter">
+    <button type="button" class="tag active" data-cat=""><span class="bi zh">全部</span><span class="bi en">All</span></button>
+<button type="button" class="tag" data-cat="monitor">monitor</button><button type="button" class="tag" data-cat="exec-once">exec-once</button><button type="button" class="tag" data-cat="keybind">keybind</button><button type="button" class="tag" data-cat="mouse bind">mouse bind</button><button type="button" class="tag" data-cat="window rule">window rule</button><button type="button" class="tag" data-cat="window rule (multi-effect)">window rule (multi-effect)</button><button type="button" class="tag" data-cat="workspace rule">workspace rule</button><button type="button" class="tag" data-cat="layer rule">layer rule</button><button type="button" class="tag" data-cat="environment">environment</button><button type="button" class="tag" data-cat="config block">config block</button><button type="button" class="tag" data-cat="decoration">decoration</button><button type="button" class="tag" data-cat="input">input</button><button type="button" class="tag" data-cat="submap">submap</button>  </div>
+</section>
+
+<section class="migration-list" id="migration-list">
+  <article class="mig-card" data-cat="monitor" data-search="monitor monitor = dp-1, 2560x1440@165, 0x0, 1 hl.monitor({
+    output = &#34;dp-1&#34;,
+    mode = &#34;2560x1440@165&#34;,
+    position = &#34;0x0&#34;,
+    scale = 1,
+}) 输出名、模式、位置、缩放变成各自独立的字段；省略的字段回落到默认值。显示器禁用用 disabled = true。 output, mode, position and scale become separate fields; omitted fields fall back to defaults. disable a monitor with disabled = true.">
+    <div class="mig-card-head">
+      <span class="mono index">01</span>
+      <h3>monitor</h3>
+<span class="mig-icon mono">MON</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Monitors/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="monitor = DP-1, 2560x1440@165, 0x0, 1">copy</button></div>
+        <pre><code>monitor = DP-1, 2560x1440@165, 0x0, 1</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.monitor({
+    output = &#34;DP-1&#34;,
+    mode = &#34;2560x1440@165&#34;,
+    position = &#34;0x0&#34;,
+    scale = 1,
+})">copy</button></div>
+        <pre><code>hl.monitor({
+    output = &#34;DP-1&#34;,
+    mode = &#34;2560x1440@165&#34;,
+    position = &#34;0x0&#34;,
+    scale = 1,
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">输出名、模式、位置、缩放变成各自独立的字段；省略的字段回落到默认值。显示器禁用用 disabled = true。</span><span class="bi en">Output, mode, position and scale become separate fields; omitted fields fall back to defaults. Disable a monitor with disabled = true.</span></p>
+  </article>
+  <article class="mig-card" data-cat="exec-once" data-search="exec-once exec-once = waybar &amp; hyprpaper hl.on(&#34;hyprland.start&#34;, function()
+    hl.exec_cmd(&#34;waybar &amp; hyprpaper&#34;)
+end) 启动命令改成监听 hyprland.start 事件；hl.exec_cmd 本身就是异步派生，不需要再补 &amp; disown。退出时清理可监听 hyprland.shutdown。 startup commands move to the hyprland.start event; hl.exec_cmd already spawns asynchronously, so no trailing &amp; disown is needed. use hyprland.shutdown for cleanup.">
+    <div class="mig-card-head">
+      <span class="mono index">02</span>
+      <h3>exec-once</h3>
+<span class="mig-icon mono">RUN</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Autostart/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="exec-once = waybar &amp; hyprpaper">copy</button></div>
+        <pre><code>exec-once = waybar &amp; hyprpaper</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.on(&#34;hyprland.start&#34;, function()
+    hl.exec_cmd(&#34;waybar &amp; hyprpaper&#34;)
+end)">copy</button></div>
+        <pre><code>hl.on(&#34;hyprland.start&#34;, function()
+    hl.exec_cmd(&#34;waybar &amp; hyprpaper&#34;)
+end)</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">启动命令改成监听 hyprland.start 事件；hl.exec_cmd 本身就是异步派生，不需要再补 &amp; disown。退出时清理可监听 hyprland.shutdown。</span><span class="bi en">Startup commands move to the hyprland.start event; hl.exec_cmd already spawns asynchronously, so no trailing &amp; disown is needed. Use hyprland.shutdown for cleanup.</span></p>
+  </article>
+  <article class="mig-card" data-cat="keybind" data-search="keybind bind = super, q, exec, kitty hl.bind(&#34;super + q&#34;, hl.dsp.exec_cmd(&#34;kitty&#34;)) 绑定键写成 &#34;修饰键 + 键&#34; 字符串，动作变成 hl.dsp 里的 dispatcher 对象。修饰键要用 shift/ctrl/super 这类 token，不要写 shift_l。 the chord becomes a &#34;mod + key&#34; string and the action becomes a dispatcher object under hl.dsp. use modifier tokens such as shift/ctrl/super, not keysym names like shift_l.">
+    <div class="mig-card-head">
+      <span class="mono index">03</span>
+      <h3>keybind</h3>
+<span class="mig-icon mono">KEY</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Binds/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="bind = SUPER, Q, exec, kitty">copy</button></div>
+        <pre><code>bind = SUPER, Q, exec, kitty</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.bind(&#34;SUPER + Q&#34;, hl.dsp.exec_cmd(&#34;kitty&#34;))">copy</button></div>
+        <pre><code>hl.bind(&#34;SUPER + Q&#34;, hl.dsp.exec_cmd(&#34;kitty&#34;))</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">绑定键写成 &#34;修饰键 + 键&#34; 字符串，动作变成 hl.dsp 里的 dispatcher 对象。修饰键要用 SHIFT/CTRL/SUPER 这类 token，不要写 Shift_L。</span><span class="bi en">The chord becomes a &#34;MOD + KEY&#34; string and the action becomes a dispatcher object under hl.dsp. Use modifier tokens such as SHIFT/CTRL/SUPER, not keysym names like Shift_L.</span></p>
+  </article>
+  <article class="mig-card" data-cat="mouse bind" data-search="mouse bind bindm = alt, mouse:272, movewindow hl.bind(&#34;alt + mouse:272&#34;, hl.dsp.window.drag(), { mouse = true }) bindm 不再单独存在：鼠标按钮写进绑定的键位串，移动/缩放类 dispatcher 需要显式加 mouse = true。 bindm is gone: the mouse button goes into the chord string, and movement dispatchers take an explicit mouse = true flag.">
+    <div class="mig-card-head">
+      <span class="mono index">04</span>
+      <h3>mouse bind</h3>
+<span class="mig-icon mono">MOU</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Binds/Devices/Mouse/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="bindm = ALT, mouse:272, movewindow">copy</button></div>
+        <pre><code>bindm = ALT, mouse:272, movewindow</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.bind(&#34;ALT + mouse:272&#34;, hl.dsp.window.drag(), { mouse = true })">copy</button></div>
+        <pre><code>hl.bind(&#34;ALT + mouse:272&#34;, hl.dsp.window.drag(), { mouse = true })</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">bindm 不再单独存在：鼠标按钮写进绑定的键位串，移动/缩放类 dispatcher 需要显式加 mouse = true。</span><span class="bi en">bindm is gone: the mouse button goes into the chord string, and movement dispatchers take an explicit mouse = true flag.</span></p>
+  </article>
+  <article class="mig-card" data-cat="window rule" data-search="window rule windowrule = float, ^(kitty)$ hl.window_rule({
+    match = { class = &#34;^(kitty)$&#34; },
+    float = true,
+}) 规则拆成 match（匹配属性）和效果字段（直接写在顶层，不再用逗号串）。name 可选，便于之后动态启用/禁用。 rules split into a match table and top-level effect fields (no comma string). an optional name lets you enable or disable the rule later.">
+    <div class="mig-card-head">
+      <span class="mono index">05</span>
+      <h3>window rule</h3>
+<span class="mig-icon mono">WIN</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Rules/Window-Rules/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="windowrule = float, ^(kitty)$">copy</button></div>
+        <pre><code>windowrule = float, ^(kitty)$</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.window_rule({
+    match = { class = &#34;^(kitty)$&#34; },
+    float = true,
+})">copy</button></div>
+        <pre><code>hl.window_rule({
+    match = { class = &#34;^(kitty)$&#34; },
+    float = true,
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">规则拆成 match（匹配属性）和效果字段（直接写在顶层，不再用逗号串）。name 可选，便于之后动态启用/禁用。</span><span class="bi en">Rules split into a match table and top-level effect fields (no comma string). An optional name lets you enable or disable the rule later.</span></p>
+  </article>
+  <article class="mig-card" data-cat="window rule (multi-effect)" data-search="window rule (multi-effect) windowrule = immediate yes, border_size 4, class:^(amongus)$, title:^(sus)$ hl.window_rule({
+    match = { class = &#34;^(amongus)$&#34;, title = &#34;^(sus)$&#34; },
+    immediate = true,
+    border_size = 4,
+}) 这正是官方公告里用来论证旧语法不可靠的那条规则：多个效果和匹配条件挤在一行。新写法把匹配与效果分开，类型也更明确（yes 变成 true）。 this is the exact rule the official announcement used to argue the old syntax was unreliable: several effects and matches crammed into one line. the new form separates them and types them (yes becomes true).">
+    <div class="mig-card-head">
+      <span class="mono index">06</span>
+      <h3>window rule (multi-effect)</h3>
+<span class="mig-icon mono">WIN+</span>      <a class="mono src-link" href="https://hypr.land/news/26_lua" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="windowrule = immediate yes, border_size 4, class:^(amongus)$, title:^(sus)$">copy</button></div>
+        <pre><code>windowrule = immediate yes, border_size 4, class:^(amongus)$, title:^(sus)$</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.window_rule({
+    match = { class = &#34;^(amongus)$&#34;, title = &#34;^(sus)$&#34; },
+    immediate = true,
+    border_size = 4,
+})">copy</button></div>
+        <pre><code>hl.window_rule({
+    match = { class = &#34;^(amongus)$&#34;, title = &#34;^(sus)$&#34; },
+    immediate = true,
+    border_size = 4,
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">这正是官方公告里用来论证旧语法不可靠的那条规则：多个效果和匹配条件挤在一行。新写法把匹配与效果分开，类型也更明确（yes 变成 true）。</span><span class="bi en">This is the exact rule the official announcement used to argue the old syntax was unreliable: several effects and matches crammed into one line. The new form separates them and types them (yes becomes true).</span></p>
+  </article>
+  <article class="mig-card" data-cat="workspace rule" data-search="workspace rule workspace = 3, monitor:dp-1 hl.workspace_rule({
+    workspace = &#34;3&#34;,
+    monitor = &#34;dp-1&#34;,
+}) workspace 选择器与规则字段分开；命名工作区可用 &#34;name:coding&#34;，monitor 也可写 desc:... 前缀。 the workspace selector is separate from the rule fields; named workspaces use &#34;name:coding&#34;, and monitor accepts desc: prefixes.">
+    <div class="mig-card-head">
+      <span class="mono index">07</span>
+      <h3>workspace rule</h3>
+<span class="mig-icon mono">WSP</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Rules/Workspace-Rules/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="workspace = 3, monitor:DP-1">copy</button></div>
+        <pre><code>workspace = 3, monitor:DP-1</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.workspace_rule({
+    workspace = &#34;3&#34;,
+    monitor = &#34;DP-1&#34;,
+})">copy</button></div>
+        <pre><code>hl.workspace_rule({
+    workspace = &#34;3&#34;,
+    monitor = &#34;DP-1&#34;,
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">workspace 选择器与规则字段分开；命名工作区可用 &#34;name:coding&#34;，monitor 也可写 desc:... 前缀。</span><span class="bi en">The workspace selector is separate from the rule fields; named workspaces use &#34;name:coding&#34;, and monitor accepts desc: prefixes.</span></p>
+  </article>
+  <article class="mig-card" data-cat="layer rule" data-search="layer rule layerrule = blur, waybar hl.layer_rule({
+    match = { namespace = &#34;waybar&#34; },
+    blur = true,
+}) layer rule 与 window rule 同构：match 里匹配 namespace（用 hyprctl layers 查），效果写在顶层。 layer rules mirror window rules: match on namespace (check with hyprctl layers) and put effects at the top level.">
+    <div class="mig-card-head">
+      <span class="mono index">08</span>
+      <h3>layer rule</h3>
+<span class="mig-icon mono">LAY</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Rules/Layer-Rules/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="layerrule = blur, waybar">copy</button></div>
+        <pre><code>layerrule = blur, waybar</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.layer_rule({
+    match = { namespace = &#34;waybar&#34; },
+    blur = true,
+})">copy</button></div>
+        <pre><code>hl.layer_rule({
+    match = { namespace = &#34;waybar&#34; },
+    blur = true,
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">layer rule 与 window rule 同构：match 里匹配 namespace（用 hyprctl layers 查），效果写在顶层。</span><span class="bi en">Layer rules mirror window rules: match on namespace (check with hyprctl layers) and put effects at the top level.</span></p>
+  </article>
+  <article class="mig-card" data-cat="environment" data-search="environment env = xdg_current_desktop,hyprland hl.env(&#34;xdg_current_desktop&#34;, &#34;hyprland&#34;) 环境变量从逗号串改成两个参数；变量名与值都是字符串，不再需要转义空格。 environment variables become two arguments instead of a comma string; both name and value are strings, with no whitespace escaping.">
+    <div class="mig-card-head">
+      <span class="mono index">09</span>
+      <h3>environment</h3>
+<span class="mig-icon mono">ENV</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Environment-Variables/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="env = XDG_CURRENT_DESKTOP,Hyprland">copy</button></div>
+        <pre><code>env = XDG_CURRENT_DESKTOP,Hyprland</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.env(&#34;XDG_CURRENT_DESKTOP&#34;, &#34;Hyprland&#34;)">copy</button></div>
+        <pre><code>hl.env(&#34;XDG_CURRENT_DESKTOP&#34;, &#34;Hyprland&#34;)</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">环境变量从逗号串改成两个参数；变量名与值都是字符串，不再需要转义空格。</span><span class="bi en">Environment variables become two arguments instead of a comma string; both name and value are strings, with no whitespace escaping.</span></p>
+  </article>
+  <article class="mig-card" data-cat="config block" data-search="config block general {
+    gaps_in = 5
+    gaps_out = 20
+} hl.config({
+    general = {
+        gaps_in = 5,
+        gaps_out = 20,
+    },
+}) 配置块变成嵌套 lua table。也可以只改单个值：hl.config({ [&#34;general.gaps_in&#34;] = 5 })。同一个选项多处设置时，最后一行生效。 config blocks become nested lua tables, or set one value with hl.config({ [&#34;general.gaps_in&#34;] = 5 }). when an option is set more than once, the last write wins.">
+    <div class="mig-card-head">
+      <span class="mono index">10</span>
+      <h3>config block</h3>
+<span class="mig-icon mono">CFG</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Config-Options/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="general {
+    gaps_in = 5
+    gaps_out = 20
+}">copy</button></div>
+        <pre><code>general {
+    gaps_in = 5
+    gaps_out = 20
+}</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.config({
+    general = {
+        gaps_in = 5,
+        gaps_out = 20,
+    },
+})">copy</button></div>
+        <pre><code>hl.config({
+    general = {
+        gaps_in = 5,
+        gaps_out = 20,
+    },
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">配置块变成嵌套 Lua table。也可以只改单个值：hl.config({ [&#34;general.gaps_in&#34;] = 5 })。同一个选项多处设置时，最后一行生效。</span><span class="bi en">Config blocks become nested Lua tables, or set one value with hl.config({ [&#34;general.gaps_in&#34;] = 5 }). When an option is set more than once, the last write wins.</span></p>
+  </article>
+  <article class="mig-card" data-cat="decoration" data-search="decoration decoration {
+    rounding = 10
+    active_opacity = 0.95
+} hl.config({
+    decoration = {
+        rounding = 10,
+        active_opacity = 0.95,
+    },
+}) decoration 不再是独立语法块，而是 hl.config 下的一个分类。圆角现在还支持按角设置，具体字段见 wiki 的 decoration 页面。 decoration is no longer its own block but a category under hl.config. rounding now also supports per-corner settings; see the wiki decoration page for the fields.">
+    <div class="mig-card-head">
+      <span class="mono index">11</span>
+      <h3>decoration</h3>
+<span class="mig-icon mono">DEC</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Config-Options/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="decoration {
+    rounding = 10
+    active_opacity = 0.95
+}">copy</button></div>
+        <pre><code>decoration {
+    rounding = 10
+    active_opacity = 0.95
+}</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.config({
+    decoration = {
+        rounding = 10,
+        active_opacity = 0.95,
+    },
+})">copy</button></div>
+        <pre><code>hl.config({
+    decoration = {
+        rounding = 10,
+        active_opacity = 0.95,
+    },
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">decoration 不再是独立语法块，而是 hl.config 下的一个分类。圆角现在还支持按角设置，具体字段见 wiki 的 decoration 页面。</span><span class="bi en">decoration is no longer its own block but a category under hl.config. Rounding now also supports per-corner settings; see the wiki decoration page for the fields.</span></p>
+  </article>
+  <article class="mig-card" data-cat="input" data-search="input input {
+    kb_layout = us
+    kb_options = ctrl:nocaps
+} hl.config({
+    input = {
+        kb_layout = &#34;us&#34;,
+        kb_options = &#34;ctrl:nocaps&#34;,
+    },
+}) input 同样并入 hl.config；值需要加引号。键盘布局与 xkb 选项的取值本身没有变化。 input also moves under hl.config; values are quoted. the accepted keyboard-layout and xkb option values themselves are unchanged.">
+    <div class="mig-card-head">
+      <span class="mono index">12</span>
+      <h3>input</h3>
+<span class="mig-icon mono">INP</span>      <a class="mono src-link" href="https://wiki.hypr.land/Configuring/Core/Config-Options/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="input {
+    kb_layout = us
+    kb_options = ctrl:nocaps
+}">copy</button></div>
+        <pre><code>input {
+    kb_layout = us
+    kb_options = ctrl:nocaps
+}</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.config({
+    input = {
+        kb_layout = &#34;us&#34;,
+        kb_options = &#34;ctrl:nocaps&#34;,
+    },
+})">copy</button></div>
+        <pre><code>hl.config({
+    input = {
+        kb_layout = &#34;us&#34;,
+        kb_options = &#34;ctrl:nocaps&#34;,
+    },
+})</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">input 同样并入 hl.config；值需要加引号。键盘布局与 XKB 选项的取值本身没有变化。</span><span class="bi en">input also moves under hl.config; values are quoted. The accepted keyboard-layout and XKB option values themselves are unchanged.</span></p>
+  </article>
+  <article class="mig-card" data-cat="submap" data-search="submap bind = super, escape, submap, reset hl.define_submap(&#34;passthru&#34;, function()
+    hl.bind(&#34;super + escape&#34;, hl.dsp.submap(&#34;reset&#34;))
+end) submap 先定义再进入：hl.define_submap 里放该模式的绑定，hl.dsp.submap(&#34;名称&#34;) 进入，submap(&#34;reset&#34;) 退出。 define a submap before entering it: put the mode&#39;s binds inside hl.define_submap, enter with hl.dsp.submap(&#34;name&#34;), and leave with submap(&#34;reset&#34;).">
+    <div class="mig-card-head">
+      <span class="mono index">13</span>
+      <h3>submap</h3>
+<span class="mig-icon mono">SUB</span>      <a class="mono src-link" href="https://wiki.hypr.land/FAQ/" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="bind = SUPER, Escape, submap, reset">copy</button></div>
+        <pre><code>bind = SUPER, Escape, submap, reset</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="hl.define_submap(&#34;passthru&#34;, function()
+    hl.bind(&#34;SUPER + Escape&#34;, hl.dsp.submap(&#34;reset&#34;))
+end)">copy</button></div>
+        <pre><code>hl.define_submap(&#34;passthru&#34;, function()
+    hl.bind(&#34;SUPER + Escape&#34;, hl.dsp.submap(&#34;reset&#34;))
+end)</code></pre>
+      </div>
+    </div>
+    <p class="mig-note"><span class="bi zh">submap 先定义再进入：hl.define_submap 里放该模式的绑定，hl.dsp.submap(&#34;名称&#34;) 进入，submap(&#34;reset&#34;) 退出。</span><span class="bi en">Define a submap before entering it: put the mode&#39;s binds inside hl.define_submap, enter with hl.dsp.submap(&#34;name&#34;), and leave with submap(&#34;reset&#34;).</span></p>
+  </article>
+</section>
+<p class="empty mono" id="empty" hidden><span class="bi zh">没有匹配的条目。</span><span class="bi en">No entries match.</span></p>
+
+<section class="note-block warning">
+  <h2 class="serif"><span class="bi zh">先确认你在跑哪个版本</span><span class="bi en">Check your version first</span></h2>
+  <p><span class="bi zh">运行 hyprctl version。0.55–0.56 仍然接受 hyprland.conf，但若存在 hyprland.lua 会优先使用它；0.57 起只认 Lua。迁移前先备份 ~/.config/hypr，再逐块替换，并保持 hyprctl reload 可用。</span><span class="bi en">Run hyprctl version. 0.55–0.56 still accept hyprland.conf but prefer hyprland.lua when present; 0.57+ reads Lua only. Back up ~/.config/hypr before migrating, replace one block at a time, and keep hyprctl reload working.</span></p>
+</section>
+
+<section class="note-block">
+  <h2 class="serif"><span class="bi zh">本表不覆盖的内容</span><span class="bi en">What this table does not cover</span></h2>
+  <p><span class="bi zh">插件、动画曲线、自定义 layout 与 IPC dispatcher 的完整参数请回查官方 wiki；本表只收录最常用、且在新 wiki 中有明确示例的语法。</span><span class="bi en">Plugins, animation curves, custom layouts and the full IPC dispatcher surface stay in the official wiki; this table only covers the directives that have explicit examples in the current wiki.</span></p>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="mark small" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+      </svg>
+      <div>
+        <strong>HyprAtlas</strong>
+        <p class="mono">LAT 22°19′N · LON 114°10′E</p>
+      </div>
+    </div>
+    <div class="footer-note">
+      <p><span class="bi zh">Hyprland 生态的活地图，每天重新测绘一次。</span><span class="bi en">A living atlas of the Hyprland ecosystem — re-surveyed every day.</span></p>
+      <p class="muted">Every entry is sourced and dated. Not affiliated with Hypr Development. Built from <a href="https://github.com/polarours/hypratlas" target="_blank" rel="noopener">public sources</a>; editorial text CC BY 4.0.</p>
+    </div>
+    <div class="footer-links mono">
+      <a href="issues.html"><span class="bi zh">问题库</span><span class="bi en">Issues</span></a>
+      <a href="configs.html"><span class="bi zh">配置库</span><span class="bi en">Configs</span></a>
+      <a href="migration.html"><span class="bi zh">迁移手册</span><span class="bi en">Migration</span></a>
+      <a href="briefs.html"><span class="bi zh">日报存档</span><span class="bi en">Editions</span></a>
+      <a href="about.html"><span class="bi zh">方法与来源</span><span class="bi en">Method</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

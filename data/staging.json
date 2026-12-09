@@ -1,0 +1,4430 @@
+{
+ "date": "2026-12-09",
+ "generated_at": "2026-12-09T10:03:32Z",
+ "counts": {
+  "releases": 8,
+  "issues": 50,
+  "discussions": 30,
+  "forum": 60,
+  "news": 14,
+  "wiki_commits": 12
+ },
+ "items": [
+  {
+   "id": "release-v0.57.2",
+   "kind": "release",
+   "title": "v0.57.2",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.57.2",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-11-09",
+   "version": "v0.57.2",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "Another round of patches backported from main on top of 0.57.1.\r\n\r\nThis fixes various regressions, as well as some crashes under heavy load from RT scheduling.\r\n\r\n## Fixes Backported\r\n - config/lua: fix accessing an expired window ref from a lua object (#16853) by @vaxerski\r\n - core/fullscreen: fix client_requested_fs_uses_layout_handler being handled incorrectly for some programs (#16870) by @erstarr\r\n - helpers/cm: fix small typo in calculating brightness saturation (#16897) by @fxzzi\r\n - keybinds: fix modifier resolution when remapped (#16820) by @vaxerski\r\n - overlay: fix double counting when present early exited. (#16834) by @ItsOhen\r\n - protocols/subcompositor: fix nested ancestor traversal\r\n - render: fix invalidation artifacts with two floating overlapped windows (#16888) by @fxzzi\r\n - scrolling/fullscreen: fix only internal un-FS not restoring prev col width (#16896) by @erstarr\r\n - seat: fix grab check (#16900) by @vaxerski\r\n - algo/scroll: remove redundant cleanup of FS lists when compositor shutdown requested (#16792) by @erstarr\r\n - config/values: adjust limits again (#16898) by @vaxerski\r\n - core/layers: allow bottom layers and background layers under fs (#16740) by @fxzzi\r\n - core: enable prctl(2) only on Linux (#16839) by @tagattie\r\n - desktop/layerSurface: use refocusPointer instead of simulate on map (#16902) by @vaxerski\r\n - init: stop acquiring realtime scheduling\r\n - layout/floating: preserve parent-relative window placement\r\n - protocols/activation: send urgent-only tokens if serial is missing (#16827) by @vaxerski\r\n - protocols/subcompositor: handle expired ancestry during teardown\r\n - start: handle and report signal-terminated children\r\n - window: allow unpinning window onto special workspace (#16854) by @rgalhos\r\n\r\n\r\n## Special thanks\r\n\r\nBig thank you to the Omacom Foundation for being Hyprland's Exclusive sponsor!\r\n\r\nAdditionally, big thank you to the individuals who donated to help keep the project alive!\r\n\r\n#### Top Supporters:\r\n\r\ngaserre, MadCatX, d, Bonsai, RaymondLC92, eynix, Theory_Lukas, soy_3l.beantser, miget.com, 3RM, iain, Tonao Paneguini, Kay, gfunnymoney, yamauchihiroshi, Hunter Wesson, alexmanman5, --, TyrHeimdal, Ammar Hossain, alukortti, Jonas Bové, ExBhal, Vaidas Damosevicius, ari-cake, Jas Singh, lzieniew, Seishin, Xoores, Balázs Püspök-Kiss, taigrr, DHH, Brandon Wang, Cehovski\r\n\r\n#### New Monthly Supporters:\r\n\r\nlazy_sleepers, TheGreatMcPain, jar0, EddieTheHead14, Clayton S, cendert, Alex Reuman, NanoMercury, 13enny13oy, bug-coder, Howard Shane, babble, BEJ, Victoriano, javif89, Martin, arximboldi, Juan Felipe Uribe Cardona, Eric W. Bates, Alferann, sgt.moon, Maw, west0nw, _, Tyler, carpet.lover, Stam Kapetanakis, judas_, Mark Fingerhuth, Frapol, Spark, chinesecatfood, Luuumine, JMH, Jeff Aaron, Vandav, mfed\r\n\r\n#### One-time Donators:\r\n\r\nTheis, Alexandre, Alba&Héctor, juboba, ZmagoD, pizza_lover, chocman, Here you go, Yoway Buorn, Zeal, Federico, Jamjam, Stefan, Jacques Fernandes, Ar, macnedav, StefanH, chapgx, Karol, Viktor, Seraphim of Boise, ysksn, Anton Herzog, deruma, Deleted User, hei, toxa237, PyArch, Noboriki, Clement Pont, Clippy, Romano Kleinwächter, Krob, Inscolosus, Marco, rony539, Thierry C., curbol, Alex, marsch, Jelte, Darwin Vilpando, Michka, aussiedini, Carlos Segura, Hercules, Magkid, BIGGASSS, Nick, Roman Korver, Deano, RammFire, Oyarsa, Jeff L, Fdonnet, bernarduh, sacrebleu, Reinhardt - Beavis, Jannek, Santiago Perez, ProfessorNova, DickyB , houdinihacker, Micah Stevens, Sunday, Dylan, Leo, romulus, Daniel, kessmahat, sudoalex, tuding, Abdi, Bartosz, NightVision, X3N0N, Josh, Erick, btmxh, Mex, In. Cognito, Banclaevius, Hougan, prtzl, luan, amaka, Erik van Velzen, CoolMcGrrr, Abhinav, JM, geddon_jt, tomkersten, Carl, Blackcat, bbq, gmase, w32deadcodea, Benoit Servais, BonkusCheemus, Frisbee, Astralyd, Kevin Hill, nomminommi23, thoastbrot, Dorin, Nolliv22, MicMun, Jkob, Wouter Bos, Wenz, Hello, bob, Yuza, Kuba Wójcik, imashhi, Snake, Altoine, Gabriel Henrique, Z, Dan, Azide, Adam Curry, Viviaes, azalea, derp, NuclearToast, Rishu Raj, Malkovic, Sean, atarit0, dirk, finquilizer, Élder Bernardi, Windwarg, OldPastaFace, Miggi, Joy, Mr Smith, Roberto, sonicbhoc, Antoni, Stefan Dahinden, Daniel Li, MajesticOrtix, Roy, poor_man, Ger O'M, Greyed Out, Avram S., SK, Laurier Roy, King, Supporter, anonymous hypruser, aidnm, kl_Haribo, xnmp, Morata, Jonny Sierra, Chris Arias, auregosu, Mohamed Bouallegue, jo, David, Ladislav Böhm, nug, Skrazzo, Cam C., rafal Burdzy, Ripal Barot, N/A, Nassiel Alaunaery, totyko, Gal, Hi, Fizlo, opensource, fhmj, DJVger, Hijinx, Thank you, Jason Barrons, @TealRaya, baudattitude, FarLT, mercury, doppler, Yornary L. Gomez, Andre, Udi, nickodm, Francisco Blanco Morcillo, Annoying Moose, posm, NealMacConmhara, Koji, Oleg_UA, Odd, im broke, Hank, ThankuM8, RandomGuy16, Nephos, Roy van Empel, Alexandru Sulima, mykey, kamalesh, JC, tea , wronguy, fmanh, Chomizzz, N0odle, Rockvald, Celerodlak, Werhner Wangra, Dmitrii Gol, Rodney, Pfoid, _ChaosMaker, Neil Brown, Alva, Jayslen Rojas, Robin van der Knaapp, ALEZ, kanito, Forbaken, Zamecki, fraxineus, Pulvite, RaoulB, Starzor, davinsky, ChristophLHR, Johan, ajuvercr, Andrew, mts, Alberto, Zaske, NaAl, jahol, Sfafg, Henry, Notolac, Bunk, pete zahut, DanielBobes, Iago TP, thaddaeus, Matysek, Aylett, sebaspi0922, Chris McGee, Craig Jennings, Deeroot, eezee, tomge, Ko-fi User, ivy, AdamJ, meshtro, Knochi, Sebastian Ellinger, Seba, xig xagoon, Marc Keeling, dick\r\n\r\n**Full Changelog**: https://github.com/hyprwm/Hyprland/compare/v0.57.1...v0.57.2"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "release-v0.57.1",
+   "kind": "release",
+   "title": "v0.57.1",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.57.1",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-11-03",
+   "version": "v0.57.1",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "As usual, a small update with a few fixes backported from main onto 0.57.0.\r\n\r\nThis fixes some keybind issues, black screens on nvidia, and other minor regressions.\r\n\r\n## Fixes backported\r\n - config/lua: fix validator for custom accel profiles (#16730) by @vaxerski\r\n - keybinds: fix _consuming exceptions for chord resolving (#16806) by @vaxerski\r\n - protocols/session-lock: fix removed output causing a protocol error (#16784) by @vaxerski\r\n - state/workspace: fix underflow in r parsing resulting in a bad return (#16786) by @vaxerski\r\n - config/values: adjust limits for tablet values (#16782) by @vaxerski\r\n - config: restore opt-in KMS dmabuf filtering\r\n - decoration/groupbar: round boxes in device space to match damage (#16687) by @andresilva\r\n - keybinds: do not shadow mouse event inputs (#16788) by @vaxerski\r\n - monitor: set max_bpc based on configured bitdepth (#16708) by @fxzzi\r\n - protocols/dmabuf: refresh format feedback after config updates\r\n - protocols/dmabuf: use replacement table for feedback updates\r\n - renderer: draw small surfaces at their logical size (#16711) by @hitori-chan\r\n - window: preserve fullscreen on client maximize requests\r\n \r\n \r\n## Special thanks\r\n\r\nBig thank you to the Omacom Foundation for being Hyprland's Exclusive sponsor!\r\n\r\nAdditionally, big thank you to the individuals who donated to help keep the project alive!\r\n\r\n#### Top Supporters:\r\n\r\ngaserre, MadCatX, d, Bonsai, RaymondLC92, eynix, Theory_Lukas, soy_3l.beantser, miget.com, 3RM, iain, Tonao Paneguini, Kay, gfunnymoney, yamauchihiroshi, Hunter Wesson, alexmanman5, --, TyrHeimdal, Ammar Hossain, alukortti, Jonas Bové, ExBhal, Vaidas Damosevicius, ari-cake, Jas Singh, lzieniew, Seishin, Xoores, Balázs Püspök-Kiss, taigrr, DHH, Brandon Wang, Cehovski\r\n\r\n#### New Monthly Supporters:\r\n\r\nlazy_sleepers, TheGreatMcPain, jar0, EddieTheHead14, Clayton S, cendert, Alex Reuman, NanoMercury, 13enny13oy, bug-coder, Howard Shane, babble, BEJ, Victoriano, javif89, Martin, arximboldi, Juan Felipe Uribe Cardona, Eric W. Bates, Alferann, sgt.moon, Maw, west0nw, _, Tyler, carpet.lover, Stam Kapetanakis, judas_, Mark Fingerhuth, Frapol, Spark, chinesecatfood, Luuumine, JMH, Jeff Aaron, Vandav, mfed\r\n\r\n#### One-time Donators:\r\n\r\nTheis, Alexandre, Alba&Héctor, juboba, ZmagoD, pizza_lover, chocman, Here you go, Yoway Buorn, Zeal, Federico, Jamjam, Stefan, Jacques Fernandes, Ar, macnedav, StefanH, chapgx, Karol, Viktor, Seraphim of Boise, ysksn, Anton Herzog, deruma, Deleted User, hei, toxa237, PyArch, Noboriki, Clement Pont, Clippy, Romano Kleinwächter, Krob, Inscolosus, Marco, rony539, Thierry C., curbol, Alex, marsch, Jelte, Darwin Vilpando, Michka, aussiedini, Carlos Segura, Hercules, Magkid, BIGGASSS, Nick, Roman Korver, Deano, RammFire, Oyarsa, Jeff L, Fdonnet, bernarduh, sacrebleu, Reinhardt - Beavis, Jannek, Santiago Perez, ProfessorNova, DickyB , houdinihacker, Micah Stevens, Sunday, Dylan, Leo, romulus, Daniel, kessmahat, sudoalex, tuding, Abdi, Bartosz, NightVision, X3N0N, Josh, Erick, btmxh, Mex, In. Cognito, Banclaevius, Hougan, prtzl, luan, amaka, Erik van Velzen, CoolMcGrrr, Abhinav, JM, geddon_jt, tomkersten, Carl, Blackcat, bbq, gmase, w32deadcodea, Benoit Servais, BonkusCheemus, Frisbee, Astralyd, Kevin Hill, nomminommi23, thoastbrot, Dorin, Nolliv22, MicMun, Jkob, Wouter Bos, Wenz, Hello, bob, Yuza, Kuba Wójcik, imashhi, Snake, Altoine, Gabriel Henrique, Z, Dan, Azide, Adam Curry, Viviaes, azalea, derp, NuclearToast, Rishu Raj, Malkovic, Sean, atarit0, dirk, finquilizer, Élder Bernardi, Windwarg, OldPastaFace, Miggi, Joy, Mr Smith, Roberto, sonicbhoc, Antoni, Stefan Dahinden, Daniel Li, MajesticOrtix, Roy, poor_man, Ger O'M, Greyed Out, Avram S., SK, Laurier Roy, King, Supporter, anonymous hypruser, aidnm, kl_Haribo, xnmp, Morata, Jonny Sierra, Chris Arias, auregosu, Mohamed Bouallegue, jo, David, Ladislav Böhm, nug, Skrazzo, Cam C., rafal Burdzy, Ripal Barot, N/A, Nassiel Alaunaery, totyko, Gal, Hi, Fizlo, opensource, fhmj, DJVger, Hijinx, Thank you, Jason Barrons, @TealRaya, baudattitude, FarLT, mercury, doppler, Yornary L. Gomez, Andre, Udi, nickodm, Francisco Blanco Morcillo, Annoying Moose, posm, NealMacConmhara, Koji, Oleg_UA, Odd, im broke, Hank, ThankuM8, RandomGuy16, Nephos, Roy van Empel, Alexandru Sulima, mykey, kamalesh, JC, tea , wronguy, fmanh, Chomizzz, N0odle, Rockvald, Celerodlak, Werhner Wangra, Dmitrii Gol, Rodney, Pfoid, _ChaosMaker, Neil Brown, Alva, Jayslen Rojas, Robin van der Knaapp, ALEZ, kanito, Forbaken, Zamecki, fraxineus, Pulvite, RaoulB, Starzor, davinsky, ChristophLHR, Johan, ajuvercr, Andrew, mts, Alberto, Zaske, NaAl, jahol, Sfafg, Henry, Notolac, Bunk, pete zahut, DanielBobes, Iago TP, thaddaeus, Matysek, Aylett, sebaspi0922, Chris McGee, Craig Jennings, Deeroot, eezee, tomge, Ko-fi User, ivy, AdamJ, meshtro, Knochi, Sebastian Ellinger, Seba, xig xagoon, Marc Keeling, dick\r\n\r\n**Full Changelog**: https://github.com/hyprwm/Hyprland/compare/v0.57.0...v0.57.1"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "release-v0.57.0",
+   "kind": "release",
+   "title": "v0.57.0",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.57.0",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-10-28",
+   "version": "v0.57.0",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "A big update, bringing a bunch of neat features, and tons of fixes, from A to Z.\r\n\r\nSpecial thanks to my grandma for making this release possible in the first place!\r\n\r\n## New features:\r\n - config/events: add config.unload event (#16005) by @Dregu\r\n - config/lua: add `reload_config()` api (#16108) by @LRitzdorf\r\n - config/lua: add hl.get_devices() (#16429) by @vaxerski\r\n - config/lua: add minimize event (#16071) by @vaxerski\r\n - config/lua: add window.update_state (#16527) by @vaxerski\r\n - config: Add `cursor:warp_on_monitor_change` (#15844) by @kolayne\r\n - config: add `layers` config category, move 2 config options from `misc` to there. (#16617) by @erstarr\r\n - config: add deprecation notices (#15669) by @vaxerski\r\n - desktop/rule: add no_xdg_drags window rule (#15573) by @vaxerski\r\n - desktop/windowRule: add active_border and inactive_border rules (#15581) by @RommelRivera\r\n - desktop/windowRule: add no_glow window rule (#15863) by @Aqa-Ib\r\n - desktop/windowRule: add no_wobble window rule and workspace rule (#15735) by @Aqa-Ib\r\n - feat: add missing lua stub (#15579) by @nath1416\r\n - groupbar: re-add groupbar positional dragging (#15615) by @MightyPlaza\r\n - input/tablet: add `input:tablet:enabled` (#16380) by @Undeadamien\r\n - input: add swallowing focus click (#16250) by @pedromiguelvc\r\n - layout/drag: add binds:drag_center_window (#15563) by @LegendaryBanana37\r\n - pointer: add pointer transforms (#16143) by @vaxerski\r\n - render: add scene composition (#16340) by @vaxerski\r\n - renderer: implement window wobble (#14920) by @vaxerski\r\n - renderer/gl: implement swappable blur variants (#15661) by @vaxerski\r\n - renderer/shaders: add decoration:blur:proportional (#16643) by @darkwater\r\n - renderer/workspace: add workspace presentable for passing workspace data to window rendering (#16440) by @vaxerski\r\n - renderer: ensure only one buffer reference is added (#15584) by @gulafaran\r\n - session: add disable-able systemd session target (#15776) by @LRitzdorf\r\n - tests: add fallback focus test for pinned windows on special workspaces (#15826) by @Meehir5907\r\n - workspace: add changeworkspaceid to socket2 (#15571) by @vaxerski\r\n\r\n## Fixes:\r\n - CI: fix codeownersplus status comment spam (#15597) by @kolayne\r\n - algo/master: fix some master layout window-drag bugs (#15956) by @LRitzdorf\r\n - algo/scrolling: fix unFSing window sticking to the left corner instead of respecting `focus_fit_method` (#15716) by @erstarr\r\n - ci/vouch: fix template file\r\n - config/actions: fix center not saving the new pos of a floating window (#15810) by @erstarr\r\n - config/lua: `created` to `created_early`, new `created` after setup is done; fix `on_created_empty` rule (#16221) by @LRitzdorf\r\n - config/lua: fix empty object construction not resulting in nil (#15831) by @vaxerski\r\n - config/lua: fix forwarding of details to lua values (#15651) by @vaxerski\r\n - config/lua: fix minor typo in mouseResize (#16454) by @vaxerski\r\n - config/lua: fix misspelling of `damping` as `dampening` for spring animations (#15993) by @erstarr\r\n - config/lua: fix potential crash in error prints (#16246) by @vaxerski\r\n - config/lua: fix segfault on non-string errors (#16505) by @darkwater\r\n - config/values: fixup shadow limits (#15682) by @vaxerski\r\n - config: fix CONFIG_VALUES not returning proper current values (#15948) by @vaxerski\r\n - config: fix duplicate config value crash (#15708) by @gulafaran\r\n - config: fix on_current_monitor (#14615) by @tomben13\r\n - core/fullscreen: allow layout managed fullscreens to not block seeking window in direction, and other fixes (#15569) by @erstarr\r\n - core/fullscreen: fix floating window rendering order when one of them is FSed (#15703) by @erstarr\r\n - core/fullscreen: fix not accounting for special workspaces when client requests FS with a monitor request attached (#15806) by @erstarr\r\n - core/layers: top layers go below fullscreen windows, fix DS solitary (#15937) by @erstarr\r\n - core/tests: fix sporadically failing test, add helper to get window id (#16615) by @erstarr\r\n - core/workspace: fix workspace last focused window refocusing on change (#16675) by @erstarr\r\n - debug/flame-graph: fix script for nixos\r\n - decoration/groupbar: fix crash when group returns no match (#15947) by @vaxerski\r\n - desktop/rules: fix gaps_out rule overriding float_gaps (#15662) by @Dregu\r\n - desktop/tags: fix tag unmatching (#16474) by @vaxerski\r\n - desktop/window: Fix a few cursor focus losses (#15607) by @kolayne\r\n - desktop/window: fix special workspace hiding on window unmap fallback (#15763) by @Meehir5907\r\n - desktop/window: remove incorrect check, fix tearing (#16572) by @fxzzi\r\n - desktop/windowRule: fix exec rules leaking (#15543) by @vaxerski\r\n - desktop/x11: fix modal check (#16456) by @vaxerski\r\n - errorOverlay: fix reserved area tracking (#15839) by @vaxerski\r\n - fifo: minor feedback fixes (#14765) by @UjinT34\r\n - fullscreen: fix floating window focus loss on workspace change when covering FS window present (#16168) by @erstarr\r\n - fullscreen: fix missing early return (#16063) by @erstarr\r\n - gestures: fix clangd error -> equation precedence. (#16074) by @erstarr\r\n - groups: fix comment (#16100) by @Aqa-Ib\r\n - groups: fixes for groupbar:disable_when_only (#16037) by @Aqa-Ib\r\n - hyprctl: fix json output for binds (#15507) by @vaxerski\r\n - hyprctl: fix wiki strings (#15739) by @vaxerski\r\n - hyprctl: random Lua-adjacent fixes (#15767) by @LRitzdorf\r\n - hyprtester: wait for popup render fixtures to settle\r\n - input-capture: fix `allow_input_capture` bind flag with `capture_modifiers` enabled (#15477) by @littleblack111\r\n - input/touch: fix build on clang (#16605) by @vaxerski\r\n - input: fix monitor focus not respecting `input:follow_mouse` (#16060) by @kolayne\r\n - internal: minor fixes from overview mr (#16145) by @vaxerski\r\n - ipc: fix inconsistent workspace events (#16292) by @Dregu\r\n - keybinds: fix shadowing and matching of multi-key binds (#16470) by @vaxerski\r\n - keybinds: fix subchord matching for release bi"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "release-v0.56.2",
+   "kind": "release",
+   "title": "v0.56.2",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.56.2",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-08-05",
+   "version": "v0.56.2",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "A standard patch release backporting some fixes from main on top of 0.56.2.\r\n\r\n## Fixes backported\r\n - algo/scrolling: fix unFSing window sticking to the left corner instead of respecting `focus_fit_method` (#15716) by @erstarr\r\n - config: fix duplicate config value crash (#15708) by @gulafaran\r\n - core/fullscreen: allow layout managed fullscreens to not block seeking window in direction, and other fixes (#15569) by @erstarr\r\n - core/fullscreen: fix floating window rendering order when one of them is FSed (#15703) by @erstarr\r\n - desktop/rules: fix gaps_out rule overriding float_gaps (#15662) by @Dregu\r\n - hyprctl: fix wiki strings (#15739) by @vaxerski\r\n - screenshare: fix toplevel capture missing software cursor (#15638) by @Dregu\r\n - algo/scrolling: bring back old behavior of fs (#15660) by @vaxerski\r\n - bindings/dispatchers: Don't inherit key state modmask during key sym lookup (#15401) by @masnax\r\n - config/monitorRuleManager: recheck mirrors on ensure (#15733) by @vaxerski\r\n - desktop/hitTest: exclusive layer popup event handling (#15729) by @aurelleb\r\n - desktop: render IME above all desktop components (#15646) by @vaxerski\r\n - feat: add missing lua stub (#15579) by @nath1416\r\n - ipc/socket1: don't round/truncate `hyprctl monitors` scale (#15628) by @frebib\r\n - layout/scrolling/fullscreen: minor improvements ontop of 15660 (#15685) by @erstarr\r\n - opengl: invalidate depth too (#15657) by @gulafaran\r\n \r\n \r\n## Special thanks\r\n\r\nSpecial thanks as always to these gigachads for supporting Hyprland's continued development:\r\n\r\n### Sponsors\r\n\r\n#### Diamond\r\n\r\n37Signals\r\n\r\n#### Gold\r\n\r\nFramework, Butterfly\r\n\r\n### Donators\r\n\r\n#### Top Supporters:\r\n\r\nsoy_3l.beantser, taigrr, RaymondLC92, Xoores, Bonsai, d, DHH, alukortti, miget.com, Ammar Hossain, Jas Singh, yamauchihiroshi, iain, Seishin, Brandon Wang, ExBhal, Hunter Wesson, RayJameson, Kay, Ki☆, alexmanman5, Tonao Paneguini, John Shelburne, 3RM, gfunnymoney, ari-cake, TyrHeimdal, Illyan, --, Insprill, lzieniew, MadCatX, Theory_Lukas\r\n\r\n#### New Monthly Supporters:\r\n\r\nAnon, wmeints, Twinkybot, ryan, jakhub, JMH, Le Juju, ercument, xff, Mike Raphone, Mike E, Martijn, mfed, leomoon, OldPastaFace, ferngg_, damirk, Ghostxsalmon, Flo, DavDood, bamboo, Justin, Cpl. Roth, irontom10, Eric, phage-zn, erotourtes, Streifenfrei\r\n\r\n#### One-time Donators:\r\n\r\nWawan, Jim, Marco Celis, JDM, LPGames, joscani, trvnkwil, davinsky, Santiago Perez, Mantas, Javier, asdfasdfasdfasdf, Leo, saltchicken, Yakedo, J Fernandes, PasiS, Marcelo, RammFire, jrgd, elandi, Xenia, Paul H, Jonathan Lopez, mir0, sheik, Supporter, Gérald, Ghoul, uniuni, Lei Huang, BTCharlie, marckeelingiv, ArisTheInquiring, anon, 9x25dillon, DCyph360, inittux111, Steve, Rowan, Awachuwere, Hank, Chloessica, escuco, Boriana, CRUDB, EndoliteMatrix, King, tdha, SillyingAround, Ag, MrElo, fraxineus, Dobrovschi Stefan, MrCharless, 4everN00b, bogdan.bagno@gmail.com, Shoh Berdy, araneae, Skrazzo, Carlos martinez, Kimli, Antoni, Ed R, Aphrofluff, ThatOneShortGuy, gtm, ChristophLHR, Sam C, deven, Alezarine, golanv, Praegustator, zaafiel428, skatos24, Louis Nicholas, Ivan Ucha, Andrejs, mirolPirol, dacero, cmquesada, Nando, an, shkz, Rob H, TrentZent#5307, Snil, Rigle, NikodemRafalski, Bishop James, Some random dude from China, jo, Roy, ProfessorNova, Ikey, nihilfm, Serj007, GVM, DucSpa, LinuxHG, WetSeal, sikor666, djledda, Dominik, jolteroli, Jkob, Valerie, Valentino, A374377, evandroev@gmail.com, w00z4, Mateusz, Dirk, mdereje, Joy, Celerodlak, BabawabatheSuperSlender, Paulin, Manuel P., Cobra1one, Abhinav, houdinihacker, JohnAtl, Blackcat, yDog-1, CUhRip, Alex, Kodlak, ReallyFluffy, Miguel Padilla, wronguy, JWHall, TheGreatMcPain, mykey, ThePreviousOne, poor_man, FarLT, Élder Bernardi, Citizen5, Gus, GKL, falparsi, @ericmoyer@hachyderm.io, labo, MeaTLoTioN, Caja, Willem van Ede, @elmorek, anonymous-supporter, William Caicedo, Hello, aussiedini, omnicroissant, cadds, Evan LeSage, Pierre, Marugun, Robbie, Henry, paradaimu, Cody Weaver, jbsbuilder, zongben, Pawel, ManosG, revitalist, marcs100, Azrael Alpha, erkre, brainfxk, PaulG, Ivan Shakuta, taqashh/abbo0dio, curu, Chaosz, GedeSaika, Amor, 7NK01, abby, Ren, luomichael, Alon, Matthew Feidt, xtarr, Annoying Moose, carpet.lover, Emil Folino, kanito, Nael, Christoffer, Arepa, Kazunari Irie, Ebrithil, Daan, Cbriss, Gustavo Rodriguez, Keylack, kern, McMelon, Aser, zerocool823, Tony, Tom C, Mike B, Thank you, JB, Henrik, kusanaginoturugi, Shmoo Maru, Lou, Oleks Sheremet, kagenou-sama, J, Blueh, decoy, Skaz, Neno, CurlyDude, Dmitrii Gol, Roger Powell, Joseba.dev, oddi, gumbum, Alejandro\r\n\r\n**Full Changelog**: https://github.com/hyprwm/Hyprland/compare/v0.56.1...v0.56.2"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "release-v0.56.1",
+   "kind": "release",
+   "title": "v0.56.1",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.56.1",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-07-27",
+   "version": "v0.56.1",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "As usual, a patch release with a few fixes backported from main onto 0.56.0\r\n\r\n## Fixes backported\r\n - compositor: add a deprecation notice to .conf configs (#15538) by @vaxerski\r\n - workspace: add changeworkspaceid to socket2 (#15571) by @vaxerski\r\n - desktop/windowRule: fix exec rules leaking (#15543) by @vaxerski\r\n - hyprctl: fix json output for binds (#15507) by @vaxerski\r\n - input-capture: fix `allow_input_capture` bind flag with `capture_modifiers` enabled (#15477) by @littleblack111\r\n - monitor: fix rotate and mirror regression (#15587) by @gulafaran\r\n - scrolling: fix in-band resize for the first window of a band (#15532) by @jwiseuk\r\n - build: update hyprutils dependency to 0.14.0 (#15518) by @aruhier\r\n - compositor: init eventManager earlier (#15522) by @vaxerski\r\n - config/lua: do not nuke package.path (#15622) by @vaxerski\r\n - config/lua: use openLate for window.open events (#15540) by @vaxerski\r\n - example: update hyprland.lua default springs (#15499) by @cebem1nt\r\n - input: nullptr check eis_client_get_name (#15520) by @gulafaran\r\n - protocols/pointerwarp: send mouse frame event after motion (#15599) by @awused\r\n - renderer: round m_scale calculations (#15594) by @gulafaran\r\n - view: do not render monitor for tearing if it's blocked (#15500) by @vaxerski\r\n\r\n## Special thanks\r\n\r\nSpecial thanks as always to these gigachads for supporting Hyprland's continued development:\r\n\r\n### Sponsors\r\n\r\n#### Diamond\r\n\r\n37Signals\r\n\r\n#### Gold\r\n\r\nFramework, Butterfly\r\n\r\n### Donators\r\n\r\n#### Top Supporters:\r\n\r\nsoy_3l.beantser, taigrr, RaymondLC92, Xoores, Bonsai, d, DHH, alukortti, miget.com, Ammar Hossain, Jas Singh, yamauchihiroshi, iain, Seishin, Brandon Wang, ExBhal, Hunter Wesson, RayJameson, Kay, Ki☆, alexmanman5, Tonao Paneguini, John Shelburne, 3RM, gfunnymoney, ari-cake, TyrHeimdal, Illyan, --, Insprill, lzieniew, MadCatX, Theory_Lukas\r\n\r\n#### New Monthly Supporters:\r\n\r\nAnon, wmeints, Twinkybot, ryan, jakhub, JMH, Le Juju, ercument, xff, Mike Raphone, Mike E, Martijn, mfed, leomoon, OldPastaFace, ferngg_, damirk, Ghostxsalmon, Flo, DavDood, bamboo, Justin, Cpl. Roth, irontom10, Eric, phage-zn, erotourtes, Streifenfrei\r\n\r\n#### One-time Donators:\r\n\r\nWawan, Jim, Marco Celis, JDM, LPGames, joscani, trvnkwil, davinsky, Santiago Perez, Mantas, Javier, asdfasdfasdfasdf, Leo, saltchicken, Yakedo, J Fernandes, PasiS, Marcelo, RammFire, jrgd, elandi, Xenia, Paul H, Jonathan Lopez, mir0, sheik, Supporter, Gérald, Ghoul, uniuni, Lei Huang, BTCharlie, marckeelingiv, ArisTheInquiring, anon, 9x25dillon, DCyph360, inittux111, Steve, Rowan, Awachuwere, Hank, Chloessica, escuco, Boriana, CRUDB, EndoliteMatrix, King, tdha, SillyingAround, Ag, MrElo, fraxineus, Dobrovschi Stefan, MrCharless, 4everN00b, bogdan.bagno@gmail.com, Shoh Berdy, araneae, Skrazzo, Carlos martinez, Kimli, Antoni, Ed R, Aphrofluff, ThatOneShortGuy, gtm, ChristophLHR, Sam C, deven, Alezarine, golanv, Praegustator, zaafiel428, skatos24, Louis Nicholas, Ivan Ucha, Andrejs, mirolPirol, dacero, cmquesada, Nando, an, shkz, Rob H, TrentZent#5307, Snil, Rigle, NikodemRafalski, Bishop James, Some random dude from China, jo, Roy, ProfessorNova, Ikey, nihilfm, Serj007, GVM, DucSpa, LinuxHG, WetSeal, sikor666, djledda, Dominik, jolteroli, Jkob, Valerie, Valentino, A374377, evandroev@gmail.com, w00z4, Mateusz, Dirk, mdereje, Joy, Celerodlak, BabawabatheSuperSlender, Paulin, Manuel P., Cobra1one, Abhinav, houdinihacker, JohnAtl, Blackcat, yDog-1, CUhRip, Alex, Kodlak, ReallyFluffy, Miguel Padilla, wronguy, JWHall, TheGreatMcPain, mykey, ThePreviousOne, poor_man, FarLT, Élder Bernardi, Citizen5, Gus, GKL, falparsi, @ericmoyer@hachyderm.io, labo, MeaTLoTioN, Caja, Willem van Ede, @elmorek, anonymous-supporter, William Caicedo, Hello, aussiedini, omnicroissant, cadds, Evan LeSage, Pierre, Marugun, Robbie, Henry, paradaimu, Cody Weaver, jbsbuilder, zongben, Pawel, ManosG, revitalist, marcs100, Azrael Alpha, erkre, brainfxk, PaulG, Ivan Shakuta, taqashh/abbo0dio, curu, Chaosz, GedeSaika, Amor, 7NK01, abby, Ren, luomichael, Alon, Matthew Feidt, xtarr, Annoying Moose, carpet.lover, Emil Folino, kanito, Nael, Christoffer, Arepa, Kazunari Irie, Ebrithil, Daan, Cbriss, Gustavo Rodriguez, Keylack, kern, McMelon, Aser, zerocool823, Tony, Tom C, Mike B, Thank you, JB, Henrik, kusanaginoturugi, Shmoo Maru, Lou, Oleks Sheremet, kagenou-sama, J, Blueh, decoy, Skaz, Neno, CurlyDude, Dmitrii Gol, Roger Powell, Joseba.dev, oddi, gumbum, Alejandro\r\n\r\n**Full Changelog**: https://github.com/hyprwm/Hyprland/compare/v0.56.0...v0.56.1"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "release-v0.56.0",
+   "kind": "release",
+   "title": "v0.56.0",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.56.0",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-07-20",
+   "version": "v0.56.0",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "A big new release with tons of features and fixes, brought to you by the Hyprland Corp.\r\n\r\nNo breaking changes! :)\r\n\r\n## New features:\r\n - algo/master: add an option to focus master when window is closed (#14306) by @ArchSav\r\n - algo/scrolling: add `inhibit_scroll` dispatch for scrolling algorithm (#13955) by @erstarr\r\n - algo/scrolling: add a \"fit expand\" layout message (#14761) by @LichtMarv\r\n - algo/scrolling: add new `fit_into_view` layout msg (#14991) by @erstarr\r\n - cm/icc: add Primaries to ICC-generated SImageDescription (#15227) by @GamingLiamStudios\r\n - config/lua: add a change_id workspace API (#15298) by @vaxerski\r\n - config/lua: add get_loaded_plugins (#14582) by @vaxerski\r\n - config/lua: add hl.clear_crashed_lockscreen() and fix tty instructions (#15299) by @vaxerski\r\n - config/lua: add is_key_down and a key event (#14779) by @zacoons\r\n - config/lua: add lua-driven custom live gestures (#15393) by @vaxerski\r\n - config/lua: add physicalWidth and physicalHeight to lua's Monitor (#14657) by @leiserfg\r\n - config/propRefresher: add capability to execute scheduled prop refresh immediately with lua helper function, add event for prop refresh (#14990) by @erstarr\r\n - crashreporter: fix SIGSEGV on dladdr1 failure (#15352) by @oclaw\r\n - decoration/glow: add gradient and angle animation (#15208) by @Undeadamien\r\n - decoration/shadow: add gradient and angle animation (#14809) by @Undeadamien\r\n - desktop/windowRule: add `no_auto_hdr` window rule (#14694) by @fxzzi\r\n - desktop/windowRule: add `stableid:` window selector (#14984) by @LRitzdorf\r\n - desktop/windowRule: add a suppressevent for X11 configure requests (#13313) by @lichie567\r\n - desktop/windowrule: add silent option to monitor effect (#14357) by @ArchSav\r\n - event/bus: add specialActive event to workspace (#14971) by @vaxerski\r\n - groups: add groupbar disable_when_only option (#15009) by @feelamee\r\n - groups: sync window monitor/workspace when added to a group (#14478) by @andresilva\r\n - hyprctl: add config full-reload for performing a ground-up reload (#14748) by @vaxerski\r\n - hyprctl: add interactive Lua REPL mode (#15043) by @Dregu\r\n - hyprctl: add onCreatedEmpty field to workspacerules dispatcher data (#14826) by @ikalco\r\n - hyprtester: add -t option for running specific tests (#14846) by @ArchSav\r\n - input/tablet: add TabletTool config options for eraser button and tool pressure (#14110) by @marcello505\r\n - lua/monitor: add set_ functions for raw workspace management (#14875) by @vaxerski\r\n - lua/objects: add cm and reserved properties to monitor (#14523) by @ndavd\r\n - meta/lua: add missing notification text field and make timeout required (#14665) by @atomicptr\r\n - meta/lua: add proper lua stub types to the general config (#14993) by @JustLinuxUser\r\n - plugins: add api for registering and dispatching events (#14734) by @zacoons\r\n - protocols/xdg-shell: add support for xdg interactive drags (#15343) by @vaxerski\r\n - renderer: add a motion blur option to windows (#14911) by @vaxerski\r\n - renderer: add tonemap settings (#14903) by @UjinT34\r\n - renderer: add wrapping options to SRenderData (#14666) by @zacoons\r\n - socket2: add back changefloatingmode and togglegroup events (#14089) by @ErrorNoInternet\r\n - splashes: add 5th comp winner's splash\r\n\r\n## Fixes:\r\n - Minor fixes today (#14401) by @vaxerski\r\n - Tests/scroll: fix window hiding test  passing inconsistently (#15384) by @erstarr\r\n - algo/dwindle: fix moving windows across a split (#15079) by @LRitzdorf\r\n - algo/master: fix drag-swap with two tiled windows (#14974) by @karaolidis\r\n - animation: refactor manager, fixup desktopAnimationManager, clean up code (#15302) by @vaxerski\r\n - binds/submap: fix mouse binds inside submaps (#15060) by @jestemleonard\r\n - binds/submap: fix submap enter bind == bind inside submap (#14856) by @bendi-github\r\n - ci: fix codeownersplus (#15383) by @vaxerski\r\n - AGENTS: add agents.md (#14835) by @vaxerski\r\n - CI/Arch: add libheif dep\r\n - code: fix clang-format\r\n - compositor: fix monitor re-enabling on hotplug when dpms is off (#14818) by @samsyu518\r\n - compositor: fix render unfocused for subsurfaces (#14718) by @UjinT34\r\n - config/actions: fix null derefs in pin dispatcher (#14914) by @DxCx\r\n - config/lua: add hl.clear_crashed_lockscreen() and fix tty instructions (#15299) by @vaxerski\r\n - config/lua: fix layout ctx checking the wrong argument (#15061) by @vaxerski\r\n - config/lua: fix missing event from know events lists (#15232) by @nath1416\r\n - config: fix VRR not applying on runtime change (#14744) by @BlueManCZ\r\n - config: fix cycle_next using nonexist layoutmsg for prev (#15396) by @Dregu\r\n - config: fix decoration values to refresh on runtime eval/keyword change (#14590) by @BlueManCZ\r\n - config: fix description matching for default workspaces (#15074) by @vaxerski\r\n - config: fix initial workspace tracking (#15395) by @gulafaran\r\n - config: fix plugin variables with dashes (#14379) by @VirtCode\r\n - config: fix slide animation direction param (#15240) by @Dregu\r\n - core: fix --verify-config crash (#15418) by @gulafaran\r\n - core: fix a few fd leaks (#14870) by @vaxerski\r\n - core: refactor fullscreen logic, improve maintainability and add a lot of tests (#14705) by @erstarr\r\n - core: various SHM handling fixes (#15315) by @vaxerski\r\n - crashreporter: fix SIGSEGV on dladdr1 failure (#15352) by @oclaw\r\n - decoration/glow: fix visibility when no decorate is set (#14602) by @vaxerski\r\n - desktop/groups: fix crash on dissolution (#15135) by @vaxerski\r\n - desktop/popup: fix crash on destroy (#15416) by @gulafaran\r\n - desktop/popup: fix reposition artifacts (#14820) by @gulafaran\r\n - desktop/popup: fix subsurface scaling (#14936) by @Brandtweary\r\n - desktop/view: fix IView virtual inheritance and erase_if ptr (#15421) by @gulafaran\r\n - desktop/window: fix crash on requested workspace not having a mon (#15234) by @vaxerski\r\n - desktop/window: fix unwanted reswallow (#12993) by @tomben13\r\n - desktop/window: fix wrong scale being applied after work"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "release-v0.55.4",
+   "kind": "release",
+   "title": "v0.55.4",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.55.4",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-06-11",
+   "version": "v0.55.4",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "Another small round of patches on top of 0.55.3.\r\n\r\n## Fixes backported\r\n - config/lua: fix layout ctx checking the wrong argument (#15061)\r\n - desktop/popup: fix subsurface scaling (#14936)\r\n - gestures: fix live cursorZoom anchoring to a mid-animation value (#14996)\r\n - gestures: fix toggle cursorZoom sharing a single on/off flag (#14998)\r\n - groups: fix border color for locked groups (#15015)\r\n - protocols/foreignToplevel: fix class and title reporting on map and afterwards (#15037)\r\n - protocols/pointerWarp: fix crash when warp is on a non interactive surf (#15021)\r\n - renderer: fix SEGV on monitor disconnect (#15048)\r\n - gestures: clamp toggle cursorZoom like mult and live (#14997)\r\n - gestures: configure client to final size on fullscreen/float gesture completion (#14981)\r\n\r\n## Special Thanks\r\n\r\nAs always, special thanks to these people / companies for supporting Hyprland's continued development:\r\n\r\n### Sponsors\r\n\r\n#### Diamond\r\n\r\n37Signals\r\n\r\n#### Gold\r\n\r\nFramework, Butterfly\r\n\r\n### Donators\r\n\r\n#### Top Supporters:\r\n\r\nTonao Paneguini, Semtex, soy_3l.beantser, Seishin, Nox Æterna, Illyan, Snorezor, Bonsai, Joshua Weaver, ExBhal, DHH, Mikko_Nyman, Kay, iain, TyrHeimdal, miget.com, alexmanman5, Hunter Wesson, --, RaymondLC92, Theory_Lukas, Brandon Wang, Insprill, lzieniew, 3RM, johndoe42, Jas Singh, RayJameson, MadCatX, Xoores, d, Ammar Hossain, Ki☆, inittux111, Arkevius, John Shelburne, DeWattaUnk, ari-cake, gfunnymoney, alukortti, taigrr\r\n\r\n#### New Monthly Supporters:\r\n\r\ntubid2wenty, Uros Cotman, yafantik, Guy, goblin_engineer, Julius John Puno, Peter Buijs, mb, StellaBuckley, haikuolin, Antibaddy, sludge10123, C Money, Lipski, KampotKaca, Kazuhide Takahashi, Skeptomai, bombadurelli, Rebellen, Álan, StreamCyper, taras, Yury, Sherab, Filinto Delgado, Taddelladius\r\n\r\n#### One-time Donators:\r\n\r\nQuuton, Selvan, Tyler Adams, tonis, Sam, Dimitrios Liappis, Chivtar, Eric, aponsasan888, bkode, LonestarF1, Chris, Dogmatic Polack, Larry, maxx, MonolithImmortal, edrix, I like GameNative, take my money., nyxloom, Frederic Toemboel, Schmendiey, himes, brandonia, Xphelus, New user, Miguel Flores-Acton, R3dGh0st, Glen, Vitor Moura GUEDES, Anersyum, le_04, Dan, AT, chorr, Awesome, IdeaSpring, Jacobrale, anonymous, Elias Griffin, w00z4, Marcus Edvardsson, Gerhard, Bashmaks, Benjaneb, R4dicalEdward, Matýsek ^^, Michael, Gene Raymond, naivesheep, Neginja, anarchuser, Uta, Francois KERISIT, ay4, Lorenzo santacreu, Gitznik, Jure S, Oliver, Pipes, Mein, ironick, Nlight, Pfoid, DasCleverle, Jaf Endee, DIEBUSTER, senorBeard, alex, Mike, luxxa, JasonPettys, One, Daniel, Sven Eppler, L3rdy, Ilunn, Thorff, XurxoMF, Wonkhester, Brian, Doc O, Mortja, Spook, Miguel Cordero Collar, bennyzen, deah, Sean, Higor, nanea808, Torsten Schieber, I3lack5hield, Kevin Steffer, Zarenno, vfosterm, Nikola, EGB, Dietmar, KilahDentist, Wilf Lin, Rad, Yuza, Supporter, nooob, esseonline, Naresh, darquill, BrnPrs, Pani, BYK, Amaury, nythix, Mika, Patriarch, Gambit, GoatCedric, Adam, MirasM, bl4ckb1rd, Loon, KevOlek, AsciiWolf, Brian Barrow, Anon, Kilian, Cristian M., abhinavmishra094, Dejv78, LinoDB, Trofim, Konstantin, JoaquinCamposPlaza(Ximo), Gabo, Phil, dev2and0m, Neil Brown, zarilion, JavierArias(Javi), Thank you, Mystrasun, Skrazzo, MeguminLoli, revitalist, barcellos-pedro, Juh, Goldie, benabrig, mynus, Daniel Zudel, Grant, Jacob Felknor, Noah, e033x, Nick, Niklas, mkami, Slippy, joenu, Oleksandr, t.i.m., Joss001, M4CETO, Nighty, Donater, David N, Cameron, Ekoban, Kieran, brotiii, Doug, Hypruser#0224975, Shadesofastar, sonicbhoc, GKL, Damien, João Seixas, mothmashine, James Freiwirth, Mek, Krizzkrozz, Panzer, mika.dev, Franky Valley, Sycho sMILEz, Roy, Amundis, willibenmula ❤️, Justin, marvelousIT, pablo, Alex, Ryan, cito, Juergen, Eric Koslow, valerius21, jfk, Andrejs, tyforupdate, skwrl, DaintyFox\r\n \r\n\r\n\r\n**Full Changelog**: https://github.com/hyprwm/Hyprland/compare/v0.55.3...v0.55.4"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "release-v0.55.3",
+   "kind": "release",
+   "title": "v0.55.3",
+   "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3",
+   "source": "github:hyprwm/Hyprland/releases",
+   "published": "2026-06-07",
+   "version": "v0.55.3",
+   "tags": [
+    "release"
+   ],
+   "raw": {
+    "body": "A small (or maybe not that small) patch release backporting some fixes from main onto 0.55.2.\r\n\r\n## Fixes backported\r\n - hyprctl: add config full-reload for performing a ground-up reload (#14748)\r\n - meta/lua: add missing notification text field and make timeout required (#14665)\r\n - binds/submap: fix submap enter bind == bind inside submap (#14856)\r\n - compositor: fix monitor re-enabling on hotplug when dpms is off (#14818)\r\n - compositor: fix render unfocused for subsurfaces (#14718)\r\n - config/actions: fix null derefs in pin dispatcher (#14914)\r\n - config: fix VRR not applying on runtime change (#14744)\r\n - config: fix decoration values to refresh on runtime eval/keyword change (#14590)\r\n - core: fix a few fd leaks (#14870)\r\n - decoration/glow: fix visibility when no decorate is set (#14602)\r\n - desktop/popup: fix reposition artifacts (#14820)\r\n - desktop/window: fix wrong scale being applied after workspace rules (#14832)\r\n - internal: fix null deref in setWindowFullscreenInternal when fullscreen state stale (#14725)\r\n - jeremy: fix auto-generating hyprlang instead of lua config file by default (#14944)\r\n - renderer: fix `cursor:zoom_rigid` being ignored with detached camera (#14995)\r\n - renderer: fix screenshader with fp16 (#14918)\r\n - renderer: minor shader fixes (#14584)\r\n - screencopy: fix screenshare copyfb pending frames (#14837)\r\n - xwayland: fix ICCCM synthetic event comparison (#14827)\r\n - algo/master: guard target in remove (#14756)\r\n - compositor: give preference to same-workspace windows in getWindowInDirection (#14941)\r\n - config/lua: improve error handle-ability with Lua `require` (#14937)\r\n - config/lua: report errors better without check* (#14695)\r\n - config/monitor: refresh splash texture on monitor reload (#14632)\r\n - config/propRefresher: schedule frames on screen shader refresh (#14874)\r\n - desktop/rule: optimize mapping rule properties to strings and engines (#14945)\r\n - desktop/window: allow focus while held to non-OR X11 windows (#14821)\r\n - input: aggregate modifier states from all keyboards on focus enter (#14633)\r\n - internal: replace O_CLOEXEC with FD_CLOEXEC for file descriptor flags (#14909)\r\n - keybinds: set a fallback releasePending flag for special lua binds (#14600)\r\n - keybinds: store hit binds first, then execute callbacks (#14743)\r\n - layersurface: inform layer surfaces of scale changes (#14771)\r\n - layout/dragController: reset floating offset on ended drag (#14940)\r\n - layout/scrolling: check if cursor overlaps with target in focusOnInput (#14687)\r\n - main: gain SCHED_RR and drop CAP_SYS_NICE earlier (#14897)\r\n - meta/lua: Gestures can accept a lua function (#14649)\r\n - monitor: move floating windows with layout changes (#14928)\r\n - monitor: retry transient mode selection failures (#14927)\r\n - protocols/fractional-scale: track if scale is known and send scales eagerly when known (#14798)\r\n - protocols: bump xdg-decoration to rev 2 (#14869)\r\n - renderer/gl: release failed fence syncs (#14956)\r\n - renderer/gl: skip invalidation clear on empty damage (#14921)\r\n - renderer: reduce per-frame heap allocations (#14932)\r\n - renderer: send frame callbacks on presented if no change (#14849)\r\n - texture: cache G and A swizzle channels aswell (#14605)\r\n \r\n \r\n## Special Thanks\r\n\r\nAs always, special thanks to these people / companies for supporting Hyprland's continued development:\r\n\r\n### Sponsors\r\n\r\n#### Diamond\r\n\r\n37Signals\r\n\r\n#### Gold\r\n\r\nFramework, Butterfly\r\n\r\n### Donators\r\n\r\n#### Top Supporters:\r\n\r\nTonao Paneguini, Semtex, soy_3l.beantser, Seishin, Nox Æterna, Illyan, Snorezor, Bonsai, Joshua Weaver, ExBhal, DHH, Mikko_Nyman, Kay, iain, TyrHeimdal, miget.com, alexmanman5, Hunter Wesson, --, RaymondLC92, Theory_Lukas, Brandon Wang, Insprill, lzieniew, 3RM, johndoe42, Jas Singh, RayJameson, MadCatX, Xoores, d, Ammar Hossain, Ki☆, inittux111, Arkevius, John Shelburne, DeWattaUnk, ari-cake, gfunnymoney, alukortti, taigrr\r\n\r\n#### New Monthly Supporters:\r\n\r\ntubid2wenty, Uros Cotman, yafantik, Guy, goblin_engineer, Julius John Puno, Peter Buijs, mb, StellaBuckley, haikuolin, Antibaddy, sludge10123, C Money, Lipski, KampotKaca, Kazuhide Takahashi, Skeptomai, bombadurelli, Rebellen, Álan, StreamCyper, taras, Yury, Sherab, Filinto Delgado, Taddelladius\r\n\r\n#### One-time Donators:\r\n\r\nQuuton, Selvan, Tyler Adams, tonis, Sam, Dimitrios Liappis, Chivtar, Eric, aponsasan888, bkode, LonestarF1, Chris, Dogmatic Polack, Larry, maxx, MonolithImmortal, edrix, I like GameNative, take my money., nyxloom, Frederic Toemboel, Schmendiey, himes, brandonia, Xphelus, New user, Miguel Flores-Acton, R3dGh0st, Glen, Vitor Moura GUEDES, Anersyum, le_04, Dan, AT, chorr, Awesome, IdeaSpring, Jacobrale, anonymous, Elias Griffin, w00z4, Marcus Edvardsson, Gerhard, Bashmaks, Benjaneb, R4dicalEdward, Matýsek ^^, Michael, Gene Raymond, naivesheep, Neginja, anarchuser, Uta, Francois KERISIT, ay4, Lorenzo santacreu, Gitznik, Jure S, Oliver, Pipes, Mein, ironick, Nlight, Pfoid, DasCleverle, Jaf Endee, DIEBUSTER, senorBeard, alex, Mike, luxxa, JasonPettys, One, Daniel, Sven Eppler, L3rdy, Ilunn, Thorff, XurxoMF, Wonkhester, Brian, Doc O, Mortja, Spook, Miguel Cordero Collar, bennyzen, deah, Sean, Higor, nanea808, Torsten Schieber, I3lack5hield, Kevin Steffer, Zarenno, vfosterm, Nikola, EGB, Dietmar, KilahDentist, Wilf Lin, Rad, Yuza, Supporter, nooob, esseonline, Naresh, darquill, BrnPrs, Pani, BYK, Amaury, nythix, Mika, Patriarch, Gambit, GoatCedric, Adam, MirasM, bl4ckb1rd, Loon, KevOlek, AsciiWolf, Brian Barrow, Anon, Kilian, Cristian M., abhinavmishra094, Dejv78, LinoDB, Trofim, Konstantin, JoaquinCamposPlaza(Ximo), Gabo, Phil, dev2and0m, Neil Brown, zarilion, JavierArias(Javi), Thank you, Mystrasun, Skrazzo, MeguminLoli, revitalist, barcellos-pedro, Juh, Goldie, benabrig, mynus, Daniel Zudel, Grant, Jacob Felknor, Noah, e033x, Nick, Niklas, mkami, Slippy, joenu, Oleksandr, t.i.m., Joss001, M4CETO, Nighty, Donater, David N, Cameron, Ekoban, Kieran, brotiii, Doug, Hypruser#0224975, Shadesofastar"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10456",
+   "kind": "issue",
+   "number": 10456,
+   "title": "Support xdg_toplevel_drag",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10456",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-17T13:30:04Z",
+   "updated_at": "2026-12-08T16:28:10Z",
+   "comments": 7,
+   "reactions": 18,
+   "labels": [
+    "0: low prio",
+    "type: protocols"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discsussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10442\n\n## Description\nSupport the `xdg_toplevel_drag` protocol. Probably needs support for XDG move/resize actions first."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-17126",
+   "kind": "issue",
+   "number": 17126,
+   "title": "Layout related IPC events",
+   "url": "https://github.com/hyprwm/Hyprland/issues/17126",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-11-28T22:51:37Z",
+   "updated_at": "2026-11-28T22:54:54Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "Add events for layout-specific changes. Scrolling is my main, so I will focus on adding them for scrolling layout to begin with.\n\nFor now, the plan is to add:\n\n- [ ] Scrolling: Modification of window locations on the scrolling tape\n\n\nSuggestions and requests welcome"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-17067",
+   "kind": "issue",
+   "number": 17067,
+   "title": "follow_mouse_threshold is bork",
+   "url": "https://github.com/hyprwm/Hyprland/issues/17067",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-11-22T00:10:15Z",
+   "updated_at": "2026-11-24T21:42:17Z",
+   "comments": 0,
+   "reactions": 2,
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "tags": [
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/16857\n\n## Description\n\nAs titled."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-12485",
+   "kind": "issue",
+   "number": 12485,
+   "title": "Attempt to handle GPU resets properly",
+   "url": "https://github.com/hyprwm/Hyprland/issues/12485",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-11-27T15:43:06Z",
+   "updated_at": "2026-11-23T13:44:13Z",
+   "comments": 6,
+   "reactions": 41,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/12234\n\n## Description\n\nCurrently, we just crash. We could try to recover and give chance to the apps that support gpu resets to not die."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-17066",
+   "kind": "issue",
+   "number": 17066,
+   "title": "Focus changes can override hide_on_key_press",
+   "url": "https://github.com/hyprwm/Hyprland/issues/17066",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-11-22T00:09:31Z",
+   "updated_at": "2026-11-22T08:54:31Z",
+   "comments": 1,
+   "reactions": 2,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [
+    "performance"
+   ],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/16844\n\n## Description\n\nChanging focus after cursor hide timeout with hide on key press cans show the cursor back when focus is changed and cursor is warped"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-15883",
+   "kind": "issue",
+   "number": 15883,
+   "title": "Cursor surface ignores wp_viewporter",
+   "url": "https://github.com/hyprwm/Hyprland/issues/15883",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-08-17T16:56:35Z",
+   "updated_at": "2026-11-18T08:27:13Z",
+   "comments": 1,
+   "reactions": 2,
+   "labels": [
+    "0: low prio",
+    "type: protocols"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/15860\n\n## Description\n\nAs above. "
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-16783",
+   "kind": "issue",
+   "number": 16783,
+   "title": "Desktop layout changes do not update client cursor position",
+   "url": "https://github.com/hyprwm/Hyprland/issues/16783",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-11-01T17:42:00Z",
+   "updated_at": "2026-11-14T00:54:56Z",
+   "comments": 4,
+   "reactions": 4,
+   "labels": [
+    "0: low prio",
+    "type: protocols"
+   ],
+   "tags": [
+    "performance"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/13850\n\n## Description\nWhen a window is moved by (some way) and the cursor doesn't move, we don't update the cursor pos for the surface object"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-16925",
+   "kind": "issue",
+   "number": 16925,
+   "title": "Add a way to query all active workspace rules",
+   "url": "https://github.com/hyprwm/Hyprland/issues/16925",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-11-10T09:20:21Z",
+   "updated_at": "2026-11-10T14:09:03Z",
+   "comments": 4,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "window-rules",
+    "workspaces",
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/16903\n\n## Description\n\nsomething like `hl.get_workspace_rules()`."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10515",
+   "kind": "issue",
+   "number": 10515,
+   "title": "Subsurfaces get squished instead of cropped when overflowing",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10515",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-23T09:34:29Z",
+   "updated_at": "2026-11-09T12:32:57Z",
+   "comments": 10,
+   "reactions": 25,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10355\n\n## Description\nWhen subsurfaces overflow the parent, we squish them instead of cropping like we do for the primary surface. This messes up input etc.\n\nRepro case is firefox in a small window."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-9969",
+   "kind": "issue",
+   "number": 9969,
+   "title": "Add a minimized prop to set foreign toplevel minimized state",
+   "url": "https://github.com/hyprwm/Hyprland/issues/9969",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-07T10:28:26Z",
+   "updated_at": "2026-11-07T08:03:51Z",
+   "comments": 1,
+   "reactions": 4,
+   "labels": [
+    "0: low prio",
+    "type: protocols"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/9944\n\n## Description\nWe want to allow the user to handle the \"minimized\" flag of a toplevel, so that bars (e.g. yambar) can pick up on it. We already handle the other way round (a manager setting minimized explicitly, we emit a socket2 event)"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-16883",
+   "kind": "issue",
+   "number": 16883,
+   "title": "Glow doesn't follow rounding",
+   "url": "https://github.com/hyprwm/Hyprland/issues/16883",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-11-06T17:04:11Z",
+   "updated_at": "2026-11-06T17:04:11Z",
+   "comments": 0,
+   "reactions": 2,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/16704\n\n## Description\nWhen using glow and rounding, the glow doesn't follow the rounded edge."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-16466",
+   "kind": "issue",
+   "number": 16466,
+   "title": "Add edge resistance to moving a cursor between monitors",
+   "url": "https://github.com/hyprwm/Hyprland/issues/16466",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-10-03T09:14:32Z",
+   "updated_at": "2026-11-05T19:38:52Z",
+   "comments": 2,
+   "reactions": 2,
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "tags": [
+    "monitors",
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/13824\n\n## Description\n\nThis could be done as a simple needed delta before we hop over to the adjacent monitor"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-14509",
+   "kind": "issue",
+   "number": 14509,
+   "title": "Allow trackpad gestures to take button holds",
+   "url": "https://github.com/hyprwm/Hyprland/issues/14509",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-05-13T12:53:16Z",
+   "updated_at": "2026-11-05T19:37:52Z",
+   "comments": 1,
+   "reactions": 9,
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "tags": [
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion \n\nhttps://github.com/hyprwm/Hyprland/discussions/14438\n\n## Description\n\nGestures could accept e.g. mouse or keyboard buttons, then mouse movement as the source of the delta."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-16623",
+   "kind": "issue",
+   "number": 16623,
+   "title": "Single-axis resize with the mouse",
+   "url": "https://github.com/hyprwm/Hyprland/issues/16623",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-10-22T12:43:50Z",
+   "updated_at": "2026-10-22T12:43:50Z",
+   "comments": 0,
+   "reactions": 3,
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "tags": [
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/13462\n\n## Description\n\nmake it so that when we call resize from not a corner, we are locked to one axis."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-15670",
+   "kind": "issue",
+   "number": 15670,
+   "title": "Improve swallow with the new target infrastructure",
+   "url": "https://github.com/hyprwm/Hyprland/issues/15670",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-07-31T14:08:17Z",
+   "updated_at": "2026-09-30T05:14:54Z",
+   "comments": 1,
+   "reactions": 1,
+   "labels": [
+    "0: low prio",
+    "type: window management"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/13368\n\n## Description\n\nWhen swallowing, since we have the target infra, we no longer need to re-map windows, we can shuffle targets around. Probably should fuckin use it.\n\nLeave it to me to do this eventually, this is refactor territory"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-16329",
+   "kind": "issue",
+   "number": 16329,
+   "title": "Add a per-output reference luminance setting",
+   "url": "https://github.com/hyprwm/Hyprland/issues/16329",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-09-21T17:19:56Z",
+   "updated_at": "2026-09-21T17:19:56Z",
+   "comments": 0,
+   "reactions": 11,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/14999\n\n## Description\n\nCurrently it's hard-coded."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-9894",
+   "kind": "issue",
+   "number": 9894,
+   "title": "Allow setting all animation props (speed, curve, etc) in window/layer rules.",
+   "url": "https://github.com/hyprwm/Hyprland/issues/9894",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-06T00:06:00Z",
+   "updated_at": "2026-09-16T14:52:24Z",
+   "comments": 8,
+   "reactions": 9,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "window-rules",
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion Link\nhttps://github.com/hyprwm/Hyprland/discussions/9885\n\n## Description\nCurrently, the animation windowrules only set style. We should expand them to allow setting all the properties. Now that we use animation variables from hyprutils, I believe this shouldn't be hard."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-8424",
+   "kind": "issue",
+   "number": 8424,
+   "title": "Breaking changes tracker",
+   "url": "https://github.com/hyprwm/Hyprland/issues/8424",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2024-11-11T13:10:12Z",
+   "updated_at": "2026-09-09T14:03:55Z",
+   "comments": 27,
+   "reactions": 0,
+   "labels": [
+    "Meta"
+   ],
+   "tags": [
+    "performance"
+   ],
+   "raw": {
+    "body": "This issue serves as a tracker for breaking changes in -git.\r\n\r\nSubscribe to this issue if you want to be notified.\r\n\r\nPlease note that if you do not use -git, you should read release notes instead, as they will also have all the breaking changes."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-9064",
+   "kind": "issue",
+   "number": 9064,
+   "title": "Color management support",
+   "url": "https://github.com/hyprwm/Hyprland/issues/9064",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-01-14T20:07:00Z",
+   "updated_at": "2026-08-25T12:10:35Z",
+   "comments": 80,
+   "reactions": 135,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Description\n\nAn app has some content in format A and says to compositor that it is in format B. The compositor stores it in format C and tells video drivers that it is in D. Monitor display it as E which leaves the user with what the F is going on?\nTo reduce this frustration and get some better visuals a color management system is needed for proper content processing on the way to a display device.\n\n1. Compositor needs to decide which format better suits current clients and outputs:\n - Simple: single monitor - use the max supported format\n - Advanced: take into account all the clients and use a lesser format if it is enough to reduce resource consumption\n - Tricky: multi-monitor setup - needs some common format\n Caveat: monitors lie about their capabilities, clients lie about their content\n\n   Some relevant info is in `output->parsedEDID` for monitor capabilities and `surface->colorManagement->imageDescription()` for a client (assume sRGB if missing)\n\n2. Compositor should convert all clients' buffers to the selected format and prepare a buffer for displaying\nNeeds some shaders. Direct buffer manipulation might be easier but highly ineffective. This step should be avoided if possible.\n\n3. Compositor should convert prepared buffer and/or set some drm properties to match output capabilities\n  - https://drmdb.emersion.fr/properties/3435973836/DEGAMMA_LUT `output->state->setDeGammaLut`\n  - https://drmdb.emersion.fr/properties/3435973836/CTM `output->state->setCTM`\n  - https://drmdb.emersion.fr/properties/3435973836/GAMMA_LUT `output->state->setGammaLut`\n  - https://drmdb.emersion.fr/properties/3233857728/HDR_OUTPUT_METADATA `output->state->setHDRMetadata`\n  Caveat: not all properties might be supported by the given video driver, some of this properties might accept different values on different drivers, properties listed in a \"natural\" color pipeline order but it is not guaranteed to be so\n\nHDR10 for a fullscreen app is the easiest thing to do because it can got straight to step 3 with little to none modifications. Might still need some drm properties adjusting. Current implementation uses only `HDR_OUTPUT_METADATA`.\nOn paper color management should be relatively simple and straightforward. In reality some bits should be ignored in favor of some sane defaults. Some double back and forth conversions might be needed just to slap a transformation in between. What those bits and defaults are might depend on hw setup.\n\nLots of docs about color and HDR https://gitlab.freedesktop.org/pq/color-and-hdr\n\nSomewhat a duplicate of https://github.com/hyprwm/Hyprland/issues/4377\n\nhttps://github.com/hyprwm/Hyprland/pull/9506\nhttps://github.com/hyprwm/Hyprland/pull/9600\nTODO\n- [x] Convert primaries\n- [x] Handle luminances\n- [x] Mark relevant proto features as supported\n- [x] Add a way to change output image description\n- [x] Add a setting for fullscreen passthrough\n- [x] Fix desktop effects with HDR\n- [x] CM for decorations\n  - [x] Border issues https://github.com/hyprwm/Hyprland/issues/9888  https://github.com/hyprwm/Hyprland/discussions/10422 \n- [ ] Wiki page\n- [x] CM for blur\n  - [x] tiled\n  - [x] floating\n  - [x] #9852\n- [ ] CM for cursor\n  - [x] software\n  - [x] hardware #15905\n  - [ ] hardware with cpu buffer copy\n- [x] Better monitor image description settings #9716 #10623\n- [x] Better fullscreen logic #9785\n  - [x] SDR passthrough #11503\n  - [x] HDR passthrough\n- [ ] Direct scanout\n  - [ ] SDR\n    - [x] primaries #11503\n    - [ ] luminances\n  - [ ] HDR\n    - [x] PQ10\n    - [ ] scRGB (not possible?)\n  - [x] Handle SDR/HDR switch with DS or block DS when content and monitor settings do not match #12127\n- [x] Better internal format (FP16?) #10558 #11000 \n- [x] Handle icc profiles #12711\n- [x] Optimize CM shader #9814\n  - [x] don't use math for global constants \n  - [x] use pre-calculated matrices for primaries conversion and luminances\n  - [x] #9795 #10888\n- [ ] Utilize drm properties\n  - [ ] GAMMA_LUT\n  - [x] CTM #11503\n  - [ ] DRM Color Pipiline\n- [ ] Handle YCC\n- [x] Decode to linear #11084\n  - [x] SRGB\n  - [x] GAMMA22\n  - [x] GAMMA28\n  - [x] ST2084_PQ\n  - [x] HLG\n  - [x] BT1886\n  - [x] ST240\n  - [x] LOG_100\n  - [x] LOG_316\n  - [x] XVYCC\n  - [x] ST428\n- [x] Encode from linear (check drm properties and monitor capabilities, everything supported by the hw might be covered already) #11084\n  - [x] SRGB\n  - [x] GAMMA22\n  - [x] GAMMA28\n  - [x] ST2084_PQ\n  - [x] HLG\n  - [x] BT1886\n  - [x] ST240\n  - [x] LOG_100\n  - [x] LOG_316\n  - [x] XVYCC\n  - [x] ST428\n- [x] Proper proto error handling #11916\n- [ ] Better inverse tonemapping https://github.com/hyprwm/Hyprland/discussions/11341 #12204\n  - [ ] Handle mastering primaries\n- [ ] Correctly handle color values outside 0.0 - 1.0 range"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10546",
+   "kind": "issue",
+   "number": 10546,
+   "title": "Allow customizing groupbar's side",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10546",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-26T17:19:13Z",
+   "updated_at": "2026-08-08T05:25:14Z",
+   "comments": 2,
+   "reactions": 12,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10532\n\n## Description\nDoing it at the bottom should be relatively simple. Sideways would be quite more complicated.\n\nThe rendering code there is a mess though, it needs some cleanups..."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-15684",
+   "kind": "issue",
+   "number": 15684,
+   "title": "Add function hook support for ARM64",
+   "url": "https://github.com/hyprwm/Hyprland/issues/15684",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-07-31T21:34:55Z",
+   "updated_at": "2026-07-31T21:34:55Z",
+   "comments": 0,
+   "reactions": 4,
+   "labels": [
+    "0: low prio",
+    "type: ipc/plugins"
+   ],
+   "tags": [
+    "plugins"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10695\n\n## Description\n\nFor plugins."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-15640",
+   "kind": "issue",
+   "number": 15640,
+   "title": "Per-device submaps",
+   "url": "https://github.com/hyprwm/Hyprland/issues/15640",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-07-28T20:39:36Z",
+   "updated_at": "2026-07-28T20:39:36Z",
+   "comments": 0,
+   "reactions": 1,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "keybinds",
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/14516\n\n## Description\n\nAdd an extension to setting submap to set a submap per-device(s)"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11156",
+   "kind": "issue",
+   "number": 11156,
+   "title": "Allow for reloading permissions after user input",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11156",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-07-21T19:08:12Z",
+   "updated_at": "2026-07-20T15:06:08Z",
+   "comments": 1,
+   "reactions": 1,
+   "labels": [
+    "0: low prio",
+    "type: other"
+   ],
+   "tags": [
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11138\n\n## Description\nWe should allow for permissions to be reloaded - but ask for the user's permission with a popup."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11088",
+   "kind": "issue",
+   "number": 11088,
+   "title": "single_window_aspect_ratio should not be used when using maximize",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11088",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-07-18T19:28:13Z",
+   "updated_at": "2026-07-12T15:05:29Z",
+   "comments": 15,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: layout"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11057\n\n## Description\nWhen using maximize (fullscreen, 1) single_window_aspect_ratio should be ignored."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-14970",
+   "kind": "issue",
+   "number": 14970,
+   "title": "Make tags more flexible for window rules",
+   "url": "https://github.com/hyprwm/Hyprland/issues/14970",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-06-04T11:58:22Z",
+   "updated_at": "2026-06-04T11:58:22Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "window-rules",
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/12076#discussioncomment-17142672\n\n## Description\n\nAllow requiring multiple tags for window rules. E.g. tag1 + tag2"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-14388",
+   "kind": "issue",
+   "number": 14388,
+   "title": "Add a way to create a blank window space",
+   "url": "https://github.com/hyprwm/Hyprland/issues/14388",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-05-10T01:02:42Z",
+   "updated_at": "2026-05-10T01:02:42Z",
+   "comments": 0,
+   "reactions": 12,
+   "labels": [
+    "0: low prio",
+    "type: layout"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion \n\nN/A\n\n## Description\n\nNow with lua, it would be neat if we could add a fake-window to the layout - it would reserve space and behave like a \"window\" but be empty. This could be useful for glances and peeks."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-9987",
+   "kind": "issue",
+   "number": 9987,
+   "title": "When a wayland popup is closed, refocus grabs the wrong window with follow_mouse = 2",
+   "url": "https://github.com/hyprwm/Hyprland/issues/9987",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-07T19:12:40Z",
+   "updated_at": "2026-04-15T00:53:18Z",
+   "comments": 4,
+   "reactions": 10,
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "tags": [
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/9958\n\n## Description\n\nWhen you have follow_mouse = 2, and type something in speedcrunch (e.g. f, for farad), which opens a popup, and then move your mouse outside of it, and continue typing, focus switches. It shan't."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10979",
+   "kind": "issue",
+   "number": 10979,
+   "title": "New render scheduling causes lags and stutters on select setups",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10979",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-07-09T14:12:23Z",
+   "updated_at": "2026-04-06T04:14:11Z",
+   "comments": 22,
+   "reactions": 2,
+   "labels": [
+    "1: med prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Moved from\nhttps://github.com/hyprwm/aquamarine/issues/190\n\n## Description\n\nOn some select setups, `render:new_render_scheduling` causes lagspikes and low fps."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10654",
+   "kind": "issue",
+   "number": 10654,
+   "title": "Add a clipboard permission",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10654",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-06-04T14:57:43Z",
+   "updated_at": "2026-03-15T17:52:41Z",
+   "comments": 1,
+   "reactions": 12,
+   "labels": [
+    "0: low prio",
+    "type: other"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10632\n\n## Description:\nBar apps from reading / writing to the clipboard via permissions"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11806",
+   "kind": "issue",
+   "number": 11806,
+   "title": "Add an option to hide cursor on tablet",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11806",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-09-23T17:36:57Z",
+   "updated_at": "2026-01-04T08:55:46Z",
+   "comments": 3,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "tags": [
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion\nhttps://github.com/hyprwm/Hyprland/discussions/11787\n\n## Description\nhide on touch exists, akin to that, hide on tablet."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11805",
+   "kind": "issue",
+   "number": 11805,
+   "title": "Allow configuring the groupbar's position",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11805",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-09-23T17:26:45Z",
+   "updated_at": "2025-12-30T08:07:14Z",
+   "comments": 1,
+   "reactions": 3,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11777\n\n## Description\n\nInitially, probably just top and bottom. Later down the line, left and right."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-12682",
+   "kind": "issue",
+   "number": 12682,
+   "title": "Windowrules changing matchable state should be taken into account with static rules",
+   "url": "https://github.com/hyprwm/Hyprland/issues/12682",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-12-19T15:44:55Z",
+   "updated_at": "2025-12-19T15:44:55Z",
+   "comments": 0,
+   "reactions": 9,
+   "labels": [
+    "0: low prio",
+    "type: window management"
+   ],
+   "tags": [
+    "window-rules",
+    "performance"
+   ],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/12624\n\n## Description\n\nIf we set a windowrule that applies `float yes` to all windows, a static rule matching `match:float yes` should also match.\n"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-9854",
+   "kind": "issue",
+   "number": 9854,
+   "title": "Why users cannot open issues.",
+   "url": "https://github.com/hyprwm/Hyprland/issues/9854",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-05T17:49:56Z",
+   "updated_at": "2025-12-02T16:48:57Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "Meta"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "Users are no longer allowed to open issues themselves, please open a [discussion](https://github.com/hyprwm/Hyprland/discussions) instead.\n\nPlease see [the wiki](https://wiki.hypr.land/Contributing-and-Debugging/Issue-Guidelines/) on why this is the case.\n\nWe are volunteers, and we need your cooperation to make the best software we can. Thank you for understanding! ❤️"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11604",
+   "kind": "issue",
+   "number": 11604,
+   "title": "Exclude reserved area from popup unconstrain",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11604",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-09-05T20:27:44Z",
+   "updated_at": "2025-09-05T20:27:44Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: protocols"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11601\n\n## Description\nit can lead to wonkiness, we should exclude reserved"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11519",
+   "kind": "issue",
+   "number": 11519,
+   "title": "Mod release (mod mask update) events not sent when moving away with a bind",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11519",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-08-24T16:39:01Z",
+   "updated_at": "2025-08-24T16:39:01Z",
+   "comments": 0,
+   "reactions": 1,
+   "labels": [
+    "0: low prio",
+    "type: protocols"
+   ],
+   "tags": [
+    "keybinds"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11496\n\n## Description\nCan be replicated with wev, when we leave a window with a bind e.g. `movefocus,l`, modifiers is not resent making the app believe the key is stuck down. We don't re-send mods on enter again either as far as I can see"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11500",
+   "kind": "issue",
+   "number": 11500,
+   "title": "Addreserved should also take descriptions",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11500",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-08-22T09:41:14Z",
+   "updated_at": "2025-08-22T09:41:14Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11481\n\n## Description\nit only takes port names atm."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11462",
+   "kind": "issue",
+   "number": 11462,
+   "title": "Add overscan support",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11462",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-08-17T15:04:42Z",
+   "updated_at": "2025-08-17T15:08:32Z",
+   "comments": 1,
+   "reactions": 4,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10092\n\n## Description\n\nSome garbage-ass TVs crop the input image. We could add overscan via 2 ways:\n- hard: actually render at a smaller resolution\n- easy: squish the rendered image to fit\n\nIMO easy is enough (nobody will game on that shit, it's just to see things), and hard would require a bunch of renderer hacks probably... "
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-11043",
+   "kind": "issue",
+   "number": 11043,
+   "title": "Add an option for layout to print additional window props",
+   "url": "https://github.com/hyprwm/Hyprland/issues/11043",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-07-16T13:55:33Z",
+   "updated_at": "2025-07-16T13:55:33Z",
+   "comments": 0,
+   "reactions": 1,
+   "labels": [
+    "0: low prio",
+    "type: ipc/plugins",
+    "type: layout"
+   ],
+   "tags": [
+    "plugins"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11010\n\n## Description\nFor scripts, it would be useful if `hyprctl clients` could print layout-specific properties."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10708",
+   "kind": "issue",
+   "number": 10708,
+   "title": "Monitor transform animations",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10708",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-06-10T18:14:21Z",
+   "updated_at": "2025-06-10T18:14:21Z",
+   "comments": 0,
+   "reactions": 5,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [
+    "monitors"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10164\n\n## Description\nAdd animations for monitor transform changes, akin to android."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10653",
+   "kind": "issue",
+   "number": 10653,
+   "title": "Modifier timings for TI/IM clients can be wrong",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10653",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-06-04T14:31:33Z",
+   "updated_at": "2025-06-04T14:31:33Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: input",
+    "type: protocols"
+   ],
+   "tags": [
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10581\n\n## Description\nlikely something similar to https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3044\n\n"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10148",
+   "kind": "issue",
+   "number": 10148,
+   "title": "Add special focus treatment for the ANR dialog",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10148",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-22T21:15:54Z",
+   "updated_at": "2025-06-03T19:44:59Z",
+   "comments": 10,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "tags": [
+    "workspaces",
+    "input"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10128\n\n## Description\nThe ANR dialog should always be focusable regardless of any windowrules for focus."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10611",
+   "kind": "issue",
+   "number": 10611,
+   "title": "Add an ANR socket2 event",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10611",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-06-01T08:40:32Z",
+   "updated_at": "2025-06-01T08:40:32Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: ipc/plugins"
+   ],
+   "tags": [
+    "plugins"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10605\n\n## Description\nself-explanatory. Needs a pid as an argument"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10491",
+   "kind": "issue",
+   "number": 10491,
+   "title": "Allow blurring borders",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10491",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-20T13:55:25Z",
+   "updated_at": "2025-05-20T13:55:25Z",
+   "comments": 0,
+   "reactions": 10,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10376\n\n## Description\nAllow blurring borders. Likely would require adding a second sampler for the blur source to the border shader. Likely not trivial.\n\n"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10490",
+   "kind": "issue",
+   "number": 10490,
+   "title": "Allow moveintogroup to take window selectors as parameters for an explicit window",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10490",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-20T13:49:57Z",
+   "updated_at": "2025-05-20T13:49:57Z",
+   "comments": 0,
+   "reactions": 2,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10464\n\n## Description\nCurrently, it only takes a direction. Taking window address(es) would also allow for better scriptability."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10489",
+   "kind": "issue",
+   "number": 10489,
+   "title": "Add a group: windowrule selector",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10489",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-20T13:47:24Z",
+   "updated_at": "2025-05-20T13:47:24Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: config"
+   ],
+   "tags": [
+    "window-rules",
+    "lua-migration"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10463\n\n## Description\nCurrently, the window's properties cannot be changed based on grouped state. Adding this would also allow to deprecate group border color etc. options."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10472",
+   "kind": "issue",
+   "number": 10472,
+   "title": "Allow differentiating between maximized and fullscreen in socket2 events",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10472",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-18T17:40:05Z",
+   "updated_at": "2025-05-18T17:40:05Z",
+   "comments": 0,
+   "reactions": 0,
+   "labels": [
+    "0: low prio",
+    "type: ipc/plugins"
+   ],
+   "tags": [
+    "monitors",
+    "plugins"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10461\n\n## Description\nBoth modes send `1` on enabled and `0` on disabled."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10352",
+   "kind": "issue",
+   "number": 10352,
+   "title": "Add a way to have window close animations without the fade animation",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10352",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-05-09T12:50:37Z",
+   "updated_at": "2025-05-09T12:50:37Z",
+   "comments": 0,
+   "reactions": 11,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10318\n\n## Description\nCurrently, if there is no fade animation, the window just disappears, without any animations (e.g. slide)\n\nThis could be supported"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10196",
+   "kind": "issue",
+   "number": 10196,
+   "title": "Add an always-on-top windowrule for floating windows",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10196",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-27T23:27:05Z",
+   "updated_at": "2025-04-27T23:27:05Z",
+   "comments": 0,
+   "reactions": 17,
+   "labels": [
+    "0: low prio",
+    "type: window management"
+   ],
+   "tags": [
+    "window-rules"
+   ],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10125\n\n## Description\nWe already have `pin` for that, but something akin to `pin`, but without the \"follow-workspace\" behavior would also be desirable for some people."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-10147",
+   "kind": "issue",
+   "number": 10147,
+   "title": "Add a windowrule for blocking VRR",
+   "url": "https://github.com/hyprwm/Hyprland/issues/10147",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-22T21:10:44Z",
+   "updated_at": "2025-04-22T21:10:44Z",
+   "comments": 0,
+   "reactions": 12,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [
+    "monitors",
+    "window-rules"
+   ],
+   "raw": {
+    "body": "### Discussion link \nhttps://github.com/hyprwm/Hyprland/discussions/5315\n\n## Description\nAdd a windowrule that would blacklist a window from triggering vrr when it's fullscreen with vrr=2 / 3.\n\n"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-9975",
+   "kind": "issue",
+   "number": 9975,
+   "title": "Add a dispatcher for manually triggering swallowing",
+   "url": "https://github.com/hyprwm/Hyprland/issues/9975",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2025-04-07T11:00:46Z",
+   "updated_at": "2025-04-13T02:54:20Z",
+   "comments": 3,
+   "reactions": 5,
+   "labels": [
+    "0: low prio",
+    "type: window management"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/9882\n\n## Description\nAdd a dispatcher that looks for a parent of the window, and swallows it, on demand. (as opposed to always via the swallow feature)\n"
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17201",
+   "kind": "discussion",
+   "number": 17201,
+   "title": "HDR and SDR should be first-class citizens",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17201",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-09T09:39:09Z",
+   "updated_at": "2026-12-09T09:45:45Z",
+   "category": "Feature requests - Renderer",
+   "answered": false,
+   "comments": 1,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17200",
+   "kind": "discussion",
+   "number": 17200,
+   "title": "sdrbrightness / sdrsaturation are not applied to SDR clients that declare sRGB through wp-color-management (Chromium, Electron)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17200",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-09T09:23:22Z",
+   "updated_at": "2026-12-09T09:23:39Z",
+   "category": "Feature requests - Renderer",
+   "answered": false,
+   "comments": 2,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17199",
+   "kind": "discussion",
+   "number": 17199,
+   "title": "`transparent` `release` binds do not work as expected",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17199",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-09T00:57:30Z",
+   "updated_at": "2026-12-09T00:57:52Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 0,
+   "tags": [
+    "keybinds"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-9968",
+   "kind": "discussion",
+   "number": 9968,
+   "title": "Anchor surface drawing to resized corner to alleviate wobbles when resizing",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/9968",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-04-07T10:28:05Z",
+   "updated_at": "2026-12-08T22:09:40Z",
+   "category": "Feature requests - Renderer",
+   "answered": false,
+   "comments": 7,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-12602",
+   "kind": "discussion",
+   "number": 12602,
+   "title": "floating windows get magnified weirdly?",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/12602",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-12-08T14:10:28Z",
+   "updated_at": "2026-12-08T21:28:45Z",
+   "category": "Bugs - XWayland",
+   "answered": false,
+   "comments": 2,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17168",
+   "kind": "discussion",
+   "number": 17168,
+   "title": "Touch events on the edges of windows get mapped to 0,0",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17168",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-05T16:12:30Z",
+   "updated_at": "2026-12-08T17:12:26Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 1,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17175",
+   "kind": "discussion",
+   "number": 17175,
+   "title": "Trackpad special workspace gesture does not interpolate when hiding after a gesture-driven open",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17175",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-06T16:43:36Z",
+   "updated_at": "2026-12-08T16:59:33Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 3,
+   "tags": [
+    "workspaces",
+    "input"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17183",
+   "kind": "discussion",
+   "number": 17183,
+   "title": "black screen when enabling HDR10 on MSI MPG341CX over HDMI (Navi 48)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17183",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-07T15:43:11Z",
+   "updated_at": "2026-12-08T16:59:18Z",
+   "category": "Bugs - DRM",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17171",
+   "kind": "discussion",
+   "number": 17171,
+   "title": "Hyprland crash due to touch screen right after lid open, v0.56.2 (and still in current main)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17171",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-06T07:16:15Z",
+   "updated_at": "2026-12-08T16:59:16Z",
+   "category": "Bugs - Crashes",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "monitors",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17035",
+   "kind": "discussion",
+   "number": 17035,
+   "title": "Keys being dropped while a key with no-modifier bind is held",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17035",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-11-18T14:45:23Z",
+   "updated_at": "2026-12-08T15:18:38Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 1,
+   "tags": [
+    "keybinds"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17194",
+   "kind": "discussion",
+   "number": 17194,
+   "title": "Plugin API for per-window privacy masking",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17194",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-08T12:15:27Z",
+   "updated_at": "2026-12-08T12:15:27Z",
+   "category": "Feature requests - Renderer",
+   "answered": false,
+   "comments": 0,
+   "tags": [
+    "plugins"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17193",
+   "kind": "discussion",
+   "number": 17193,
+   "title": "Public plugin hook to replace a window's surface draws in place",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17193",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-08T11:45:44Z",
+   "updated_at": "2026-12-08T11:45:56Z",
+   "category": "Feature requests - Renderer",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "plugins"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17185",
+   "kind": "discussion",
+   "number": 17185,
+   "title": "Floating maximized window steals pointer input under floating windows still drawn over it after focus",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17185",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-07T17:18:04Z",
+   "updated_at": "2026-12-08T01:11:32Z",
+   "category": "Bugs - Window management",
+   "answered": false,
+   "comments": 4,
+   "tags": [
+    "input"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-15590",
+   "kind": "discussion",
+   "number": 15590,
+   "title": "Broken/stale frame after resume until mouse movement",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/15590",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-07-25T00:36:22Z",
+   "updated_at": "2026-12-07T23:44:20Z",
+   "category": "Bugs - DRM",
+   "answered": false,
+   "comments": 20,
+   "tags": [
+    "input"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16301",
+   "kind": "discussion",
+   "number": 16301,
+   "title": "Grouped cross-monitor swap leaves an invisible, non-selectable tile",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16301",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-19T03:32:12Z",
+   "updated_at": "2026-12-07T21:49:18Z",
+   "category": "Bugs - Window management",
+   "answered": false,
+   "comments": 5,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17189",
+   "kind": "discussion",
+   "number": 17189,
+   "title": "Grouped tiles go invisible when swapping to another monitor",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17189",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-07T21:33:23Z",
+   "updated_at": "2026-12-07T21:48:52Z",
+   "category": "Bugs - Window management",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-11223",
+   "kind": "discussion",
+   "number": 11223,
+   "title": "Using key bindings through extra mouse buttons breaks the keyboard layout",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/11223",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-07-26T02:11:40Z",
+   "updated_at": "2026-12-07T21:37:36Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 1,
+   "tags": [
+    "keybinds",
+    "input"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17186",
+   "kind": "discussion",
+   "number": 17186,
+   "title": "XWayland advertises _NET_WORKAREA in _NET_SUPPORTED, but _NET_WORKAREA is missing on startup and stale across bar changes",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17186",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-07T17:18:05Z",
+   "updated_at": "2026-12-07T17:18:18Z",
+   "category": "Bugs - XWayland",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "xwayland",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-13150",
+   "kind": "discussion",
+   "number": 13150,
+   "title": "noscreenshare applications and layers visible on zoom in/zoom out",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/13150",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-01-30T16:10:30Z",
+   "updated_at": "2026-12-07T10:17:07Z",
+   "category": "Bugs - Renderer",
+   "answered": false,
+   "comments": 1,
+   "tags": [
+    "monitors",
+    "portals"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17178",
+   "kind": "discussion",
+   "number": 17178,
+   "title": "wobble never triggers on mouse drag since geometry transactions works with misc:transaction_timeout = 0",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17178",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-07T04:33:35Z",
+   "updated_at": "2026-12-07T04:33:47Z",
+   "category": "Bugs - Layout",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "input"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16765",
+   "kind": "discussion",
+   "number": 16765,
+   "title": "When the capslock is on from my laptop's built in keyboard it overrides the bluetooth keyboard's capslock turn off call when i change window.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16765",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-10-31T12:25:01Z",
+   "updated_at": "2026-12-07T03:24:47Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 6,
+   "tags": [
+    "keybinds",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-11580",
+   "kind": "discussion",
+   "number": 11580,
+   "title": "Authorization required, but no authorization protocol specified",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/11580",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-09-03T00:51:26Z",
+   "updated_at": "2026-12-06T18:21:58Z",
+   "category": "Bugs - XWayland",
+   "answered": false,
+   "comments": 3,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-11537",
+   "kind": "discussion",
+   "number": 11537,
+   "title": "Changing to empty workspace on another monitor doesn't unfocus current window",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/11537",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-08-27T10:30:14Z",
+   "updated_at": "2026-12-06T18:06:26Z",
+   "category": "Bugs - Window management",
+   "answered": false,
+   "comments": 4,
+   "tags": [
+    "monitors",
+    "workspaces",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17152",
+   "kind": "discussion",
+   "number": 17152,
+   "title": "Hyprland is not drawing the black background for the fullscreen mpv",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17152",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-02T12:51:26Z",
+   "updated_at": "2026-12-06T14:12:34Z",
+   "category": "Bugs - Renderer",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17172",
+   "kind": "discussion",
+   "number": 17172,
+   "title": "Switching to a keyboard with a different keymap resets the client's layout group (keymap sent without modifiers)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17172",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-06T10:57:27Z",
+   "updated_at": "2026-12-06T10:57:39Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "keybinds"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17170",
+   "kind": "discussion",
+   "number": 17170,
+   "title": "special gesture: closing doesn't follow the fingers if the special workspace was opened by the gesture",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17170",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-06T06:44:31Z",
+   "updated_at": "2026-12-06T06:44:41Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "workspaces",
+    "input"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-15827",
+   "kind": "discussion",
+   "number": 15827,
+   "title": "Input method (fcitx5) breaks in layer-shell surfaces after focusing kitty",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/15827",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-08-11T08:36:39Z",
+   "updated_at": "2026-12-06T05:23:50Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 5,
+   "tags": [
+    "input"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16632",
+   "kind": "discussion",
+   "number": 16632,
+   "title": "Cursor Image Timeout",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16632",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-10-23T07:48:49Z",
+   "updated_at": "2026-12-06T03:26:23Z",
+   "category": "Bugs - XWayland",
+   "answered": false,
+   "comments": 3,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17082",
+   "kind": "discussion",
+   "number": 17082,
+   "title": "global dispatcher not working with hyprctl",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17082",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-11-23T15:53:35Z",
+   "updated_at": "2026-12-06T00:49:54Z",
+   "category": "Bugs - Window management",
+   "answered": false,
+   "comments": 2,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17076",
+   "kind": "discussion",
+   "number": 17076,
+   "title": "pass dispatcher in lua still doesn't work for modifier keys",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17076",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-11-22T21:41:45Z",
+   "updated_at": "2026-12-05T22:59:09Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "lua-migration"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2167",
+   "kind": "forum",
+   "title": "Need some help about VPN/Proxy",
+   "url": "https://forum.hypr.land/t/need-some-help-about-vpn-proxy/2167",
+   "source": "forum.hypr.land",
+   "created_at": "2026-10-10T01:17:34.395Z",
+   "updated_at": "2026-10-10T15:36:01.606Z",
+   "replies": 1,
+   "views": 29,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 4
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2168",
+   "kind": "forum",
+   "title": "Hyprperks and Omacom Sponsorship",
+   "url": "https://forum.hypr.land/t/hyprperks-and-omacom-sponsorship/2168",
+   "source": "forum.hypr.land",
+   "created_at": "2026-10-10T07:37:54.224Z",
+   "updated_at": "2026-10-10T07:37:54.279Z",
+   "replies": 0,
+   "views": 143,
+   "tags": [],
+   "raw": {
+    "excerpt": null,
+    "category_id": 10
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2166",
+   "kind": "forum",
+   "title": "Blur variants help",
+   "url": "https://forum.hypr.land/t/blur-variants-help/2166",
+   "source": "forum.hypr.land",
+   "created_at": "2026-10-08T04:30:32.742Z",
+   "updated_at": "2026-10-08T21:49:59.486Z",
+   "replies": 2,
+   "views": 41,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 6
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2164",
+   "kind": "forum",
+   "title": "Cant change windows content tag through hyprctl",
+   "url": "https://forum.hypr.land/t/cant-change-windows-content-tag-through-hyprctl/2164",
+   "source": "forum.hypr.land",
+   "created_at": "2026-10-06T09:56:59.926Z",
+   "updated_at": "2026-10-06T18:54:42.176Z",
+   "replies": 1,
+   "views": 32,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 31,
+     "name": "ipc-or-plugins",
+     "slug": "ipc-or-plugins"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2163",
+   "kind": "forum",
+   "title": "Google Meet screen share only works for chrome tabs but not for Window or Entire Screen",
+   "url": "https://forum.hypr.land/t/google-meet-screen-share-only-works-for-chrome-tabs-but-not-for-window-or-entire-screen/2163",
+   "source": "forum.hypr.land",
+   "created_at": "2026-10-06T03:55:46.084Z",
+   "updated_at": "2026-10-06T03:55:46.136Z",
+   "replies": 0,
+   "views": 19,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2162",
+   "kind": "forum",
+   "title": "BricsCAD transient windows are treated as seperate focusable clients",
+   "url": "https://forum.hypr.land/t/bricscad-transient-windows-are-treated-as-seperate-focusable-clients/2162",
+   "source": "forum.hypr.land",
+   "created_at": "2026-10-05T16:25:12.009Z",
+   "updated_at": "2026-10-05T16:25:12.052Z",
+   "replies": 0,
+   "views": 18,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2089",
+   "kind": "forum",
+   "title": "Other Monitor randomly steals focus, interrupting typing",
+   "url": "https://forum.hypr.land/t/other-monitor-randomly-steals-focus-interrupting-typing/2089",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-11T01:42:08.670Z",
+   "updated_at": "2026-10-04T23:20:25.768Z",
+   "replies": 4,
+   "views": 87,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2161",
+   "kind": "forum",
+   "title": "Scratchpads(float) are not scalling good from my 4k monitor to my laptop",
+   "url": "https://forum.hypr.land/t/scratchpads-float-are-not-scalling-good-from-my-4k-monitor-to-my-laptop/2161",
+   "source": "forum.hypr.land",
+   "created_at": "2026-10-02T16:00:35.313Z",
+   "updated_at": "2026-10-02T16:00:35.350Z",
+   "replies": 0,
+   "views": 19,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2157",
+   "kind": "forum",
+   "title": "Только скачал Arch на hyprland, версия новая, на lua, пожалуйста скиньте ссылку на гайд по кастомизации / настройке",
+   "url": "https://forum.hypr.land/t/arch-hyprland-lua/2157",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-28T04:08:33.584Z",
+   "updated_at": "2026-09-29T06:40:41.995Z",
+   "replies": 1,
+   "views": 36,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 4
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2156",
+   "kind": "forum",
+   "title": "Weird glitches on GTK FileDialog",
+   "url": "https://forum.hypr.land/t/weird-glitches-on-gtk-filedialog/2156",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-27T10:44:30.640Z",
+   "updated_at": "2026-09-27T10:44:30.686Z",
+   "replies": 0,
+   "views": 37,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 27,
+     "name": "renderer",
+     "slug": "renderer"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-1583",
+   "kind": "forum",
+   "title": "Binds in Lua are not recognized",
+   "url": "https://forum.hypr.land/t/binds-in-lua-are-not-recognized/1583",
+   "source": "forum.hypr.land",
+   "created_at": "2026-05-14T19:45:14.239Z",
+   "updated_at": "2026-09-26T20:17:16.909Z",
+   "replies": 7,
+   "views": 481,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 4
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2154",
+   "kind": "forum",
+   "title": "Minimize window on autostart",
+   "url": "https://forum.hypr.land/t/minimize-window-on-autostart/2154",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-25T10:50:25.380Z",
+   "updated_at": "2026-09-25T10:50:25.425Z",
+   "replies": 0,
+   "views": 33,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 23,
+     "name": "script",
+     "slug": "script"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2024",
+   "kind": "forum",
+   "title": "Help to figure out the special workspace check conditional for a bind function",
+   "url": "https://forum.hypr.land/t/help-to-figure-out-the-special-workspace-check-conditional-for-a-bind-function/2024",
+   "source": "forum.hypr.land",
+   "created_at": "2026-07-14T20:17:06.837Z",
+   "updated_at": "2026-09-23T17:48:15.092Z",
+   "replies": 5,
+   "views": 80,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    },
+    {
+     "id": 23,
+     "name": "script",
+     "slug": "script"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2152",
+   "kind": "forum",
+   "title": "Trackpads and right clicking",
+   "url": "https://forum.hypr.land/t/trackpads-and-right-clicking/2152",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-21T02:50:51.022Z",
+   "updated_at": "2026-09-21T02:50:51.062Z",
+   "replies": 0,
+   "views": 28,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-1585",
+   "kind": "forum",
+   "title": "Hyprlauncher / Hyprtoolkit color theming",
+   "url": "https://forum.hypr.land/t/hyprlauncher-hyprtoolkit-color-theming/1585",
+   "source": "forum.hypr.land",
+   "created_at": "2026-05-15T01:23:47.664Z",
+   "updated_at": "2026-09-20T19:13:04.194Z",
+   "replies": 4,
+   "views": 228,
+   "tags": [
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 12,
+     "name": "hyprland-plugins",
+     "slug": "hyprland-plugins"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2151",
+   "kind": "forum",
+   "title": "Hyprland Crash on DX12 Games with AMD GPU",
+   "url": "https://forum.hypr.land/t/hyprland-crash-on-dx12-games-with-amd-gpu/2151",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-20T03:24:08.434Z",
+   "updated_at": "2026-09-20T03:24:08.477Z",
+   "replies": 0,
+   "views": 49,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 27,
+     "name": "renderer",
+     "slug": "renderer"
+    },
+    {
+     "id": 20,
+     "name": "crash",
+     "slug": "crash"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2150",
+   "kind": "forum",
+   "title": "Hyprland + Synergy = OH MY FRACKING GOSH!",
+   "url": "https://forum.hypr.land/t/hyprland-synergy-oh-my-fracking-gosh/2150",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-18T17:57:15.088Z",
+   "updated_at": "2026-09-18T17:57:15.128Z",
+   "replies": 0,
+   "views": 68,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    },
+    {
+     "id": 39,
+     "name": "apps",
+     "slug": "apps"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2066",
+   "kind": "forum",
+   "title": "Hyprland Motion Blur + Xray Flickering",
+   "url": "https://forum.hypr.land/t/hyprland-motion-blur-xray-flickering/2066",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-01T14:09:03.695Z",
+   "updated_at": "2026-09-17T15:51:05.275Z",
+   "replies": 5,
+   "views": 113,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 27,
+     "name": "renderer",
+     "slug": "renderer"
+    },
+    {
+     "id": 22,
+     "name": "feature",
+     "slug": "feature"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2146",
+   "kind": "forum",
+   "title": "Hyprpaper is not working due to error of monitor having no target",
+   "url": "https://forum.hypr.land/t/hyprpaper-is-not-working-due-to-error-of-monitor-having-no-target/2146",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-17T00:54:41.999Z",
+   "updated_at": "2026-09-17T00:54:42.043Z",
+   "replies": 0,
+   "views": 39,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 23,
+     "name": "script",
+     "slug": "script"
+    },
+    {
+     "id": 8,
+     "name": "hyprpaper",
+     "slug": "hyprpaper"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2143",
+   "kind": "forum",
+   "title": "Blackscreen bug on hyprland",
+   "url": "https://forum.hypr.land/t/blackscreen-bug-on-hyprland/2143",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-12T12:45:59.044Z",
+   "updated_at": "2026-09-14T00:43:48.889Z",
+   "replies": 1,
+   "views": 63,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 37,
+     "name": "other",
+     "slug": "other"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2079",
+   "kind": "forum",
+   "title": "HDR in mpv has limited Dynamic Range when render:cm_enabled=true",
+   "url": "https://forum.hypr.land/t/hdr-in-mpv-has-limited-dynamic-range-when-render-cm-enabled-true/2079",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-08T21:18:30.225Z",
+   "updated_at": "2026-09-13T21:14:45.723Z",
+   "replies": 1,
+   "views": 113,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 27,
+     "name": "renderer",
+     "slug": "renderer"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-1662",
+   "kind": "forum",
+   "title": "Moving/Closing All Windows In Current Workspace",
+   "url": "https://forum.hypr.land/t/moving-closing-all-windows-in-current-workspace/1662",
+   "source": "forum.hypr.land",
+   "created_at": "2026-06-03T04:31:33.955Z",
+   "updated_at": "2026-09-09T19:04:06.063Z",
+   "replies": 6,
+   "views": 327,
+   "tags": [
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2093",
+   "kind": "forum",
+   "title": "Toggle special workspaces",
+   "url": "https://forum.hypr.land/t/toggle-special-workspaces/2093",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-13T19:03:23.435Z",
+   "updated_at": "2026-09-09T00:14:49.448Z",
+   "replies": 30,
+   "views": 271,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 6
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2080",
+   "kind": "forum",
+   "title": "Problem With Push to talk on Teamspeak",
+   "url": "https://forum.hypr.land/t/problem-with-push-to-talk-on-teamspeak/2080",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-08T22:18:23.137Z",
+   "updated_at": "2026-09-07T06:28:24.709Z",
+   "replies": 1,
+   "views": 80,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2020",
+   "kind": "forum",
+   "title": "Resize window with keyboard",
+   "url": "https://forum.hypr.land/t/resize-window-with-keyboard/2020",
+   "source": "forum.hypr.land",
+   "created_at": "2026-07-08T17:55:25.615Z",
+   "updated_at": "2026-09-06T23:55:16.657Z",
+   "replies": 8,
+   "views": 260,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-1625",
+   "kind": "forum",
+   "title": "Setting up Primariy Monitor",
+   "url": "https://forum.hypr.land/t/setting-up-primariy-monitor/1625",
+   "source": "forum.hypr.land",
+   "created_at": "2026-05-24T15:19:36.507Z",
+   "updated_at": "2026-09-06T10:03:38.962Z",
+   "replies": 13,
+   "views": 278,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 4
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2135",
+   "kind": "forum",
+   "title": "How to focus a specific workspace to a specific monitor on startup",
+   "url": "https://forum.hypr.land/t/how-to-focus-a-specific-workspace-to-a-specific-monitor-on-startup/2135",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-04T17:57:42.615Z",
+   "updated_at": "2026-09-05T16:50:41.157Z",
+   "replies": 3,
+   "views": 93,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2137",
+   "kind": "forum",
+   "title": "eGPU performance optimization",
+   "url": "https://forum.hypr.land/t/egpu-performance-optimization/2137",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-05T09:00:43.290Z",
+   "updated_at": "2026-09-05T09:00:43.331Z",
+   "replies": 0,
+   "views": 38,
+   "tags": [
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 4
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2136",
+   "kind": "forum",
+   "title": "Hyprland crashes coming back from suspend",
+   "url": "https://forum.hypr.land/t/hyprland-crashes-coming-back-from-suspend/2136",
+   "source": "forum.hypr.land",
+   "created_at": "2026-09-04T21:32:42.007Z",
+   "updated_at": "2026-09-04T21:32:42.050Z",
+   "replies": 0,
+   "views": 56,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 37,
+     "name": "other",
+     "slug": "other"
+    },
+    {
+     "id": 20,
+     "name": "crash",
+     "slug": "crash"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2119",
+   "kind": "forum",
+   "title": "Gamemode Script in new Lua Syntax",
+   "url": "https://forum.hypr.land/t/gamemode-script-in-new-lua-syntax/2119",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-27T16:21:25.248Z",
+   "updated_at": "2026-08-31T12:59:21.009Z",
+   "replies": 2,
+   "views": 93,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 37,
+     "name": "other",
+     "slug": "other"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2127",
+   "kind": "forum",
+   "title": "Hl.dsp.exec_cmd bound keys intermittently stop firing, requires repeated key presses to \"unstick\"",
+   "url": "https://forum.hypr.land/t/hl-dsp-exec-cmd-bound-keys-intermittently-stop-firing-requires-repeated-key-presses-to-unstick/2127",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-30T11:26:23.130Z",
+   "updated_at": "2026-08-31T11:42:51.648Z",
+   "replies": 1,
+   "views": 45,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 30,
+     "name": "input",
+     "slug": "input"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2126",
+   "kind": "forum",
+   "title": "Brightness is not working",
+   "url": "https://forum.hypr.land/t/brightness-is-not-working/2126",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-30T02:31:14.851Z",
+   "updated_at": "2026-08-31T07:03:03.562Z",
+   "replies": 2,
+   "views": 73,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 37,
+     "name": "other",
+     "slug": "other"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2130",
+   "kind": "forum",
+   "title": "A simple window rule does not apply",
+   "url": "https://forum.hypr.land/t/a-simple-window-rule-does-not-apply/2130",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-30T15:12:34.020Z",
+   "updated_at": "2026-08-30T15:22:25.859Z",
+   "replies": 1,
+   "views": 49,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2122",
+   "kind": "forum",
+   "title": "Building from source doesn't work",
+   "url": "https://forum.hypr.land/t/building-from-source-doesnt-work/2122",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-28T05:45:55.411Z",
+   "updated_at": "2026-08-29T23:55:45.086Z",
+   "replies": 5,
+   "views": 70,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 37,
+     "name": "other",
+     "slug": "other"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2124",
+   "kind": "forum",
+   "title": "Can hyprland combine multiple physical monitors into a single virtual monitor?",
+   "url": "https://forum.hypr.land/t/can-hyprland-combine-multiple-physical-monitors-into-a-single-virtual-monitor/2124",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-29T20:38:00.838Z",
+   "updated_at": "2026-08-29T20:54:25.477Z",
+   "replies": 2,
+   "views": 67,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 22,
+     "name": "feature",
+     "slug": "feature"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2118",
+   "kind": "forum",
+   "title": "Getting lots of random windows moving around and clipboard text inserted everywhere",
+   "url": "https://forum.hypr.land/t/getting-lots-of-random-windows-moving-around-and-clipboard-text-inserted-everywhere/2118",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-26T21:50:01.535Z",
+   "updated_at": "2026-08-28T13:41:37.664Z",
+   "replies": 1,
+   "views": 37,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-1603",
+   "kind": "forum",
+   "title": "Keyboard backlight",
+   "url": "https://forum.hypr.land/t/keyboard-backlight/1603",
+   "source": "forum.hypr.land",
+   "created_at": "2026-05-19T10:44:37.320Z",
+   "updated_at": "2026-08-27T21:30:13.546Z",
+   "replies": 2,
+   "views": 202,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2117",
+   "kind": "forum",
+   "title": "Getting a strange banner screen when system comes out of sleep",
+   "url": "https://forum.hypr.land/t/getting-a-strange-banner-screen-when-system-comes-out-of-sleep/2117",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-26T11:14:33.229Z",
+   "updated_at": "2026-08-26T11:14:33.267Z",
+   "replies": 0,
+   "views": 33,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 4
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2116",
+   "kind": "forum",
+   "title": "Code Autocomplete for this new lua configuration",
+   "url": "https://forum.hypr.land/t/code-autocomplete-for-this-new-lua-configuration/2116",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-26T08:40:02.583Z",
+   "updated_at": "2026-08-26T09:00:17.883Z",
+   "replies": 3,
+   "views": 122,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 22,
+     "name": "feature",
+     "slug": "feature"
+    },
+    {
+     "id": 5,
+     "name": "request",
+     "slug": "request"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2114",
+   "kind": "forum",
+   "title": "I have some issues regarding Hyprland, Waybar, and Cava and some double lining",
+   "url": "https://forum.hypr.land/t/i-have-some-issues-regarding-hyprland-waybar-and-cava-and-some-double-lining/2114",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-25T14:34:57.410Z",
+   "updated_at": "2026-08-25T20:05:16.714Z",
+   "replies": 2,
+   "views": 68,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2109",
+   "kind": "forum",
+   "title": "Turning Linux into a P(K)MS with Hyprland - Hyprtools or GTK4?",
+   "url": "https://forum.hypr.land/t/turning-linux-into-a-p-k-ms-with-hyprland-hyprtools-or-gtk4/2109",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-22T16:04:20.825Z",
+   "updated_at": "2026-08-25T08:11:10.205Z",
+   "replies": 2,
+   "views": 65,
+   "tags": [
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2111",
+   "kind": "forum",
+   "title": "\"hyprctl layouts\" is unknown request",
+   "url": "https://forum.hypr.land/t/hyprctl-layouts-is-unknown-request/2111",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-23T18:08:19.818Z",
+   "updated_at": "2026-08-23T18:08:19.858Z",
+   "replies": 0,
+   "views": 43,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 31,
+     "name": "ipc-or-plugins",
+     "slug": "ipc-or-plugins"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-169",
+   "kind": "forum",
+   "title": "Terminating a sunshine session makes Hyprland temporarily unresponsive",
+   "url": "https://forum.hypr.land/t/terminating-a-sunshine-session-makes-hyprland-temporarily-unresponsive/169",
+   "source": "forum.hypr.land",
+   "created_at": "2025-07-27T15:31:23.298Z",
+   "updated_at": "2026-08-22T15:37:09.536Z",
+   "replies": 13,
+   "views": 750,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 33,
+     "name": "performance",
+     "slug": "performance"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2108",
+   "kind": "forum",
+   "title": "Notification focus steal",
+   "url": "https://forum.hypr.land/t/notification-focus-steal/2108",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-22T07:01:36.725Z",
+   "updated_at": "2026-08-22T07:01:36.761Z",
+   "replies": 0,
+   "views": 65,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2107",
+   "kind": "forum",
+   "title": "Naming workspaces with rules",
+   "url": "https://forum.hypr.land/t/naming-workspaces-with-rules/2107",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-21T03:34:51.675Z",
+   "updated_at": "2026-08-21T04:32:49.524Z",
+   "replies": 2,
+   "views": 78,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2103",
+   "kind": "forum",
+   "title": "[Bug/Help] Obsidian and mpv render dim/dark on HDR compositor, but screenshots capture them at maximum blown-out brightness",
+   "url": "https://forum.hypr.land/t/bug-help-obsidian-and-mpv-render-dim-dark-on-hdr-compositor-but-screenshots-capture-them-at-maximum-blown-out-brightness/2103",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-19T23:12:00.664Z",
+   "updated_at": "2026-08-19T23:12:00.711Z",
+   "replies": 0,
+   "views": 36,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 27,
+     "name": "renderer",
+     "slug": "renderer"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2100",
+   "kind": "forum",
+   "title": "App-aware display scaling?",
+   "url": "https://forum.hypr.land/t/app-aware-display-scaling/2100",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-18T12:23:31.124Z",
+   "updated_at": "2026-08-19T12:58:25.674Z",
+   "replies": 1,
+   "views": 71,
+   "tags": [
+    {
+     "id": 5,
+     "name": "request",
+     "slug": "request"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2102",
+   "kind": "forum",
+   "title": "Help its annoying and i refuse to use lua #fixed#",
+   "url": "https://forum.hypr.land/t/help-its-annoying-and-i-refuse-to-use-lua-fixed/2102",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-19T11:00:40.284Z",
+   "updated_at": "2026-08-19T12:57:42.099Z",
+   "replies": 1,
+   "views": 90,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2096",
+   "kind": "forum",
+   "title": "Special workspace overlay",
+   "url": "https://forum.hypr.land/t/special-workspace-overlay/2096",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-16T03:35:46.282Z",
+   "updated_at": "2026-08-18T12:34:47.643Z",
+   "replies": 2,
+   "views": 77,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2098",
+   "kind": "forum",
+   "title": "Increasing gap sizes in scratchpad",
+   "url": "https://forum.hypr.land/t/increasing-gap-sizes-in-scratchpad/2098",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-17T18:38:01.813Z",
+   "updated_at": "2026-08-17T19:47:57.382Z",
+   "replies": 2,
+   "views": 52,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 6
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2095",
+   "kind": "forum",
+   "title": "Feature - Computer Use skill to handle Chromium browser",
+   "url": "https://forum.hypr.land/t/feature-computer-use-skill-to-handle-chromium-browser/2095",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-15T15:53:45.325Z",
+   "updated_at": "2026-08-15T15:53:45.370Z",
+   "replies": 0,
+   "views": 37,
+   "tags": [
+    {
+     "id": 22,
+     "name": "feature",
+     "slug": "feature"
+    },
+    {
+     "id": 12,
+     "name": "hyprland-plugins",
+     "slug": "hyprland-plugins"
+    },
+    {
+     "id": 31,
+     "name": "ipc-or-plugins",
+     "slug": "ipc-or-plugins"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2094",
+   "kind": "forum",
+   "title": "Hyprpaper fails to boot",
+   "url": "https://forum.hypr.land/t/hyprpaper-fails-to-boot/2094",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-14T02:37:25.700Z",
+   "updated_at": "2026-08-14T02:37:25.746Z",
+   "replies": 0,
+   "views": 46,
+   "tags": [
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 8,
+     "name": "hyprpaper",
+     "slug": "hyprpaper"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2078",
+   "kind": "forum",
+   "title": "Absolute window sizing",
+   "url": "https://forum.hypr.land/t/absolute-window-sizing/2078",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-08T18:25:56.379Z",
+   "updated_at": "2026-08-13T08:38:44.987Z",
+   "replies": 4,
+   "views": 96,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2091",
+   "kind": "forum",
+   "title": "Configure second monitor with changing names",
+   "url": "https://forum.hypr.land/t/configure-second-monitor-with-changing-names/2091",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-11T05:35:28.464Z",
+   "updated_at": "2026-08-11T06:15:42.676Z",
+   "replies": 1,
+   "views": 56,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2084",
+   "kind": "forum",
+   "title": "Auto starting browsers",
+   "url": "https://forum.hypr.land/t/auto-starting-browsers/2084",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-09T12:57:26.303Z",
+   "updated_at": "2026-08-09T17:03:07.158Z",
+   "replies": 1,
+   "views": 91,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    },
+    {
+     "id": 23,
+     "name": "script",
+     "slug": "script"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2082",
+   "kind": "forum",
+   "title": "Hyprpaper crashes when choosing a new wallpaper from the hamburger menu picker",
+   "url": "https://forum.hypr.land/t/hyprpaper-crashes-when-choosing-a-new-wallpaper-from-the-hamburger-menu-picker/2082",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-09T10:04:52.484Z",
+   "updated_at": "2026-08-09T10:04:52.531Z",
+   "replies": 0,
+   "views": 37,
+   "tags": [
+    {
+     "id": 29,
+     "name": "crashes",
+     "slug": "crashes"
+    },
+    {
+     "id": 23,
+     "name": "script",
+     "slug": "script"
+    },
+    {
+     "id": 8,
+     "name": "hyprpaper",
+     "slug": "hyprpaper"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2081",
+   "kind": "forum",
+   "title": "Creating linear color gradient animations for the active window",
+   "url": "https://forum.hypr.land/t/creating-linear-color-gradient-animations-for-the-active-window/2081",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-09T08:56:50.443Z",
+   "updated_at": "2026-08-09T08:56:50.479Z",
+   "replies": 0,
+   "views": 53,
+   "tags": [
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-1333",
+   "kind": "forum",
+   "title": "Can't start hyprpaper after updating",
+   "url": "https://forum.hypr.land/t/cant-start-hyprpaper-after-updating/1333",
+   "source": "forum.hypr.land",
+   "created_at": "2026-01-17T22:58:16.596Z",
+   "updated_at": "2026-08-08T16:38:39.569Z",
+   "replies": 1,
+   "views": 461,
+   "tags": [
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 29,
+     "name": "crashes",
+     "slug": "crashes"
+    },
+    {
+     "id": 8,
+     "name": "hyprpaper",
+     "slug": "hyprpaper"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-2076",
+   "kind": "forum",
+   "title": "Hl.dsp.workspace.change_id not updating status bar?",
+   "url": "https://forum.hypr.land/t/hl-dsp-workspace-change-id-not-updating-status-bar/2076",
+   "source": "forum.hypr.land",
+   "created_at": "2026-08-08T01:16:54.873Z",
+   "updated_at": "2026-08-08T01:21:38.263Z",
+   "replies": 1,
+   "views": 53,
+   "tags": [
+    {
+     "id": 1,
+     "name": "question",
+     "slug": "question"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    },
+    {
+     "id": 34,
+     "name": "window-management",
+     "slug": "window-management"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "forum-1992",
+   "kind": "forum",
+   "title": "Aquamarine logging",
+   "url": "https://forum.hypr.land/t/aquamarine-logging/1992",
+   "source": "forum.hypr.land",
+   "created_at": "2026-06-27T10:28:55.752Z",
+   "updated_at": "2026-08-07T21:09:42.898Z",
+   "replies": 5,
+   "views": 121,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 28,
+     "name": "config",
+     "slug": "config"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "news-update57",
+   "kind": "release",
+   "title": "Hyprland 0.57 is finally here!",
+   "url": "https://hypr.land/news/update57",
+   "source": "hypr.land/news",
+   "published": "2026-10-28",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update56",
+   "kind": "release",
+   "title": "Hyprland 0.56 has arrived!",
+   "url": "https://hypr.land/news/update56",
+   "source": "hypr.land/news",
+   "published": "2026-07-20",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-ricingComp5",
+   "kind": "news",
+   "title": "5th Ricing Competition starts now!",
+   "url": "https://hypr.land/news/ricingComp5",
+   "source": "hypr.land/news",
+   "published": "2026-05-18",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update55",
+   "kind": "release",
+   "title": "Hyprland 0.55 is here and you don't want to miss it!",
+   "url": "https://hypr.land/news/update55",
+   "source": "hypr.land/news",
+   "published": "2026-05-09",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-26_lua",
+   "kind": "news",
+   "title": "Lua-ification of Hyprland configs",
+   "url": "https://hypr.land/news/26_lua",
+   "source": "hypr.land/news",
+   "published": "2026-04-26",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update54",
+   "kind": "release",
+   "title": "Hyprland 0.54 is upon us!",
+   "url": "https://hypr.land/news/update54",
+   "source": "hypr.land/news",
+   "published": "2026-02-27",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update53",
+   "kind": "release",
+   "title": "Hyprland 0.53 dropped!",
+   "url": "https://hypr.land/news/update53",
+   "source": "hypr.land/news",
+   "published": "2025-12-29",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update52",
+   "kind": "release",
+   "title": "Hyprland 0.52 out now!",
+   "url": "https://hypr.land/news/update52",
+   "source": "hypr.land/news",
+   "published": "2025-11-07",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update51",
+   "kind": "release",
+   "title": "Hyprland 0.51 dropped!",
+   "url": "https://hypr.land/news/update51",
+   "source": "hypr.land/news",
+   "published": "2025-09-10",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-hyprperks",
+   "kind": "news",
+   "title": "Hyprperks have been launched!",
+   "url": "https://hypr.land/news/hyprperks",
+   "source": "hypr.land/news",
+   "published": "2025-07-28",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update50",
+   "kind": "release",
+   "title": "Hyprland 0.50.0 released!",
+   "url": "https://hypr.land/news/update50",
+   "source": "hypr.land/news",
+   "published": "2025-07-16",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update49",
+   "kind": "release",
+   "title": "Hyprland 0.49.0 dropped!",
+   "url": "https://hypr.land/news/update49",
+   "source": "hypr.land/news",
+   "published": "2025-05-08",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-issueChanges",
+   "kind": "news",
+   "title": "Changes to the Hyprland issue tracker",
+   "url": "https://hypr.land/news/issueChanges",
+   "source": "hypr.land/news",
+   "published": "2025-04-05",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "news-update48",
+   "kind": "release",
+   "title": "Hyprland 0.48.0 is now available!",
+   "url": "https://hypr.land/news/update48",
+   "source": "hypr.land/news",
+   "published": "2025-03-23",
+   "tags": [
+    "release"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-ad3bb011",
+   "kind": "wiki",
+   "title": "contributing/pr-guidelines: add commit rules (naming, bisect-ability) (#1729)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/ad3bb0110171b3782f2cb4b7cfe05b9e6dbf808b",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-08",
+   "author": "Lucas Ritzdorf",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-b414d710",
+   "kind": "wiki",
+   "title": "config: add lua decoration infos (#1732)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/b414d71027ccedd7d0f7921acf8d0736b5c6089c",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-08",
+   "author": "Vaxry",
+   "tags": [
+    "lua-migration"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-24888582",
+   "kind": "wiki",
+   "title": "ecosystem,useful-utils: fix vax's lazyness (#1727)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/24888582283cd1ee072a11bf030acf11dc57d8a6",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-07",
+   "author": "Wabar",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-8e5b9d90",
+   "kind": "wiki",
+   "title": "Document optional screenshared-workspace persistence (#1719)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/8e5b9d905d4cdc8854ea3c1fca9e9a364e8f804e",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-04",
+   "author": "Lucas Ritzdorf",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-9b211aab",
+   "kind": "wiki",
+   "title": "hypriv: add",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/9b211aab15dbb49a935b73e98429c67f658c7632",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-03",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-eb35cedb",
+   "kind": "wiki",
+   "title": "hyprscreenshot: add --ocr",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/eb35cedb89e00744863b4234fdacb22f88b5db18",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-0cd4893a",
+   "kind": "wiki",
+   "title": "hyprscreenshot: update flags",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/0cd4893a0657f35a821a757c688ec607a5e35851",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-a74a1cc9",
+   "kind": "wiki",
+   "title": "useful-utilities: add hyprscreenshot",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/a74a1cc9eb5989ddb8a7a73d3a7431b69bfa703f",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-da5d7d44",
+   "kind": "wiki",
+   "title": "hyprscreenshot: add",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/da5d7d442a61c38f85e92d2e7b4109c26cfc09f8",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-b281d004",
+   "kind": "wiki",
+   "title": "update hyprpaper with timeout and order (#1723)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/b281d0043e74c0011c14a916741b1eee76bb23e5",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-11-29",
+   "author": "Rick W",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-c749e445",
+   "kind": "wiki",
+   "title": "configuring/core/advanced-configuration/lua-utilities: document `window:get_floating_restore_box` method (#1721)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/c749e44517194a6f8597f37f0471172771d7b634",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-11-28",
+   "author": "Jcollins",
+   "tags": [
+    "lua-migration"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-bd104c02",
+   "kind": "wiki",
+   "title": "config: document per-corner rounding",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/bd104c02d476c726d665e4ee14e861b97c21b67d",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-11-24",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  }
+ ],
+ "configs": [
+  {
+   "full_name": "end-4/dots-hyprland",
+   "url": "https://github.com/end-4/dots-hyprland",
+   "description": "Usability-first dotfiles",
+   "stars": 16850,
+   "forks": 1446,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-12-06",
+   "default_branch": "main",
+   "topics": [
+    "dotfiles",
+    "hyprland",
+    "linux",
+    "material-design",
+    "quickshell",
+    "rice",
+    "ricing",
+    "unixporn",
+    "wayland"
+   ],
+   "has_lua": true,
+   "has_legacy": false,
+   "config_format": "lua",
+   "compat_057": true,
+   "screenshot": null
+  },
+  {
+   "full_name": "prasanthrangan/hyprdots",
+   "url": "https://github.com/prasanthrangan/hyprdots",
+   "description": "// Aesthetic, dynamic and minimal dots for Arch hyprland",
+   "stars": 8454,
+   "forks": 844,
+   "license": "GPL-3.0",
+   "pushed_at": "2025-03-23",
+   "default_branch": "main",
+   "topics": [
+    "arch",
+    "archlinux",
+    "dolphin",
+    "dotfiles",
+    "dots",
+    "hypr",
+    "hyprdots",
+    "hyprland",
+    "installer",
+    "kitty",
+    "linux",
+    "modular",
+    "neofetch",
+    "rice",
+    "rofi",
+    "shell",
+    "swww",
+    "theme-switcher",
+    "waybar",
+    "zsh"
+   ],
+   "has_lua": false,
+   "has_legacy": true,
+   "config_format": "legacy",
+   "compat_057": false,
+   "screenshot": {
+    "path_in_repo": "Source/assets/hyde_banner.png",
+    "url": "https://raw.githubusercontent.com/prasanthrangan/hyprdots/main/Source/assets/hyde_banner.png",
+    "bytes": 44636
+   }
+  },
+  {
+   "full_name": "mylinuxforwork/dotfiles",
+   "url": "https://github.com/mylinuxforwork/dotfiles",
+   "description": "The ML4W OS - Dotfiles for Hyprland - An advanced and full-featured configuration for the dynamic tiling window manager Hyprland. Ready to install for Arch Linux, Fedora and openSuse.",
+   "stars": 5147,
+   "forks": 391,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-12-01",
+   "default_branch": "main",
+   "topics": [
+    "arch",
+    "configuration",
+    "fedora",
+    "hyprland",
+    "linux",
+    "opensuse-tumbleweed"
+   ],
+   "has_lua": true,
+   "has_legacy": false,
+   "config_format": "lua",
+   "compat_057": true,
+   "screenshot": null
+  },
+  {
+   "full_name": "JaKooLit/Hyprland-Dots",
+   "url": "https://github.com/JaKooLit/Hyprland-Dots",
+   "description": "Hyprland configuration files or dotfiles - This repo is used as main repo for all my Distro-Hyprland Install Scripts. See the readme",
+   "stars": 3610,
+   "forks": 336,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-02-22",
+   "default_branch": "main",
+   "topics": [
+    "ags",
+    "dotfiles",
+    "dotfiles-installer",
+    "dots",
+    "hyprland",
+    "hyprland-config",
+    "hyprland-dot-files",
+    "hyprland-rice",
+    "rice",
+    "rofi",
+    "rofi-config",
+    "shell-scripts",
+    "swww",
+    "wallust",
+    "waybar",
+    "waybar-module",
+    "waybar-themes"
+   ],
+   "has_lua": false,
+   "has_legacy": true,
+   "config_format": "legacy",
+   "compat_057": false,
+   "screenshot": null
+  },
+  {
+   "full_name": "dusklinux/dusky",
+   "url": "https://github.com/dusklinux/dusky",
+   "description": "an unhealthy amount of work has been put into this...star it? ",
+   "stars": 2471,
+   "forks": 103,
+   "license": "MIT",
+   "pushed_at": "2026-12-09",
+   "default_branch": "main",
+   "topics": [
+    "archlinux",
+    "config",
+    "distro",
+    "dotfiles",
+    "dusky",
+    "hyprland",
+    "iso",
+    "kernel",
+    "lightweight",
+    "linux",
+    "performance",
+    "rust",
+    "scritps",
+    "waybar"
+   ],
+   "has_lua": true,
+   "has_legacy": false,
+   "config_format": "lua",
+   "compat_057": true,
+   "screenshot": {
+    "path_in_repo": "Pictures/readme_assets/dusky_control_center.webp",
+    "url": "https://raw.githubusercontent.com/dusklinux/dusky/main/Pictures/readme_assets/dusky_control_center.webp",
+    "bytes": 95166
+   }
+  },
+  {
+   "full_name": "43PR/dotfiles",
+   "url": "https://github.com/43PR/dotfiles",
+   "description": "Hyprland + Quickshell Setup for Arch-based distributions ",
+   "stars": 2097,
+   "forks": 129,
+   "license": "MIT",
+   "pushed_at": "2026-12-09",
+   "default_branch": "main",
+   "topics": [
+    "desktop-customization",
+    "dotfiles",
+    "hyprland",
+    "linux",
+    "quickshell",
+    "rice"
+   ],
+   "has_lua": true,
+   "has_legacy": false,
+   "config_format": "lua",
+   "compat_057": true,
+   "screenshot": null
+  },
+  {
+   "full_name": "flickowoa/dotfiles",
+   "url": "https://github.com/flickowoa/dotfiles",
+   "description": "dotfiles go brrr",
+   "stars": 1994,
+   "forks": 63,
+   "license": null,
+   "pushed_at": "2026-06-15",
+   "default_branch": "master",
+   "topics": [
+    "aesthetic",
+    "dotfiles",
+    "fish",
+    "foot",
+    "hacktoberfest",
+    "hyprland",
+    "kitty",
+    "linux",
+    "neofetch",
+    "rice",
+    "ricing",
+    "unixporn",
+    "waybar",
+    "wayland",
+    "wofi"
+   ],
+   "has_lua": false,
+   "has_legacy": true,
+   "config_format": "legacy",
+   "compat_057": false,
+   "screenshot": null
+  },
+  {
+   "full_name": "koeqaife/hyprland-material-you",
+   "url": "https://github.com/koeqaife/hyprland-material-you",
+   "description": "Dynamic and elegant desktop setup inspired by Material You, featuring auto-generated colors, fluid animations, and customizable user experience.",
+   "stars": 1567,
+   "forks": 67,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-11-16",
+   "default_branch": "v2",
+   "topics": [
+    "arch-linux",
+    "archlinux",
+    "dotfiles",
+    "hyprland",
+    "hyprland-config",
+    "linux",
+    "material-3",
+    "material-design",
+    "material-you",
+    "rice",
+    "unixporn",
+    "wayland"
+   ],
+   "has_lua": true,
+   "has_legacy": false,
+   "config_format": "lua",
+   "compat_057": true,
+   "screenshot": {
+    "path_in_repo": "assets/screenshot.png",
+    "url": "https://raw.githubusercontent.com/koeqaife/hyprland-material-you/v2/assets/screenshot.png",
+    "bytes": 389214
+   }
+  },
+  {
+   "full_name": "folke/dot",
+   "url": "https://github.com/folke/dot",
+   "description": "☕️   My Dot Files",
+   "stars": 1296,
+   "forks": 61,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-11-21",
+   "default_branch": "master",
+   "topics": [
+    "ansible",
+    "dotfiles",
+    "dotfiles-linux",
+    "hyprland",
+    "linux",
+    "neovim",
+    "neovim-dotfiles",
+    "niri",
+    "niri-dotfiles"
+   ],
+   "has_lua": false,
+   "has_legacy": true,
+   "config_format": "legacy",
+   "compat_057": false,
+   "screenshot": null
+  },
+  {
+   "full_name": "fufexan/dotfiles",
+   "url": "https://github.com/fufexan/dotfiles",
+   "description": "NixOS system config & Home-Manager user config",
+   "stars": 1163,
+   "forks": 52,
+   "license": "MIT",
+   "pushed_at": "2026-12-08",
+   "default_branch": "main",
+   "topics": [
+    "ags",
+    "declarative",
+    "dotfiles",
+    "flake",
+    "helix",
+    "home-manager",
+    "hyprland",
+    "nix",
+    "nixos",
+    "wayland"
+   ],
+   "has_lua": true,
+   "has_legacy": false,
+   "config_format": "lua",
+   "compat_057": true,
+   "screenshot": null
+  }
+ ],
+ "open_issue_numbers": [
+  10456,
+  17126,
+  17067,
+  12485,
+  17066,
+  15883,
+  16783,
+  16925,
+  10515,
+  9969,
+  16883,
+  16466,
+  14509,
+  16623,
+  15670,
+  16329,
+  9894,
+  8424,
+  9064,
+  10546,
+  15684,
+  15640,
+  11156,
+  11088,
+  14970,
+  14388,
+  9987,
+  10979,
+  10654,
+  11806,
+  11805,
+  12682,
+  9854,
+  11604,
+  11519,
+  11500,
+  11462,
+  11043,
+  10708,
+  10653,
+  10148,
+  10611,
+  10491,
+  10490,
+  10489,
+  10472,
+  10352,
+  10196,
+  10147,
+  9975
+ ]
+}

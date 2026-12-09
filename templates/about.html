@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "macros.html" import bi %}
+{% block title %}方法与来源 — HyprAtlas{% endblock %}
+{% block main %}
+<section class="page-head">
+  <p class="eyebrow mono">06 / METHOD</p>
+  <h1><span class="zh">这张地图<br>是怎么画的</span><span class="en">How this map<br>is drawn</span></h1>
+  <p class="lede">{{ bi('HyprAtlas 是一个每日更新的 Hyprland 生态索引：配置、问题、版本与迁移。它不是又一个 awesome list，也不是论坛镜像；它记录的是「今天的生态处在什么状态」。', 'HyprAtlas is a daily index of the Hyprland ecosystem: configs, issues, releases and migration. It is not another awesome list or a forum mirror; it records where the ecosystem stands today.') }}</p>
+</section>
+
+<section class="prose">
+  <h2 class="serif">{{ bi('为什么值得存在', 'Why it exists') }}</h2>
+  <p>{{ bi('Hyprland 0.55 把配置语法换成了 Lua；0.57 起，旧的 hyprland.conf 不再被读取。受影响的不是少数用户：网上绝大多数 dotfiles、教程和论坛答案仍然写着旧语法，而失败是静默的——没有报错，只有「设置没生效」。', 'Hyprland 0.55 switched configuration to Lua; 0.57 stopped reading hyprland.conf. This does not affect a niche: most dotfiles, tutorials and forum answers still show the old syntax, and the failure is silent — no error, just settings that do not apply.') }}</p>
+  <p>{{ bi('所以这个站的核心不是「收集链接」，而是三件带来源的判断：这个配置现在还能不能用、这个问题现在是什么状态、这条旧指令现在应该写成什么。', 'So the core is not link collection but three sourced judgements: whether a config still applies, what status an issue has, and how an old directive should be written now.') }}</p>
+
+  <h2 class="serif">{{ bi('数据从哪来', 'Where the data comes from') }}</h2>
+  <table class="source-table">
+    <thead><tr><th class="mono">{{ bi('来源', 'Source') }}</th><th class="mono">{{ bi('用于', 'Used for') }}</th><th class="mono">{{ bi('更新', 'Cadence') }}</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://hypr.land/news/" target="_blank" rel="noopener">hypr.land/news</a></td><td>{{ bi('版本公告与生态事件', 'release announcements and ecosystem news') }}</td><td>{{ bi('每日', 'daily') }}</td></tr>
+      <tr><td><a href="https://github.com/hyprwm/Hyprland/releases" target="_blank" rel="noopener">Hyprland releases</a></td><td>{{ bi('版本号、发布日期、修复清单', 'versions, dates, fix lists') }}</td><td>{{ bi('每日', 'daily') }}</td></tr>
+      <tr><td><a href="https://github.com/hyprwm/Hyprland/issues" target="_blank" rel="noopener">Hyprland issues</a></td><td>{{ bi('已确认、可行动的问题', 'confirmed, actionable issues') }}</td><td>{{ bi('每日', 'daily') }}</td></tr>
+      <tr><td><a href="https://github.com/hyprwm/Hyprland/discussions" target="_blank" rel="noopener">Hyprland discussions</a></td><td>{{ bi('用户上报、崩溃与回归', 'user reports, crashes, regressions') }}</td><td>{{ bi('每日', 'daily') }}</td></tr>
+      <tr><td><a href="https://forum.hypr.land" target="_blank" rel="noopener">forum.hypr.land</a></td><td>{{ bi('实际使用中的求助与绕行方案', 'real-world help threads and workarounds') }}</td><td>{{ bi('每日', 'daily') }}</td></tr>
+      <tr><td><a href="https://github.com/hyprwm/hyprland-wiki/commits" target="_blank" rel="noopener">hyprland-wiki commits</a></td><td>{{ bi('文档变更，尤其是 Lua API', 'doc changes, especially the Lua API') }}</td><td>{{ bi('每日', 'daily') }}</td></tr>
+      <tr><td><a href="https://github.com/topics/hyprland" target="_blank" rel="noopener">GitHub topic:hyprland</a></td><td>{{ bi('配置仓库的格式、许可证与活跃度', 'config repos: format, license, activity') }}</td><td>{{ bi('每周重扫', 'weekly rescan') }}</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="serif">{{ bi('编辑规则', 'Editorial rules') }}</h2>
+  <ul class="rules">
+    <li><strong>{{ bi('只写有出处的判断。', 'Sourced claims only.') }}</strong> {{ bi('每条状态都对应一个链接；「已修复」意味着来源里明确写了修复，而不是我们推测。', 'Every status maps to a link; “fixed” means the source says so, not that we inferred it.') }}</li>
+    <li><strong>{{ bi('双语独立撰写。', 'Bilingual, written twice.') }}</strong> {{ bi('中文与英文摘要分别写成，不做逐字机翻；两种语言承载同样的信息量。', 'Chinese and English summaries are written separately, not machine-pasted; both carry the same information.') }}</li>
+    <li><strong>{{ bi('版本敏感。', 'Version-aware.') }}</strong> {{ bi('问题与配置都标注适用版本；0.57 前后按配置格式区分，不用「最新版」含糊带过。', 'Issues and configs carry the version they apply to; before/after 0.57 is split by config format, never hand-waved as “latest”.') }}</li>
+    <li><strong>{{ bi('修正优先于删除。', 'Corrections over deletions.') }}</strong> {{ bi('如果一条信息错了，改掉它，并在当天的日报里注明修正；历史留在 git 里。', 'If an entry is wrong, fix it and note the correction in that day’s edition; history stays in git.') }}</li>
+  </ul>
+
+  <h2 class="serif">{{ bi('AI 参与的程度', 'How AI is involved') }}</h2>
+  <p>{{ bi('抓取、去重和摘要由维护者运行的 AI agent 完成；它只读取公开来源，写入的每条内容必须附带 URL。状态判定以来源为准，不根据标题猜。生成式美术素材不使用；站内图形均由代码生成。', 'Collection, deduplication and summaries are done by an AI agent run by the maintainer. It reads public sources only, and every written entry must carry a URL. Status is taken from the source, never guessed from a title. No generative artwork is used; all graphics on this site are code-generated.') }}</p>
+
+  <h2 class="serif">{{ bi('许可证与免责声明', 'License & disclaimer') }}</h2>
+  <p>{{ bi('代码 MIT；编辑内容 CC BY 4.0。第三方截图仅在其仓库许可证允许时使用，逐项记录在仓库的 LEGAL.md。本站与 Hypr Development 无隶属关系；Hyprland 的名称与标识归其作者所有。', 'Code is MIT; editorial content is CC BY 4.0. Third-party screenshots are used only when their repository license permits it, itemised in LEGAL.md. This site is not affiliated with Hypr Development; the Hyprland name and marks belong to their authors.') }}</p>
+
+  <h2 class="serif">{{ bi('发现错误', 'Corrections') }}</h2>
+  <p>{{ bi('在仓库开一个 issue，附上来源链接和日期。结构化的数据在 data/items.json、data/configs.json、data/migration.json，原始快照在 data/raw/。', 'Open an issue in the repository with the source link and date. Structured data lives in data/items.json, data/configs.json and data/migration.json; raw snapshots in data/raw/.') }} <a class="mono" href="{{ site.repo }}" target="_blank" rel="noopener">{{ site.repo }} ↗</a></p>
+</section>
+{% endblock %}

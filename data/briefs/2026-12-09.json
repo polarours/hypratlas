@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-09",
+  "edition": 1,
+  "headline_zh": "沉默的 0.57 迁移：旧配置已经不生效，而错误日志是空的",
+  "headline_en": "The silent 0.57 migration: legacy configs are ignored, and the error log is empty",
+  "intro_zh": "首期测绘。今天的核心信号不是某个新功能，而是配置格式的断层已经完成：0.55 让 Lua 可选，0.57 停止读取 hyprland.conf，而失败方式是静默的。官方 issue 现在只保留确认过的问题（当前约 50 个），真正的用户上报集中在 discussions 与论坛——今天收录的 HDR、唤醒崩溃和输入回归都来自那里。配置库里 10 个仓库仍有 4 个只提供 hyprland.conf，其中两个的最后提交停在 Lua 切换之前。",
+  "intro_en": "The first survey. Today's signal is not a feature but a completed format break: 0.55 made Lua optional, 0.57 stopped reading hyprland.conf, and the failure mode is silence. The official tracker now keeps only confirmed issues (about 50 open), while real user reports live in discussions and the forum — today's HDR, resume-crash and input regressions all come from there. Four of the ten indexed config repos still ship only hyprland.conf, and two of those last saw a push before the Lua switch.",
+  "highlights": [
+    {
+      "title_zh": "官方公告：配置 Lua 化",
+      "title_en": "Official announcement: the Lua-ification of configs",
+      "body_zh": "Vaxry 的公告给出了这次变更的全部理由：旧的 key=value 语法被不断叠加的逗号参数搞到不可读、不可靠。从 git 与 0.55 起，存在 hyprland.lua 就加载它，并且只在启动时判断一次。这是理解后面所有迁移问题的起点。",
+      "body_en": "Vaxry's announcement lays out the whole rationale: the old key=value syntax had degraded into unreadable, unreliable comma strings. From git and 0.55, a hyprland.lua is loaded when present, and the choice is made once at startup. This is the starting point for every migration problem below.",
+      "url": "https://hypr.land/news/26_lua",
+      "tag": "lua-migration"
+    },
+    {
+      "title_zh": "订阅破坏性变更追踪器",
+      "title_en": "Subscribe to the breaking-changes tracker",
+      "body_zh": "如果你跟 main 或 -git，这是唯一一处集中记录「什么会弄坏配置」的地方。正式版本的 release notes 会包含同样的条目，但追踪器出现得更早。",
+      "body_en": "If you track main or -git, this is the one place that collects what will break configs. Tagged releases repeat the same items in their notes, but the tracker surfaces them earlier.",
+      "url": "https://github.com/hyprwm/Hyprland/issues/8424",
+      "tag": "release"
+    },
+    {
+      "title_zh": "0.57.2 的新回归：transparent + release 绑定在按住其他键时失效",
+      "title_en": "New in 0.57.2: transparent + release binds stop firing while another key is held",
+      "body_zh": "报告者用 SUPER_L 松开隐藏 shell 任务栏，设置 transparent、ignore_mods、release 后仍然被上下文打断；在 d10194c 之前正常。这是今天的上报里最贴近日常使用的一条。",
+      "body_en": "The reporter uses a SUPER_L release to hide a shell bar; with transparent, ignore_mods and release set, it is still swallowed by context and worked before d10194c. Of today's reports, this is the closest to everyday use.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17199",
+      "tag": "keybinds"
+    },
+    {
+      "title_zh": "HDR 下的 sdrbrightness 对 Chromium 系无效",
+      "title_en": "sdrbrightness does not reach Chromium-based clients in HDR",
+      "body_zh": "壁纸和 foot 会跟随 sdrbrightness，Chrome/Electron 不动；用 --disable-features=WaylandWpColorManagerV1 启动后才会响应。这条同时解释了「为什么 HDR 桌面整体亮度调不动」。",
+      "body_en": "The wallpaper and foot follow sdrbrightness; Chrome/Electron do not. Launching with --disable-features=WaylandWpColorManagerV1 makes them respond. It explains why HDR desktops cannot be brightened as a whole.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17200",
+      "tag": "monitors"
+    },
+    {
+      "title_zh": "论坛里最典型的迁移错误：把 Shift_L 当修饰键",
+      "title_en": "The canonical migration mistake: Shift_L as a modifier",
+      "body_zh": "一个 481 浏览的帖子：旧配置能用，移植到 Lua 后所有绑定失效。原因是把 Shift_L 写进了修饰键位置；它会被当作按键，而不是修饰键。回帖给出的修正是用 SHIFT，并检查编辑器替换出的弯引号。",
+      "body_en": "A thread with 481 views: the old config worked, every bind failed after the Lua port. The cause was Shift_L in the modifier slot — it is treated as a key, not a modifier. The fix in the replies is to use SHIFT, and to check for typographic quotes inserted by the editor.",
+      "url": "https://forum.hypr.land/t/binds-in-lua-are-not-recognized/1583",
+      "tag": "keybinds"
+    },
+    {
+      "title_zh": "配置库现状：4 / 10 仍然只有 hyprland.conf",
+      "title_en": "Config gallery: 4 of 10 still ship only hyprland.conf",
+      "body_zh": "最受关注的配置里，HyDE 与 JaKooLit 仍停留在旧语法，且最后提交早于 0.55；另外两个旧语法仓库仍在更新，但同样需要移植。反过来，Lua 原生的仓库已经占多数——生态在动，只是没有一起动。",
+      "body_en": "Among the most-starred setups, HyDE and JaKooLit still use the old syntax and last pushed before 0.55; two other legacy repos are still active but equally need a port. Lua-native repos are already the majority — the ecosystem is moving, just not in lockstep.",
+      "url": "https://github.com/prasanthrangan/hyprdots",
+      "tag": "lua-migration"
+    }
+  ],
+  "stats": {
+    "items": 30,
+    "configs": 10,
+    "migration": 13,
+    "issues_open": 52
+  }
+}

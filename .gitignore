@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local preview
+.serve/
+*.log
+
+# OS
+.DS_Store

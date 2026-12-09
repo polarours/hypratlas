@@ -1,0 +1,58 @@
+{
+  "site": {
+    "name": "HyprAtlas",
+    "tagline_en": "A living atlas of the Hyprland ecosystem — re-surveyed every day.",
+    "tagline_zh": "Hyprland 生态的活地图，每天重新测绘一次。",
+    "url": "https://polarours.github.io/hypratlas/",
+    "repo": "https://github.com/polarours/hypratlas",
+    "timezone": "Asia/Hong_Kong",
+    "update_hour": 8
+  },
+  "github": {
+    "main_repo": "hyprwm/Hyprland",
+    "wiki_repo": "hyprwm/hyprland-wiki"
+  },
+  "forum": {
+    "base": "https://forum.hypr.land",
+    "pages": 2
+  },
+  "news": {
+    "url": "https://hypr.land/news/",
+    "limit": 14
+  },
+  "configs": {
+    "queries": [
+      "topic:hyprland dotfiles",
+      "hyprland dots in:name,description",
+      "topic:hyprland rice"
+    ],
+    "min_stars": 15,
+    "limit": 16,
+    "allow_screenshots": true,
+    "max_image_bytes": 2500000
+  },
+  "limits": {
+    "issues": 50,
+    "discussions": 30,
+    "wiki_commits": 12
+  },
+  "tag_vocabulary": [
+    "lua-migration",
+    "nvidia",
+    "monitors",
+    "input",
+    "keybinds",
+    "window-rules",
+    "workspaces",
+    "xwayland",
+    "portals",
+    "screenshare",
+    "performance",
+    "plugins",
+    "packaging",
+    "waybar",
+    "quickshell",
+    "hyprland",
+    "release"
+  ]
+}

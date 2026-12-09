@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyprAtlas — Hyprland 生态地图</title>
+<meta name="description" content="Hyprland 生态的活地图，每天重新测绘一次。 A daily, sourced, bilingual index of Hyprland configs, bugs, releases and migration notes.">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html" aria-label="HyprAtlas home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+        <path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="0.8" opacity=".55"/>
+        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">HyprAtlas</span>
+        <span class="brand-sub">Hyprland 生态地图</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html" class="nav-link">
+        <span class="zh">测绘</span><span class="en">Survey</span>
+      </a>
+      <a href="issues.html" class="nav-link">
+        <span class="zh">问题库</span><span class="en">Issues</span>
+      </a>
+      <a href="configs.html" class="nav-link">
+        <span class="zh">配置库</span><span class="en">Configs</span>
+      </a>
+      <a href="migration.html" class="nav-link">
+        <span class="zh">迁移</span><span class="en">Migration</span>
+      </a>
+      <a href="briefs.html" class="nav-link">
+        <span class="zh">日报</span><span class="en">Editions</span>
+      </a>
+      <a href="about.html" class="nav-link">
+        <span class="zh">关于</span><span class="en">About</span>
+      </a>
+    </nav>
+    <div class="tools">
+      <button class="lang-toggle mono" id="lang-toggle" type="button" aria-label="Toggle language">
+        <span class="zh">EN</span><span class="en">中文</span>
+      </button>
+    </div>
+  </div>
+  <div class="edition-strip mono">
+    <span>ED. 001</span>
+    <span class="dot">·</span>
+    <span>2026-12-09</span>
+    <span class="dot">·</span>
+    <span class="zh">每日测绘 · 北京时间 08:00 更新</span>
+    <span class="en">surveyed daily · 08:00 HKT</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/polarours/hypratlas" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow mono">DAILY SURVEY <span class="dot">·</span> 2026-12-09 <span class="dot">·</span> HKT</p>
+    <h1>
+      <span class="zh">Hyprland 生态<br>活地图</span>
+      <span class="en">A living atlas of<br>the Hyprland ecosystem</span>
+    </h1>
+    <p class="lede"><span class="bi zh">全网配置、问题与版本变动的每日索引。每条都带来源、日期和版本，不做没有出处的断言。</span><span class="bi en">A sourced, dated index of configs, bugs and version changes from across the web. No claim without a link.</span></p>
+    <div class="hero-actions">
+      <a class="btn primary" href="issues.html"><span class="bi zh">查看问题库</span><span class="bi en">Browse issues</span> <span aria-hidden="true">→</span></a>
+      <a class="btn" href="migration.html"><span class="bi zh">Lua 迁移手册</span><span class="bi en">Lua migration</span></a>
+    </div>
+    <p class="hero-note mono">
+      <span class="zh">0.57 起不再读取 hyprland.conf · 旧配置会被静默忽略</span>
+      <span class="en">since 0.57, hyprland.conf is no longer read · legacy configs fail silently</span>
+    </p>
+  </div>
+  <aside class="edition-card">
+    <div class="edition-head mono">
+      <span>EDITION 001</span>
+      <span>2026-12-09</span>
+    </div>
+    <div class="edition-rule"></div>
+    <dl class="stat-list">
+      <div><dt class="mono"><span class="bi zh">收录条目</span><span class="bi en">entries</span></dt><dd>30</dd></div>
+      <div><dt class="mono"><span class="bi zh">问题与讨论</span><span class="bi en">issues &amp; threads</span></dt><dd>22</dd></div>
+      <div><dt class="mono"><span class="bi zh">配置</span><span class="bi en">configs</span></dt><dd>10</dd></div>
+      <div><dt class="mono"><span class="bi zh">Lua 原生配置</span><span class="bi en">Lua-native</span></dt><dd>6<span class="of">/ 10</span></dd></div>
+    </dl>
+    <div class="edition-rule"></div>
+    <p class="edition-foot mono">
+      <span class="zh">下一次测绘：明日 08:00 HKT</span>
+      <span class="en">next survey: 08:00 HKT tomorrow</span>
+    </p>
+  </aside>
+</section>
+
+<section class="section" id="today">
+  <header class="section-head">
+    <span class="section-index mono">01</span>
+    <div>
+      <h2><span class="bi zh">今日测绘</span><span class="bi en">Today&#39;s edition</span></h2>
+      <p class="section-sub mono">2026-12-09 · 6 signals</p>
+    </div>
+  </header>
+
+  <div class="brief-lead">
+    <h3 class="serif"><span class="bi zh">沉默的 0.57 迁移：旧配置已经不生效，而错误日志是空的</span><span class="bi en">The silent 0.57 migration: legacy configs are ignored, and the error log is empty</span></h3>
+    <p><span class="bi zh">首期测绘。今天的核心信号不是某个新功能，而是配置格式的断层已经完成：0.55 让 Lua 可选，0.57 停止读取 hyprland.conf，而失败方式是静默的。官方 issue 现在只保留确认过的问题（当前约 50 个），真正的用户上报集中在 discussions 与论坛——今天收录的 HDR、唤醒崩溃和输入回归都来自那里。配置库里 10 个仓库仍有 4 个只提供 hyprland.conf，其中两个的最后提交停在 Lua 切换之前。</span><span class="bi en">The first survey. Today&#39;s signal is not a feature but a completed format break: 0.55 made Lua optional, 0.57 stopped reading hyprland.conf, and the failure mode is silence. The official tracker now keeps only confirmed issues (about 50 open), while real user reports live in discussions and the forum — today&#39;s HDR, resume-crash and input regressions all come from there. Four of the ten indexed config repos still ship only hyprland.conf, and two of those last saw a push before the Lua switch.</span></p>
+  </div>
+
+  <div class="signal-grid">
+    <article class="signal">
+      <div class="signal-top mono">
+        <span>01</span>
+        <span class="tag">#lua-migration</span>
+      </div>
+      <h4><a href="https://hypr.land/news/26_lua" target="_blank" rel="noopener"><span class="bi zh">官方公告：配置 Lua 化</span><span class="bi en">Official announcement: the Lua-ification of configs</span></a></h4>
+      <p><span class="bi zh">Vaxry 的公告给出了这次变更的全部理由：旧的 key=value 语法被不断叠加的逗号参数搞到不可读、不可靠。从 git 与 0.55 起，存在 hyprland.lua 就加载它，并且只在启动时判断一次。这是理解后面所有迁移问题的起点。</span><span class="bi en">Vaxry&#39;s announcement lays out the whole rationale: the old key=value syntax had degraded into unreadable, unreliable comma strings. From git and 0.55, a hyprland.lua is loaded when present, and the choice is made once at startup. This is the starting point for every migration problem below.</span></p>
+    </article>
+    <article class="signal">
+      <div class="signal-top mono">
+        <span>02</span>
+        <span class="tag">#release</span>
+      </div>
+      <h4><a href="https://github.com/hyprwm/Hyprland/issues/8424" target="_blank" rel="noopener"><span class="bi zh">订阅破坏性变更追踪器</span><span class="bi en">Subscribe to the breaking-changes tracker</span></a></h4>
+      <p><span class="bi zh">如果你跟 main 或 -git，这是唯一一处集中记录「什么会弄坏配置」的地方。正式版本的 release notes 会包含同样的条目，但追踪器出现得更早。</span><span class="bi en">If you track main or -git, this is the one place that collects what will break configs. Tagged releases repeat the same items in their notes, but the tracker surfaces them earlier.</span></p>
+    </article>
+    <article class="signal">
+      <div class="signal-top mono">
+        <span>03</span>
+        <span class="tag">#keybinds</span>
+      </div>
+      <h4><a href="https://github.com/hyprwm/Hyprland/discussions/17199" target="_blank" rel="noopener"><span class="bi zh">0.57.2 的新回归：transparent + release 绑定在按住其他键时失效</span><span class="bi en">New in 0.57.2: transparent + release binds stop firing while another key is held</span></a></h4>
+      <p><span class="bi zh">报告者用 SUPER_L 松开隐藏 shell 任务栏，设置 transparent、ignore_mods、release 后仍然被上下文打断；在 d10194c 之前正常。这是今天的上报里最贴近日常使用的一条。</span><span class="bi en">The reporter uses a SUPER_L release to hide a shell bar; with transparent, ignore_mods and release set, it is still swallowed by context and worked before d10194c. Of today&#39;s reports, this is the closest to everyday use.</span></p>
+    </article>
+    <article class="signal">
+      <div class="signal-top mono">
+        <span>04</span>
+        <span class="tag">#monitors</span>
+      </div>
+      <h4><a href="https://github.com/hyprwm/Hyprland/discussions/17200" target="_blank" rel="noopener"><span class="bi zh">HDR 下的 sdrbrightness 对 Chromium 系无效</span><span class="bi en">sdrbrightness does not reach Chromium-based clients in HDR</span></a></h4>
+      <p><span class="bi zh">壁纸和 foot 会跟随 sdrbrightness，Chrome/Electron 不动；用 --disable-features=WaylandWpColorManagerV1 启动后才会响应。这条同时解释了「为什么 HDR 桌面整体亮度调不动」。</span><span class="bi en">The wallpaper and foot follow sdrbrightness; Chrome/Electron do not. Launching with --disable-features=WaylandWpColorManagerV1 makes them respond. It explains why HDR desktops cannot be brightened as a whole.</span></p>
+    </article>
+    <article class="signal">
+      <div class="signal-top mono">
+        <span>05</span>
+        <span class="tag">#keybinds</span>
+      </div>
+      <h4><a href="https://forum.hypr.land/t/binds-in-lua-are-not-recognized/1583" target="_blank" rel="noopener"><span class="bi zh">论坛里最典型的迁移错误：把 Shift_L 当修饰键</span><span class="bi en">The canonical migration mistake: Shift_L as a modifier</span></a></h4>
+      <p><span class="bi zh">一个 481 浏览的帖子：旧配置能用，移植到 Lua 后所有绑定失效。原因是把 Shift_L 写进了修饰键位置；它会被当作按键，而不是修饰键。回帖给出的修正是用 SHIFT，并检查编辑器替换出的弯引号。</span><span class="bi en">A thread with 481 views: the old config worked, every bind failed after the Lua port. The cause was Shift_L in the modifier slot — it is treated as a key, not a modifier. The fix in the replies is to use SHIFT, and to check for typographic quotes inserted by the editor.</span></p>
+    </article>
+    <article class="signal">
+      <div class="signal-top mono">
+        <span>06</span>
+        <span class="tag">#lua-migration</span>
+      </div>
+      <h4><a href="https://github.com/prasanthrangan/hyprdots" target="_blank" rel="noopener"><span class="bi zh">配置库现状：4 / 10 仍然只有 hyprland.conf</span><span class="bi en">Config gallery: 4 of 10 still ship only hyprland.conf</span></a></h4>
+      <p><span class="bi zh">最受关注的配置里，HyDE 与 JaKooLit 仍停留在旧语法，且最后提交早于 0.55；另外两个旧语法仓库仍在更新，但同样需要移植。反过来，Lua 原生的仓库已经占多数——生态在动，只是没有一起动。</span><span class="bi en">Among the most-starred setups, HyDE and JaKooLit still use the old syntax and last pushed before 0.55; two other legacy repos are still active but equally need a port. Lua-native repos are already the majority — the ecosystem is moving, just not in lockstep.</span></p>
+    </article>
+  </div>
+  <p class="section-more"><a class="mono" href="briefs.html"><span class="bi zh">日报存档</span><span class="bi en">Edition archive</span> →</a></p>
+</section>
+
+<section class="section" id="signals">
+  <header class="section-head">
+    <span class="section-index mono">02</span>
+    <div>
+      <h2><span class="bi zh">最新信号</span><span class="bi en">Latest signals</span></h2>
+      <p class="section-sub mono"><span class="bi zh">过去 30 天收录的问题、讨论与版本</span><span class="bi en">issues, threads and releases from the last 30 days</span></p>
+    </div>
+  </header>
+  <div class="card-grid">
+<article class="card item-card" data-status="released" data-kind="news"
+         data-tags="lua-migration release" data-search="lua-ification of hyprland configs hyprland 配置的 lua 化 vaxry&#39;s announcement of the biggest config change since the move off wlroots. from git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. the old key=value syntax is replaced by a lua api, and the announcement argues the old syntax had become unreadable and unreliable. vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 lua api 取代；文章直言旧语法已经变得难读且不可靠。">
+  <div class="card-top">
+    <span class="badge">Announcement</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://hypr.land/news/26_lua" target="_blank" rel="noopener"><span class="bi zh">Hyprland 配置的 Lua 化</span><span class="bi en">Lua-ification of Hyprland configs</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 Lua API 取代；文章直言旧语法已经变得难读且不可靠。</span><span class="bi en">Vaxry&#39;s announcement of the biggest config change since the move off wlroots. From git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. The old key=value syntax is replaced by a Lua API, and the announcement argues the old syntax had become unreadable and unreliable.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#lua-migration</span><span class="tag">#release</span>    </div>
+    <div class="meta mono">
+<span>0.55</span><span class="src">hypr.land/news</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release lua-migration" data-search="v0.55.3 v0.55.3 first patch line after the lua switch became optional. at this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window. lua 配置尚属可选阶段的首个补丁版本。此时只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3" target="_blank" rel="noopener"><span class="bi zh">v0.55.3</span><span class="bi en">v0.55.3</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Lua 配置尚属可选阶段的首个补丁版本。此时只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。</span><span class="bi en">First patch line after the Lua switch became optional. At this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#lua-migration</span>    </div>
+    <div class="meta mono">
+<span>0.55.3</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release plugins" data-search="v0.56.0 v0.56.0 release notes explicitly say “no breaking changes”. adds lua apis (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule. 发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 lua api，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.56.0" target="_blank" rel="noopener"><span class="bi zh">v0.56.0</span><span class="bi en">v0.56.0</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 Lua API，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。</span><span class="bi en">Release notes explicitly say “No breaking changes”. Adds Lua APIs (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#plugins</span>    </div>
+    <div class="meta mono">
+<span>0.56.0</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release lua-migration plugins" data-search="v0.57.0 v0.57.0 big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). this is the release line where legacy hyprland.conf stops being read. 大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.57.0" target="_blank" rel="noopener"><span class="bi zh">v0.57.0</span><span class="bi en">v0.57.0</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。</span><span class="bi en">Big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). This is the release line where legacy hyprland.conf stops being read.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#lua-migration</span><span class="tag">#plugins</span>    </div>
+    <div class="meta mono">
+<span>0.57.0</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release lua-migration performance" data-search="v0.57.2 v0.57.2 patch release backporting fixes from main: expired lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops hyprland from acquiring realtime scheduling. 补丁版本，从 main 回移了多项修复：lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.57.2" target="_blank" rel="noopener"><span class="bi zh">v0.57.2</span><span class="bi en">v0.57.2</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">补丁版本，从 main 回移了多项修复：Lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。</span><span class="bi en">Patch release backporting fixes from main: expired Lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops Hyprland from acquiring realtime scheduling.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#lua-migration</span><span class="tag">#performance</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="tracker" data-kind="issue"
+         data-tags="release lua-migration" data-search="breaking changes tracker 破坏性变更追踪器 the standing issue for breaking changes on -git. subscribe to it if you track main; tagged releases carry the same changes in their release notes. it is the closest thing to a single changelog of things that will break configs. 跟踪 -git 分支破坏性变更的常驻 issue。追 main 就订阅它；正式版本会在 release notes 里列出同样的变更。它基本就是「哪些东西会弄坏配置」的单一变更日志。">
+  <div class="card-top">
+    <span class="badge">GitHub Issue</span>
+    <span class="status status-tracker"><span class="bi zh">追踪器</span><span class="bi en">Tracker</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/issues/8424" target="_blank" rel="noopener"><span class="bi zh">破坏性变更追踪器</span><span class="bi en">Breaking changes tracker</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">跟踪 -git 分支破坏性变更的常驻 issue。追 main 就订阅它；正式版本会在 release notes 里列出同样的变更。它基本就是「哪些东西会弄坏配置」的单一变更日志。</span><span class="bi en">The standing issue for breaking changes on -git. Subscribe to it if you track main; tagged releases carry the same changes in their release notes. It is the closest thing to a single changelog of things that will break configs.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#lua-migration</span>    </div>
+    <div class="meta mono">
+<span>git</span><span>↳ 27</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article>  </div>
+  <p class="section-more"><a class="mono" href="issues.html"><span class="bi zh">全部问题与讨论</span><span class="bi en">All issues &amp; threads</span> →</a></p>
+</section>
+
+<section class="section" id="configs">
+  <header class="section-head">
+    <span class="section-index mono">03</span>
+    <div>
+      <h2><span class="bi zh">地图上的配置</span><span class="bi en">Configs on the map</span></h2>
+      <p class="section-sub mono"><span class="bi zh">按 0.57 兼容性标注的社区 dotfiles</span><span class="bi en">community dotfiles, labelled by 0.57 compatibility</span></p>
+    </div>
+  </header>
+  <div class="config-grid">
+<article class="card config-card" data-format="lua"
+         data-search="end-4/dots-hyprland usability-first dotfiles one of the most-starred hyprland dotfile sets. ships hyprland.lua and is actively maintained (last push 2026-12-06) — a starting point that does not need a hyprlang port. 最受关注的 hyprland dotfiles 之一，仓库内有 hyprland.lua，仍在活跃维护（最后提交 2026-12-06）。适合想要完整桌面体验、又不想从 hyprland.conf 开始移植的人。">
+  <div class="config-visual">
+    <svg viewBox="0 0 640 360" class="tile-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gend-" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0f1916"/><stop offset="1" stop-color="#0a0f0d"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#gend-)"/>
+<g fill="none" stroke="#6fb3a4" stroke-opacity="0.42" stroke-width="1">
+<path d="M 0,24.6 L 20,29.4 L 40,34.2 L 60,41.0 L 80,43.1 L 100,45.7 L 120,45.7 L 140,42.4 L 160,38.7 L 180,34.4 L 200,29.3 L 220,22.4 L 240,14.6 L 260,11.1 L 280,6.3 L 300,3.0 L 320,2.1 L 340,4.4 L 360,6.7 L 380,8.7 L 400,15.3 L 420,19.7 L 440,23.4 L 460,28.9 L 480,36.9 L 500,38.9 L 520,43.2 L 540,46.1 L 560,45.8 L 580,42.4 L 600,38.5 L 620,35.0 L 640,29.7"/><path d="M 0,326.0 L 20,321.4 L 40,316.0 L 60,309.1 L 80,298.5 L 100,293.0 L 120,282.7 L 140,277.5 L 160,270.3 L 180,265.4 L 200,265.4 L 220,263.4 L 240,262.3 L 260,266.3 L 280,271.6 L 300,274.3 L 320,284.8 L 340,292.7 L 360,297.1 L 380,305.2 L 400,313.9 L 420,317.6 L 440,324.6 L 460,327.8 L 480,327.2 L 500,327.5 L 520,322.0 L 540,319.8 L 560,312.7 L 580,306.6 L 600,297.6 L 620,288.8 L 640,280.8"/><path d="M 0,132.0 L 20,127.0 L 40,125.8 L 60,127.3 L 80,126.6 L 100,126.7 L 120,125.8 L 140,128.3 L 160,129.6 L 180,129.4 L 200,129.4 L 220,132.9 L 240,137.0 L 260,138.7 L 280,140.4 L 300,141.1 L 320,145.4 L 340,146.1 L 360,147.9 L 380,150.9 L 400,151.7 L 420,150.6 L 440,152.6 L 460,152.5 L 480,151.4 L 500,149.7 L 520,147.6 L 540,150.0 L 560,148.0 L 580,146.5 L 600,144.1 L 620,141.2 L 640,138.6"/><path d="M 0,140.7 L 20,147.4 L 40,154.3 L 60,160.0 L 80,165.7 L 100,168.9 L 120,170.6 L 140,174.3 L 160,170.5 L 180,172.4 L 200,166.9 L 220,161.0 L 240,157.6 L 260,151.0 L 280,143.4 L 300,135.6 L 320,127.3 L 340,118.7 L 360,109.7 L 380,102.2 L 400,98.5 L 420,93.7 L 440,89.5 L 460,87.7 L 480,86.2 L 500,86.0 L 520,87.0 L 540,91.0 L 560,94.4 L 580,99.3 L 600,106.9 L 620,115.6 L 640,121.2"/><path d="M 0,62.1 L 20,62.9 L 40,58.7 L 60,56.8 L 80,51.7 L 100,51.1 L 120,48.1 L 140,43.9 L 160,44.3 L 180,42.6 L 200,41.2 L 220,41.3 L 240,41.9 L 260,42.5 L 280,41.2 L 300,44.4 L 320,48.6 L 340,49.3 L 360,52.7 L 380,55.6 L 400,57.7 L 420,61.4 L 440,63.2 L 460,64.4 L 480,68.4 L 500,68.2 L 520,67.7 L 540,63.7 L 560,65.2 L 580,62.0 L 600,60.8 L 620,54.9 L 640,53.7"/><path d="M 0,395.7 L 20,390.3 L 40,383.1 L 60,379.0 L 80,375.6 L 100,369.3 L 120,367.4 L 140,367.2 L 160,366.4 L 180,372.3 L 200,375.6 L 220,379.3 L 240,387.2 L 260,393.5 L 280,397.0 L 300,400.6 L 320,406.4 L 340,408.6 L 360,408.1 L 380,408.8 L 400,404.5 L 420,399.9 L 440,395.5 L 460,389.5 L 480,384.1 L 500,375.9 L 520,373.7 L 540,368.4 L 560,368.2 L 580,368.7 L 600,367.5 L 620,373.2 L 640,374.5"/><path d="M 0,161.7 L 20,166.3 L 40,170.2 L 60,181.2 L 80,192.3 L 100,205.9 L 120,217.2 L 140,227.5 L 160,234.0 L 180,237.3 L 200,235.8 L 220,232.2 L 240,223.9 L 260,214.6 L 280,202.8 L 300,193.9 L 320,180.0 L 340,172.8 L 360,163.3 L 380,159.4 L 400,160.2 L 420,163.8 L 440,170.8 L 460,180.4 L 480,191.3 L 500,206.5 L 520,216.6 L 540,225.5 L 560,232.6 L 580,235.7 L 600,236.7 L 620,232.2 L 640,225.7"/>
+</g>
+<g fill="none" stroke="#d8a24a" stroke-opacity="0.28" stroke-width="1">
+<circle cx="379" cy="169" r="23"/>
+<circle cx="437" cy="110" r="99"/>
+</g>
+<text x="28" y="42" fill="#e8e3d5" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">end-4/dots-hyprland</text>
+<text x="28" y="336" fill="#93a29b" font-family="ui-monospace, monospace" font-size="11" letter-spacing="3">LUA</text>
+</svg>
+    <span class="compat compat-lua"><span class="bi zh">0.57 可用</span><span class="bi en">0.57 ready</span></span>
+  </div>
+  <div class="config-body">
+    <h3 class="card-title"><a href="https://github.com/end-4/dots-hyprland" target="_blank" rel="noopener">end-4/dots-hyprland</a></h3>
+    <p class="card-summary"><span class="bi zh">最受关注的 Hyprland dotfiles 之一，仓库内有 hyprland.lua，仍在活跃维护（最后提交 2026-12-06）。适合想要完整桌面体验、又不想从 hyprland.conf 开始移植的人。</span><span class="bi en">One of the most-starred Hyprland dotfile sets. Ships hyprland.lua and is actively maintained (last push 2026-12-06) — a starting point that does not need a hyprlang port.</span></p>
+    <div class="config-stats mono">
+      <span>★ 16850</span>
+      <span>Lua-native</span>
+      <span>GPL-3.0</span>
+      <span>2026-12-06</span>
+    </div>
+  </div>
+</article><article class="card config-card" data-format="legacy"
+         data-search="prasanthrangan/hyprdots aesthetic, dynamic and minimal dots for arch hyprland (hyde) the hyde dotfiles. still ships hyprland.conf and last saw a push on 2025-03-23, before the lua switch. on 0.57+ this config is not read until it is ported to hyprland.lua. hyde 的配置仓库，仍以 hyprland.conf 为主，最后提交 2025-03-23，停留在 lua 切换之前。0.57 起这份配置不会被直接读取，需要先移植到 hyprland.lua。">
+  <div class="config-visual">
+    <svg viewBox="0 0 640 360" class="tile-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gpras" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0f1916"/><stop offset="1" stop-color="#0a0f0d"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#gpras)"/>
+<g fill="none" stroke="#6fb3a4" stroke-opacity="0.24" stroke-width="1">
+<path d="M 0,278.3 L 20,276.8 L 40,272.5 L 60,272.8 L 80,271.9 L 100,268.5 L 120,266.7 L 140,264.1 L 160,265.6 L 180,262.1 L 200,260.5 L 220,261.8 L 240,259.7 L 260,260.7 L 280,259.4 L 300,260.0 L 320,261.6 L 340,261.0 L 360,263.9 L 380,265.3 L 400,266.3 L 420,269.5 L 440,270.8 L 460,271.1 L 480,274.4 L 500,276.3 L 520,276.8 L 540,277.7 L 560,279.6 L 580,283.9 L 600,284.9 L 620,284.1 L 640,284.1"/><path d="M 0,87.0 L 20,81.8 L 40,75.4 L 60,72.2 L 80,69.5 L 100,66.8 L 120,65.5 L 140,62.3 L 160,60.7 L 180,61.4 L 200,61.5 L 220,60.6 L 240,65.9 L 260,68.4 L 280,68.0 L 300,71.9 L 320,77.0 L 340,79.7 L 360,85.0 L 380,87.0 L 400,94.6 L 420,95.4 L 440,100.0 L 460,103.5 L 480,105.8 L 500,108.7 L 520,110.4 L 540,111.6 L 560,112.8 L 580,112.4 L 600,111.3 L 620,107.6 L 640,107.5"/><path d="M 0,99.1 L 20,108.3 L 40,113.8 L 60,119.4 L 80,124.9 L 100,129.8 L 120,135.1 L 140,138.7 L 160,142.0 L 180,147.5 L 200,147.4 L 220,146.5 L 240,145.8 L 260,145.9 L 280,141.4 L 300,137.9 L 320,133.6 L 340,132.0 L 360,125.6 L 380,119.0 L 400,114.1 L 420,105.9 L 440,100.1 L 460,91.3 L 480,88.0 L 500,81.2 L 520,75.2 L 540,71.1 L 560,69.1 L 580,67.0 L 600,66.9 L 620,65.6 L 640,65.0"/><path d="M 0,362.4 L 20,364.3 L 40,364.5 L 60,365.8 L 80,363.5 L 100,365.6 L 120,366.2 L 140,364.0 L 160,364.5 L 180,364.2 L 200,360.0 L 220,360.4 L 240,359.9 L 260,357.7 L 280,356.9 L 300,356.4 L 320,353.8 L 340,353.8 L 360,352.2 L 380,349.2 L 400,348.5 L 420,345.7 L 440,346.1 L 460,342.7 L 480,344.2 L 500,343.5 L 520,342.9 L 540,342.1 L 560,338.7 L 580,341.8 L 600,341.5 L 620,340.0 L 640,342.2"/><path d="M 0,199.2 L 20,189.9 L 40,183.9 L 60,180.5 L 80,171.5 L 100,168.5 L 120,160.8 L 140,157.7 L 160,152.1 L 180,149.7 L 200,147.0 L 220,148.3 L 240,148.8 L 260,148.7 L 280,152.6 L 300,156.6 L 320,159.9 L 340,165.2 L 360,169.8 L 380,175.2 L 400,181.7 L 420,187.3 L 440,195.1 L 460,199.8 L 480,207.1 L 500,210.4 L 520,215.7 L 540,218.8 L 560,220.0 L 580,221.5 L 600,220.5 L 620,221.0 L 640,220.7"/><path d="M 0,292.8 L 20,303.4 L 40,309.7 L 60,320.1 L 80,328.3 L 100,333.5 L 120,336.4 L 140,336.0 L 160,334.4 L 180,330.0 L 200,322.4 L 220,313.0 L 240,304.6 L 260,292.6 L 280,282.2 L 300,272.2 L 320,264.6 L 340,259.2 L 360,253.1 L 380,254.2 L 400,252.8 L 420,257.7 L 440,261.0 L 460,270.0 L 480,279.1 L 500,290.8 L 520,300.9 L 540,308.5 L 560,320.4 L 580,325.3 L 600,331.6 L 620,336.4 L 640,336.1"/><path d="M 0,382.2 L 20,383.0 L 40,379.2 L 60,379.1 L 80,380.7 L 100,385.0 L 120,384.3 L 140,388.2 L 160,390.6 L 180,394.7 L 200,395.8 L 220,398.4 L 240,404.3 L 260,403.2 L 280,406.1 L 300,406.9 L 320,406.8 L 340,408.0 L 360,407.6 L 380,405.4 L 400,405.8 L 420,403.6 L 440,398.9 L 460,397.6 L 480,393.0 L 500,389.6 L 520,386.6 L 540,384.6 L 560,381.2 L 580,383.0 L 600,380.4 L 620,378.7 L 640,379.4"/>
+</g>
+<g fill="none" stroke="#d8a24a" stroke-opacity="0.28" stroke-width="1">
+<circle cx="284" cy="150" r="59"/>
+<circle cx="449" cy="124" r="99"/>
+</g>
+<text x="28" y="42" fill="#e8e3d5" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">prasanthrangan/hyprdots</text>
+<text x="28" y="336" fill="#93a29b" font-family="ui-monospace, monospace" font-size="11" letter-spacing="3">LEGACY</text>
+</svg>
+    <span class="compat compat-legacy"><span class="bi zh">0.57 需迁移</span><span class="bi en">0.57 needs port</span></span>
+  </div>
+  <div class="config-body">
+    <h3 class="card-title"><a href="https://github.com/prasanthrangan/hyprdots" target="_blank" rel="noopener">prasanthrangan/hyprdots</a></h3>
+    <p class="card-summary"><span class="bi zh">HyDE 的配置仓库，仍以 hyprland.conf 为主，最后提交 2025-03-23，停留在 Lua 切换之前。0.57 起这份配置不会被直接读取，需要先移植到 hyprland.lua。</span><span class="bi en">The HyDE dotfiles. Still ships hyprland.conf and last saw a push on 2025-03-23, before the Lua switch. On 0.57+ this config is not read until it is ported to hyprland.lua.</span></p>
+    <div class="config-stats mono">
+      <span>★ 8454</span>
+      <span>Legacy</span>
+      <span>GPL-3.0</span>
+      <span>2025-03-23</span>
+    </div>
+  </div>
+</article><article class="card config-card" data-format="lua"
+         data-search="mylinuxforwork/dotfiles the ml4w os - dotfiles for hyprland the ml4w dotfiles. already ships hyprland.lua and is current (last push 2026-12-01); a full-desktop, out-of-the-box setup. ml4w 的 hyprland dotfiles，已经提供 hyprland.lua，最近仍在更新（2026-12-01）。偏「开箱即用的完整桌面」路线。">
+  <div class="config-visual">
+    <svg viewBox="0 0 640 360" class="tile-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gmyli" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0f1916"/><stop offset="1" stop-color="#0a0f0d"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#gmyli)"/>
+<g fill="none" stroke="#6fb3a4" stroke-opacity="0.21" stroke-width="1">
+<path d="M 0,253.1 L 20,252.9 L 40,247.7 L 60,247.7 L 80,250.9 L 100,249.4 L 120,252.6 L 140,253.0 L 160,258.5 L 180,259.7 L 200,264.6 L 220,264.3 L 240,267.9 L 260,269.6 L 280,268.7 L 300,269.2 L 320,270.8 L 340,267.1 L 360,266.6 L 380,262.5 L 400,257.5 L 420,258.1 L 440,253.5 L 460,251.6 L 480,250.7 L 500,247.1 L 520,249.9 L 540,250.5 L 560,251.7 L 580,254.2 L 600,254.8 L 620,257.9 L 640,261.1"/><path d="M 0,36.0 L 20,32.6 L 40,27.1 L 60,24.5 L 80,18.7 L 100,12.8 L 120,6.3 L 140,-0.2 L 160,-7.6 L 180,-11.1 L 200,-18.2 L 220,-21.7 L 240,-24.0 L 260,-25.0 L 280,-26.7 L 300,-26.9 L 320,-28.5 L 340,-24.3 L 360,-21.3 L 380,-19.9 L 400,-15.5 L 420,-8.1 L 440,-5.0 L 460,2.1 L 480,6.8 L 500,12.4 L 520,20.0 L 540,24.1 L 560,30.6 L 580,32.5 L 600,38.8 L 620,39.5 L 640,44.1"/><path d="M 0,165.2 L 20,175.3 L 40,183.3 L 60,191.3 L 80,196.5 L 100,201.5 L 120,206.6 L 140,210.3 L 160,214.8 L 180,213.3 L 200,211.2 L 220,207.6 L 240,204.1 L 260,197.7 L 280,194.0 L 300,185.5 L 320,177.8 L 340,169.3 L 360,157.8 L 380,150.1 L 400,144.0 L 420,138.4 L 440,131.2 L 460,129.7 L 480,127.7 L 500,125.8 L 520,126.5 L 540,130.8 L 560,133.8 L 580,138.9 L 600,146.9 L 620,153.8 L 640,163.4"/><path d="M 0,112.6 L 20,109.7 L 40,105.9 L 60,100.5 L 80,92.5 L 100,85.9 L 120,78.1 L 140,69.5 L 160,58.1 L 180,51.3 L 200,45.0 L 220,37.9 L 240,34.4 L 260,30.8 L 280,28.5 L 300,29.0 L 320,32.6 L 340,34.9 L 360,40.8 L 380,47.6 L 400,55.4 L 420,65.8 L 440,75.2 L 460,84.2 L 480,89.5 L 500,99.0 L 520,103.2 L 540,106.9 L 560,112.6 L 580,111.5 L 600,113.4 L 620,111.3 L 640,105.0"/><path d="M 0,61.8 L 20,62.6 L 40,69.9 L 60,75.4 L 80,82.3 L 100,87.4 L 120,94.3 L 140,99.8 L 160,106.9 L 180,109.8 L 200,112.0 L 220,112.2 L 240,110.0 L 260,109.2 L 280,106.4 L 300,100.5 L 320,96.0 L 340,88.8 L 360,83.6 L 380,75.5 L 400,68.9 L 420,65.7 L 440,61.1 L 460,56.0 L 480,54.1 L 500,56.9 L 520,58.5 L 540,58.7 L 560,63.1 L 580,69.0 L 600,77.0 L 620,81.5 L 640,87.1"/><path d="M 0,335.4 L 20,343.8 L 40,352.3 L 60,364.0 L 80,374.3 L 100,386.1 L 120,396.9 L 140,399.6 L 160,404.6 L 180,401.6 L 200,399.8 L 220,391.5 L 240,380.0 L 260,369.6 L 280,358.2 L 300,345.9 L 320,338.7 L 340,330.5 L 360,329.7 L 380,331.1 L 400,336.6 L 420,342.6 L 440,352.2 L 460,364.7 L 480,374.9 L 500,388.3 L 520,398.0 L 540,400.5 L 560,403.3 L 580,403.3 L 600,397.6 L 620,391.8 L 640,378.3"/><path d="M 0,362.3 L 20,365.6 L 40,366.2 L 60,374.2 L 80,379.2 L 100,385.6 L 120,387.3 L 140,394.4 L 160,395.1 L 180,396.3 L 200,395.6 L 220,396.3 L 240,392.8 L 260,387.0 L 280,382.1 L 300,378.0 L 320,370.3 L 340,367.2 L 360,360.5 L 380,361.0 L 400,360.6 L 420,359.8 L 440,362.5 L 460,366.3 L 480,368.8 L 500,374.9 L 520,381.3 L 540,383.7 L 560,389.2 L 580,394.2 L 600,395.8 L 620,396.9 L 640,397.8"/>
+</g>
+<g fill="none" stroke="#d8a24a" stroke-opacity="0.28" stroke-width="1">
+<circle cx="150" cy="199" r="20"/>
+<circle cx="417" cy="152" r="77"/>
+</g>
+<text x="28" y="42" fill="#e8e3d5" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">mylinuxforwork/dotfiles</text>
+<text x="28" y="336" fill="#93a29b" font-family="ui-monospace, monospace" font-size="11" letter-spacing="3">LUA</text>
+</svg>
+    <span class="compat compat-lua"><span class="bi zh">0.57 可用</span><span class="bi en">0.57 ready</span></span>
+  </div>
+  <div class="config-body">
+    <h3 class="card-title"><a href="https://github.com/mylinuxforwork/dotfiles" target="_blank" rel="noopener">mylinuxforwork/dotfiles</a></h3>
+    <p class="card-summary"><span class="bi zh">ML4W 的 Hyprland dotfiles，已经提供 hyprland.lua，最近仍在更新（2026-12-01）。偏「开箱即用的完整桌面」路线。</span><span class="bi en">The ML4W dotfiles. Already ships hyprland.lua and is current (last push 2026-12-01); a full-desktop, out-of-the-box setup.</span></p>
+    <div class="config-stats mono">
+      <span>★ 5147</span>
+      <span>Lua-native</span>
+      <span>GPL-3.0</span>
+      <span>2026-12-01</span>
+    </div>
+  </div>
+</article>  </div>
+  <p class="section-more"><a class="mono" href="configs.html"><span class="bi zh">全部配置</span><span class="bi en">All configs</span> →</a></p>
+</section>
+
+<section class="section migration-teaser" id="migration">
+  <header class="section-head">
+    <span class="section-index mono">04</span>
+    <div>
+      <h2><span class="bi zh">迁移工作台</span><span class="bi en">Migration desk</span></h2>
+      <p class="section-sub mono"><span class="bi zh">hyprlang → Lua，逐条对照官方 wiki 验证</span><span class="bi en">hyprlang → Lua, each row checked against the official wiki</span></p>
+    </div>
+  </header>
+  <div class="migration-sample">
+    <div class="mig-row">
+      <div class="mig-label mono">monitor</div>
+      <div class="code-pair">
+        <div class="code-block old">
+          <span class="code-tag mono">hyprlang</span>
+          <pre><code>monitor = DP-1, 2560x1440@165, 0x0, 1</code></pre>
+        </div>
+        <div class="code-block new">
+          <span class="code-tag mono">lua</span>
+          <pre><code>hl.monitor({
+    output = &#34;DP-1&#34;,
+    mode = &#34;2560x1440@165&#34;,
+    position = &#34;0x0&#34;,
+    scale = 1,
+})</code></pre>
+        </div>
+      </div>
+      <p class="mig-note"><span class="bi zh">输出名、模式、位置、缩放变成各自独立的字段；省略的字段回落到默认值。显示器禁用用 disabled = true。</span><span class="bi en">Output, mode, position and scale become separate fields; omitted fields fall back to defaults. Disable a monitor with disabled = true.</span></p>
+    </div>
+    <div class="mig-row">
+      <div class="mig-label mono">exec-once</div>
+      <div class="code-pair">
+        <div class="code-block old">
+          <span class="code-tag mono">hyprlang</span>
+          <pre><code>exec-once = waybar &amp; hyprpaper</code></pre>
+        </div>
+        <div class="code-block new">
+          <span class="code-tag mono">lua</span>
+          <pre><code>hl.on(&#34;hyprland.start&#34;, function()
+    hl.exec_cmd(&#34;waybar &amp; hyprpaper&#34;)
+end)</code></pre>
+        </div>
+      </div>
+      <p class="mig-note"><span class="bi zh">启动命令改成监听 hyprland.start 事件；hl.exec_cmd 本身就是异步派生，不需要再补 &amp; disown。退出时清理可监听 hyprland.shutdown。</span><span class="bi en">Startup commands move to the hyprland.start event; hl.exec_cmd already spawns asynchronously, so no trailing &amp; disown is needed. Use hyprland.shutdown for cleanup.</span></p>
+    </div>
+  </div>
+  <p class="section-more"><a class="mono" href="migration.html"><span class="bi zh">打开完整迁移手册</span><span class="bi en">Open the full migration desk</span> →</a></p>
+</section>
+
+<section class="method">
+  <div class="method-inner">
+    <div>
+      <p class="eyebrow mono">METHOD</p>
+      <h2 class="serif"><span class="bi zh">这张地图是怎么画出来的</span><span class="bi en">How this map is drawn</span></h2>
+    </div>
+    <ol class="method-steps">
+      <li><span class="mono">01</span><p><span class="bi zh">每天抓取官方新闻、wiki 提交、releases、issues、discussions 与官方论坛。</span><span class="bi en">Fetch official news, wiki commits, releases, issues, discussions and the official forum every day.</span></p></li>
+      <li><span class="mono">02</span><p><span class="bi zh">对每条新信号写双语摘要、打标签、判定状态；没有来源的不收录。</span><span class="bi en">Write a bilingual summary for each new signal, tag it, assign status; no source, no entry.</span></p></li>
+      <li><span class="mono">03</span><p><span class="bi zh">静态重建页面并发布到 GitHub Pages，原始快照留在仓库里可追溯。</span><span class="bi en">Rebuild the static site and publish to GitHub Pages; raw snapshots stay in the repository.</span></p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="mark small" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+      </svg>
+      <div>
+        <strong>HyprAtlas</strong>
+        <p class="mono">LAT 22°19′N · LON 114°10′E</p>
+      </div>
+    </div>
+    <div class="footer-note">
+      <p><span class="bi zh">Hyprland 生态的活地图，每天重新测绘一次。</span><span class="bi en">A living atlas of the Hyprland ecosystem — re-surveyed every day.</span></p>
+      <p class="muted">Every entry is sourced and dated. Not affiliated with Hypr Development. Built from <a href="https://github.com/polarours/hypratlas" target="_blank" rel="noopener">public sources</a>; editorial text CC BY 4.0.</p>
+    </div>
+    <div class="footer-links mono">
+      <a href="issues.html"><span class="bi zh">问题库</span><span class="bi en">Issues</span></a>
+      <a href="configs.html"><span class="bi zh">配置库</span><span class="bi en">Configs</span></a>
+      <a href="migration.html"><span class="bi zh">迁移手册</span><span class="bi en">Migration</span></a>
+      <a href="briefs.html"><span class="bi zh">日报存档</span><span class="bi en">Editions</span></a>
+      <a href="about.html"><span class="bi zh">方法与来源</span><span class="bi en">Method</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

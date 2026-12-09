@@ -1,0 +1,67 @@
+{% macro bi(zh, en) -%}
+<span class="bi zh">{{ zh }}</span><span class="bi en">{{ en }}</span>
+{%- endmacro %}
+
+{% macro chip(text) -%}
+<span class="chip">{{ text }}</span>
+{%- endmacro %}
+
+{% macro source_badge(label) -%}
+<span class="badge">{{ label }}</span>
+{%- endmacro %}
+
+{% macro item_card(item) -%}
+<article class="card item-card" data-status="{{ item.status }}" data-kind="{{ item.kind }}"
+         data-tags="{{ item.tags|join(' ') }}" data-search="{{ (item.title ~ ' ' ~ item.title_zh ~ ' ' ~ item.summary_en ~ ' ' ~ item.summary_zh)|lower }}">
+  <div class="card-top">
+    {{ source_badge(item.kind_en) }}
+    <span class="status status-{{ item.status }}">{{ bi(item.status_zh, item.status_en) }}</span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="{{ item.date }}">{{ item.date }}</time>
+  </div>
+  <h3 class="card-title">
+    <a href="{{ item.url }}" target="_blank" rel="noopener">{{ bi(item.title_zh, item.title) }}</a>
+  </h3>
+  <p class="card-summary">{{ bi(item.summary_zh, item.summary_en) }}</p>
+  {% if item.workaround_zh or item.workaround_en %}
+  <details class="workaround">
+    <summary>{{ bi('绕行方案', 'Workaround') }}</summary>
+    <p>{{ bi(item.workaround_zh, item.workaround_en) }}</p>
+  </details>
+  {% endif %}
+  <div class="card-foot">
+    <div class="tags">
+      {% for tag in item.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+    </div>
+    <div class="meta mono">
+      {% if item.affected_version %}<span>{{ item.affected_version }}</span>{% endif %}
+      {% if item.meta and item.meta.comments is defined %}<span>↳ {{ item.meta.comments }}</span>{% endif %}
+      {% if item.source %}<span class="src">{{ item.source }}</span>{% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro config_card(c) -%}
+<article class="card config-card" data-format="{{ c.config_format }}"
+         data-search="{{ (c.full_name ~ ' ' ~ c.description ~ ' ' ~ c.summary_en ~ ' ' ~ c.summary_zh)|lower }}">
+  <div class="config-visual">
+    {% if c.screenshot_local %}
+    <img src="assets/configs/{{ c.screenshot_local }}" alt="{{ c.full_name }} screenshot" loading="lazy">
+    {% else %}
+    {{ c.tile|safe }}
+    {% endif %}
+    <span class="compat compat-{{ c.config_format }}">{{ bi(c.compat_label_zh, c.compat_label_en) }}</span>
+  </div>
+  <div class="config-body">
+    <h3 class="card-title"><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.full_name }}</a></h3>
+    <p class="card-summary">{{ bi(c.summary_zh, c.summary_en) }}</p>
+    <div class="config-stats mono">
+      <span>★ {{ c.stars }}</span>
+      <span>{{ c.format_en }}</span>
+      <span>{{ c.license or 'no license' }}</span>
+      <span>{{ c.pushed_at }}</span>
+    </div>
+  </div>
+</article>
+{%- endmacro %}

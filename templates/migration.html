@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "macros.html" import bi %}
+{% block title %}Lua 迁移手册 — HyprAtlas{% endblock %}
+{% block main %}
+<section class="page-head">
+  <p class="eyebrow mono">04 / MIGRATION</p>
+  <h1><span class="zh">hyprlang → Lua<br>迁移工作台</span><span class="en">hyprlang → Lua<br>migration desk</span></h1>
+  <p class="lede">{{ bi('0.55 引入 Lua 配置，0.57 起彻底停止读取 ~/.config/hypr/hyprland.conf。旧的 hyprland.conf 会被静默忽略，hyprctl configerrors 也不会报错——桌面会直接用自动生成的示例配置启动。下表逐条对照 2026-12 的官方 wiki 验证。', '0.55 introduced Lua configuration and 0.57 stopped reading ~/.config/hypr/hyprland.conf entirely. A legacy file is ignored silently, hyprctl configerrors stays empty, and the desktop starts on the generated example config. Each row below was checked against the official wiki as of Dec 2026.') }}</p>
+  <div class="migration-stats mono">
+    <span>{{ migration|length }} directives</span>
+    <span class="dot">·</span>
+    <span>verified against wiki.hypr.land</span>
+    <span class="dot">·</span>
+    <span>target: 0.57+</span>
+  </div>
+</section>
+
+<section class="filter-bar">
+  <label class="search">
+    <span class="mono">SEARCH</span>
+    <input type="search" id="q" placeholder="Search directive, syntax, note…" autocomplete="off">
+  </label>
+  <div class="tag-filter" id="mig-filter">
+    <button type="button" class="tag active" data-cat="">{{ bi('全部', 'All') }}</button>
+    {% for cat in migration|map(attribute='category')|unique %}<button type="button" class="tag" data-cat="{{ cat }}">{{ cat }}</button>{% endfor %}
+  </div>
+</section>
+
+<section class="migration-list" id="migration-list">
+  {% for m in migration %}
+  <article class="mig-card" data-cat="{{ m.category }}" data-search="{{ (m.category ~ ' ' ~ m.old ~ ' ' ~ m.new ~ ' ' ~ m.note_zh ~ ' ' ~ m.note_en)|lower }}">
+    <div class="mig-card-head">
+      <span class="mono index">{{ '%02d'|format(loop.index) }}</span>
+      <h3>{{ m.category }}</h3>
+      {% if m.icon %}<span class="mig-icon mono">{{ m.icon }}</span>{% endif %}
+      <a class="mono src-link" href="{{ m.source }}" target="_blank" rel="noopener">wiki ↗</a>
+    </div>
+    <div class="code-pair">
+      <div class="code-block old">
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="{{ m.old|e }}">copy</button></div>
+        <pre><code>{{ m.old }}</code></pre>
+      </div>
+      <div class="code-block new">
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="{{ m.new|e }}">copy</button></div>
+        <pre><code>{{ m.new }}</code></pre>
+      </div>
+    </div>
+    <p class="mig-note">{{ bi(m.note_zh, m.note_en) }}</p>
+  </article>
+  {% endfor %}
+</section>
+<p class="empty mono" id="empty" hidden>{{ bi('没有匹配的条目。', 'No entries match.') }}</p>
+
+<section class="note-block warning">
+  <h2 class="serif">{{ bi('先确认你在跑哪个版本', 'Check your version first') }}</h2>
+  <p>{{ bi('运行 hyprctl version。0.55–0.56 仍然接受 hyprland.conf，但若存在 hyprland.lua 会优先使用它；0.57 起只认 Lua。迁移前先备份 ~/.config/hypr，再逐块替换，并保持 hyprctl reload 可用。', 'Run hyprctl version. 0.55–0.56 still accept hyprland.conf but prefer hyprland.lua when present; 0.57+ reads Lua only. Back up ~/.config/hypr before migrating, replace one block at a time, and keep hyprctl reload working.') }}</p>
+</section>
+
+<section class="note-block">
+  <h2 class="serif">{{ bi('本表不覆盖的内容', 'What this table does not cover') }}</h2>
+  <p>{{ bi('插件、动画曲线、自定义 layout 与 IPC dispatcher 的完整参数请回查官方 wiki；本表只收录最常用、且在新 wiki 中有明确示例的语法。', 'Plugins, animation curves, custom layouts and the full IPC dispatcher surface stay in the official wiki; this table only covers the directives that have explicit examples in the current wiki.') }}</p>
+</section>
+{% endblock %}

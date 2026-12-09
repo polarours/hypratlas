@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import bi %}
+{% block title %}日报存档 — HyprAtlas{% endblock %}
+{% block main %}
+<section class="page-head">
+  <p class="eyebrow mono">05 / EDITIONS</p>
+  <h1><span class="zh">日报存档</span><span class="en">Edition archive</span></h1>
+  <p class="lede">{{ bi('每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。', 'One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.') }}</p>
+</section>
+
+{% for b in briefs %}
+<section class="edition-full" id="ed-{{ b.date }}">
+  <header class="edition-full-head">
+    <div class="mono">ED. {{ '%03d'|format(b.edition) }} <span class="dot">·</span> {{ b.date }}</div>
+    <h2 class="serif">{{ bi(b.headline_zh, b.headline_en) }}</h2>
+    <p>{{ bi(b.intro_zh, b.intro_en) }}</p>
+  </header>
+  <div class="edition-body">
+    {% for h in b.highlights %}
+    <article class="edition-item">
+      <span class="mono">{{ '%02d'|format(loop.index) }}</span>
+      <div>
+        <h3><a href="{{ h.url }}" target="_blank" rel="noopener">{{ bi(h.title_zh, h.title_en) }}</a></h3>
+        <p>{{ bi(h.body_zh, h.body_en) }}</p>
+        <span class="tag">#{{ h.tag }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{% if not briefs %}
+<p class="empty mono">{{ bi('还没有日报。', 'No editions yet.') }}</p>
+{% endif %}
+{% endblock %}

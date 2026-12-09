@@ -1,0 +1,119 @@
+[
+  {
+    "category": "monitor",
+    "icon": "MON",
+    "old": "monitor = DP-1, 2560x1440@165, 0x0, 1",
+    "new": "hl.monitor({\n    output = \"DP-1\",\n    mode = \"2560x1440@165\",\n    position = \"0x0\",\n    scale = 1,\n})",
+    "note_zh": "输出名、模式、位置、缩放变成各自独立的字段；省略的字段回落到默认值。显示器禁用用 disabled = true。",
+    "note_en": "Output, mode, position and scale become separate fields; omitted fields fall back to defaults. Disable a monitor with disabled = true.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Monitors/"
+  },
+  {
+    "category": "exec-once",
+    "icon": "RUN",
+    "old": "exec-once = waybar & hyprpaper",
+    "new": "hl.on(\"hyprland.start\", function()\n    hl.exec_cmd(\"waybar & hyprpaper\")\nend)",
+    "note_zh": "启动命令改成监听 hyprland.start 事件；hl.exec_cmd 本身就是异步派生，不需要再补 & disown。退出时清理可监听 hyprland.shutdown。",
+    "note_en": "Startup commands move to the hyprland.start event; hl.exec_cmd already spawns asynchronously, so no trailing & disown is needed. Use hyprland.shutdown for cleanup.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Autostart/"
+  },
+  {
+    "category": "keybind",
+    "icon": "KEY",
+    "old": "bind = SUPER, Q, exec, kitty",
+    "new": "hl.bind(\"SUPER + Q\", hl.dsp.exec_cmd(\"kitty\"))",
+    "note_zh": "绑定键写成 \"修饰键 + 键\" 字符串，动作变成 hl.dsp 里的 dispatcher 对象。修饰键要用 SHIFT/CTRL/SUPER 这类 token，不要写 Shift_L。",
+    "note_en": "The chord becomes a \"MOD + KEY\" string and the action becomes a dispatcher object under hl.dsp. Use modifier tokens such as SHIFT/CTRL/SUPER, not keysym names like Shift_L.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Binds/"
+  },
+  {
+    "category": "mouse bind",
+    "icon": "MOU",
+    "old": "bindm = ALT, mouse:272, movewindow",
+    "new": "hl.bind(\"ALT + mouse:272\", hl.dsp.window.drag(), { mouse = true })",
+    "note_zh": "bindm 不再单独存在：鼠标按钮写进绑定的键位串，移动/缩放类 dispatcher 需要显式加 mouse = true。",
+    "note_en": "bindm is gone: the mouse button goes into the chord string, and movement dispatchers take an explicit mouse = true flag.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Binds/Devices/Mouse/"
+  },
+  {
+    "category": "window rule",
+    "icon": "WIN",
+    "old": "windowrule = float, ^(kitty)$",
+    "new": "hl.window_rule({\n    match = { class = \"^(kitty)$\" },\n    float = true,\n})",
+    "note_zh": "规则拆成 match（匹配属性）和效果字段（直接写在顶层，不再用逗号串）。name 可选，便于之后动态启用/禁用。",
+    "note_en": "Rules split into a match table and top-level effect fields (no comma string). An optional name lets you enable or disable the rule later.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Rules/Window-Rules/"
+  },
+  {
+    "category": "window rule (multi-effect)",
+    "icon": "WIN+",
+    "old": "windowrule = immediate yes, border_size 4, class:^(amongus)$, title:^(sus)$",
+    "new": "hl.window_rule({\n    match = { class = \"^(amongus)$\", title = \"^(sus)$\" },\n    immediate = true,\n    border_size = 4,\n})",
+    "note_zh": "这正是官方公告里用来论证旧语法不可靠的那条规则：多个效果和匹配条件挤在一行。新写法把匹配与效果分开，类型也更明确（yes 变成 true）。",
+    "note_en": "This is the exact rule the official announcement used to argue the old syntax was unreliable: several effects and matches crammed into one line. The new form separates them and types them (yes becomes true).",
+    "source": "https://hypr.land/news/26_lua"
+  },
+  {
+    "category": "workspace rule",
+    "icon": "WSP",
+    "old": "workspace = 3, monitor:DP-1",
+    "new": "hl.workspace_rule({\n    workspace = \"3\",\n    monitor = \"DP-1\",\n})",
+    "note_zh": "workspace 选择器与规则字段分开；命名工作区可用 \"name:coding\"，monitor 也可写 desc:... 前缀。",
+    "note_en": "The workspace selector is separate from the rule fields; named workspaces use \"name:coding\", and monitor accepts desc: prefixes.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Rules/Workspace-Rules/"
+  },
+  {
+    "category": "layer rule",
+    "icon": "LAY",
+    "old": "layerrule = blur, waybar",
+    "new": "hl.layer_rule({\n    match = { namespace = \"waybar\" },\n    blur = true,\n})",
+    "note_zh": "layer rule 与 window rule 同构：match 里匹配 namespace（用 hyprctl layers 查），效果写在顶层。",
+    "note_en": "Layer rules mirror window rules: match on namespace (check with hyprctl layers) and put effects at the top level.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Rules/Layer-Rules/"
+  },
+  {
+    "category": "environment",
+    "icon": "ENV",
+    "old": "env = XDG_CURRENT_DESKTOP,Hyprland",
+    "new": "hl.env(\"XDG_CURRENT_DESKTOP\", \"Hyprland\")",
+    "note_zh": "环境变量从逗号串改成两个参数；变量名与值都是字符串，不再需要转义空格。",
+    "note_en": "Environment variables become two arguments instead of a comma string; both name and value are strings, with no whitespace escaping.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Environment-Variables/"
+  },
+  {
+    "category": "config block",
+    "icon": "CFG",
+    "old": "general {\n    gaps_in = 5\n    gaps_out = 20\n}",
+    "new": "hl.config({\n    general = {\n        gaps_in = 5,\n        gaps_out = 20,\n    },\n})",
+    "note_zh": "配置块变成嵌套 Lua table。也可以只改单个值：hl.config({ [\"general.gaps_in\"] = 5 })。同一个选项多处设置时，最后一行生效。",
+    "note_en": "Config blocks become nested Lua tables, or set one value with hl.config({ [\"general.gaps_in\"] = 5 }). When an option is set more than once, the last write wins.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Config-Options/"
+  },
+  {
+    "category": "decoration",
+    "icon": "DEC",
+    "old": "decoration {\n    rounding = 10\n    active_opacity = 0.95\n}",
+    "new": "hl.config({\n    decoration = {\n        rounding = 10,\n        active_opacity = 0.95,\n    },\n})",
+    "note_zh": "decoration 不再是独立语法块，而是 hl.config 下的一个分类。圆角现在还支持按角设置，具体字段见 wiki 的 decoration 页面。",
+    "note_en": "decoration is no longer its own block but a category under hl.config. Rounding now also supports per-corner settings; see the wiki decoration page for the fields.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Config-Options/"
+  },
+  {
+    "category": "input",
+    "icon": "INP",
+    "old": "input {\n    kb_layout = us\n    kb_options = ctrl:nocaps\n}",
+    "new": "hl.config({\n    input = {\n        kb_layout = \"us\",\n        kb_options = \"ctrl:nocaps\",\n    },\n})",
+    "note_zh": "input 同样并入 hl.config；值需要加引号。键盘布局与 XKB 选项的取值本身没有变化。",
+    "note_en": "input also moves under hl.config; values are quoted. The accepted keyboard-layout and XKB option values themselves are unchanged.",
+    "source": "https://wiki.hypr.land/Configuring/Core/Config-Options/"
+  },
+  {
+    "category": "submap",
+    "icon": "SUB",
+    "old": "bind = SUPER, Escape, submap, reset",
+    "new": "hl.define_submap(\"passthru\", function()\n    hl.bind(\"SUPER + Escape\", hl.dsp.submap(\"reset\"))\nend)",
+    "note_zh": "submap 先定义再进入：hl.define_submap 里放该模式的绑定，hl.dsp.submap(\"名称\") 进入，submap(\"reset\") 退出。",
+    "note_en": "Define a submap before entering it: put the mode's binds inside hl.define_submap, enter with hl.dsp.submap(\"name\"), and leave with submap(\"reset\").",
+    "source": "https://wiki.hypr.land/FAQ/"
+  }
+]

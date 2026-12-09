@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法与来源 — HyprAtlas</title>
+<meta name="description" content="Hyprland 生态的活地图，每天重新测绘一次。 A daily, sourced, bilingual index of Hyprland configs, bugs, releases and migration notes.">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html" aria-label="HyprAtlas home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+        <path d="M20 4v32M4 20h32" stroke="currentColor" stroke-width="0.8" opacity=".55"/>
+        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">HyprAtlas</span>
+        <span class="brand-sub">Hyprland 生态地图</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html" class="nav-link">
+        <span class="zh">测绘</span><span class="en">Survey</span>
+      </a>
+      <a href="issues.html" class="nav-link">
+        <span class="zh">问题库</span><span class="en">Issues</span>
+      </a>
+      <a href="configs.html" class="nav-link">
+        <span class="zh">配置库</span><span class="en">Configs</span>
+      </a>
+      <a href="migration.html" class="nav-link">
+        <span class="zh">迁移</span><span class="en">Migration</span>
+      </a>
+      <a href="briefs.html" class="nav-link">
+        <span class="zh">日报</span><span class="en">Editions</span>
+      </a>
+      <a href="about.html" class="nav-link">
+        <span class="zh">关于</span><span class="en">About</span>
+      </a>
+    </nav>
+    <div class="tools">
+      <button class="lang-toggle mono" id="lang-toggle" type="button" aria-label="Toggle language">
+        <span class="zh">EN</span><span class="en">中文</span>
+      </button>
+    </div>
+  </div>
+  <div class="edition-strip mono">
+    <span>ED. 001</span>
+    <span class="dot">·</span>
+    <span>2026-12-09</span>
+    <span class="dot">·</span>
+    <span class="zh">每日测绘 · 北京时间 08:00 更新</span>
+    <span class="en">surveyed daily · 08:00 HKT</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/polarours/hypratlas" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <p class="eyebrow mono">06 / METHOD</p>
+  <h1><span class="zh">这张地图<br>是怎么画的</span><span class="en">How this map<br>is drawn</span></h1>
+  <p class="lede"><span class="bi zh">HyprAtlas 是一个每日更新的 Hyprland 生态索引：配置、问题、版本与迁移。它不是又一个 awesome list，也不是论坛镜像；它记录的是「今天的生态处在什么状态」。</span><span class="bi en">HyprAtlas is a daily index of the Hyprland ecosystem: configs, issues, releases and migration. It is not another awesome list or a forum mirror; it records where the ecosystem stands today.</span></p>
+</section>
+
+<section class="prose">
+  <h2 class="serif"><span class="bi zh">为什么值得存在</span><span class="bi en">Why it exists</span></h2>
+  <p><span class="bi zh">Hyprland 0.55 把配置语法换成了 Lua；0.57 起，旧的 hyprland.conf 不再被读取。受影响的不是少数用户：网上绝大多数 dotfiles、教程和论坛答案仍然写着旧语法，而失败是静默的——没有报错，只有「设置没生效」。</span><span class="bi en">Hyprland 0.55 switched configuration to Lua; 0.57 stopped reading hyprland.conf. This does not affect a niche: most dotfiles, tutorials and forum answers still show the old syntax, and the failure is silent — no error, just settings that do not apply.</span></p>
+  <p><span class="bi zh">所以这个站的核心不是「收集链接」，而是三件带来源的判断：这个配置现在还能不能用、这个问题现在是什么状态、这条旧指令现在应该写成什么。</span><span class="bi en">So the core is not link collection but three sourced judgements: whether a config still applies, what status an issue has, and how an old directive should be written now.</span></p>
+
+  <h2 class="serif"><span class="bi zh">数据从哪来</span><span class="bi en">Where the data comes from</span></h2>
+  <table class="source-table">
+    <thead><tr><th class="mono"><span class="bi zh">来源</span><span class="bi en">Source</span></th><th class="mono"><span class="bi zh">用于</span><span class="bi en">Used for</span></th><th class="mono"><span class="bi zh">更新</span><span class="bi en">Cadence</span></th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://hypr.land/news/" target="_blank" rel="noopener">hypr.land/news</a></td><td><span class="bi zh">版本公告与生态事件</span><span class="bi en">release announcements and ecosystem news</span></td><td><span class="bi zh">每日</span><span class="bi en">daily</span></td></tr>
+      <tr><td><a href="https://github.com/hyprwm/Hyprland/releases" target="_blank" rel="noopener">Hyprland releases</a></td><td><span class="bi zh">版本号、发布日期、修复清单</span><span class="bi en">versions, dates, fix lists</span></td><td><span class="bi zh">每日</span><span class="bi en">daily</span></td></tr>
+      <tr><td><a href="https://github.com/hyprwm/Hyprland/issues" target="_blank" rel="noopener">Hyprland issues</a></td><td><span class="bi zh">已确认、可行动的问题</span><span class="bi en">confirmed, actionable issues</span></td><td><span class="bi zh">每日</span><span class="bi en">daily</span></td></tr>
+      <tr><td><a href="https://github.com/hyprwm/Hyprland/discussions" target="_blank" rel="noopener">Hyprland discussions</a></td><td><span class="bi zh">用户上报、崩溃与回归</span><span class="bi en">user reports, crashes, regressions</span></td><td><span class="bi zh">每日</span><span class="bi en">daily</span></td></tr>
+      <tr><td><a href="https://forum.hypr.land" target="_blank" rel="noopener">forum.hypr.land</a></td><td><span class="bi zh">实际使用中的求助与绕行方案</span><span class="bi en">real-world help threads and workarounds</span></td><td><span class="bi zh">每日</span><span class="bi en">daily</span></td></tr>
+      <tr><td><a href="https://github.com/hyprwm/hyprland-wiki/commits" target="_blank" rel="noopener">hyprland-wiki commits</a></td><td><span class="bi zh">文档变更，尤其是 Lua API</span><span class="bi en">doc changes, especially the Lua API</span></td><td><span class="bi zh">每日</span><span class="bi en">daily</span></td></tr>
+      <tr><td><a href="https://github.com/topics/hyprland" target="_blank" rel="noopener">GitHub topic:hyprland</a></td><td><span class="bi zh">配置仓库的格式、许可证与活跃度</span><span class="bi en">config repos: format, license, activity</span></td><td><span class="bi zh">每周重扫</span><span class="bi en">weekly rescan</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="serif"><span class="bi zh">编辑规则</span><span class="bi en">Editorial rules</span></h2>
+  <ul class="rules">
+    <li><strong><span class="bi zh">只写有出处的判断。</span><span class="bi en">Sourced claims only.</span></strong> <span class="bi zh">每条状态都对应一个链接；「已修复」意味着来源里明确写了修复，而不是我们推测。</span><span class="bi en">Every status maps to a link; “fixed” means the source says so, not that we inferred it.</span></li>
+    <li><strong><span class="bi zh">双语独立撰写。</span><span class="bi en">Bilingual, written twice.</span></strong> <span class="bi zh">中文与英文摘要分别写成，不做逐字机翻；两种语言承载同样的信息量。</span><span class="bi en">Chinese and English summaries are written separately, not machine-pasted; both carry the same information.</span></li>
+    <li><strong><span class="bi zh">版本敏感。</span><span class="bi en">Version-aware.</span></strong> <span class="bi zh">问题与配置都标注适用版本；0.57 前后按配置格式区分，不用「最新版」含糊带过。</span><span class="bi en">Issues and configs carry the version they apply to; before/after 0.57 is split by config format, never hand-waved as “latest”.</span></li>
+    <li><strong><span class="bi zh">修正优先于删除。</span><span class="bi en">Corrections over deletions.</span></strong> <span class="bi zh">如果一条信息错了，改掉它，并在当天的日报里注明修正；历史留在 git 里。</span><span class="bi en">If an entry is wrong, fix it and note the correction in that day’s edition; history stays in git.</span></li>
+  </ul>
+
+  <h2 class="serif"><span class="bi zh">AI 参与的程度</span><span class="bi en">How AI is involved</span></h2>
+  <p><span class="bi zh">抓取、去重和摘要由维护者运行的 AI agent 完成；它只读取公开来源，写入的每条内容必须附带 URL。状态判定以来源为准，不根据标题猜。生成式美术素材不使用；站内图形均由代码生成。</span><span class="bi en">Collection, deduplication and summaries are done by an AI agent run by the maintainer. It reads public sources only, and every written entry must carry a URL. Status is taken from the source, never guessed from a title. No generative artwork is used; all graphics on this site are code-generated.</span></p>
+
+  <h2 class="serif"><span class="bi zh">许可证与免责声明</span><span class="bi en">License &amp; disclaimer</span></h2>
+  <p><span class="bi zh">代码 MIT；编辑内容 CC BY 4.0。第三方截图仅在其仓库许可证允许时使用，逐项记录在仓库的 LEGAL.md。本站与 Hypr Development 无隶属关系；Hyprland 的名称与标识归其作者所有。</span><span class="bi en">Code is MIT; editorial content is CC BY 4.0. Third-party screenshots are used only when their repository license permits it, itemised in LEGAL.md. This site is not affiliated with Hypr Development; the Hyprland name and marks belong to their authors.</span></p>
+
+  <h2 class="serif"><span class="bi zh">发现错误</span><span class="bi en">Corrections</span></h2>
+  <p><span class="bi zh">在仓库开一个 issue，附上来源链接和日期。结构化的数据在 data/items.json、data/configs.json、data/migration.json，原始快照在 data/raw/。</span><span class="bi en">Open an issue in the repository with the source link and date. Structured data lives in data/items.json, data/configs.json and data/migration.json; raw snapshots in data/raw/.</span> <a class="mono" href="https://github.com/polarours/hypratlas" target="_blank" rel="noopener">https://github.com/polarours/hypratlas ↗</a></p>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="mark small" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M20 20 L28 10" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+      </svg>
+      <div>
+        <strong>HyprAtlas</strong>
+        <p class="mono">LAT 22°19′N · LON 114°10′E</p>
+      </div>
+    </div>
+    <div class="footer-note">
+      <p><span class="bi zh">Hyprland 生态的活地图，每天重新测绘一次。</span><span class="bi en">A living atlas of the Hyprland ecosystem — re-surveyed every day.</span></p>
+      <p class="muted">Every entry is sourced and dated. Not affiliated with Hypr Development. Built from <a href="https://github.com/polarours/hypratlas" target="_blank" rel="noopener">public sources</a>; editorial text CC BY 4.0.</p>
+    </div>
+    <div class="footer-links mono">
+      <a href="issues.html"><span class="bi zh">问题库</span><span class="bi en">Issues</span></a>
+      <a href="configs.html"><span class="bi zh">配置库</span><span class="bi en">Configs</span></a>
+      <a href="migration.html"><span class="bi zh">迁移手册</span><span class="bi en">Migration</span></a>
+      <a href="briefs.html"><span class="bi zh">日报存档</span><span class="bi en">Editions</span></a>
+      <a href="about.html"><span class="bi zh">方法与来源</span><span class="bi en">Method</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

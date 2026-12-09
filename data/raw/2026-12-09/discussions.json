@@ -1,0 +1,477 @@
+[
+ {
+  "id": "gh-discussion-17201",
+  "kind": "discussion",
+  "number": 17201,
+  "title": "HDR and SDR should be first-class citizens",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17201",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T09:39:09Z",
+  "updated_at": "2026-12-09T09:45:45Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17200",
+  "kind": "discussion",
+  "number": 17200,
+  "title": "sdrbrightness / sdrsaturation are not applied to SDR clients that declare sRGB through wp-color-management (Chromium, Electron)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17200",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T09:23:22Z",
+  "updated_at": "2026-12-09T09:23:39Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17199",
+  "kind": "discussion",
+  "number": 17199,
+  "title": "`transparent` `release` binds do not work as expected",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17199",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T00:57:30Z",
+  "updated_at": "2026-12-09T00:57:52Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-9968",
+  "kind": "discussion",
+  "number": 9968,
+  "title": "Anchor surface drawing to resized corner to alleviate wobbles when resizing",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/9968",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-04-07T10:28:05Z",
+  "updated_at": "2026-12-08T22:09:40Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 7,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-12602",
+  "kind": "discussion",
+  "number": 12602,
+  "title": "floating windows get magnified weirdly?",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12602",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-12-08T14:10:28Z",
+  "updated_at": "2026-12-08T21:28:45Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17168",
+  "kind": "discussion",
+  "number": 17168,
+  "title": "Touch events on the edges of windows get mapped to 0,0",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17168",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-05T16:12:30Z",
+  "updated_at": "2026-12-08T17:12:26Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17175",
+  "kind": "discussion",
+  "number": 17175,
+  "title": "Trackpad special workspace gesture does not interpolate when hiding after a gesture-driven open",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17175",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-06T16:43:36Z",
+  "updated_at": "2026-12-08T16:59:33Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "workspaces",
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-17183",
+  "kind": "discussion",
+  "number": 17183,
+  "title": "black screen when enabling HDR10 on MSI MPG341CX over HDMI (Navi 48)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17183",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-07T15:43:11Z",
+  "updated_at": "2026-12-08T16:59:18Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17171",
+  "kind": "discussion",
+  "number": 17171,
+  "title": "Hyprland crash due to touch screen right after lid open, v0.56.2 (and still in current main)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17171",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-06T07:16:15Z",
+  "updated_at": "2026-12-08T16:59:16Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17035",
+  "kind": "discussion",
+  "number": 17035,
+  "title": "Keys being dropped while a key with no-modifier bind is held",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17035",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-18T14:45:23Z",
+  "updated_at": "2026-12-08T15:18:38Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-17194",
+  "kind": "discussion",
+  "number": 17194,
+  "title": "Plugin API for per-window privacy masking",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17194",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-08T12:15:27Z",
+  "updated_at": "2026-12-08T12:15:27Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "plugins"
+  ]
+ },
+ {
+  "id": "gh-discussion-17193",
+  "kind": "discussion",
+  "number": 17193,
+  "title": "Public plugin hook to replace a window's surface draws in place",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17193",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-08T11:45:44Z",
+  "updated_at": "2026-12-08T11:45:56Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "plugins"
+  ]
+ },
+ {
+  "id": "gh-discussion-17185",
+  "kind": "discussion",
+  "number": 17185,
+  "title": "Floating maximized window steals pointer input under floating windows still drawn over it after focus",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17185",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-07T17:18:04Z",
+  "updated_at": "2026-12-08T01:11:32Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-15590",
+  "kind": "discussion",
+  "number": 15590,
+  "title": "Broken/stale frame after resume until mouse movement",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15590",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-07-25T00:36:22Z",
+  "updated_at": "2026-12-07T23:44:20Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 20,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-16301",
+  "kind": "discussion",
+  "number": 16301,
+  "title": "Grouped cross-monitor swap leaves an invisible, non-selectable tile",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16301",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-09-19T03:32:12Z",
+  "updated_at": "2026-12-07T21:49:18Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 5,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17189",
+  "kind": "discussion",
+  "number": 17189,
+  "title": "Grouped tiles go invisible when swapping to another monitor",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17189",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-07T21:33:23Z",
+  "updated_at": "2026-12-07T21:48:52Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-11223",
+  "kind": "discussion",
+  "number": 11223,
+  "title": "Using key bindings through extra mouse buttons breaks the keyboard layout",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11223",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-07-26T02:11:40Z",
+  "updated_at": "2026-12-07T21:37:36Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "keybinds",
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-17186",
+  "kind": "discussion",
+  "number": 17186,
+  "title": "XWayland advertises _NET_WORKAREA in _NET_SUPPORTED, but _NET_WORKAREA is missing on startup and stale across bar changes",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17186",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-07T17:18:05Z",
+  "updated_at": "2026-12-07T17:18:18Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "xwayland",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-13150",
+  "kind": "discussion",
+  "number": 13150,
+  "title": "noscreenshare applications and layers visible on zoom in/zoom out",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13150",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-01-30T16:10:30Z",
+  "updated_at": "2026-12-07T10:17:07Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "monitors",
+   "portals"
+  ]
+ },
+ {
+  "id": "gh-discussion-17178",
+  "kind": "discussion",
+  "number": 17178,
+  "title": "wobble never triggers on mouse drag since geometry transactions works with misc:transaction_timeout = 0",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17178",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-07T04:33:35Z",
+  "updated_at": "2026-12-07T04:33:47Z",
+  "category": "Bugs - Layout",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-16765",
+  "kind": "discussion",
+  "number": 16765,
+  "title": "When the capslock is on from my laptop's built in keyboard it overrides the bluetooth keyboard's capslock turn off call when i change window.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16765",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-31T12:25:01Z",
+  "updated_at": "2026-12-07T03:24:47Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 6,
+  "tags": [
+   "keybinds",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-11580",
+  "kind": "discussion",
+  "number": 11580,
+  "title": "Authorization required, but no authorization protocol specified",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11580",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-09-03T00:51:26Z",
+  "updated_at": "2026-12-06T18:21:58Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 3,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-11537",
+  "kind": "discussion",
+  "number": 11537,
+  "title": "Changing to empty workspace on another monitor doesn't unfocus current window",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11537",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-08-27T10:30:14Z",
+  "updated_at": "2026-12-06T18:06:26Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "monitors",
+   "workspaces",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17152",
+  "kind": "discussion",
+  "number": 17152,
+  "title": "Hyprland is not drawing the black background for the fullscreen mpv",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17152",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-02T12:51:26Z",
+  "updated_at": "2026-12-06T14:12:34Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17172",
+  "kind": "discussion",
+  "number": 17172,
+  "title": "Switching to a keyboard with a different keymap resets the client's layout group (keymap sent without modifiers)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17172",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-06T10:57:27Z",
+  "updated_at": "2026-12-06T10:57:39Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-17170",
+  "kind": "discussion",
+  "number": 17170,
+  "title": "special gesture: closing doesn't follow the fingers if the special workspace was opened by the gesture",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17170",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-06T06:44:31Z",
+  "updated_at": "2026-12-06T06:44:41Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "workspaces",
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-15827",
+  "kind": "discussion",
+  "number": 15827,
+  "title": "Input method (fcitx5) breaks in layer-shell surfaces after focusing kitty",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15827",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-08-11T08:36:39Z",
+  "updated_at": "2026-12-06T05:23:50Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 5,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-16632",
+  "kind": "discussion",
+  "number": 16632,
+  "title": "Cursor Image Timeout",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16632",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-23T07:48:49Z",
+  "updated_at": "2026-12-06T03:26:23Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 3,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17082",
+  "kind": "discussion",
+  "number": 17082,
+  "title": "global dispatcher not working with hyprctl",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17082",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-23T15:53:35Z",
+  "updated_at": "2026-12-06T00:49:54Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17076",
+  "kind": "discussion",
+  "number": 17076,
+  "title": "pass dispatcher in lua still doesn't work for modifier keys",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17076",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-22T21:41:45Z",
+  "updated_at": "2026-12-05T22:59:09Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "lua-migration"
+  ]
+ }
+]

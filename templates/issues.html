@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "macros.html" import bi, item_card %}
+{% block title %}问题库 — HyprAtlas{% endblock %}
+{% block main %}
+<section class="page-head">
+  <p class="eyebrow mono">02 / ISSUES</p>
+  <h1><span class="zh">问题库</span><span class="en">Issues & threads</span></h1>
+  <p class="lede">{{ bi('Hyprland 官方的 issue 现在只保留经确认、可行动的问题；用户上报大多在 discussions 和官方论坛。这里把三处合并成一张可检索的索引。', 'The official tracker only keeps confirmed, actionable issues; most user reports now live in discussions and the forum. This index merges all three.') }}</p>
+  <p class="legend mono">
+    <span class="status status-open">{{ bi('开放', 'Open') }}</span>
+    <span class="status status-confirmed">{{ bi('已确认', 'Confirmed') }}</span>
+    <span class="status status-workaround">{{ bi('有绕行方案', 'Workaround') }}</span>
+    <span class="status status-fixed">{{ bi('已修复', 'Fixed') }}</span>
+    <span class="status status-answered">{{ bi('已有答复', 'Answered') }}</span>
+  </p>
+</section>
+
+<section class="filter-bar" aria-label="Filters">
+  <label class="search">
+    <span class="mono">SEARCH</span>
+    <input type="search" id="q" placeholder="Search title, summary, tag…" autocomplete="off">
+  </label>
+  <label>
+    <span class="mono">{{ bi('来源', 'Source') }}</span>
+    <select id="kind">
+      <option value="">{{ bi('全部', 'All') }}</option>
+      <option value="issue">{{ bi('Issue', 'Issue') }}</option>
+      <option value="discussion">{{ bi('讨论', 'Discussion') }}</option>
+      <option value="forum">{{ bi('论坛', 'Forum') }}</option>
+    </select>
+  </label>
+  <label>
+    <span class="mono">{{ bi('状态', 'Status') }}</span>
+    <select id="status">
+      <option value="">{{ bi('全部', 'All') }}</option>
+      <option value="open">{{ bi('开放', 'Open') }}</option>
+      <option value="workaround">{{ bi('有绕行方案', 'Workaround') }}</option>
+      <option value="answered">{{ bi('已有答复', 'Answered') }}</option>
+      <option value="fixed">{{ bi('已修复', 'Fixed') }}</option>
+    </select>
+  </label>
+  <div class="tag-filter" id="tag-filter">
+    {% for tag in tags %}<button type="button" class="tag" data-tag="{{ tag }}">#{{ tag }}</button>{% endfor %}
+  </div>
+</section>
+
+<p class="result-count mono" id="count">{{ items|length }} entries</p>
+
+<section class="card-grid" id="issue-grid">
+  {% for item in items|sort(attribute='date', reverse=True) %}{{ item_card(item) }}{% endfor %}
+</section>
+
+<p class="empty mono" id="empty" hidden>{{ bi('没有匹配的条目——试试清除筛选。', 'No entries match — try clearing the filters.') }}</p>
+{% endblock %}
