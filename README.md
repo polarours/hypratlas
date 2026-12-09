@@ -2,7 +2,7 @@
 
 **A living atlas of the Hyprland ecosystem — re-surveyed every day.**
 
-**Live:** <https://polarours.github.io/hypratlas/> · updated daily at 08:00 HKT
+**Live:** <https://polarours.github.io/hypratlas/> · surveyed daily from 08:00 HKT
 
 HyprAtlas is a daily-updated, bilingual (中文 / English) field guide to Hyprland: what changed, what broke, what people are running, and how to move a config forward. Every entry is sourced, dated, and linked back to the original report, discussion, release note, commit, or repository.
 
