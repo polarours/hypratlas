@@ -10,7 +10,8 @@ bash scripts/daily.sh
 ```
 
 This writes `data/raw/<date>/*.json` (untouched snapshots) and `data/staging.json`
-(candidates that are not yet in `data/items.json`). Nothing is published by this step.
+(candidates that are not yet in `data/items.json`, filtered to the freshness window and
+capped per kind). Nothing is published by this step.
 
 If a source failed (network, rate limit), the script prints `!` lines. Do not invent
 entries to fill the gap; report the source that failed and continue with the rest.

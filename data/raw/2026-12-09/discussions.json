@@ -1,5 +1,33 @@
 [
  {
+  "id": "gh-discussion-17203",
+  "kind": "discussion",
+  "number": 17203,
+  "title": "First keypress after suspend/resume silently dropped — still present in 0.57.2 (ref #15962)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17203",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T10:26:56Z",
+  "updated_at": "2026-12-09T10:27:10Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17202",
+  "kind": "discussion",
+  "number": 17202,
+  "title": "send_key_state / send_shortcut: key names resolve only against the active layout group, so they fail with \"key not found\" on non-Latin layouts",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17202",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T10:26:43Z",
+  "updated_at": "2026-12-09T10:26:57Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
   "id": "gh-discussion-17201",
   "kind": "discussion",
   "number": 17201,
@@ -443,35 +471,5 @@
   "answered": false,
   "comments": 3,
   "tags": []
- },
- {
-  "id": "gh-discussion-17082",
-  "kind": "discussion",
-  "number": 17082,
-  "title": "global dispatcher not working with hyprctl",
-  "url": "https://github.com/hyprwm/Hyprland/discussions/17082",
-  "source": "hyprwm/Hyprland/discussions",
-  "created_at": "2026-11-23T15:53:35Z",
-  "updated_at": "2026-12-06T00:49:54Z",
-  "category": "Bugs - Window management",
-  "answered": false,
-  "comments": 2,
-  "tags": []
- },
- {
-  "id": "gh-discussion-17076",
-  "kind": "discussion",
-  "number": 17076,
-  "title": "pass dispatcher in lua still doesn't work for modifier keys",
-  "url": "https://github.com/hyprwm/Hyprland/discussions/17076",
-  "source": "hyprwm/Hyprland/discussions",
-  "created_at": "2026-11-22T21:41:45Z",
-  "updated_at": "2026-12-05T22:59:09Z",
-  "category": "Bugs - Input",
-  "answered": false,
-  "comments": 2,
-  "tags": [
-   "lua-migration"
-  ]
  }
 ]

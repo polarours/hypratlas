@@ -36,6 +36,18 @@
     "discussions": 30,
     "wiki_commits": 12
   },
+  "staging": {
+    "thread_window_days": 3,
+    "publish_window_days": 7,
+    "max_per_kind": {
+      "issue": 5,
+      "discussion": 10,
+      "forum": 8,
+      "wiki": 4,
+      "release": 3,
+      "news": 2
+    }
+  },
   "tag_vocabulary": [
     "lua-migration",
     "nvidia",

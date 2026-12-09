@@ -121,7 +121,8 @@ def fetch_forum(client: Client, pages: int) -> list[dict]:
     out = []
     base = CFG["forum"]["base"]
     for page in range(pages):
-        payload = client.get(f"{base}/latest.json", params={"page": page + 1}, is_json=True)
+        # Discourse pages are 0-indexed: page=1 would silently skip the newest page.
+        payload = client.get(f"{base}/latest.json", params={"page": page}, is_json=True)
         if not payload:
             break
         for t in payload.get("topic_list", {}).get("topics", []):
@@ -460,12 +461,49 @@ def main() -> int:
     if configs_path.exists():
         known_configs = {c["full_name"] for c in json.loads(configs_path.read_text())}
 
+    thread_window = CFG.get("staging", {}).get("thread_window_days", 3)
+    publish_window = CFG.get("staging", {}).get("publish_window_days", 7)
+    today = now(CFG["site"]["timezone"]).date()
+
+    def fresh(item: dict) -> bool:
+        stamp = item.get("updated_at") or item.get("published") or item.get("created_at")
+        if not stamp:
+            return False
+        try:
+            d = datetime.strptime(stamp[:10], "%Y-%m-%d").date()
+        except ValueError:
+            return False
+        window = publish_window if item["kind"] in ("release", "news", "wiki") else thread_window
+        return (today - d).days <= window
+
     candidates = []
+    dropped = 0
     for name in ("releases", "issues", "discussions", "forum", "news", "wiki_commits"):
         for item in sources[name]:
-            if item["url"] not in known_urls:
-                item["needs_summary"] = True
-                candidates.append(item)
+            if item["url"] in known_urls:
+                continue
+            if not fresh(item):
+                dropped += 1
+                continue
+            item["needs_summary"] = True
+            candidates.append(item)
+
+    # A daily edition is curated, not exhaustive. Keep the newest N per kind so one
+    # run stays readable; older items inside the window fall out on later runs.
+    caps = CFG.get("staging", {}).get("max_per_kind", {})
+    candidates.sort(
+        key=lambda x: x.get("updated_at") or x.get("published") or x.get("created_at") or "",
+        reverse=True,
+    )
+    capped: list[dict] = []
+    for kind, limit in caps.items():
+        capped.extend([c for c in candidates if c["kind"] == kind][:limit])
+    if caps:
+        candidates = sorted(
+            capped,
+            key=lambda x: x.get("updated_at") or x.get("published") or x.get("created_at") or "",
+            reverse=True,
+        )
 
     new_configs = [c for c in configs if c["full_name"] not in known_configs and c["config_format"] != "unknown"]
 
@@ -473,6 +511,7 @@ def main() -> int:
         "date": day,
         "generated_at": iso(now("UTC")),
         "counts": {k: len(v) for k, v in sources.items()},
+        "dropped_older_than_window": dropped,
         "items": candidates,
         "configs": new_configs,
         "open_issue_numbers": [i["number"] for i in sources["issues"]],
