@@ -73,18 +73,20 @@
   <h1><span class="zh">问题库</span><span class="en">Issues & threads</span></h1>
   <p class="lede"><span class="bi zh">Hyprland 官方的 issue 现在只保留经确认、可行动的问题；用户上报大多在 discussions 和官方论坛。这里把三处合并成一张可检索的索引。</span><span class="bi en">The official tracker only keeps confirmed, actionable issues; most user reports now live in discussions and the forum. This index merges all three.</span></p>
   <p class="legend mono">
+    <span class="legend-label"><span class="bi zh">状态图例</span><span class="bi en">Status key</span></span>
     <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="status status-confirmed"><span class="bi zh">已确认</span><span class="bi en">Confirmed</span></span>
     <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
     <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
     <span class="status status-answered"><span class="bi zh">已有答复</span><span class="bi en">Answered</span></span>
+    <span class="status status-tracker"><span class="bi zh">追踪器</span><span class="bi en">Tracker</span></span>
   </p>
 </section>
 
 <section class="filter-bar" aria-label="Filters">
   <label class="search">
     <span class="mono">SEARCH</span>
-    <input type="search" id="q" placeholder="Search title, summary, tag…" autocomplete="off">
+    <input type="search" id="q" placeholder="搜索标题、摘要、标签 / Search title, summary, tag…" autocomplete="off">
   </label>
   <label>
     <span class="mono"><span class="bi zh">来源</span><span class="bi en">Source</span></span>
@@ -128,7 +130,7 @@
     <div class="tags">
 <span class="tag">#release</span><span class="tag">#lua-migration</span>    </div>
     <div class="meta mono">
-<span>git</span><span>↳ 27</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>git</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 27</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="issue"
          data-tags="renderer input" data-search="subsurfaces get squished instead of cropped when overflowing 子表面溢出时被压扁而不是裁切 when a subsurface overflows its parent window, hyprland squishes it instead of cropping it the way the primary surface is cropped. the report&#39;s repro is firefox in a small window, and it notes input mapping is affected too. 子表面（subsurface）超出父窗口时，hyprland 会把它压扁，而不是像主表面那样裁切。报告给出的复现是「firefox 放在小窗口里」，并指出输入映射也会受影响。">
@@ -146,7 +148,7 @@
     <div class="tags">
 <span class="tag">#renderer</span><span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 10</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 10</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="issue"
          data-tags="renderer decoration" data-search="glow doesn&#39;t follow rounding glow 不跟随圆角 with glow enabled together with rounding, the glow is not clipped to the rounded edge — it renders as if the window were still square. visual-only, but visible on every rounded window with glow. 同时开启 glow 与圆角时，glow 不会沿圆角边缘裁切，仍按直角窗口渲染。纯视觉问题，但每个开启 glow 的圆角窗口都会看到。">
@@ -164,7 +166,7 @@
     <div class="tags">
 <span class="tag">#renderer</span><span class="tag">#decoration</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 0</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="issue"
          data-tags="input cursor" data-search="focus changes can override hide_on_key_press 焦点变化会覆盖 hide_on_key_press after the cursor has been hidden by a key press, changing focus can warp the pointer and show the cursor again. the behaviour contradicts the point of hide_on_key_press, which is to keep the pointer out of the way while typing. 光标因按键隐藏之后，一旦焦点变化，指针会被 warp 并重新显示。这与 hide_on_key_press 的目的相悖——它本来就是为了打字时把指针藏起来。">
@@ -182,7 +184,7 @@
     <div class="tags">
 <span class="tag">#input</span><span class="tag">#cursor</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 1</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="issue"
          data-tags="input monitors" data-search="desktop layout changes do not update client cursor position 桌面布局变化不更新客户端光标位置 when a window is moved by the layout and the pointer itself does not move, hyprland does not update the cursor position stored for the surface object. clicks can then land at the old coordinates. 当窗口被布局移动、而指针本身没有移动时，hyprland 不会更新该 surface 记录的光标位置。之后的点击可能落在旧坐标上。">
@@ -200,7 +202,7 @@
     <div class="tags">
 <span class="tag">#input</span><span class="tag">#monitors</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 4</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 4</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="issue"
          data-tags="ipc plugins" data-search="layout related ipc events 与布局相关的 ipc 事件 feature request for ipc events that describe layout changes. it is marked low priority; no event payload or naming has been agreed in the issue. 请求增加描述布局变化的 ipc 事件。目前标记为低优先级，issue 内还没有确定事件名或载荷格式。">
@@ -218,7 +220,7 @@
     <div class="tags">
 <span class="tag">#ipc</span><span class="tag">#plugins</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 0</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="keybinds input" data-search="`transparent` `release` binds do not work as expected transparent + release 绑定的行为出现回归 a 0.57.2 regression: a bind with transparent, ignore_mods and release stops firing if another key is held, even though transparent is set. the reporter&#39;s case is a super_l release bind that hides a shell bar; it worked before commit d10194c. 0.57.2 的回归：同时设置 transparent、ignore_mods、release 的绑定，在按住其他键时不再触发。报告者的用例是 super_l 松开时隐藏 shell 任务栏；在 d10194c 之前是正常的。">
@@ -236,7 +238,7 @@
     <div class="tags">
 <span class="tag">#keybinds</span><span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span>↳ 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="monitors renderer" data-search="black screen when enabling hdr10 on msi mpg341cx over hdmi (navi 48) msi mpg341cx 走 hdmi 开启 hdr10 后黑屏（navi 48） enabling hdr10 (bitdepth 10, cm hdr, or the panel toggle) turns a 3440×1440@100 hdmi display black; it recovers to 8-bit srgb. the edid advertises hdr (scdc, 1037 nits, bt.2020) and the same cable/monitor works under kwin, so the report points at hyprland&#39;s hdr path rather than the display. 开启 hdr10（bitdepth 10、cm hdr 或面板开关）后，3440×1440@100 的 hdmi 显示器直接黑屏，退回 8-bit srgb 后恢复。edid 声明了 hdr（scdc、1037 nits、bt.2020），同一根线同一台显示器在 kwin 下正常，因此报告把问题指向 hyprland 的 hdr 路径而不是显示器。">
@@ -254,7 +256,7 @@
     <div class="tags">
 <span class="tag">#monitors</span><span class="tag">#renderer</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span>↳ 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="input performance" data-search="hyprland crash due to touch screen right after lid open, v0.56.2 (and still in current main) 开盖后触屏导致 hyprland 崩溃（0.56.2，main 仍在） a dell xps 13 9310 on intel iris xe resumes from a long s3 suspend and segfaults two seconds after edp-1 is re-modeset. the reporter links it to earlier reports with the same backtrace and says it still reproduces on 0.57.2/main as of 2026-12-05. dell xps 13 9310（intel iris xe）从长时间 s3 睡眠唤醒，edp-1 重新 modeset 两秒后段错误。报告者给出了相同 backtrace 的早期报告，并称截至 2026-12-05，在 0.57.2/main 上仍能复现。">
@@ -272,7 +274,7 @@
     <div class="tags">
 <span class="tag">#input</span><span class="tag">#performance</span>    </div>
     <div class="meta mono">
-<span>0.56.2, 0.57.2, main</span><span>↳ 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.56.2, 0.57.2, main</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="window-rules input" data-search="floating maximized window steals pointer input under floating windows still drawn over it 最大化的浮动窗口抢走绘制在它上方的浮动窗口的指针输入 with a maximized floating window a and another floating window b drawn above it (allowed_over_fullscreen), focusing a reorders hit-testing above b while b is still rendered on top. clicks in the overlap go to a. reproduced in a nested session with a minimal lua config. 浮动窗口 a 最大化、另一个浮动窗口 b 画在它上方（allowed_over_fullscreen）时，聚焦 a 会把点击命中顺序提到 b 之前，但渲染仍是 b 在上。重叠区域的点击因此落到 a。报告者在最小 lua 配置的嵌套会话中复现。">
@@ -290,7 +292,7 @@
     <div class="tags">
 <span class="tag">#window-rules</span><span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span>↳ 4</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 4</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="input workspaces" data-search="trackpad special workspace gesture does not interpolate when hiding 触控板隐藏特殊工作区时不做手势插值 swiping a special workspace in interpolates opacity and offset 1:1 with finger travel; swiping it away after a gesture-driven open does not — it stays fully visible until release, then snaps. opening it first with a keybind makes the hide gesture interpolate correctly. 用手势滑出特殊工作区时，透明度与位移跟手指 1:1 插值；但手势打开之后再用手势滑动隐藏，则不插值——一直全显示，松手才突然消失。先用快捷键打开，再用手势隐藏则正常。">
@@ -308,7 +310,7 @@
     <div class="tags">
 <span class="tag">#input</span><span class="tag">#workspaces</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span>↳ 3</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 3</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="keybinds input" data-search="keys being dropped while a key with no-modifier bind is held 按住一个无修饰键绑定时，后续按键被丢弃 a 0.56.2 → 0.57.2 regression: while a key with a no-modifier bind is held, the next key press is dropped until modifiers are released. the reporter&#39;s trigger was a firmware bug where the mute key never sends a release. 0.56.2 → 0.57.2 的回归：按住一个绑定为无修饰键的按键时，下一次按键会被丢弃，直到松开修饰键。报告者的触发条件是固件 bug——静音键从不发送 release。">
@@ -326,7 +328,7 @@
     <div class="tags">
 <span class="tag">#keybinds</span><span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span>↳ 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="monitors renderer" data-search="sdrbrightness / sdrsaturation are not applied to sdr clients that declare srgb via wp-color-management 声明 srgb 的 sdr 客户端不应用 sdrbrightness / sdrsaturation in hdr mode, sdrbrightness changes the wallpaper and native clients such as foot, but chromium-based clients (chrome, electron) do not follow it. starting chrome with --disable-features=waylandwpcolormanagerv1 makes it respond, which points at the wp-color-management path. hdr 模式下，sdrbrightness 会改变壁纸和 foot 等原生客户端，但 chromium 系（chrome、electron）不跟随。用 --disable-features=waylandwpcolormanagerv1 启动 chrome 后就会响应，说明问题出在 wp-color-management 路径。">
@@ -348,7 +350,7 @@
     <div class="tags">
 <span class="tag">#monitors</span><span class="tag">#renderer</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span>↳ 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="nvidia monitors performance" data-search="broken/stale frame after resume until mouse movement 唤醒后画面残留，直到移动鼠标才恢复 a 0.56 regression: after resuming from suspend, the lock screen shows a corrupted mix of the pre-suspend workspace and a frozen hyprlock frame until the pointer moves. reporter runs intel igpu for compositing with an nvidia dgpu under prime render offload. 0.56 的回归：从睡眠唤醒后，锁屏显示的是一帧混合画面——睡眠前的工作区和冻结的 hyprlock 画面叠在一起，直到移动鼠标才刷新。报告者是 intel igpu 负责合成、nvidia dgpu 走 prime render offload 的配置。">
@@ -366,7 +368,7 @@
     <div class="tags">
 <span class="tag">#nvidia</span><span class="tag">#monitors</span><span class="tag">#performance</span>    </div>
     <div class="meta mono">
-<span>0.56</span><span>↳ 20</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.56</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 20</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="answered" data-kind="forum"
          data-tags="keybinds lua-migration" data-search="binds in lua are not recognized lua 配置里的绑定不被识别 a user ported a working hyprland.conf to lua and found none of the binds fired. the thread&#39;s replies identify the cause: shift_l was used as a modifier name. hyprland expects modifier tokens such as shift/ctrl/super; keysym names like shift_l are treated as keys, not modifiers. replies also note that typographic quotes from a text editor break lua strings. 一位用户把可用的 hyprland.conf 移植成 lua 后，所有绑定都失效。回帖定位了原因：把 shift_l 当成了修饰键名。hyprland 需要 shift/ctrl/super 这类修饰键 token；shift_l 这类 keysym 名会被当作按键而不是修饰键。回帖还提醒，编辑器自动替换的弯引号会破坏 lua 字符串。">
@@ -388,7 +390,7 @@
     <div class="tags">
 <span class="tag">#keybinds</span><span class="tag">#lua-migration</span>    </div>
     <div class="meta mono">
-<span>0.55.1</span><span>↳ 7</span><span class="src">forum.hypr.land</span>    </div>
+<span>0.55.1</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 7</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article><article class="card item-card" data-status="workaround" data-kind="forum"
          data-tags="portals screenshare" data-search="google meet screen share only works for chrome tabs, not window or entire screen google meet 只能共享 chrome 标签页，不能共享窗口或整屏 in chrome on wayland, window/entire screen selection immediately falls back to tab selection. the poster traced it to xdg-desktop-portal starting before xdg-desktop-portal-hyprland is ready, and documented a restart sequence that fixes it until the next reboot. wayland 下的 chrome 里，选择「窗口/整屏」会立刻退回标签页选择。发帖者定位到 xdg-desktop-portal 在 xdg-desktop-portal-hyprland 就绪之前就启动了，并给出了一套重启顺序，修好后能撑到下次重启。">
@@ -410,7 +412,7 @@
     <div class="tags">
 <span class="tag">#portals</span><span class="tag">#screenshare</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 0</span><span class="src">forum.hypr.land</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="forum"
          data-tags="monitors input" data-search="other monitor randomly steals focus, interrupting typing 另一块显示器随机抢焦点，打断输入 on a dual-monitor vertical stack running 0.56.1, focus jumps to the other output mid-typing. the thread contains the full version report; no confirmed cause or fix is recorded. 双显示器竖向排列、0.56.1 环境下，打字过程中焦点会跳到另一块屏。帖子里有完整版本信息；目前没有确认的原因或修复。">
@@ -428,7 +430,7 @@
     <div class="tags">
 <span class="tag">#monitors</span><span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.56.1</span><span>↳ 4</span><span class="src">forum.hypr.land</span>    </div>
+<span>0.56.1</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 4</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="forum"
          data-tags="lua-migration" data-search="только скачал arch на hyprland, версия новая, на lua — нужен гайд по настройке 刚装 arch + 新版 hyprland（lua），求配置教程 a newly installed arch user on the lua-based hyprland asks for a customization guide. the thread has one reply. it is a direct signal of the documentation gap created by the 0.55/0.57 switch: new users land on lua and the older guides no longer apply. 一位刚装 arch、用上 lua 版 hyprland 的用户求配置教程，帖子里只有一个回复。这是 0.55/0.57 切换造成文档断层的直接信号：新用户一上手就是 lua，而旧教程已经不适用。">
@@ -446,7 +448,7 @@
     <div class="tags">
 <span class="tag">#lua-migration</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 1</span><span class="src">forum.hypr.land</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="forum"
          data-tags="ipc window-rules" data-search="can&#39;t change window content tag through hyprctl 无法通过 hyprctl 修改窗口的 content 标记 a user&#39;s script calls hyprctl eval with hl.dsp.window.set_prop to change a window&#39;s content type (photo/video/game) and gets “invalid prop name”. the use case is a window rule that forces full opacity for media windows; the setter needed to make it dynamic is not available. 用户的脚本用 hyprctl eval 调 hl.dsp.window.set_prop，想改窗口的 content 类型（photo/video/game），得到「invalid prop name」。用例是一条让媒体窗口保持全不透明的窗口规则；目前没有能把该属性动态改掉的 setter。">
@@ -464,7 +466,7 @@
     <div class="tags">
 <span class="tag">#ipc</span><span class="tag">#window-rules</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 1</span><span class="src">forum.hypr.land</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="forum"
          data-tags="renderer xwayland" data-search="weird glitches on gtk filedialog gtk 文件对话框出现诡异错位 on 0.56.2, editing the name field in a gtk file dialog draws the suggestion popup to the left of the dialog. no repro or fix in the thread. 0.56.2 下，在 gtk 文件对话框里编辑 name 字段时，补全建议弹到对话框左侧。帖子里没有复现步骤或修复。">
@@ -482,7 +484,7 @@
     <div class="tags">
 <span class="tag">#renderer</span><span class="tag">#xwayland</span>    </div>
     <div class="meta mono">
-<span>0.56.2</span><span>↳ 0</span><span class="src">forum.hypr.land</span>    </div>
+<span>0.56.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="forum"
          data-tags="input" data-search="trackpads and right clicking 触控板与右键点击 a user wants a two-finger click (not tap) on the trackpad to register as a click; attempts changed nothing and, in one case, crashed firefox. no configuration that works is recorded. 用户想让触控板「双指按下」（而非轻点）被识别为点击；尝试没有生效，其中一次还让 firefox 崩溃。帖子里没有可用的配置。">
@@ -500,7 +502,7 @@
     <div class="tags">
 <span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.57.x</span><span>↳ 0</span><span class="src">forum.hypr.land</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="forum"
          data-tags="workspaces monitors" data-search="scratchpads (float) are not scaling well from a 4k monitor to a laptop 浮动 scratchpad 从 4k 显示器切到笔记本时尺寸不对 a user on hyprland-git with lua switches between a docked 4k monitor and the laptop panel; scratchpads keep the wrong size/position. the post includes the monitor-detection lua function being used. 使用 hyprland-git（lua）的用户在 4k 扩展屏与笔记本屏之间切换，scratchpad 保留错误的尺寸/位置。帖子里附了它用来检测显示器的 lua 函数。">
@@ -518,7 +520,7 @@
     <div class="tags">
 <span class="tag">#workspaces</span><span class="tag">#monitors</span>    </div>
     <div class="meta mono">
-<span>git</span><span>↳ 0</span><span class="src">forum.hypr.land</span>    </div>
+<span>git</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">forum.hypr.land</span>    </div>
   </div>
 </article></section>
 

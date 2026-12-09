@@ -35,7 +35,7 @@
     </div>
     <div class="meta mono">
       {% if item.affected_version %}<span>{{ item.affected_version }}</span>{% endif %}
-      {% if item.meta and item.meta.comments is defined %}<span>↳ {{ item.meta.comments }}</span>{% endif %}
+      {% if item.meta and item.meta.comments is defined %}<span>{{ bi('评论', 'comments') }} {{ item.meta.comments }}</span>{% endif %}
       {% if item.source %}<span class="src">{{ item.source }}</span>{% endif %}
     </div>
   </div>
