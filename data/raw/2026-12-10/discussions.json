@@ -1,5 +1,22 @@
 [
  {
+  "id": "gh-discussion-17208",
+  "kind": "discussion",
+  "number": 17208,
+  "title": "Xwayland intermittent abort with \"Couldn't add screen\" at logout",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17208",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T16:57:06Z",
+  "updated_at": "2026-12-10T04:49:17Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "monitors",
+   "xwayland"
+  ]
+ },
+ {
   "id": "gh-discussion-17130",
   "kind": "discussion",
   "number": 17130,
@@ -30,23 +47,6 @@
   "comments": 6,
   "tags": [
    "monitors"
-  ]
- },
- {
-  "id": "gh-discussion-17208",
-  "kind": "discussion",
-  "number": 17208,
-  "title": "Xwayland intermittent abort with \"Couldn't add screen\" at logout",
-  "url": "https://github.com/hyprwm/Hyprland/discussions/17208",
-  "source": "hyprwm/Hyprland/discussions",
-  "created_at": "2026-12-09T16:57:06Z",
-  "updated_at": "2026-12-09T21:13:58Z",
-  "category": "Bugs - Crashes",
-  "answered": false,
-  "comments": 1,
-  "tags": [
-   "monitors",
-   "xwayland"
   ]
  },
  {

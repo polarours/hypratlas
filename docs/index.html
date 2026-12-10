@@ -66,17 +66,17 @@
 </section>
 
 <section class="hud" aria-label="Edition statistics">
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>30</strong></div>
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>22</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>45</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>33</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">配置</span><span class="bi en">LOADOUTS</span></span><strong>10</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">迁移对照</span><span class="bi en">PATCHES</span></span><strong>13</strong></div>
 </section>
 
 <section class="stage-card">
   <div>
-    <p class="stage-code">STG-001 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-09</p>
-    <h2><span class="bi zh">沉默的 0.57 迁移：旧配置已经不生效，而错误日志是空的</span><span class="bi en">The silent 0.57 migration: legacy configs are ignored, and the error log is empty</span></h2>
-    <p class="lede"><span class="bi zh">首期测绘。今天的核心信号不是某个新功能，而是配置格式的断层已经完成：0.55 让 Lua 可选，0.57 停止读取 hyprland.conf，而失败方式是静默的。官方 issue 现在只保留确认过的问题（当前约 50 个），真正的用户上报集中在 discussions 与论坛——今天收录的 HDR、唤醒崩溃和输入回归都来自那里。配置库里 10 个仓库仍有 4 个只提供 hyprland.conf，其中两个的最后提交停在 Lua 切换之前。</span><span class="bi en">The first survey. Today&#39;s signal is not a feature but a completed format break: 0.55 made Lua optional, 0.57 stopped reading hyprland.conf, and the failure mode is silence. The official tracker now keeps only confirmed issues (about 50 open), while real user reports live in discussions and the forum — today&#39;s HDR, resume-crash and input regressions all come from there. Four of the ten indexed config repos still ship only hyprland.conf, and two of those last saw a push before the Lua switch.</span></p>
+    <p class="stage-code">STG-002 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-10</p>
+    <h2><span class="bi zh">25 个微补丁塞进一个 PR：积压开始被清算</span><span class="bi en">25 small patches in one PR: the backlog starts to move</span></h2>
+    <p class="lede"><span class="bi zh">昨天讲的是配置断层，今天换成了另一条线：积压。一天之内，vaxerski 在五条沉底很久的帖子下贴了同一个链接——PR #17205，25 个微补丁，仍开放、未合并；跨屏成组交换、吞窗时拖拽崩溃、钉住窗口跳屏、X11 置顶抢焦点都在其中。同一时间，唤醒后不重绘的回归拿到了已合并的修复，并有另一位用户在主线构建上实测通过。文档侧清掉了一批 uwsm/systemd 的旧写法，抄旧版 wiki 的人会直接发现段落消失了。今天没有新的配置仓库，配置库仍是 10 个。</span><span class="bi en">Yesterday was the config break; today the thread is triage. Within a single day vaxerski attached one link — PR #17205, 25 small patches, still open and unmerged — to five long-buried reports: cross-monitor group swaps, the swallow-resize crash, pinned-window hops and X11 raise-focus theft. In parallel the post-resume repaint regression picked up a merged fix with an independent confirmation on a main build, and the wiki dropped a batch of pre-Lua uwsm/systemd advice, so anyone working from an older copy will find those paragraphs gone. No new config repos today; the gallery stays at ten.</span></p>
   </div>
   <div class="stage-side">
     <div>
@@ -95,113 +95,117 @@
     <p class="section-sub"><span class="bi zh">过去 30 天的问题、讨论与版本</span><span class="bi en">issues, threads and releases from the last 30 days</span></p>
   </header>
   <div class="entry-grid">
-<article class="card item-card" data-status="released" data-kind="news"
-         data-tags="lua-migration release" data-search="lua-ification of hyprland configs hyprland 配置的 lua 化 vaxry&#39;s announcement of the biggest config change since the move off wlroots. from git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. the old key=value syntax is replaced by a lua api, and the announcement argues the old syntax had become unreadable and unreliable. vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 lua api 取代；文章直言旧语法已经变得难读且不可靠。">
+<article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="xwayland monitors crashes" data-search="xwayland intermittent abort with &#34;couldn&#39;t add screen&#34; at logout 注销时 xwayland 偶发中止：couldn&#39;t add screen rather than filing another &#34;intermittent crash&#34;, the reporter worked backwards from ubuntu&#39;s crash buckets: one bucket holds roughly 238k crashes this year, and about 8.5% of them are attributed to hyprland, the rest to gdm. the mechanism is a race at logout — hyprland&#39;s xwm is itself an x client via -wm, so when the compositor exits that connection drops, xwayland reads it as the last client leaving and resets; the reset reruns initoutput() and calls wl_display_connect again, but the wayland socket is already gone, so xwayland hits fatalerror(&#34;couldn&#39;t add screen&#34;) and, running with -core, sigabrts into a core dump. for contrast the report notes mutter passes -noreset and wlroots passes -terminate, while hyprland passes neither. filed against 0.53.3; a reply questions the old version. downstream launchpad bug #2191477. 报告者没有停在“偶发崩溃”上，而是拿 ubuntu 的崩溃统计反推：errors.ubuntu.com 同一个桶今年约有 23.8 万次崩溃，其中约 8.5% 归到 hyprland（其余是 gdm）。机理是退出时的竞态——hyprland 的 xwm 本身就是一个 x 客户端，合成器退出让这条连接断开，xwayland 视之为最后一个客户端离开并开始重置；重置重新执行 initoutput() 并再次 wl_display_connect，而此刻 wayland socket 已随合成器消失，于是 fatalerror(&#34;couldn&#39;t add screen&#34;)，又因为 xwayland 以 -core 运行，会 sigabrt 并留下 core。作者指出对照物：mutter 用 -noreset、wlroots 用 -terminate，hyprland 两者都没用。报告基于 0.53.3，回帖有人质疑版本过旧；下游对应 launchpad #2191477。">
   <div class="card-top">
-    <span class="badge">Announcement</span>
-    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
   </div>
   <h3 class="card-title">
-    <a href="https://hypr.land/news/26_lua" target="_blank" rel="noopener"><span class="bi zh">Hyprland 配置的 Lua 化</span><span class="bi en">Lua-ification of Hyprland configs</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17208" target="_blank" rel="noopener"><span class="bi zh">注销时 Xwayland 偶发中止：Couldn&#39;t add screen</span><span class="bi en">Xwayland intermittent abort with &#34;Couldn&#39;t add screen&#34; at logout</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">Vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 Lua API 取代；文章直言旧语法已经变得难读且不可靠。</span><span class="bi en">Vaxry&#39;s announcement of the biggest config change since the move off wlroots. From git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. The old key=value syntax is replaced by a Lua API, and the announcement argues the old syntax had become unreadable and unreliable.</span></p>
+  <p class="card-summary"><span class="bi zh">报告者没有停在“偶发崩溃”上，而是拿 Ubuntu 的崩溃统计反推：errors.ubuntu.com 同一个桶今年约有 23.8 万次崩溃，其中约 8.5% 归到 Hyprland（其余是 gdm）。机理是退出时的竞态——Hyprland 的 XWM 本身就是一个 X 客户端，合成器退出让这条连接断开，Xwayland 视之为最后一个客户端离开并开始重置；重置重新执行 InitOutput() 并再次 wl_display_connect，而此刻 Wayland socket 已随合成器消失，于是 FatalError(&#34;Couldn&#39;t add screen&#34;)，又因为 Xwayland 以 -core 运行，会 SIGABRT 并留下 core。作者指出对照物：mutter 用 -noreset、wlroots 用 -terminate，Hyprland 两者都没用。报告基于 0.53.3，回帖有人质疑版本过旧；下游对应 Launchpad #2191477。</span><span class="bi en">Rather than filing another &#34;intermittent crash&#34;, the reporter worked backwards from Ubuntu&#39;s crash buckets: one bucket holds roughly 238k crashes this year, and about 8.5% of them are attributed to Hyprland, the rest to gdm. The mechanism is a race at logout — Hyprland&#39;s XWM is itself an X client via -wm, so when the compositor exits that connection drops, Xwayland reads it as the last client leaving and resets; the reset reruns InitOutput() and calls wl_display_connect again, but the Wayland socket is already gone, so Xwayland hits FatalError(&#34;Couldn&#39;t add screen&#34;) and, running with -core, SIGABRTs into a core dump. For contrast the report notes mutter passes -noreset and wlroots passes -terminate, while Hyprland passes neither. Filed against 0.53.3; a reply questions the old version. Downstream Launchpad bug #2191477.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#lua-migration</span><span class="tag">#release</span>    </div>
+<span class="tag">#xwayland</span><span class="tag">#monitors</span><span class="tag">#crashes</span>    </div>
     <div class="meta mono">
-<span>0.55</span><span class="src">hypr.land/news</span>    </div>
+<span>0.53.3</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
-</article><article class="card item-card" data-status="released" data-kind="release"
-         data-tags="release lua-migration" data-search="v0.55.3 v0.55.3 a patch release in the 0.55 line, after lua became an accepted config format. at this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window. 0.55 版本线上的补丁版本，此时 lua 已成为可用的配置格式。只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。">
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="keybinds input workspaces" data-search="keyboard stops working for some apps when switching workspaces 切换工作区后，部分应用收不到键盘输入 an input bug on 0.57.2: after switching away from intellij, typing into the dux launcher on the next workspace produced nothing. a wev window served as the control — once the bug had triggered, focusing wev with the mouse still delivered no keys, while a libinput trace shows the presses reaching the compositor. arrow keys and escape kept working. the reporter later hit the same state with a plain terminal, so the application is not the trigger. no fix or version range yet. 0.57.2 上的输入问题：从 intellij 切到别的工作区再打开 dux 启动器，敲什么都没进去；用 wev 做对照，发现即使用鼠标把焦点点到 wev 窗口上，按键依然收不到，而 libinput 生成的日志显示按键确实到达了合成器——也就是按键进了 hyprland，却没送到客户端。方向键与 esc 仍可用。报告者后来补充用普通终端也能撞上，说明与具体应用无关。目前无修复，也未确认版本范围。">
   <div class="card-top">
-    <span class="badge">Release</span>
-    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3" target="_blank" rel="noopener"><span class="bi zh">v0.55.3</span><span class="bi en">v0.55.3</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17130" target="_blank" rel="noopener"><span class="bi zh">切换工作区后，部分应用收不到键盘输入</span><span class="bi en">Keyboard stops working for some apps when switching workspaces</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">0.55 版本线上的补丁版本，此时 Lua 已成为可用的配置格式。只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。</span><span class="bi en">A patch release in the 0.55 line, after Lua became an accepted config format. At this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window.</span></p>
+  <p class="card-summary"><span class="bi zh">0.57.2 上的输入问题：从 IntelliJ 切到别的工作区再打开 dux 启动器，敲什么都没进去；用 wev 做对照，发现即使用鼠标把焦点点到 wev 窗口上，按键依然收不到，而 libinput 生成的日志显示按键确实到达了合成器——也就是按键进了 Hyprland，却没送到客户端。方向键与 Esc 仍可用。报告者后来补充用普通终端也能撞上，说明与具体应用无关。目前无修复，也未确认版本范围。</span><span class="bi en">An input bug on 0.57.2: after switching away from IntelliJ, typing into the dux launcher on the next workspace produced nothing. A wev window served as the control — once the bug had triggered, focusing wev with the mouse still delivered no keys, while a libinput trace shows the presses reaching the compositor. Arrow keys and Escape kept working. The reporter later hit the same state with a plain terminal, so the application is not the trigger. No fix or version range yet.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#release</span><span class="tag">#lua-migration</span>    </div>
+<span class="tag">#keybinds</span><span class="tag">#input</span><span class="tag">#workspaces</span>    </div>
     <div class="meta mono">
-<span>0.55.3</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
-</article><article class="card item-card" data-status="released" data-kind="release"
-         data-tags="release plugins" data-search="v0.56.0 v0.56.0 release notes explicitly say “no breaking changes”. adds lua apis (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule. 发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 lua api，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。">
+</article><article class="card item-card" data-status="confirmed" data-kind="discussion"
+         data-tags="monitors workspaces groups" data-search="grouped cross-monitor swap leaves an invisible, non-selectable tile 跨屏交换后，成组窗口变成看不见也选不中的瓦片 swapping a grouped window with one on another monitor can drop the group from the screen while the layout still holds its tile: no border, no mouse hit-test, other windows tiling around the hole — and if that workspace is then hidden, the group cannot be brought back into view. several users reproduced it on 0.56.2 across dwindle and master layouts and at both 1x and 1.25 scale, so fractional scaling is not the cause; one of them also crashed on git main with a stack trace. on 2026-12-09 vaxerski answered the thread with a single link: fix pr #17205, still open and unmerged. 把成组窗口与另一块显示器上的窗口对调，组会从画面上消失，却仍占着布局位置：没有边框、鼠标点不到，其它窗口还能围着这块空洞排布；如果该工作区随后被隐藏，就再也无法把这个组调回可见处。多位用户在 0.56.2 上复现，覆盖 dwindle 与 master、1 倍与 1.25 缩放，说明不是分数缩放的专属问题；其中一人还在 git main 上拿到了崩溃堆栈。2026-12-09，vaxerski 在该帖下只贴了一个链接：修复 pr #17205（仍开放、未合并）。">
   <div class="card-top">
-    <span class="badge">Release</span>
-    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="badge">Discussion</span>
+    <span class="status status-confirmed"><span class="bi zh">已确认</span><span class="bi en">Confirmed</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.56.0" target="_blank" rel="noopener"><span class="bi zh">v0.56.0</span><span class="bi en">v0.56.0</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/16301" target="_blank" rel="noopener"><span class="bi zh">跨屏交换后，成组窗口变成看不见也选不中的瓦片</span><span class="bi en">Grouped cross-monitor swap leaves an invisible, non-selectable tile</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 Lua API，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。</span><span class="bi en">Release notes explicitly say “No breaking changes”. Adds Lua APIs (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule.</span></p>
+  <p class="card-summary"><span class="bi zh">把成组窗口与另一块显示器上的窗口对调，组会从画面上消失，却仍占着布局位置：没有边框、鼠标点不到，其它窗口还能围着这块空洞排布；如果该工作区随后被隐藏，就再也无法把这个组调回可见处。多位用户在 0.56.2 上复现，覆盖 dwindle 与 master、1 倍与 1.25 缩放，说明不是分数缩放的专属问题；其中一人还在 git main 上拿到了崩溃堆栈。2026-12-09，vaxerski 在该帖下只贴了一个链接：修复 PR #17205（仍开放、未合并）。</span><span class="bi en">Swapping a grouped window with one on another monitor can drop the group from the screen while the layout still holds its tile: no border, no mouse hit-test, other windows tiling around the hole — and if that workspace is then hidden, the group cannot be brought back into view. Several users reproduced it on 0.56.2 across dwindle and master layouts and at both 1x and 1.25 scale, so fractional scaling is not the cause; one of them also crashed on git main with a stack trace. On 2026-12-09 vaxerski answered the thread with a single link: fix PR #17205, still open and unmerged.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#release</span><span class="tag">#plugins</span>    </div>
+<span class="tag">#monitors</span><span class="tag">#workspaces</span><span class="tag">#groups</span>    </div>
     <div class="meta mono">
-<span>0.56.0</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.56.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 6</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
-</article><article class="card item-card" data-status="released" data-kind="release"
-         data-tags="release lua-migration plugins" data-search="v0.57.0 v0.57.0 big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). this is the release line where legacy hyprland.conf stops being read. 大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。">
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="keybinds monitors dispatchers" data-search="moving a window to a relative monitor shows error notification when no monitor found. 按方向搬窗口时，没有下一块屏就弹错误提示 a very common setup — three monitors in a row — breaks at the edges: monitor=&#34;l&#34;/&#34;r&#34; move binds pop &#34;?:?: invalid monitor / monitor doesn&#39;t exist&#34; on the outermost screens, where directional focus would simply do nothing. the move dispatcher treats the missing target as a named monitor that does not exist. a reply supplies a usable guard: write the bind as a function and check hl.get_monitor(&#39;l&#39;) before dispatching. vaxerski later linked this thread to pr #17205. 三屏横排的常见配置：用 monitor=&#34;l&#34; / &#34;r&#34; 让窗口跳到相邻显示器，在最左或最右屏上却弹出 &#34;?:?: invalid monitor / monitor doesn&#39;t exist&#34;，而不是像方向聚焦那样安静地什么都不做。原因是 move 派发器把空的目标当成“要找一个不存在的命名显示器”。回帖给了一个可用的绕法：把绑定写成函数，先判断 hl.get_monitor(&#39;l&#39;) 存在再派发。vaxerski 后来把这个线程挂到了 pr #17205。">
   <div class="card-top">
-    <span class="badge">Release</span>
-    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="badge">Discussion</span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.57.0" target="_blank" rel="noopener"><span class="bi zh">v0.57.0</span><span class="bi en">v0.57.0</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/16240" target="_blank" rel="noopener"><span class="bi zh">按方向搬窗口时，没有下一块屏就弹错误提示</span><span class="bi en">Moving a window to a relative monitor shows error notification when no monitor found.</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。</span><span class="bi en">Big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). This is the release line where legacy hyprland.conf stops being read.</span></p>
+  <p class="card-summary"><span class="bi zh">三屏横排的常见配置：用 monitor=&#34;l&#34; / &#34;r&#34; 让窗口跳到相邻显示器，在最左或最右屏上却弹出 &#34;?:?: Invalid monitor / monitor doesn&#39;t exist&#34;，而不是像方向聚焦那样安静地什么都不做。原因是 move 派发器把空的目标当成“要找一个不存在的命名显示器”。回帖给了一个可用的绕法：把绑定写成函数，先判断 hl.get_monitor(&#39;l&#39;) 存在再派发。vaxerski 后来把这个线程挂到了 PR #17205。</span><span class="bi en">A very common setup — three monitors in a row — breaks at the edges: monitor=&#34;l&#34;/&#34;r&#34; move binds pop &#34;?:?: Invalid monitor / monitor doesn&#39;t exist&#34; on the outermost screens, where directional focus would simply do nothing. The move dispatcher treats the missing target as a named monitor that does not exist. A reply supplies a usable guard: write the bind as a function and check hl.get_monitor(&#39;l&#39;) before dispatching. vaxerski later linked this thread to PR #17205.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">把绑定包成函数，派发前判断目标方向是否有显示器：if hl.get_monitor(&#39;l&#39;) then hl.dispatch(hl.dsp.window.move({ monitor = &#39;l&#39; })) end。</span><span class="bi en">Wrap the bind in a function and test the direction first: if hl.get_monitor(&#39;l&#39;) then hl.dispatch(hl.dsp.window.move({ monitor = &#39;l&#39; })) end.</span></p>
+  </details>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#release</span><span class="tag">#lua-migration</span><span class="tag">#plugins</span>    </div>
+<span class="tag">#keybinds</span><span class="tag">#monitors</span><span class="tag">#dispatchers</span>    </div>
     <div class="meta mono">
-<span>0.57.0</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.56.0</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
-</article><article class="card item-card" data-status="released" data-kind="release"
-         data-tags="release lua-migration performance" data-search="v0.57.2 v0.57.2 patch release backporting fixes from main: expired lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops hyprland from acquiring realtime scheduling. 补丁版本，从 main 回移了多项修复：lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。">
+</article><article class="card item-card" data-status="confirmed" data-kind="discussion"
+         data-tags="xwayland focus input" data-search="denied configurerequest on tiled window steals keyboard focus 被拒绝的 configurerequest 会把键盘焦点抢走 when a tiled xwayland client raises itself — qt&#39;s activatewindow(), or a bare xraisewindow — the raise arrives as an x11 configurerequest. hyprland correctly denies it, then calls g_pinputmanager-&gt;refocus(), which force-focuses whatever sits under the pointer, so the window that just took focus immediately loses it. the everyday case is single-instance vlc: opening a media file focuses vlc through misc:focus_on_activate, and milliseconds later focus snaps back to the file manager the cursor is resting on. the reporter&#39;s patch is a one-line deletion of that refocus() call; vaxerski answered with pr #17205. 平铺的 xwayland 窗口自我置顶（qt 的 activatewindow()、xraisewindow）会以 configurerequest 的形式到达；hyprland 拒绝这个请求，随后却调用 g_pinputmanager-&gt;refocus()，而 refocus 会强制把焦点交给鼠标指针下的窗口。于是刚获得焦点的窗口立刻失焦。日常场景很具体：单实例 vlc 打开文件时，misc:focus_on_activate 先把 vlc 聚焦，几毫秒后焦点又跳回指针停着的文件管理器。报告者给出了只需删除那一行 refocus() 的补丁；vaxerski 的回应是 pr #17205。">
   <div class="card-top">
-    <span class="badge">Release</span>
-    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="badge">Discussion</span>
+    <span class="status status-confirmed"><span class="bi zh">已确认</span><span class="bi en">Confirmed</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.57.2" target="_blank" rel="noopener"><span class="bi zh">v0.57.2</span><span class="bi en">v0.57.2</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/15699" target="_blank" rel="noopener"><span class="bi zh">被拒绝的 ConfigureRequest 会把键盘焦点抢走</span><span class="bi en">Denied ConfigureRequest on tiled window steals keyboard focus</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">补丁版本，从 main 回移了多项修复：Lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。</span><span class="bi en">Patch release backporting fixes from main: expired Lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops Hyprland from acquiring realtime scheduling.</span></p>
+  <p class="card-summary"><span class="bi zh">平铺的 XWayland 窗口自我置顶（Qt 的 activateWindow()、XRaiseWindow）会以 ConfigureRequest 的形式到达；Hyprland 拒绝这个请求，随后却调用 g_pInputManager-&gt;refocus()，而 refocus 会强制把焦点交给鼠标指针下的窗口。于是刚获得焦点的窗口立刻失焦。日常场景很具体：单实例 VLC 打开文件时，misc:focus_on_activate 先把 VLC 聚焦，几毫秒后焦点又跳回指针停着的文件管理器。报告者给出了只需删除那一行 refocus() 的补丁；vaxerski 的回应是 PR #17205。</span><span class="bi en">When a tiled XWayland client raises itself — Qt&#39;s activateWindow(), or a bare XRaiseWindow — the raise arrives as an X11 ConfigureRequest. Hyprland correctly denies it, then calls g_pInputManager-&gt;refocus(), which force-focuses whatever sits under the pointer, so the window that just took focus immediately loses it. The everyday case is single-instance VLC: opening a media file focuses VLC through misc:focus_on_activate, and milliseconds later focus snaps back to the file manager the cursor is resting on. The reporter&#39;s patch is a one-line deletion of that refocus() call; vaxerski answered with PR #17205.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#release</span><span class="tag">#lua-migration</span><span class="tag">#performance</span>    </div>
+<span class="tag">#xwayland</span><span class="tag">#focus</span><span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.56.0</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
-</article><article class="card item-card" data-status="tracker" data-kind="issue"
-         data-tags="release lua-migration" data-search="breaking changes tracker 破坏性变更追踪器 the standing issue for breaking changes on -git. subscribe to it if you track main; tagged releases carry the same changes in their release notes. it is the closest thing to a single changelog of things that will break configs. 跟踪 -git 分支破坏性变更的常驻 issue。追 main 就订阅它；正式版本会在 release notes 里列出同样的变更。它基本就是「哪些东西会弄坏配置」的单一变更日志。">
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="renderer performance" data-search="anchor surface drawing to resized corner to alleviate wobbles when resizing 拖左边缘改尺寸时，另一侧内容会跟着跳 a 2025 feature request was revived with fresh 0.57.2 measurements: dragging a window&#39;s left or top edge makes content anchored to the opposite side jump by the width of each step, while dragging the right edge stays clean. the reporter traces it to dragcontroller moving the window box and sending the configure in the same update — frames rendered before the client commits its new size paint the old buffer at the new position. captures from chrome and an iced/wgpu viewer are attached, and the behaviour is said to reproduce on omarchy 4.6. a maintainer asked whether the request still holds; there is no conclusion and no fix. 一条 2025 年的老功能请求被 0.57.2 上的新测量重新捡起：从 0.57.2 起，拖窗口的左边缘或上边缘时，对面那一侧的内容会按每一步的增量来回跳动；拖右边缘则看不出问题。报告者在代码层面给出解释——dragcontroller 在同一次更新里既移动窗口盒又发送 configure，客户端尚未提交新尺寸的帧里，旧缓冲被按新位置贴上，于是看起来像在跳。他贴了 chrome 与自研 iced/wgpu 阅读器的录屏，并称在 omarchy 4.6 上稳定复现。维护者在帖中反问这条请求是否仍然成立，目前没有结论，也没有修复。">
   <div class="card-top">
-    <span class="badge">GitHub Issue</span>
-    <span class="status status-tracker"><span class="bi zh">追踪器</span><span class="bi en">Tracker</span></span>
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/issues/8424" target="_blank" rel="noopener"><span class="bi zh">破坏性变更追踪器</span><span class="bi en">Breaking changes tracker</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/9968" target="_blank" rel="noopener"><span class="bi zh">拖左边缘改尺寸时，另一侧内容会跟着跳</span><span class="bi en">Anchor surface drawing to resized corner to alleviate wobbles when resizing</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">跟踪 -git 分支破坏性变更的常驻 issue。追 main 就订阅它；正式版本会在 release notes 里列出同样的变更。它基本就是「哪些东西会弄坏配置」的单一变更日志。</span><span class="bi en">The standing issue for breaking changes on -git. Subscribe to it if you track main; tagged releases carry the same changes in their release notes. It is the closest thing to a single changelog of things that will break configs.</span></p>
+  <p class="card-summary"><span class="bi zh">一条 2025 年的老功能请求被 0.57.2 上的新测量重新捡起：从 0.57.2 起，拖窗口的左边缘或上边缘时，对面那一侧的内容会按每一步的增量来回跳动；拖右边缘则看不出问题。报告者在代码层面给出解释——DragController 在同一次更新里既移动窗口盒又发送 configure，客户端尚未提交新尺寸的帧里，旧缓冲被按新位置贴上，于是看起来像在跳。他贴了 Chrome 与自研 iced/wgpu 阅读器的录屏，并称在 Omarchy 4.6 上稳定复现。维护者在帖中反问这条请求是否仍然成立，目前没有结论，也没有修复。</span><span class="bi en">A 2025 feature request was revived with fresh 0.57.2 measurements: dragging a window&#39;s left or top edge makes content anchored to the opposite side jump by the width of each step, while dragging the right edge stays clean. The reporter traces it to DragController moving the window box and sending the configure in the same update — frames rendered before the client commits its new size paint the old buffer at the new position. Captures from Chrome and an iced/wgpu viewer are attached, and the behaviour is said to reproduce on Omarchy 4.6. A maintainer asked whether the request still holds; there is no conclusion and no fix.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#release</span><span class="tag">#lua-migration</span>    </div>
+<span class="tag">#renderer</span><span class="tag">#performance</span>    </div>
     <div class="meta mono">
-<span>git</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 27</span><span class="src">hyprwm/Hyprland</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 7</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article>  </div>
   <p class="section-more"><a href="issues.html"><span class="bi zh">全部问题与讨论</span><span class="bi en">All issues &amp; threads</span> →</a></p>

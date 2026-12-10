@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-10",
+  "edition": 2,
+  "headline_zh": "25 个微补丁塞进一个 PR：积压开始被清算",
+  "headline_en": "25 small patches in one PR: the backlog starts to move",
+  "intro_zh": "昨天讲的是配置断层，今天换成了另一条线：积压。一天之内，vaxerski 在五条沉底很久的帖子下贴了同一个链接——PR #17205，25 个微补丁，仍开放、未合并；跨屏成组交换、吞窗时拖拽崩溃、钉住窗口跳屏、X11 置顶抢焦点都在其中。同一时间，唤醒后不重绘的回归拿到了已合并的修复，并有另一位用户在主线构建上实测通过。文档侧清掉了一批 uwsm/systemd 的旧写法，抄旧版 wiki 的人会直接发现段落消失了。今天没有新的配置仓库，配置库仍是 10 个。",
+  "intro_en": "Yesterday was the config break; today the thread is triage. Within a single day vaxerski attached one link — PR #17205, 25 small patches, still open and unmerged — to five long-buried reports: cross-monitor group swaps, the swallow-resize crash, pinned-window hops and X11 raise-focus theft. In parallel the post-resume repaint regression picked up a merged fix with an independent confirmation on a main build, and the wiki dropped a batch of pre-Lua uwsm/systemd advice, so anyone working from an older copy will find those paragraphs gone. No new config repos today; the gallery stays at ten.",
+  "highlights": [
+    {
+      "title_zh": "一个 PR 回应五条旧帖：维护者开始散户清理积压",
+      "title_en": "One PR, five old threads: the maintainers start clearing the queue",
+      "body_zh": "PR #17205 自称“25 个 claude 写的小补丁”，改动 31 个文件，涉及跨屏成组交换后组消失、吞窗时拖拽崩溃、钉住窗口被拉到主屏、被拒绝的 ConfigureRequest 抢焦点等；正文按 issue 编号列了 25 条。意义在于节奏：这些帖子最短的也开了两个月，长的超过半年，如今被同一个补丁集合接住。需要提醒的是它还没合并——今天读到的“有修复”只到“有 PR”为止，issue 里也仍然是 open。",
+      "body_en": "PR #17205 describes itself as 25 small claude-written patches touching 31 files, covering the disappearing group after a cross-monitor swap, the crash while drag-resizing a swallowed window, the pinned window pulled to the primary, and the focus theft after a denied ConfigureRequest; its body lists 25 issue numbers. The signal is tempo: the youngest of these reports is two months old, the oldest more than six, and one patch set now catches them all in a single review pass. Caveat worth stating: it is unmerged — \"a fix exists\" today means \"a PR exists\", and the issues remain open.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/16301",
+      "tag": "monitors"
+    },
+    {
+      "title_zh": "唤醒不重绘的回归已经有合并修复，并被独立验证",
+      "title_en": "The post-resume repaint regression now has a merged fix, independently confirmed",
+      "body_zh": "昨天这条还只是“画面停在唤醒前”。12-04 有用户顺着代码找到 0aa7a84：monitor 状态重构时去掉了唤醒处理里的 scheduleFrameForMonitor()，监视器规则被标记失效却没人请求下一帧，于是只能等鼠标移动。修复 PR #17158 在唤醒时对每块屏重新 damage 并调度一帧，12-07 合并；12-09 另一位用户在 0.57.0 主线提交上从 tty、不用 hypridle 的裸 systemctl suspend 复测通过。这是本周第一条“从报告到合并到第三方验证”走完的闭环。",
+      "body_en": "Yesterday this was just \"the screen stays on the pre-suspend frame\". On Dec 4 a user followed the code to 0aa7a84, the monitor-state refactor that dropped scheduleFrameForMonitor() from the activation handler: rules get invalidated but nothing asks for the next frame, so the display waits for a cursor move. PR #17158 damages each monitor and schedules a frame on wake; it merged Dec 7, and on Dec 9 a second user retested from a tty with a bare systemctl suspend and no hypridle, on a 0.57.0 main build — pass. First report-to-merge-to-third-party-check closed loop this week.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/15590",
+      "tag": "performance"
+    },
+    {
+      "title_zh": "注销时的 Xwayland 崩溃：从 Ubuntu 崩溃桶反推出来的竞态",
+      "title_en": "The logout Xwayland abort: a race reconstructed from Ubuntu's crash buckets",
+      "body_zh": "值得读的是方法：errors.ubuntu.com 同一个桶今年约 23.8 万次崩溃，8.5% 归到 Hyprland，报告者据此去查版本与调用链，而不是等复现。结论是退出竞态——XWM 作为 X 客户端断开即触发 Xwayland 重置，重置时 Wayland socket 已消失，FatalError(\"Couldn't add screen\") 之后 SIGABRT 落 core。对照组很说明问题：mutter 传 -noreset，wlroots 传 -terminate，Hyprland 两个都没传。如果你在注销偶尔看到 Xwayland core dump，这条给出了机制。",
+      "body_en": "Worth reading for the method: one errors.ubuntu.com bucket holds roughly 238k crashes this year and 8.5% of them are attributed to Hyprland, so instead of waiting for a reliable reproduction the reporter mined version and call-chain data. The answer is a shutdown race — the XWM is an X client, its disconnect on compositor exit triggers an Xwayland reset, and by the time the reset reconnects the Wayland socket is gone, so FatalError(\"Couldn't add screen\") ends in SIGABRT and a core. The contrast is the point: mutter passes -noreset, wlroots passes -terminate, Hyprland passes neither. If you occasionally see an Xwayland core after logging out, this explains it.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17208",
+      "tag": "xwayland"
+    },
+    {
+      "title_zh": "可直接抄走的绕法：方向搬窗口先判显存不存在那块屏",
+      "title_en": "A copy-paste workaround: check for a monitor before a directional move",
+      "body_zh": "多屏用户最常见的写法是在绑定里写 monitor=\"l\"/\"r\"，然后在最边上那块屏上收到 Invalid monitor 弹窗。原因是 move 派发器把空目标当成“不存在的命名显示器”。回帖给的绕法很干脆：绑定写成函数，先 hl.get_monitor('l') 判断，有屏才派发。这类条目是本站存在的理由——它不解决问题本身，但能让人今天就把弹窗关掉。",
+      "body_en": "The most common multi-monitor spelling is monitor=\"l\"/\"r\" in the bind, which then throws an Invalid monitor toast on the outermost screen. The move dispatcher is treating a missing target as a named monitor that does not exist. The reply's workaround is short: make the bind a function, test hl.get_monitor('l'), dispatch only if a monitor is there. This is the kind of entry the site exists for — it does not fix the bug, but it makes the toast go away today.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/16240",
+      "tag": "keybinds"
+    },
+    {
+      "title_zh": "全屏黑一下：只发生在主屏，且取决于用哪个播放器",
+      "title_en": "The fullscreen blink: primary monitor only, and only for some players",
+      "body_zh": "0.57.2 上切全屏时主屏短暂黑屏再亮，副屏没有；mpv、FreeTube、OpenTubeX 会黑，Firefox 网页里的 YouTube、VLC、Haruna 走正常动画。报告者在 KDE 与 Umbriel 上对照都不黑，两块屏的 output 配置除规格外一致。这条目前零回复，但它把变量切得很细——显示器、播放器、其他合成器——对排查很有用：如果你也遇到黑屏，先换成 Firefox 内嵌或 VLC 验证是不是播放器路径的问题。",
+      "body_en": "On 0.57.2 going fullscreen blinks the primary monitor while the secondary is unaffected; mpv, FreeTube and OpenTubeX trigger it, whereas YouTube inside Firefox, VLC and Haruna play the normal animation. The poster saw no blink under KDE Plasma or Umbriel, and says both outputs are configured identically apart from their specs. Zero replies so far, but the variables are sliced cleanly — monitor, player, other compositors — which is exactly what a bisect needs. If you hit this, switch to Firefox-in-page or VLC first to see whether the player path is the trigger.",
+      "url": "https://forum.hypr.land/t/monitor-blanks-out-when-switching-video-to-fullscreen/2197",
+      "tag": "monitors"
+    },
+    {
+      "title_zh": "文档清掉旧时代的写法：uwsm/systemd 段落与幽灵显示器 FAQ",
+      "title_en": "Docs shed pre-Lua advice: the uwsm/systemd lines and the phantom-monitor FAQ",
+      "body_zh": "一次清理提交删掉了 hypridle、hyprpaper、hyprpolkitagent、hyprsunset、waybar 各自的 systemctl --user enable 片段，也删了 FAQ 里“幽灵显示器 Unknown-1 导致崩溃”整段（2024-05 起一直挂着 TODO 没确认）。对读者的实际影响是：照旧版 wiki 抄配置会抄到已经不存在的说明，而新写的文档不再给这些服务写启用路径。同日还有两条小修正——源码编译依赖顺序里 hyprtoolkit 提前，Nix 的 Cachix 片段去掉两个无效设置。",
+      "body_en": "One cleanup commit removes the systemctl --user enable snippets for hypridle, hyprpaper, hyprpolkitagent, hyprsunset and waybar, and deletes the FAQ entry about a phantom \"Unknown-1\" monitor causing crashes, which had sat behind a TODO since May 2024 without confirmation. The practical effect: copying an older copy of the wiki now yields instructions that are no longer there, and the current pages no longer document a service-enable path for those tools. Two smaller corrections landed the same day — hyprtoolkit moved ahead of the portal in the build order, and the Cachix snippet lost two no-op settings.",
+      "url": "https://github.com/hyprwm/hyprland-wiki/commit/29cb33fdd658930088850377a14ddf7f977fd857",
+      "tag": "documentation"
+    }
+  ],
+  "stats": {
+    "items": 45,
+    "configs": 10,
+    "migration": 13,
+    "issues_open": 50
+  }
+}
