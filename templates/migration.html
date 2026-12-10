@@ -3,7 +3,7 @@
 {% block title %}Lua 迁移手册 — HyprAtlas{% endblock %}
 {% block main %}
 <section class="page-head">
-  <p class="eyebrow mono">04 / MIGRATION</p>
+  <p class="eyebrow mono">04 // PATCH DESK</p>
   <h1><span class="zh">hyprlang → Lua<br>迁移工作台</span><span class="en">hyprlang → Lua<br>migration desk</span></h1>
   <p class="lede">{{ bi('0.55 引入 Lua 配置，0.57 起彻底停止读取 ~/.config/hypr/hyprland.conf。旧的 hyprland.conf 会被静默忽略，hyprctl configerrors 也不会报错——桌面会直接用自动生成的示例配置启动。下表逐条对照 2026-12 的官方 wiki 验证。', '0.55 introduced Lua configuration and 0.57 stopped reading ~/.config/hypr/hyprland.conf entirely. A legacy file is ignored silently, hyprctl configerrors stays empty, and the desktop starts on the generated example config. Each row below was checked against the official wiki as of Dec 2026.') }}</p>
   <div class="migration-stats mono">

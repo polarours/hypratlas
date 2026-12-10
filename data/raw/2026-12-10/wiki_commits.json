@@ -1,0 +1,146 @@
+[
+ {
+  "id": "wiki-29cb33fd",
+  "kind": "wiki",
+  "title": "configuring,ecosystem,nix,...: remove commented out uwsm, random todo's and outdated info (#1728)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/29cb33fdd658930088850377a14ddf7f977fd857",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-09",
+  "author": "Wabar",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-748caad2",
+  "kind": "wiki",
+  "title": "getting-started/installation: fix build order (#1731)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/748caad291294004333c2457f52d8795762a12b0",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-09",
+  "author": "nnra",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-5a32de67",
+  "kind": "wiki",
+  "title": "Nix/Cachix: drop trusted-{substituters,users}, as they are useless",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/5a32de6750b7dfaa6fad96a2b5c0acb999d30e14",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-09",
+  "author": "Mihai Fufezan",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-ad3bb011",
+  "kind": "wiki",
+  "title": "contributing/pr-guidelines: add commit rules (naming, bisect-ability) (#1729)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/ad3bb0110171b3782f2cb4b7cfe05b9e6dbf808b",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-08",
+  "author": "Lucas Ritzdorf",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-b414d710",
+  "kind": "wiki",
+  "title": "config: add lua decoration infos (#1732)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/b414d71027ccedd7d0f7921acf8d0736b5c6089c",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-08",
+  "author": "Vaxry",
+  "tags": [
+   "lua-migration"
+  ]
+ },
+ {
+  "id": "wiki-24888582",
+  "kind": "wiki",
+  "title": "ecosystem,useful-utils: fix vax's lazyness (#1727)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/24888582283cd1ee072a11bf030acf11dc57d8a6",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-07",
+  "author": "Wabar",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-8e5b9d90",
+  "kind": "wiki",
+  "title": "Document optional screenshared-workspace persistence (#1719)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/8e5b9d905d4cdc8854ea3c1fca9e9a364e8f804e",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-04",
+  "author": "Lucas Ritzdorf",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-9b211aab",
+  "kind": "wiki",
+  "title": "hypriv: add",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/9b211aab15dbb49a935b73e98429c67f658c7632",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-03",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-eb35cedb",
+  "kind": "wiki",
+  "title": "hyprscreenshot: add --ocr",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/eb35cedb89e00744863b4234fdacb22f88b5db18",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-0cd4893a",
+  "kind": "wiki",
+  "title": "hyprscreenshot: update flags",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/0cd4893a0657f35a821a757c688ec607a5e35851",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-a74a1cc9",
+  "kind": "wiki",
+  "title": "useful-utilities: add hyprscreenshot",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/a74a1cc9eb5989ddb8a7a73d3a7431b69bfa703f",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-da5d7d44",
+  "kind": "wiki",
+  "title": "hyprscreenshot: add",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/da5d7d442a61c38f85e92d2e7b4109c26cfc09f8",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ }
+]

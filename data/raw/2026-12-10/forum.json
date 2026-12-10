@@ -1,0 +1,1921 @@
+[
+ {
+  "id": "forum-2197",
+  "kind": "forum",
+  "title": "Monitor Blanks Out When Switching Video to Fullscreen",
+  "url": "https://forum.hypr.land/t/monitor-blanks-out-when-switching-video-to-fullscreen/2197",
+  "source": "forum.hypr.land",
+  "created_at": "2026-12-09T08:49:37.462Z",
+  "updated_at": "2026-12-09T08:49:37.484Z",
+  "replies": 0,
+  "views": 6,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 39,
+    "name": "apps",
+    "slug": "apps"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2196",
+  "kind": "forum",
+  "title": "Monitor dissappears!",
+  "url": "https://forum.hypr.land/t/monitor-dissappears/2196",
+  "source": "forum.hypr.land",
+  "created_at": "2026-12-02T14:09:13.497Z",
+  "updated_at": "2026-12-02T14:09:13.522Z",
+  "replies": 0,
+  "views": 8,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2193",
+  "kind": "forum",
+  "title": "Hyprshell error on startup",
+  "url": "https://forum.hypr.land/t/hyprshell-error-on-startup/2193",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-28T22:12:10.314Z",
+  "updated_at": "2026-11-28T22:12:10.335Z",
+  "replies": 0,
+  "views": 9,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2191",
+  "kind": "forum",
+  "title": "Modifier only keybinds no longer work",
+  "url": "https://forum.hypr.land/t/modifier-only-keybinds-no-longer-work/2191",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-25T04:35:05.622Z",
+  "updated_at": "2026-11-26T19:18:41.249Z",
+  "replies": 1,
+  "views": 17,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2189",
+  "kind": "forum",
+  "title": "Black screen with cursor after nvidia updates",
+  "url": "https://forum.hypr.land/t/black-screen-with-cursor-after-nvidia-updates/2189",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-16T18:56:52.247Z",
+  "updated_at": "2026-11-21T15:48:06.416Z",
+  "replies": 1,
+  "views": 28,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 37,
+    "name": "other",
+    "slug": "other"
+   },
+   {
+    "id": 20,
+    "name": "crash",
+    "slug": "crash"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2190",
+  "kind": "forum",
+  "title": "Invisible mouse cursor",
+  "url": "https://forum.hypr.land/t/invisible-mouse-cursor/2190",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-18T19:08:37.715Z",
+  "updated_at": "2026-11-18T19:08:37.735Z",
+  "replies": 0,
+  "views": 16,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2185",
+  "kind": "forum",
+  "title": "What's wrong with my hyprctl/bash --> lua conversion?",
+  "url": "https://forum.hypr.land/t/whats-wrong-with-my-hyprctl-bash-lua-conversion/2185",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-10T18:59:41.408Z",
+  "updated_at": "2026-11-15T16:57:35.234Z",
+  "replies": 4,
+  "views": 34,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2181",
+  "kind": "forum",
+  "title": "I was a premium member now what?",
+  "url": "https://forum.hypr.land/t/i-was-a-premium-member-now-what/2181",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-04T01:54:12.693Z",
+  "updated_at": "2026-11-15T13:58:36.599Z",
+  "replies": 2,
+  "views": 73,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2187",
+  "kind": "forum",
+  "title": "Improper scaling on some windows causing important gui elements to be cropped",
+  "url": "https://forum.hypr.land/t/improper-scaling-on-some-windows-causing-important-gui-elements-to-be-cropped/2187",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-15T09:50:26.023Z",
+  "updated_at": "2026-11-15T09:50:26.047Z",
+  "replies": 0,
+  "views": 11,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2173",
+  "kind": "forum",
+  "title": "How do i disable tiling window?",
+  "url": "https://forum.hypr.land/t/how-do-i-disable-tiling-window/2173",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-25T16:24:39.905Z",
+  "updated_at": "2026-11-13T14:49:57.162Z",
+  "replies": 1,
+  "views": 29,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2177",
+  "kind": "forum",
+  "title": "Can't Cycle Layouts After Recent Update(v0.57.0)",
+  "url": "https://forum.hypr.land/t/cant-cycle-layouts-after-recent-update-v0-57-0/2177",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-30T17:03:15.817Z",
+  "updated_at": "2026-11-10T18:45:08.667Z",
+  "replies": 2,
+  "views": 54,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 37,
+    "name": "other",
+    "slug": "other"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2182",
+  "kind": "forum",
+  "title": "I can't make right-click holding submap work",
+  "url": "https://forum.hypr.land/t/i-cant-make-right-click-holding-submap-work/2182",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-07T00:26:20.118Z",
+  "updated_at": "2026-11-07T00:26:20.138Z",
+  "replies": 0,
+  "views": 12,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-1245",
+  "kind": "forum",
+  "title": "Disable showing the cursor on workspace change",
+  "url": "https://forum.hypr.land/t/disable-showing-the-cursor-on-workspace-change/1245",
+  "source": "forum.hypr.land",
+  "created_at": "2025-12-30T13:53:07.245Z",
+  "updated_at": "2026-11-04T17:25:15.339Z",
+  "replies": 1,
+  "views": 113,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2180",
+  "kind": "forum",
+  "title": "Binds act little different after update to 0.57; need help",
+  "url": "https://forum.hypr.land/t/binds-act-little-different-after-update-to-0-57-need-help/2180",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-03T23:28:30.199Z",
+  "updated_at": "2026-11-03T23:28:30.223Z",
+  "replies": 0,
+  "views": 23,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2179",
+  "kind": "forum",
+  "title": "Steam drop-down menus after update to 0.57",
+  "url": "https://forum.hypr.land/t/steam-drop-down-menus-after-update-to-0-57/2179",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-01T19:52:27.601Z",
+  "updated_at": "2026-11-01T23:40:58.011Z",
+  "replies": 1,
+  "views": 61,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 36,
+    "name": "xwayland",
+    "slug": "xwayland"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2178",
+  "kind": "forum",
+  "title": "Hyprland and WC Ecosystem Benchmarking Tool",
+  "url": "https://forum.hypr.land/t/hyprland-and-wc-ecosystem-benchmarking-tool/2178",
+  "source": "forum.hypr.land",
+  "created_at": "2026-11-01T01:46:57.000Z",
+  "updated_at": "2026-11-01T01:46:57.020Z",
+  "replies": 0,
+  "views": 15,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-1531",
+  "kind": "forum",
+  "title": "Alternatives to manual keybinds for system management?",
+  "url": "https://forum.hypr.land/t/alternatives-to-manual-keybinds-for-system-management/1531",
+  "source": "forum.hypr.land",
+  "created_at": "2026-04-17T14:41:10.956Z",
+  "updated_at": "2026-10-31T13:23:48.910Z",
+  "replies": 10,
+  "views": 321,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 5,
+    "name": "request",
+    "slug": "request"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-88",
+  "kind": "forum",
+  "title": "What Hyprland bar do you use?",
+  "url": "https://forum.hypr.land/t/what-hyprland-bar-do-you-use/88",
+  "source": "forum.hypr.land",
+  "created_at": "2025-07-09T21:17:03.118Z",
+  "updated_at": "2026-10-31T10:37:37.575Z",
+  "replies": 63,
+  "views": 7528,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2144",
+  "kind": "forum",
+  "title": "Why so complicated",
+  "url": "https://forum.hypr.land/t/why-so-complicated/2144",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-13T16:53:22.264Z",
+  "updated_at": "2026-10-31T10:33:46.781Z",
+  "replies": 3,
+  "views": 136,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2128",
+  "kind": "forum",
+  "title": "On_created_empty broken on normal workspaces?",
+  "url": "https://forum.hypr.land/t/on-created-empty-broken-on-normal-workspaces/2128",
+  "source": "forum.hypr.land",
+  "created_at": "2026-08-30T11:51:47.721Z",
+  "updated_at": "2026-10-31T10:18:50.372Z",
+  "replies": 2,
+  "views": 79,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2175",
+  "kind": "forum",
+  "title": "Env = LIBGL_ALWAYS_SOFTWARE, 1 in lua config",
+  "url": "https://forum.hypr.land/t/env-libgl-always-software-1-in-lua-config/2175",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-27T18:54:05.843Z",
+  "updated_at": "2026-10-27T22:39:08.054Z",
+  "replies": 2,
+  "views": 25,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2174",
+  "kind": "forum",
+  "title": "What a Wayland compositor can and can't protect you from",
+  "url": "https://forum.hypr.land/t/what-a-wayland-compositor-can-and-cant-protect-you-from/2174",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-26T18:44:35.581Z",
+  "updated_at": "2026-10-26T18:44:35.602Z",
+  "replies": 0,
+  "views": 37,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 6,
+    "name": "info",
+    "slug": "info"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-2158",
+  "kind": "forum",
+  "title": "Kitty maximize on open",
+  "url": "https://forum.hypr.land/t/kitty-maximize-on-open/2158",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-30T08:15:16.699Z",
+  "updated_at": "2026-10-25T00:21:58.738Z",
+  "replies": 3,
+  "views": 153,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-892",
+  "kind": "forum",
+  "title": "I designed a hyprland display manager.",
+  "url": "https://forum.hypr.land/t/i-designed-a-hyprland-display-manager/892",
+  "source": "forum.hypr.land",
+  "created_at": "2025-09-25T22:42:52.961Z",
+  "updated_at": "2026-10-24T10:47:40.098Z",
+  "replies": 17,
+  "views": 825,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   },
+   {
+    "id": 22,
+    "name": "feature",
+    "slug": "feature"
+   },
+   {
+    "id": 6,
+    "name": "info",
+    "slug": "info"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-1425",
+  "kind": "forum",
+  "title": "[Release] LinuxTask - A minimalist, high-performance macro recorder for Hyprland/Wayland",
+  "url": "https://forum.hypr.land/t/release-linuxtask-a-minimalist-high-performance-macro-recorder-for-hyprland-wayland/1425",
+  "source": "forum.hypr.land",
+  "created_at": "2026-02-21T23:37:09.974Z",
+  "updated_at": "2026-10-23T23:35:57.316Z",
+  "replies": 2,
+  "views": 596,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 6,
+    "name": "info",
+    "slug": "info"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2172",
+  "kind": "forum",
+  "title": "Problem with a monitor with a broken edid...!",
+  "url": "https://forum.hypr.land/t/problem-with-a-monitor-with-a-broken-edid/2172",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-20T16:25:16.420Z",
+  "updated_at": "2026-10-23T23:29:18.673Z",
+  "replies": 2,
+  "views": 28,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 26,
+    "name": "drm",
+    "slug": "drm"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-129",
+  "kind": "forum",
+  "title": "How do you manage your Rice?",
+  "url": "https://forum.hypr.land/t/how-do-you-manage-your-rice/129",
+  "source": "forum.hypr.land",
+  "created_at": "2025-07-13T22:13:38.713Z",
+  "updated_at": "2026-10-23T09:42:05.672Z",
+  "replies": 25,
+  "views": 2085,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 2,
+    "name": "meta",
+    "slug": "meta"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-1408",
+  "kind": "forum",
+  "title": "Unable to get nm-applet menu working on QuickShell",
+  "url": "https://forum.hypr.land/t/unable-to-get-nm-applet-menu-working-on-quickshell/1408",
+  "source": "forum.hypr.land",
+  "created_at": "2026-02-11T18:47:17.292Z",
+  "updated_at": "2026-10-18T07:17:30.322Z",
+  "replies": 1,
+  "views": 426,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 40,
+    "name": "quickshell",
+    "slug": "quickshell"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2170",
+  "kind": "forum",
+  "title": "Workspace.removed event receives already \"expired\" workspace object in lua",
+  "url": "https://forum.hypr.land/t/workspace-removed-event-receives-already-expired-workspace-object-in-lua/2170",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-16T03:55:32.405Z",
+  "updated_at": "2026-10-16T03:55:32.444Z",
+  "replies": 0,
+  "views": 23,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2165",
+  "kind": "forum",
+  "title": "Optimus (Hybrid Nvidia) laptop has suspend wakeup issue with external monitor",
+  "url": "https://forum.hypr.land/t/optimus-hybrid-nvidia-laptop-has-suspend-wakeup-issue-with-external-monitor/2165",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-07T14:27:54.303Z",
+  "updated_at": "2026-10-12T16:11:36.526Z",
+  "replies": 1,
+  "views": 33,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-2167",
+  "kind": "forum",
+  "title": "Need some help about VPN/Proxy",
+  "url": "https://forum.hypr.land/t/need-some-help-about-vpn-proxy/2167",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-10T01:17:34.395Z",
+  "updated_at": "2026-10-10T15:36:01.606Z",
+  "replies": 1,
+  "views": 29,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2168",
+  "kind": "forum",
+  "title": "Hyprperks and Omacom Sponsorship",
+  "url": "https://forum.hypr.land/t/hyprperks-and-omacom-sponsorship/2168",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-10T07:37:54.224Z",
+  "updated_at": "2026-10-10T07:37:54.279Z",
+  "replies": 0,
+  "views": 144,
+  "tags": [],
+  "raw": {
+   "excerpt": null,
+   "category_id": 10
+  }
+ },
+ {
+  "id": "forum-2166",
+  "kind": "forum",
+  "title": "Blur variants help",
+  "url": "https://forum.hypr.land/t/blur-variants-help/2166",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-08T04:30:32.742Z",
+  "updated_at": "2026-10-08T21:49:59.486Z",
+  "replies": 2,
+  "views": 41,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2164",
+  "kind": "forum",
+  "title": "Cant change windows content tag through hyprctl",
+  "url": "https://forum.hypr.land/t/cant-change-windows-content-tag-through-hyprctl/2164",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-06T09:56:59.926Z",
+  "updated_at": "2026-10-06T18:54:42.176Z",
+  "replies": 1,
+  "views": 32,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 31,
+    "name": "ipc-or-plugins",
+    "slug": "ipc-or-plugins"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2163",
+  "kind": "forum",
+  "title": "Google Meet screen share only works for chrome tabs but not for Window or Entire Screen",
+  "url": "https://forum.hypr.land/t/google-meet-screen-share-only-works-for-chrome-tabs-but-not-for-window-or-entire-screen/2163",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-06T03:55:46.084Z",
+  "updated_at": "2026-10-06T03:55:46.136Z",
+  "replies": 0,
+  "views": 19,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2162",
+  "kind": "forum",
+  "title": "BricsCAD transient windows are treated as seperate focusable clients",
+  "url": "https://forum.hypr.land/t/bricscad-transient-windows-are-treated-as-seperate-focusable-clients/2162",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-05T16:25:12.009Z",
+  "updated_at": "2026-10-05T16:25:12.052Z",
+  "replies": 0,
+  "views": 18,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2089",
+  "kind": "forum",
+  "title": "Other Monitor randomly steals focus, interrupting typing",
+  "url": "https://forum.hypr.land/t/other-monitor-randomly-steals-focus-interrupting-typing/2089",
+  "source": "forum.hypr.land",
+  "created_at": "2026-08-11T01:42:08.670Z",
+  "updated_at": "2026-10-04T23:20:25.768Z",
+  "replies": 4,
+  "views": 87,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2161",
+  "kind": "forum",
+  "title": "Scratchpads(float) are not scalling good from my 4k monitor to my laptop",
+  "url": "https://forum.hypr.land/t/scratchpads-float-are-not-scalling-good-from-my-4k-monitor-to-my-laptop/2161",
+  "source": "forum.hypr.land",
+  "created_at": "2026-10-02T16:00:35.313Z",
+  "updated_at": "2026-10-02T16:00:35.350Z",
+  "replies": 0,
+  "views": 19,
+  "tags": [
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-2157",
+  "kind": "forum",
+  "title": "Только скачал Arch на hyprland, версия новая, на lua, пожалуйста скиньте ссылку на гайд по кастомизации / настройке",
+  "url": "https://forum.hypr.land/t/arch-hyprland-lua/2157",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-28T04:08:33.584Z",
+  "updated_at": "2026-09-29T06:40:41.995Z",
+  "replies": 1,
+  "views": 37,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2156",
+  "kind": "forum",
+  "title": "Weird glitches on GTK FileDialog",
+  "url": "https://forum.hypr.land/t/weird-glitches-on-gtk-filedialog/2156",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-27T10:44:30.640Z",
+  "updated_at": "2026-09-27T10:44:30.686Z",
+  "replies": 0,
+  "views": 37,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 27,
+    "name": "renderer",
+    "slug": "renderer"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-1583",
+  "kind": "forum",
+  "title": "Binds in Lua are not recognized",
+  "url": "https://forum.hypr.land/t/binds-in-lua-are-not-recognized/1583",
+  "source": "forum.hypr.land",
+  "created_at": "2026-05-14T19:45:14.239Z",
+  "updated_at": "2026-09-26T20:17:16.909Z",
+  "replies": 7,
+  "views": 481,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2154",
+  "kind": "forum",
+  "title": "Minimize window on autostart",
+  "url": "https://forum.hypr.land/t/minimize-window-on-autostart/2154",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-25T10:50:25.380Z",
+  "updated_at": "2026-09-25T10:50:25.425Z",
+  "replies": 0,
+  "views": 33,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 23,
+    "name": "script",
+    "slug": "script"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2024",
+  "kind": "forum",
+  "title": "Help to figure out the special workspace check conditional for a bind function",
+  "url": "https://forum.hypr.land/t/help-to-figure-out-the-special-workspace-check-conditional-for-a-bind-function/2024",
+  "source": "forum.hypr.land",
+  "created_at": "2026-07-14T20:17:06.837Z",
+  "updated_at": "2026-09-23T17:48:15.092Z",
+  "replies": 5,
+  "views": 80,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   },
+   {
+    "id": 23,
+    "name": "script",
+    "slug": "script"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2152",
+  "kind": "forum",
+  "title": "Trackpads and right clicking",
+  "url": "https://forum.hypr.land/t/trackpads-and-right-clicking/2152",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-21T02:50:51.022Z",
+  "updated_at": "2026-09-21T02:50:51.062Z",
+  "replies": 0,
+  "views": 28,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-1585",
+  "kind": "forum",
+  "title": "Hyprlauncher / Hyprtoolkit color theming",
+  "url": "https://forum.hypr.land/t/hyprlauncher-hyprtoolkit-color-theming/1585",
+  "source": "forum.hypr.land",
+  "created_at": "2026-05-15T01:23:47.664Z",
+  "updated_at": "2026-09-20T19:13:04.194Z",
+  "replies": 4,
+  "views": 228,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 12,
+    "name": "hyprland-plugins",
+    "slug": "hyprland-plugins"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2151",
+  "kind": "forum",
+  "title": "Hyprland Crash on DX12 Games with AMD GPU",
+  "url": "https://forum.hypr.land/t/hyprland-crash-on-dx12-games-with-amd-gpu/2151",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-20T03:24:08.434Z",
+  "updated_at": "2026-09-20T03:24:08.477Z",
+  "replies": 0,
+  "views": 49,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 27,
+    "name": "renderer",
+    "slug": "renderer"
+   },
+   {
+    "id": 20,
+    "name": "crash",
+    "slug": "crash"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2150",
+  "kind": "forum",
+  "title": "Hyprland + Synergy = OH MY FRACKING GOSH!",
+  "url": "https://forum.hypr.land/t/hyprland-synergy-oh-my-fracking-gosh/2150",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-18T17:57:15.088Z",
+  "updated_at": "2026-09-18T17:57:15.128Z",
+  "replies": 0,
+  "views": 68,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   },
+   {
+    "id": 39,
+    "name": "apps",
+    "slug": "apps"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2066",
+  "kind": "forum",
+  "title": "Hyprland Motion Blur + Xray Flickering",
+  "url": "https://forum.hypr.land/t/hyprland-motion-blur-xray-flickering/2066",
+  "source": "forum.hypr.land",
+  "created_at": "2026-08-01T14:09:03.695Z",
+  "updated_at": "2026-09-17T15:51:05.275Z",
+  "replies": 5,
+  "views": 113,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 27,
+    "name": "renderer",
+    "slug": "renderer"
+   },
+   {
+    "id": 22,
+    "name": "feature",
+    "slug": "feature"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2146",
+  "kind": "forum",
+  "title": "Hyprpaper is not working due to error of monitor having no target",
+  "url": "https://forum.hypr.land/t/hyprpaper-is-not-working-due-to-error-of-monitor-having-no-target/2146",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-17T00:54:41.999Z",
+  "updated_at": "2026-09-17T00:54:42.043Z",
+  "replies": 0,
+  "views": 39,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 23,
+    "name": "script",
+    "slug": "script"
+   },
+   {
+    "id": 8,
+    "name": "hyprpaper",
+    "slug": "hyprpaper"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2143",
+  "kind": "forum",
+  "title": "Blackscreen bug on hyprland",
+  "url": "https://forum.hypr.land/t/blackscreen-bug-on-hyprland/2143",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-12T12:45:59.044Z",
+  "updated_at": "2026-09-14T00:43:48.889Z",
+  "replies": 1,
+  "views": 63,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 37,
+    "name": "other",
+    "slug": "other"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2079",
+  "kind": "forum",
+  "title": "HDR in mpv has limited Dynamic Range when render:cm_enabled=true",
+  "url": "https://forum.hypr.land/t/hdr-in-mpv-has-limited-dynamic-range-when-render-cm-enabled-true/2079",
+  "source": "forum.hypr.land",
+  "created_at": "2026-08-08T21:18:30.225Z",
+  "updated_at": "2026-09-13T21:14:45.723Z",
+  "replies": 1,
+  "views": 114,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   },
+   {
+    "id": 27,
+    "name": "renderer",
+    "slug": "renderer"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-1662",
+  "kind": "forum",
+  "title": "Moving/Closing All Windows In Current Workspace",
+  "url": "https://forum.hypr.land/t/moving-closing-all-windows-in-current-workspace/1662",
+  "source": "forum.hypr.land",
+  "created_at": "2026-06-03T04:31:33.955Z",
+  "updated_at": "2026-09-09T19:04:06.063Z",
+  "replies": 6,
+  "views": 327,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 11
+  }
+ },
+ {
+  "id": "forum-2093",
+  "kind": "forum",
+  "title": "Toggle special workspaces",
+  "url": "https://forum.hypr.land/t/toggle-special-workspaces/2093",
+  "source": "forum.hypr.land",
+  "created_at": "2026-08-13T19:03:23.435Z",
+  "updated_at": "2026-09-09T00:14:49.448Z",
+  "replies": 30,
+  "views": 271,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 6
+  }
+ },
+ {
+  "id": "forum-2080",
+  "kind": "forum",
+  "title": "Problem With Push to talk on Teamspeak",
+  "url": "https://forum.hypr.land/t/problem-with-push-to-talk-on-teamspeak/2080",
+  "source": "forum.hypr.land",
+  "created_at": "2026-08-08T22:18:23.137Z",
+  "updated_at": "2026-09-07T06:28:24.709Z",
+  "replies": 1,
+  "views": 80,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 21,
+    "name": "bug",
+    "slug": "bug"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2020",
+  "kind": "forum",
+  "title": "Resize window with keyboard",
+  "url": "https://forum.hypr.land/t/resize-window-with-keyboard/2020",
+  "source": "forum.hypr.land",
+  "created_at": "2026-07-08T17:55:25.615Z",
+  "updated_at": "2026-09-06T23:55:16.657Z",
+  "replies": 8,
+  "views": 261,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 34,
+    "name": "window-management",
+    "slug": "window-management"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-1625",
+  "kind": "forum",
+  "title": "Setting up Primariy Monitor",
+  "url": "https://forum.hypr.land/t/setting-up-primariy-monitor/1625",
+  "source": "forum.hypr.land",
+  "created_at": "2026-05-24T15:19:36.507Z",
+  "updated_at": "2026-09-06T10:03:38.962Z",
+  "replies": 13,
+  "views": 278,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2135",
+  "kind": "forum",
+  "title": "How to focus a specific workspace to a specific monitor on startup",
+  "url": "https://forum.hypr.land/t/how-to-focus-a-specific-workspace-to-a-specific-monitor-on-startup/2135",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-04T17:57:42.615Z",
+  "updated_at": "2026-09-05T16:50:41.157Z",
+  "replies": 3,
+  "views": 93,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2137",
+  "kind": "forum",
+  "title": "eGPU performance optimization",
+  "url": "https://forum.hypr.land/t/egpu-performance-optimization/2137",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-05T09:00:43.290Z",
+  "updated_at": "2026-09-05T09:00:43.331Z",
+  "replies": 0,
+  "views": 38,
+  "tags": [
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 4
+  }
+ },
+ {
+  "id": "forum-2136",
+  "kind": "forum",
+  "title": "Hyprland crashes coming back from suspend",
+  "url": "https://forum.hypr.land/t/hyprland-crashes-coming-back-from-suspend/2136",
+  "source": "forum.hypr.land",
+  "created_at": "2026-09-04T21:32:42.007Z",
+  "updated_at": "2026-09-04T21:32:42.050Z",
+  "replies": 0,
+  "views": 56,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 37,
+    "name": "other",
+    "slug": "other"
+   },
+   {
+    "id": 20,
+    "name": "crash",
+    "slug": "crash"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ },
+ {
+  "id": "forum-2119",
+  "kind": "forum",
+  "title": "Gamemode Script in new Lua Syntax",
+  "url": "https://forum.hypr.land/t/gamemode-script-in-new-lua-syntax/2119",
+  "source": "forum.hypr.land",
+  "created_at": "2026-08-27T16:21:25.248Z",
+  "updated_at": "2026-08-31T12:59:21.009Z",
+  "replies": 2,
+  "views": 93,
+  "tags": [
+   {
+    "id": 7,
+    "name": "hyprland",
+    "slug": "hyprland"
+   },
+   {
+    "id": 1,
+    "name": "question",
+    "slug": "question"
+   },
+   {
+    "id": 4,
+    "name": "help",
+    "slug": "help"
+   },
+   {
+    "id": 28,
+    "name": "config",
+    "slug": "config"
+   },
+   {
+    "id": 37,
+    "name": "other",
+    "slug": "other"
+   }
+  ],
+  "raw": {
+   "excerpt": null,
+   "category_id": 13
+  }
+ }
+]

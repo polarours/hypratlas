@@ -1,6 +1,6 @@
 {
- "date": "2026-12-09",
- "generated_at": "2026-12-09T11:03:40Z",
+ "date": "2026-12-10",
+ "generated_at": "2026-12-10T00:01:53Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,52 +9,177 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 118,
+ "dropped_older_than_window": 117,
  "items": [
   {
-   "id": "gh-discussion-17203",
+   "id": "gh-discussion-17130",
    "kind": "discussion",
-   "number": 17203,
-   "title": "First keypress after suspend/resume silently dropped — still present in 0.57.2 (ref #15962)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17203",
+   "number": 17130,
+   "title": "Keyboard stops working for some apps when switching workspaces",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17130",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-09T10:26:56Z",
-   "updated_at": "2026-12-09T10:27:10Z",
+   "created_at": "2026-11-29T21:10:07Z",
+   "updated_at": "2026-12-09T23:31:51Z",
    "category": "Bugs - Input",
-   "answered": false,
-   "comments": 2,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17202",
-   "kind": "discussion",
-   "number": 17202,
-   "title": "send_key_state / send_shortcut: key names resolve only against the active layout group, so they fail with \"key not found\" on non-Latin layouts",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17202",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-09T10:26:43Z",
-   "updated_at": "2026-12-09T10:26:57Z",
-   "category": "Bugs - Input",
-   "answered": false,
-   "comments": 2,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17201",
-   "kind": "discussion",
-   "number": 17201,
-   "title": "HDR and SDR should be first-class citizens",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17201",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-09T09:39:09Z",
-   "updated_at": "2026-12-09T09:45:45Z",
-   "category": "Feature requests - Renderer",
    "answered": false,
    "comments": 1,
    "tags": [
+    "keybinds",
+    "workspaces"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16301",
+   "kind": "discussion",
+   "number": 16301,
+   "title": "Grouped cross-monitor swap leaves an invisible, non-selectable tile",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16301",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-19T03:32:12Z",
+   "updated_at": "2026-12-09T21:34:33Z",
+   "category": "Bugs - Window management",
+   "answered": true,
+   "comments": 6,
+   "tags": [
     "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17208",
+   "kind": "discussion",
+   "number": 17208,
+   "title": "Xwayland intermittent abort with \"Couldn't add screen\" at logout",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17208",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-09T16:57:06Z",
+   "updated_at": "2026-12-09T21:13:58Z",
+   "category": "Bugs - Crashes",
+   "answered": false,
+   "comments": 1,
+   "tags": [
+    "monitors",
+    "xwayland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16240",
+   "kind": "discussion",
+   "number": 16240,
+   "title": "Moving a window to a relative monitor shows error notification when no monitor found.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16240",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-12T18:01:43Z",
+   "updated_at": "2026-12-09T21:00:54Z",
+   "category": "Bugs - Window management",
+   "answered": true,
+   "comments": 2,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-15699",
+   "kind": "discussion",
+   "number": 15699,
+   "title": "Denied ConfigureRequest on tiled window steals keyboard focus",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/15699",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-08-01T16:33:12Z",
+   "updated_at": "2026-12-09T19:30:49Z",
+   "category": "Bugs - XWayland",
+   "answered": true,
+   "comments": 1,
+   "tags": [
+    "keybinds",
+    "lua-migration"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17207",
+   "kind": "discussion",
+   "number": 17207,
+   "title": "All new windows are fullscreen",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17207",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-09T16:49:09Z",
+   "updated_at": "2026-12-09T17:16:47Z",
+   "category": "Bugs - Window management",
+   "answered": true,
+   "comments": 3,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-9968",
+   "kind": "discussion",
+   "number": 9968,
+   "title": "Anchor surface drawing to resized corner to alleviate wobbles when resizing",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/9968",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-04-07T10:28:05Z",
+   "updated_at": "2026-12-09T17:14:22Z",
+   "category": "Feature requests - Renderer",
+   "answered": false,
+   "comments": 7,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16409",
+   "kind": "discussion",
+   "number": 16409,
+   "title": "upon focus change, windows seem to think their size changed",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16409",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-28T21:07:21Z",
+   "updated_at": "2026-12-09T16:16:44Z",
+   "category": "Bugs - Renderer",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16402",
+   "kind": "discussion",
+   "number": 16402,
+   "title": "Crash when drag-resizing a window while it is being swallowed",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16402",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-27T17:15:19Z",
+   "updated_at": "2026-12-09T15:16:44Z",
+   "category": "Bugs - Crashes",
+   "answered": true,
+   "comments": 1,
+   "tags": [
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-15338",
+   "kind": "discussion",
+   "number": 15338,
+   "title": "pinned window from second monitor getting move to primary monitor on workspace switch",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/15338",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-07-06T16:36:15Z",
+   "updated_at": "2026-12-09T14:48:09Z",
+   "category": "Bugs - Window management",
+   "answered": true,
+   "comments": 1,
+   "tags": [
+    "monitors",
+    "workspaces"
    ],
    "needs_summary": true
   },
@@ -67,7 +192,7 @@
    "created_at": "2026-12-09T08:49:37.462Z",
    "updated_at": "2026-12-09T08:49:37.484Z",
    "replies": 0,
-   "views": 1,
+   "views": 6,
    "tags": [
     {
      "id": 7,
@@ -92,48 +217,42 @@
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-9968",
-   "kind": "discussion",
-   "number": 9968,
-   "title": "Anchor surface drawing to resized corner to alleviate wobbles when resizing",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/9968",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2025-04-07T10:28:05Z",
-   "updated_at": "2026-12-08T22:09:40Z",
-   "category": "Feature requests - Renderer",
-   "answered": false,
-   "comments": 7,
-   "tags": [],
+   "id": "wiki-29cb33fd",
+   "kind": "wiki",
+   "title": "configuring,ecosystem,nix,...: remove commented out uwsm, random todo's and outdated info (#1728)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/29cb33fdd658930088850377a14ddf7f977fd857",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-09",
+   "author": "Wabar",
+   "tags": [
+    "hyprland"
+   ],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-12602",
-   "kind": "discussion",
-   "number": 12602,
-   "title": "floating windows get magnified weirdly?",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/12602",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2025-12-08T14:10:28Z",
-   "updated_at": "2026-12-08T21:28:45Z",
-   "category": "Bugs - XWayland",
-   "answered": false,
-   "comments": 2,
-   "tags": [],
+   "id": "wiki-748caad2",
+   "kind": "wiki",
+   "title": "getting-started/installation: fix build order (#1731)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/748caad291294004333c2457f52d8795762a12b0",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-09",
+   "author": "nnra",
+   "tags": [
+    "hyprland"
+   ],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17168",
-   "kind": "discussion",
-   "number": 17168,
-   "title": "Touch events on the edges of windows get mapped to 0,0",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17168",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-05T16:12:30Z",
-   "updated_at": "2026-12-08T17:12:26Z",
-   "category": "Bugs - Input",
-   "answered": false,
-   "comments": 1,
-   "tags": [],
+   "id": "wiki-5a32de67",
+   "kind": "wiki",
+   "title": "Nix/Cachix: drop trusted-{substituters,users}, as they are useless",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/5a32de6750b7dfaa6fad96a2b5c0acb999d30e14",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-09",
+   "author": "Mihai Fufezan",
+   "tags": [
+    "hyprland"
+   ],
    "needs_summary": true
   },
   {
@@ -158,40 +277,6 @@
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17194",
-   "kind": "discussion",
-   "number": 17194,
-   "title": "Plugin API for per-window privacy masking",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17194",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-08T12:15:27Z",
-   "updated_at": "2026-12-08T12:15:27Z",
-   "category": "Feature requests - Renderer",
-   "answered": false,
-   "comments": 0,
-   "tags": [
-    "plugins"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17193",
-   "kind": "discussion",
-   "number": 17193,
-   "title": "Public plugin hook to replace a window's surface draws in place",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17193",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-08T11:45:44Z",
-   "updated_at": "2026-12-08T11:45:56Z",
-   "category": "Feature requests - Renderer",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "plugins"
-   ],
-   "needs_summary": true
-  },
-  {
    "id": "wiki-ad3bb011",
    "kind": "wiki",
    "title": "contributing/pr-guidelines: add commit rules (naming, bisect-ability) (#1729)",
@@ -199,79 +284,6 @@
    "source": "hyprwm/hyprland-wiki/commits",
    "published": "2026-12-08",
    "author": "Lucas Ritzdorf",
-   "tags": [
-    "hyprland"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-16301",
-   "kind": "discussion",
-   "number": 16301,
-   "title": "Grouped cross-monitor swap leaves an invisible, non-selectable tile",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/16301",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-09-19T03:32:12Z",
-   "updated_at": "2026-12-07T21:49:18Z",
-   "category": "Bugs - Window management",
-   "answered": false,
-   "comments": 5,
-   "tags": [
-    "monitors"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17189",
-   "kind": "discussion",
-   "number": 17189,
-   "title": "Grouped tiles go invisible when swapping to another monitor",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17189",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-07T21:33:23Z",
-   "updated_at": "2026-12-07T21:48:52Z",
-   "category": "Bugs - Window management",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "monitors"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "wiki-24888582",
-   "kind": "wiki",
-   "title": "ecosystem,useful-utils: fix vax's lazyness (#1727)",
-   "url": "https://github.com/hyprwm/hyprland-wiki/commit/24888582283cd1ee072a11bf030acf11dc57d8a6",
-   "source": "hyprwm/hyprland-wiki/commits",
-   "published": "2026-12-07",
-   "author": "Wabar",
-   "tags": [
-    "hyprland"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "wiki-8e5b9d90",
-   "kind": "wiki",
-   "title": "Document optional screenshared-workspace persistence (#1719)",
-   "url": "https://github.com/hyprwm/hyprland-wiki/commit/8e5b9d905d4cdc8854ea3c1fca9e9a364e8f804e",
-   "source": "hyprwm/hyprland-wiki/commits",
-   "published": "2026-12-04",
-   "author": "Lucas Ritzdorf",
-   "tags": [
-    "hyprland"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "wiki-9b211aab",
-   "kind": "wiki",
-   "title": "hypriv: add",
-   "url": "https://github.com/hyprwm/hyprland-wiki/commit/9b211aab15dbb49a935b73e98429c67f658c7632",
-   "source": "hyprwm/hyprland-wiki/commits",
-   "published": "2026-12-03",
-   "author": "Vaxry",
    "tags": [
     "hyprland"
    ],
@@ -330,6 +342,5 @@
   10196,
   10147,
   9975
- ],
- "capped_from": 28
+ ]
 }

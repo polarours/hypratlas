@@ -2,85 +2,48 @@
 {% from "macros.html" import bi, item_card, config_card %}
 {% block title %}HyprAtlas — Hyprland 生态地图{% endblock %}
 {% block main %}
-{% if edition %}
-<section class="front">
-  <div class="front-main">
-    <p class="kicker">ED. {{ '%03d'|format(edition.edition) }} <span class="dot">·</span> {{ bi('每日测绘', 'Daily survey') }} <span class="dot">·</span> {{ edition.date }}</p>
-    <h1><span class="zh">{{ edition.headline_zh }}</span><span class="en">{{ edition.headline_en }}</span></h1>
-    <p class="deck">{{ bi(edition.intro_zh, edition.intro_en) }}</p>
-    <p class="byline">
-      <span>{{ stats.entries }} {{ bi('条收录', 'entries') }}</span>
-      <span>{{ stats.threads }} {{ bi('问题与讨论', 'threads') }}</span>
-      <span>{{ stats.configs }} {{ bi('配置', 'configs') }}</span>
-      <span>{{ migration|length }} {{ bi('条迁移对照', 'migration rows') }}</span>
-    </p>
-    <div class="front-actions">
-      <a class="btn primary" href="briefs.html">{{ bi('读完整一期', 'Read the edition') }} <span aria-hidden="true">→</span></a>
-      <a class="text-link" href="issues.html">{{ bi('直接进问题库', 'Go to the issue index') }}</a>
-    </div>
+<section class="hero">
+  <p class="eyebrow"><span class="zh">每日测绘 · PRESS START</span><span class="en">DAILY SURVEY · PRESS START</span></p>
+  <h1><span class="zh">Hyprland 生态，<br>每天重测。</span><span class="en">Map the Hyprland ecosystem,<br>one survey a day.</span></h1>
+  <p class="hero-sub">{{ bi('配置、问题、版本与迁移。一张每天更新的索引，每条都带来源与适用版本。', 'Configs, issues, releases and migrations. A daily index where every entry carries a source and the version it applies to.') }}</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="briefs.html">{{ bi('读本期关卡', 'READ THE STAGE') }} →</a>
+    <a class="text-link" href="issues.html">{{ bi('进入问题库', 'ENTER THE BUG LOG') }} ↗</a>
   </div>
-  <aside class="side">
-    <p class="side-head">{{ bi('本期账目', 'In this edition') }}</p>
-    <dl class="ledger">
-      <div class="ledger-row"><dt>{{ bi('收录条目', 'Entries') }}</dt><dd>{{ stats.entries }}</dd></div>
-      <div class="ledger-row"><dt>{{ bi('问题与讨论', 'Issues & threads') }}</dt><dd>{{ stats.threads }}</dd></div>
-      <div class="ledger-row"><dt>{{ bi('配置仓库', 'Config repos') }}</dt><dd>{{ stats.configs }}</dd></div>
-      <div class="ledger-row"><dt>{{ bi('Lua 原生', 'Lua-native') }}</dt><dd>{{ stats.lua }}<small> / {{ stats.configs }}</small></dd></div>
-      <div class="ledger-row"><dt>{{ bi('当前版本线', 'Release line') }}</dt><dd>0.57</dd></div>
-    </dl>
-    <div class="side-block">
-      <h3>{{ bi('当前状况', 'Conditions') }}</h3>
-      <p>{{ bi('0.57 起不再读取 hyprland.conf。旧配置被静默忽略，hyprctl configerrors 保持为空。', 'Since 0.57 hyprland.conf is not read. Legacy configs are ignored silently; hyprctl configerrors stays empty.') }}</p>
+</section>
+
+<section class="hud" aria-label="Edition statistics">
+  <div class="hud-cell"><span class="hud-label">{{ bi('收录', 'ENTRIES') }}</span><strong>{{ stats.entries }}</strong></div>
+  <div class="hud-cell"><span class="hud-label">{{ bi('问题与讨论', 'THREADS') }}</span><strong>{{ stats.threads }}</strong></div>
+  <div class="hud-cell"><span class="hud-label">{{ bi('配置', 'LOADOUTS') }}</span><strong>{{ stats.configs }}</strong></div>
+  <div class="hud-cell"><span class="hud-label">{{ bi('迁移对照', 'PATCHES') }}</span><strong>{{ migration|length }}</strong></div>
+</section>
+
+{% if edition %}
+<section class="stage-card">
+  <div>
+    <p class="stage-code">STG-{{ '%03d'|format(edition.edition) }} · {{ bi('本期关卡', "THIS EDITION") }} · {{ edition.date }}</p>
+    <h2>{{ bi(edition.headline_zh, edition.headline_en) }}</h2>
+    <p class="lede">{{ bi(edition.intro_zh, edition.intro_en) }}</p>
+  </div>
+  <div class="stage-side">
+    <div>
+      <div class="mini-row"><span>{{ bi('版本线', 'RELEASE') }}</span><b>0.57</b></div>
+      <div class="mini-row"><span>{{ bi('要点', 'SIGNALS') }}</span><b>{{ edition.highlights|length }}</b></div>
+      <div class="mini-row"><span>{{ bi('下一次', 'NEXT RUN') }}</span><b>08:00 HKT</b></div>
     </div>
-    <div class="side-block">
-      <h3>{{ bi('下一次测绘', 'Next survey') }}</h3>
-      <p>{{ bi('明日 08:00（北京时间）。数据取自官方新闻、wiki 提交、releases、issues、discussions 与官方论坛。', 'Tomorrow, 08:00 HKT. Sources: official news, wiki commits, releases, issues, discussions and the forum.') }}</p>
-    </div>
-    <div class="side-links">
-      <a href="issues.html">{{ bi('问题库', 'Issues') }} <span>→</span></a>
-      <a href="configs.html">{{ bi('配置库', 'Configs') }} <span>→</span></a>
-      <a href="migration.html">{{ bi('迁移工作台', 'Migration desk') }} <span>→</span></a>
-      <a href="briefs.html">{{ bi('日报存档', 'Editions') }} <span>→</span></a>
-    </div>
-  </aside>
+    <a class="btn" href="briefs.html">{{ bi('开始阅读', 'START STAGE') }} →</a>
+  </div>
 </section>
 {% endif %}
 
-<section class="section" id="today">
-  <header class="section-head">
-    <span class="section-index">§ 01</span>
-    <div>
-      <h2>{{ bi('本期其余信号', 'Also in this edition') }}</h2>
-      <p class="section-sub">{{ edition.highlights|length if edition else 0 }} {{ bi('条要点', 'highlights') }}</p>
-    </div>
-  </header>
-
-  {% if edition %}
-  <div class="signal-grid">
-    {% for h in edition.highlights %}
-    <article class="signal">
-      <div class="signal-top">
-        <span>{{ '%02d'|format(loop.index) }}</span>
-        <span>#{{ h.tag }}</span>
-      </div>
-      <h4><a href="{{ h.url }}" target="_blank" rel="noopener">{{ bi(h.title_zh, h.title_en) }}</a></h4>
-      <p>{{ bi(h.body_zh, h.body_en) }}</p>
-    </article>
-    {% endfor %}
-  </div>
-  {% endif %}
-  <p class="section-more"><a href="briefs.html">{{ bi('日报存档', 'Edition archive') }} →</a></p>
-</section>
-
 <section class="section" id="signals">
   <header class="section-head">
-    <span class="section-index">§ 02</span>
-    <div>
-      <h2>{{ bi('最新收录', 'Latest entries') }}</h2>
-      <p class="section-sub">{{ bi('过去 30 天的问题、讨论与版本', 'issues, threads and releases from the last 30 days') }}</p>
-    </div>
+    <span class="section-index">01 // SIGNAL FEED</span>
+    <h2>{{ bi('最新收录', 'Latest entries') }}</h2>
+    <p class="section-sub">{{ bi('过去 30 天的问题、讨论与版本', 'issues, threads and releases from the last 30 days') }}</p>
   </header>
-  <div class="entry-grid two">
+  <div class="entry-grid">
     {% for item in items|sort(attribute='date', reverse=True) %}
       {% if loop.index <= 6 %}{{ item_card(item) }}{% endif %}
     {% endfor %}
@@ -90,25 +53,21 @@
 
 <section class="section" id="configs">
   <header class="section-head">
-    <span class="section-index">§ 03</span>
-    <div>
-      <h2>{{ bi('配置图版', 'Config plates') }}</h2>
-      <p class="section-sub">{{ bi('按 0.57 兼容性标注的社区 dotfiles', 'community dotfiles, labelled by 0.57 compatibility') }}</p>
-    </div>
+    <span class="section-index">02 // LOADOUTS</span>
+    <h2>{{ bi('配置图版', 'Config loadouts') }}</h2>
+    <p class="section-sub">{{ bi('按 0.57 兼容性标注的社区 dotfiles', 'community dotfiles, labelled by 0.57 compatibility') }}</p>
   </header>
   <div class="plates">
     {% for c in configs[:3] %}{{ config_card(c) }}{% endfor %}
   </div>
-  <p class="section-more"><a href="configs.html">{{ bi('全部配置', 'All configs') }} →</a></p>
+  <p class="section-more"><a href="configs.html">{{ bi('全部配置', 'All loadouts') }} →</a></p>
 </section>
 
 <section class="section" id="migration">
   <header class="section-head">
-    <span class="section-index">§ 04</span>
-    <div>
-      <h2>{{ bi('迁移工作台', 'Migration desk') }}</h2>
-      <p class="section-sub">{{ bi('hyprlang → Lua，逐条对照官方 wiki 验证', 'hyprlang → Lua, each row checked against the official wiki') }}</p>
-    </div>
+    <span class="section-index">03 // PATCH DESK</span>
+    <h2>{{ bi('迁移工作台', 'Migration desk') }}</h2>
+    <p class="section-sub">{{ bi('hyprlang → Lua，逐条对照官方 wiki 验证', 'hyprlang → Lua, each row checked against the official wiki') }}</p>
   </header>
   <div class="migration-sample">
     {% for m in migration[:1] %}
@@ -128,13 +87,13 @@
     </div>
     {% endfor %}
   </div>
-  <p class="section-more"><a href="migration.html">{{ bi('打开完整迁移手册', 'Open the full migration desk') }} →</a></p>
+  <p class="section-more"><a href="migration.html">{{ bi('打开完整迁移手册', 'Open the full patch desk') }} →</a></p>
 </section>
 
 <section class="method">
   <div class="method-inner">
     <div>
-      <p class="kicker">{{ bi('方法', 'Method') }}</p>
+      <p class="eyebrow">{{ bi('运行方式', 'HOW IT RUNS') }}</p>
       <h2>{{ bi('这张地图是怎么画出来的', 'How this map is drawn') }}</h2>
     </div>
     <ol class="method-steps">

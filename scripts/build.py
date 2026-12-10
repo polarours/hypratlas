@@ -139,15 +139,15 @@ def tile_svg(seed: str, label: str, fmt: str) -> str:
             y = y0 + amp * math.sin(freq * x + phase) + rng.uniform(-2, 2)
             pts.append(f"{x},{y:.1f}")
         paths.append(f"M {' L '.join(pts)}")
-    glow = rng.uniform(0.2, 0.5)
+    glow = rng.uniform(0.35, 0.72)
     return f"""<svg viewBox="0 0 {w} {ht}" class="tile-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="g{seed[:4]}" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#f3efe4"/><stop offset="1" stop-color="#e8e2d3"/></linearGradient></defs>
+<stop offset="0" stop-color="#221913"/><stop offset="1" stop-color="#17110d"/></linearGradient></defs>
 <rect width="{w}" height="{ht}" fill="url(#g{seed[:4]})"/>
-<g fill="none" stroke="#2b5a53" stroke-opacity="{glow:.2f}" stroke-width="1">
+<g fill="none" stroke="#f2b84b" stroke-opacity="{glow:.2f}" stroke-width="1">
 {''.join(f'<path d="{p}"/>' for p in paths)}
 </g>
-<g fill="none" stroke="#a83a28" stroke-opacity="0.30" stroke-width="1">
+<g fill="none" stroke="#7cffb2" stroke-opacity="0.38" stroke-width="1">
 <circle cx="{rng.uniform(120, 520):.0f}" cy="{rng.uniform(80, 280):.0f}" r="{rng.uniform(16, 70):.0f}"/>
 <circle cx="{rng.uniform(120, 520):.0f}" cy="{rng.uniform(80, 280):.0f}" r="{rng.uniform(40, 120):.0f}"/>
 </g>
@@ -241,17 +241,18 @@ def main() -> int:
         print(f"  {out}: {len(html)} bytes")
 
     tags = sorted({t for i in items for t in i.get("tags", [])})
-    render("index.html", "index.html", items=items, configs=configs, migration=migration, briefs=briefs)
+    render("index.html", "index.html", items=items, configs=configs, migration=migration, briefs=briefs, active="index.html")
     render(
         "issues.html",
         "issues.html",
         items=[i for i in items if i["kind"] in ("issue", "discussion", "forum")],
         tags=tags,
+        active="issues.html",
     )
-    render("configs.html", "configs.html", configs=configs)
-    render("migration.html", "migration.html", migration=migration)
-    render("briefs.html", "briefs.html", briefs=briefs)
-    render("about.html", "about.html")
+    render("configs.html", "configs.html", configs=configs, active="configs.html")
+    render("migration.html", "migration.html", migration=migration, active="migration.html")
+    render("briefs.html", "briefs.html", briefs=briefs, active="briefs.html")
+    render("about.html", "about.html", active="about.html")
 
     style = TPL / "style.css"
     shutil.copyfile(style, DOCS / "assets" / "style.css")
@@ -259,6 +260,8 @@ def main() -> int:
     shutil.copyfile(app, DOCS / "assets" / "app.js")
     mark = TPL / "mark.svg"
     shutil.copyfile(mark, DOCS / "assets" / "mark.svg")
+    shutil.copyfile(TPL / "fonts.css", DOCS / "assets" / "fonts.css")
+    shutil.copytree(TPL / "fonts", DOCS / "assets" / "fonts", dirs_exist_ok=True)
 
     (DOCS / "api" / "items.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))
     (DOCS / "api" / "configs.json").write_text(json.dumps(configs, ensure_ascii=False, indent=1))

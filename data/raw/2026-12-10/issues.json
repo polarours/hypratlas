@@ -1,0 +1,1073 @@
+[
+ {
+  "id": "gh-issue-10456",
+  "kind": "issue",
+  "number": 10456,
+  "title": "Support xdg_toplevel_drag",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10456",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-17T13:30:04Z",
+  "updated_at": "2026-12-08T16:28:10Z",
+  "comments": 7,
+  "reactions": 18,
+  "labels": [
+   "0: low prio",
+   "type: protocols"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discsussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10442\n\n## Description\nSupport the `xdg_toplevel_drag` protocol. Probably needs support for XDG move/resize actions first."
+  }
+ },
+ {
+  "id": "gh-issue-17126",
+  "kind": "issue",
+  "number": 17126,
+  "title": "Layout related IPC events",
+  "url": "https://github.com/hyprwm/Hyprland/issues/17126",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-11-28T22:51:37Z",
+  "updated_at": "2026-11-28T22:54:54Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "Add events for layout-specific changes. Scrolling is my main, so I will focus on adding them for scrolling layout to begin with.\n\nFor now, the plan is to add:\n\n- [ ] Scrolling: Modification of window locations on the scrolling tape\n\n\nSuggestions and requests welcome"
+  }
+ },
+ {
+  "id": "gh-issue-17067",
+  "kind": "issue",
+  "number": 17067,
+  "title": "follow_mouse_threshold is bork",
+  "url": "https://github.com/hyprwm/Hyprland/issues/17067",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-11-22T00:10:15Z",
+  "updated_at": "2026-11-24T21:42:17Z",
+  "comments": 0,
+  "reactions": 2,
+  "labels": [
+   "0: low prio",
+   "type: input"
+  ],
+  "tags": [
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/16857\n\n## Description\n\nAs titled."
+  }
+ },
+ {
+  "id": "gh-issue-12485",
+  "kind": "issue",
+  "number": 12485,
+  "title": "Attempt to handle GPU resets properly",
+  "url": "https://github.com/hyprwm/Hyprland/issues/12485",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-11-27T15:43:06Z",
+  "updated_at": "2026-11-23T13:44:13Z",
+  "comments": 6,
+  "reactions": 41,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/12234\n\n## Description\n\nCurrently, we just crash. We could try to recover and give chance to the apps that support gpu resets to not die."
+  }
+ },
+ {
+  "id": "gh-issue-17066",
+  "kind": "issue",
+  "number": 17066,
+  "title": "Focus changes can override hide_on_key_press",
+  "url": "https://github.com/hyprwm/Hyprland/issues/17066",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-11-22T00:09:31Z",
+  "updated_at": "2026-11-22T08:54:31Z",
+  "comments": 1,
+  "reactions": 2,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [
+   "performance"
+  ],
+  "raw": {
+   "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/16844\n\n## Description\n\nChanging focus after cursor hide timeout with hide on key press cans show the cursor back when focus is changed and cursor is warped"
+  }
+ },
+ {
+  "id": "gh-issue-15883",
+  "kind": "issue",
+  "number": 15883,
+  "title": "Cursor surface ignores wp_viewporter",
+  "url": "https://github.com/hyprwm/Hyprland/issues/15883",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-08-17T16:56:35Z",
+  "updated_at": "2026-11-18T08:27:13Z",
+  "comments": 1,
+  "reactions": 2,
+  "labels": [
+   "0: low prio",
+   "type: protocols"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/15860\n\n## Description\n\nAs above. "
+  }
+ },
+ {
+  "id": "gh-issue-16783",
+  "kind": "issue",
+  "number": 16783,
+  "title": "Desktop layout changes do not update client cursor position",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16783",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-11-01T17:42:00Z",
+  "updated_at": "2026-11-14T00:54:56Z",
+  "comments": 4,
+  "reactions": 4,
+  "labels": [
+   "0: low prio",
+   "type: protocols"
+  ],
+  "tags": [
+   "performance"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/13850\n\n## Description\nWhen a window is moved by (some way) and the cursor doesn't move, we don't update the cursor pos for the surface object"
+  }
+ },
+ {
+  "id": "gh-issue-16925",
+  "kind": "issue",
+  "number": 16925,
+  "title": "Add a way to query all active workspace rules",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16925",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-11-10T09:20:21Z",
+  "updated_at": "2026-11-10T14:09:03Z",
+  "comments": 4,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "window-rules",
+   "workspaces",
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/16903\n\n## Description\n\nsomething like `hl.get_workspace_rules()`."
+  }
+ },
+ {
+  "id": "gh-issue-10515",
+  "kind": "issue",
+  "number": 10515,
+  "title": "Subsurfaces get squished instead of cropped when overflowing",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10515",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-23T09:34:29Z",
+  "updated_at": "2026-11-09T12:32:57Z",
+  "comments": 10,
+  "reactions": 25,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10355\n\n## Description\nWhen subsurfaces overflow the parent, we squish them instead of cropping like we do for the primary surface. This messes up input etc.\n\nRepro case is firefox in a small window."
+  }
+ },
+ {
+  "id": "gh-issue-9969",
+  "kind": "issue",
+  "number": 9969,
+  "title": "Add a minimized prop to set foreign toplevel minimized state",
+  "url": "https://github.com/hyprwm/Hyprland/issues/9969",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-07T10:28:26Z",
+  "updated_at": "2026-11-07T08:03:51Z",
+  "comments": 1,
+  "reactions": 4,
+  "labels": [
+   "0: low prio",
+   "type: protocols"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/9944\n\n## Description\nWe want to allow the user to handle the \"minimized\" flag of a toplevel, so that bars (e.g. yambar) can pick up on it. We already handle the other way round (a manager setting minimized explicitly, we emit a socket2 event)"
+  }
+ },
+ {
+  "id": "gh-issue-16883",
+  "kind": "issue",
+  "number": 16883,
+  "title": "Glow doesn't follow rounding",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16883",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-11-06T17:04:11Z",
+  "updated_at": "2026-11-06T17:04:11Z",
+  "comments": 0,
+  "reactions": 2,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/16704\n\n## Description\nWhen using glow and rounding, the glow doesn't follow the rounded edge."
+  }
+ },
+ {
+  "id": "gh-issue-16466",
+  "kind": "issue",
+  "number": 16466,
+  "title": "Add edge resistance to moving a cursor between monitors",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16466",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-10-03T09:14:32Z",
+  "updated_at": "2026-11-05T19:38:52Z",
+  "comments": 2,
+  "reactions": 2,
+  "labels": [
+   "0: low prio",
+   "type: input"
+  ],
+  "tags": [
+   "monitors",
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/13824\n\n## Description\n\nThis could be done as a simple needed delta before we hop over to the adjacent monitor"
+  }
+ },
+ {
+  "id": "gh-issue-14509",
+  "kind": "issue",
+  "number": 14509,
+  "title": "Allow trackpad gestures to take button holds",
+  "url": "https://github.com/hyprwm/Hyprland/issues/14509",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-05-13T12:53:16Z",
+  "updated_at": "2026-11-05T19:37:52Z",
+  "comments": 1,
+  "reactions": 9,
+  "labels": [
+   "0: low prio",
+   "type: input"
+  ],
+  "tags": [
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion \n\nhttps://github.com/hyprwm/Hyprland/discussions/14438\n\n## Description\n\nGestures could accept e.g. mouse or keyboard buttons, then mouse movement as the source of the delta."
+  }
+ },
+ {
+  "id": "gh-issue-16623",
+  "kind": "issue",
+  "number": 16623,
+  "title": "Single-axis resize with the mouse",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16623",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-10-22T12:43:50Z",
+  "updated_at": "2026-10-22T12:43:50Z",
+  "comments": 0,
+  "reactions": 3,
+  "labels": [
+   "0: low prio",
+   "type: input"
+  ],
+  "tags": [
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/13462\n\n## Description\n\nmake it so that when we call resize from not a corner, we are locked to one axis."
+  }
+ },
+ {
+  "id": "gh-issue-15670",
+  "kind": "issue",
+  "number": 15670,
+  "title": "Improve swallow with the new target infrastructure",
+  "url": "https://github.com/hyprwm/Hyprland/issues/15670",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-07-31T14:08:17Z",
+  "updated_at": "2026-09-30T05:14:54Z",
+  "comments": 1,
+  "reactions": 1,
+  "labels": [
+   "0: low prio",
+   "type: window management"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/13368\n\n## Description\n\nWhen swallowing, since we have the target infra, we no longer need to re-map windows, we can shuffle targets around. Probably should fuckin use it.\n\nLeave it to me to do this eventually, this is refactor territory"
+  }
+ },
+ {
+  "id": "gh-issue-16329",
+  "kind": "issue",
+  "number": 16329,
+  "title": "Add a per-output reference luminance setting",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16329",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-09-21T17:19:56Z",
+  "updated_at": "2026-09-21T17:19:56Z",
+  "comments": 0,
+  "reactions": 11,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/14999\n\n## Description\n\nCurrently it's hard-coded."
+  }
+ },
+ {
+  "id": "gh-issue-9894",
+  "kind": "issue",
+  "number": 9894,
+  "title": "Allow setting all animation props (speed, curve, etc) in window/layer rules.",
+  "url": "https://github.com/hyprwm/Hyprland/issues/9894",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-06T00:06:00Z",
+  "updated_at": "2026-09-16T14:52:24Z",
+  "comments": 8,
+  "reactions": 9,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "window-rules",
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion Link\nhttps://github.com/hyprwm/Hyprland/discussions/9885\n\n## Description\nCurrently, the animation windowrules only set style. We should expand them to allow setting all the properties. Now that we use animation variables from hyprutils, I believe this shouldn't be hard."
+  }
+ },
+ {
+  "id": "gh-issue-8424",
+  "kind": "issue",
+  "number": 8424,
+  "title": "Breaking changes tracker",
+  "url": "https://github.com/hyprwm/Hyprland/issues/8424",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2024-11-11T13:10:12Z",
+  "updated_at": "2026-09-09T14:03:55Z",
+  "comments": 27,
+  "reactions": 0,
+  "labels": [
+   "Meta"
+  ],
+  "tags": [
+   "performance"
+  ],
+  "raw": {
+   "body": "This issue serves as a tracker for breaking changes in -git.\r\n\r\nSubscribe to this issue if you want to be notified.\r\n\r\nPlease note that if you do not use -git, you should read release notes instead, as they will also have all the breaking changes."
+  }
+ },
+ {
+  "id": "gh-issue-9064",
+  "kind": "issue",
+  "number": 9064,
+  "title": "Color management support",
+  "url": "https://github.com/hyprwm/Hyprland/issues/9064",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-01-14T20:07:00Z",
+  "updated_at": "2026-08-25T12:10:35Z",
+  "comments": 80,
+  "reactions": 135,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Description\n\nAn app has some content in format A and says to compositor that it is in format B. The compositor stores it in format C and tells video drivers that it is in D. Monitor display it as E which leaves the user with what the F is going on?\nTo reduce this frustration and get some better visuals a color management system is needed for proper content processing on the way to a display device.\n\n1. Compositor needs to decide which format better suits current clients and outputs:\n - Simple: single monitor - use the max supported format\n - Advanced: take into account all the clients and use a lesser format if it is enough to reduce resource consumption\n - Tricky: multi-monitor setup - needs some common format\n Caveat: monitors lie about their capabilities, clients lie about their content\n\n   Some relevant info is in `output->parsedEDID` for monitor capabilities and `surface->colorManagement->imageDescription()` for a client (assume sRGB if missing)\n\n2. Compositor should convert all clients' buffers to the selected format and prepare a buffer for displaying\nNeeds some shaders. Direct buffer manipulation might be easier but highly ineffective. This step should be avoided if possible.\n\n3. Compositor should convert prepared buffer and/or set some drm properties to match output capabilities\n  - https://drmdb.emersion.fr/properties/3435973836/DEGAMMA_LUT `output->state->setDeGammaLut`\n  - https://drmdb.emersion.fr/properties/3435973836/CTM `output->state->setCTM`\n  - https://drmdb.emersion.fr/properties/3435973836/GAMMA_LUT `output->state->setGammaLut`\n  - https://drmdb.emersion.fr/properties/3233857728/HDR_OUTPUT_METADATA `output->state->setHDRMetadata`\n  Caveat: not all properties might be supported by the given video driver, some of this properties might accept different values on different drivers, properties listed in a \"natural\" color pipeline order but it is not guaranteed to be so\n\nHDR10 for a fullscreen app is the easiest thing to do because it can got straight to step 3 with little to none modifications. Might still need some drm properties adjusting. Current implementation uses only `HDR_OUTPUT_METADATA`.\nOn paper color management should be relatively simple and straightforward. In reality some bits should be ignored in favor of some sane defaults. Some double back and forth conversions might be needed just to slap a transformation in between. What those bits and defaults are might depend on hw setup.\n\nLots of docs about color and HDR https://gitlab.freedesktop.org/pq/color-and-hdr\n\nSomewhat a duplicate of https://github.com/hyprwm/Hyprland/issues/4377\n\nhttps://github.com/hyprwm/Hyprland/pull/9506\nhttps://github.com/hyprwm/Hyprland/pull/9600\nTODO\n- [x] Convert primaries\n- [x] Handle luminances\n- [x] Mark relevant proto features as supported\n- [x] Add a way to change output image description\n- [x] Add a setting for fullscreen passthrough\n- [x] Fix desktop effects with HDR\n- [x] CM for decorations\n  - [x] Border issues https://github.com/hyprwm/Hyprland/issues/9888  https://github.com/hyprwm/Hyprland/discussions/10422 \n- [ ] Wiki page\n- [x] CM for blur\n  - [x] tiled\n  - [x] floating\n  - [x] #9852\n- [ ] CM for cursor\n  - [x] software\n  - [x] hardware #15905\n  - [ ] hardware with cpu buffer copy\n- [x] Better monitor image description settings #9716 #10623\n- [x] Better fullscreen logic #9785\n  - [x] SDR passthrough #11503\n  - [x] HDR passthrough\n- [ ] Direct scanout\n  - [ ] SDR\n    - [x] primaries #11503\n    - [ ] luminances\n  - [ ] HDR\n    - [x] PQ10\n    - [ ] scRGB (not possible?)\n  - [x] Handle SDR/HDR switch with DS or block DS when content and monitor settings do not match #12127\n- [x] Better internal format (FP16?) #10558 #11000 \n- [x] Handle icc profiles #12711\n- [x] Optimize CM shader #9814\n  - [x] don't use math for global constants \n  - [x] use pre-calculated matrices for primaries conversion and luminances\n  - [x] #9795 #10888\n- [ ] Utilize drm properties\n  - [ ] GAMMA_LUT\n  - [x] CTM #11503\n  - [ ] DRM Color Pipiline\n- [ ] Handle YCC\n- [x] Decode to linear #11084\n  - [x] SRGB\n  - [x] GAMMA22\n  - [x] GAMMA28\n  - [x] ST2084_PQ\n  - [x] HLG\n  - [x] BT1886\n  - [x] ST240\n  - [x] LOG_100\n  - [x] LOG_316\n  - [x] XVYCC\n  - [x] ST428\n- [x] Encode from linear (check drm properties and monitor capabilities, everything supported by the hw might be covered already) #11084\n  - [x] SRGB\n  - [x] GAMMA22\n  - [x] GAMMA28\n  - [x] ST2084_PQ\n  - [x] HLG\n  - [x] BT1886\n  - [x] ST240\n  - [x] LOG_100\n  - [x] LOG_316\n  - [x] XVYCC\n  - [x] ST428\n- [x] Proper proto error handling #11916\n- [ ] Better inverse tonemapping https://github.com/hyprwm/Hyprland/discussions/11341 #12204\n  - [ ] Handle mastering primaries\n- [ ] Correctly handle color values outside 0.0 - 1.0 range"
+  }
+ },
+ {
+  "id": "gh-issue-10546",
+  "kind": "issue",
+  "number": 10546,
+  "title": "Allow customizing groupbar's side",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10546",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-26T17:19:13Z",
+  "updated_at": "2026-08-08T05:25:14Z",
+  "comments": 2,
+  "reactions": 12,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10532\n\n## Description\nDoing it at the bottom should be relatively simple. Sideways would be quite more complicated.\n\nThe rendering code there is a mess though, it needs some cleanups..."
+  }
+ },
+ {
+  "id": "gh-issue-15684",
+  "kind": "issue",
+  "number": 15684,
+  "title": "Add function hook support for ARM64",
+  "url": "https://github.com/hyprwm/Hyprland/issues/15684",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-07-31T21:34:55Z",
+  "updated_at": "2026-07-31T21:34:55Z",
+  "comments": 0,
+  "reactions": 4,
+  "labels": [
+   "0: low prio",
+   "type: ipc/plugins"
+  ],
+  "tags": [
+   "plugins"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10695\n\n## Description\n\nFor plugins."
+  }
+ },
+ {
+  "id": "gh-issue-15640",
+  "kind": "issue",
+  "number": 15640,
+  "title": "Per-device submaps",
+  "url": "https://github.com/hyprwm/Hyprland/issues/15640",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-07-28T20:39:36Z",
+  "updated_at": "2026-07-28T20:39:36Z",
+  "comments": 0,
+  "reactions": 1,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "keybinds",
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/14516\n\n## Description\n\nAdd an extension to setting submap to set a submap per-device(s)"
+  }
+ },
+ {
+  "id": "gh-issue-11156",
+  "kind": "issue",
+  "number": 11156,
+  "title": "Allow for reloading permissions after user input",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11156",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-07-21T19:08:12Z",
+  "updated_at": "2026-07-20T15:06:08Z",
+  "comments": 1,
+  "reactions": 1,
+  "labels": [
+   "0: low prio",
+   "type: other"
+  ],
+  "tags": [
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11138\n\n## Description\nWe should allow for permissions to be reloaded - but ask for the user's permission with a popup."
+  }
+ },
+ {
+  "id": "gh-issue-11088",
+  "kind": "issue",
+  "number": 11088,
+  "title": "single_window_aspect_ratio should not be used when using maximize",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11088",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-07-18T19:28:13Z",
+  "updated_at": "2026-07-12T15:05:29Z",
+  "comments": 15,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: layout"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11057\n\n## Description\nWhen using maximize (fullscreen, 1) single_window_aspect_ratio should be ignored."
+  }
+ },
+ {
+  "id": "gh-issue-14970",
+  "kind": "issue",
+  "number": 14970,
+  "title": "Make tags more flexible for window rules",
+  "url": "https://github.com/hyprwm/Hyprland/issues/14970",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-06-04T11:58:22Z",
+  "updated_at": "2026-06-04T11:58:22Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "window-rules",
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/12076#discussioncomment-17142672\n\n## Description\n\nAllow requiring multiple tags for window rules. E.g. tag1 + tag2"
+  }
+ },
+ {
+  "id": "gh-issue-14388",
+  "kind": "issue",
+  "number": 14388,
+  "title": "Add a way to create a blank window space",
+  "url": "https://github.com/hyprwm/Hyprland/issues/14388",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2026-05-10T01:02:42Z",
+  "updated_at": "2026-05-10T01:02:42Z",
+  "comments": 0,
+  "reactions": 12,
+  "labels": [
+   "0: low prio",
+   "type: layout"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion \n\nN/A\n\n## Description\n\nNow with lua, it would be neat if we could add a fake-window to the layout - it would reserve space and behave like a \"window\" but be empty. This could be useful for glances and peeks."
+  }
+ },
+ {
+  "id": "gh-issue-9987",
+  "kind": "issue",
+  "number": 9987,
+  "title": "When a wayland popup is closed, refocus grabs the wrong window with follow_mouse = 2",
+  "url": "https://github.com/hyprwm/Hyprland/issues/9987",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-07T19:12:40Z",
+  "updated_at": "2026-04-15T00:53:18Z",
+  "comments": 4,
+  "reactions": 10,
+  "labels": [
+   "0: low prio",
+   "type: input"
+  ],
+  "tags": [
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/9958\n\n## Description\n\nWhen you have follow_mouse = 2, and type something in speedcrunch (e.g. f, for farad), which opens a popup, and then move your mouse outside of it, and continue typing, focus switches. It shan't."
+  }
+ },
+ {
+  "id": "gh-issue-10979",
+  "kind": "issue",
+  "number": 10979,
+  "title": "New render scheduling causes lags and stutters on select setups",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10979",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-07-09T14:12:23Z",
+  "updated_at": "2026-04-06T04:14:11Z",
+  "comments": 22,
+  "reactions": 2,
+  "labels": [
+   "1: med prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Moved from\nhttps://github.com/hyprwm/aquamarine/issues/190\n\n## Description\n\nOn some select setups, `render:new_render_scheduling` causes lagspikes and low fps."
+  }
+ },
+ {
+  "id": "gh-issue-10654",
+  "kind": "issue",
+  "number": 10654,
+  "title": "Add a clipboard permission",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10654",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-06-04T14:57:43Z",
+  "updated_at": "2026-03-15T17:52:41Z",
+  "comments": 1,
+  "reactions": 12,
+  "labels": [
+   "0: low prio",
+   "type: other"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10632\n\n## Description:\nBar apps from reading / writing to the clipboard via permissions"
+  }
+ },
+ {
+  "id": "gh-issue-11806",
+  "kind": "issue",
+  "number": 11806,
+  "title": "Add an option to hide cursor on tablet",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11806",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-09-23T17:36:57Z",
+  "updated_at": "2026-01-04T08:55:46Z",
+  "comments": 3,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: input"
+  ],
+  "tags": [
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion\nhttps://github.com/hyprwm/Hyprland/discussions/11787\n\n## Description\nhide on touch exists, akin to that, hide on tablet."
+  }
+ },
+ {
+  "id": "gh-issue-11805",
+  "kind": "issue",
+  "number": 11805,
+  "title": "Allow configuring the groupbar's position",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11805",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-09-23T17:26:45Z",
+  "updated_at": "2025-12-30T08:07:14Z",
+  "comments": 1,
+  "reactions": 3,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11777\n\n## Description\n\nInitially, probably just top and bottom. Later down the line, left and right."
+  }
+ },
+ {
+  "id": "gh-issue-12682",
+  "kind": "issue",
+  "number": 12682,
+  "title": "Windowrules changing matchable state should be taken into account with static rules",
+  "url": "https://github.com/hyprwm/Hyprland/issues/12682",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-12-19T15:44:55Z",
+  "updated_at": "2025-12-19T15:44:55Z",
+  "comments": 0,
+  "reactions": 9,
+  "labels": [
+   "0: low prio",
+   "type: window management"
+  ],
+  "tags": [
+   "window-rules",
+   "performance"
+  ],
+  "raw": {
+   "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/12624\n\n## Description\n\nIf we set a windowrule that applies `float yes` to all windows, a static rule matching `match:float yes` should also match.\n"
+  }
+ },
+ {
+  "id": "gh-issue-9854",
+  "kind": "issue",
+  "number": 9854,
+  "title": "Why users cannot open issues.",
+  "url": "https://github.com/hyprwm/Hyprland/issues/9854",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-05T17:49:56Z",
+  "updated_at": "2025-12-02T16:48:57Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "Meta"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "Users are no longer allowed to open issues themselves, please open a [discussion](https://github.com/hyprwm/Hyprland/discussions) instead.\n\nPlease see [the wiki](https://wiki.hypr.land/Contributing-and-Debugging/Issue-Guidelines/) on why this is the case.\n\nWe are volunteers, and we need your cooperation to make the best software we can. Thank you for understanding! ❤️"
+  }
+ },
+ {
+  "id": "gh-issue-11604",
+  "kind": "issue",
+  "number": 11604,
+  "title": "Exclude reserved area from popup unconstrain",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11604",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-09-05T20:27:44Z",
+  "updated_at": "2025-09-05T20:27:44Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: protocols"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11601\n\n## Description\nit can lead to wonkiness, we should exclude reserved"
+  }
+ },
+ {
+  "id": "gh-issue-11519",
+  "kind": "issue",
+  "number": 11519,
+  "title": "Mod release (mod mask update) events not sent when moving away with a bind",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11519",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-08-24T16:39:01Z",
+  "updated_at": "2025-08-24T16:39:01Z",
+  "comments": 0,
+  "reactions": 1,
+  "labels": [
+   "0: low prio",
+   "type: protocols"
+  ],
+  "tags": [
+   "keybinds"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11496\n\n## Description\nCan be replicated with wev, when we leave a window with a bind e.g. `movefocus,l`, modifiers is not resent making the app believe the key is stuck down. We don't re-send mods on enter again either as far as I can see"
+  }
+ },
+ {
+  "id": "gh-issue-11500",
+  "kind": "issue",
+  "number": 11500,
+  "title": "Addreserved should also take descriptions",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11500",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-08-22T09:41:14Z",
+  "updated_at": "2025-08-22T09:41:14Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11481\n\n## Description\nit only takes port names atm."
+  }
+ },
+ {
+  "id": "gh-issue-11462",
+  "kind": "issue",
+  "number": 11462,
+  "title": "Add overscan support",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11462",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-08-17T15:04:42Z",
+  "updated_at": "2025-08-17T15:08:32Z",
+  "comments": 1,
+  "reactions": 4,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10092\n\n## Description\n\nSome garbage-ass TVs crop the input image. We could add overscan via 2 ways:\n- hard: actually render at a smaller resolution\n- easy: squish the rendered image to fit\n\nIMO easy is enough (nobody will game on that shit, it's just to see things), and hard would require a bunch of renderer hacks probably... "
+  }
+ },
+ {
+  "id": "gh-issue-11043",
+  "kind": "issue",
+  "number": 11043,
+  "title": "Add an option for layout to print additional window props",
+  "url": "https://github.com/hyprwm/Hyprland/issues/11043",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-07-16T13:55:33Z",
+  "updated_at": "2025-07-16T13:55:33Z",
+  "comments": 0,
+  "reactions": 1,
+  "labels": [
+   "0: low prio",
+   "type: ipc/plugins",
+   "type: layout"
+  ],
+  "tags": [
+   "plugins"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/11010\n\n## Description\nFor scripts, it would be useful if `hyprctl clients` could print layout-specific properties."
+  }
+ },
+ {
+  "id": "gh-issue-10708",
+  "kind": "issue",
+  "number": 10708,
+  "title": "Monitor transform animations",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10708",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-06-10T18:14:21Z",
+  "updated_at": "2025-06-10T18:14:21Z",
+  "comments": 0,
+  "reactions": 5,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [
+   "monitors"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10164\n\n## Description\nAdd animations for monitor transform changes, akin to android."
+  }
+ },
+ {
+  "id": "gh-issue-10653",
+  "kind": "issue",
+  "number": 10653,
+  "title": "Modifier timings for TI/IM clients can be wrong",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10653",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-06-04T14:31:33Z",
+  "updated_at": "2025-06-04T14:31:33Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: input",
+   "type: protocols"
+  ],
+  "tags": [
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10581\n\n## Description\nlikely something similar to https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3044\n\n"
+  }
+ },
+ {
+  "id": "gh-issue-10148",
+  "kind": "issue",
+  "number": 10148,
+  "title": "Add special focus treatment for the ANR dialog",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10148",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-22T21:15:54Z",
+  "updated_at": "2025-06-03T19:44:59Z",
+  "comments": 10,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: input"
+  ],
+  "tags": [
+   "workspaces",
+   "input"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10128\n\n## Description\nThe ANR dialog should always be focusable regardless of any windowrules for focus."
+  }
+ },
+ {
+  "id": "gh-issue-10611",
+  "kind": "issue",
+  "number": 10611,
+  "title": "Add an ANR socket2 event",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10611",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-06-01T08:40:32Z",
+  "updated_at": "2025-06-01T08:40:32Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: ipc/plugins"
+  ],
+  "tags": [
+   "plugins"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10605\n\n## Description\nself-explanatory. Needs a pid as an argument"
+  }
+ },
+ {
+  "id": "gh-issue-10491",
+  "kind": "issue",
+  "number": 10491,
+  "title": "Allow blurring borders",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10491",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-20T13:55:25Z",
+  "updated_at": "2025-05-20T13:55:25Z",
+  "comments": 0,
+  "reactions": 10,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10376\n\n## Description\nAllow blurring borders. Likely would require adding a second sampler for the blur source to the border shader. Likely not trivial.\n\n"
+  }
+ },
+ {
+  "id": "gh-issue-10490",
+  "kind": "issue",
+  "number": 10490,
+  "title": "Allow moveintogroup to take window selectors as parameters for an explicit window",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10490",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-20T13:49:57Z",
+  "updated_at": "2025-05-20T13:49:57Z",
+  "comments": 0,
+  "reactions": 2,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10464\n\n## Description\nCurrently, it only takes a direction. Taking window address(es) would also allow for better scriptability."
+  }
+ },
+ {
+  "id": "gh-issue-10489",
+  "kind": "issue",
+  "number": 10489,
+  "title": "Add a group: windowrule selector",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10489",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-20T13:47:24Z",
+  "updated_at": "2025-05-20T13:47:24Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: config"
+  ],
+  "tags": [
+   "window-rules",
+   "lua-migration"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10463\n\n## Description\nCurrently, the window's properties cannot be changed based on grouped state. Adding this would also allow to deprecate group border color etc. options."
+  }
+ },
+ {
+  "id": "gh-issue-10472",
+  "kind": "issue",
+  "number": 10472,
+  "title": "Allow differentiating between maximized and fullscreen in socket2 events",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10472",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-18T17:40:05Z",
+  "updated_at": "2025-05-18T17:40:05Z",
+  "comments": 0,
+  "reactions": 0,
+  "labels": [
+   "0: low prio",
+   "type: ipc/plugins"
+  ],
+  "tags": [
+   "monitors",
+   "plugins"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10461\n\n## Description\nBoth modes send `1` on enabled and `0` on disabled."
+  }
+ },
+ {
+  "id": "gh-issue-10352",
+  "kind": "issue",
+  "number": 10352,
+  "title": "Add a way to have window close animations without the fade animation",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10352",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-05-09T12:50:37Z",
+  "updated_at": "2025-05-09T12:50:37Z",
+  "comments": 0,
+  "reactions": 11,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10318\n\n## Description\nCurrently, if there is no fade animation, the window just disappears, without any animations (e.g. slide)\n\nThis could be supported"
+  }
+ },
+ {
+  "id": "gh-issue-10196",
+  "kind": "issue",
+  "number": 10196,
+  "title": "Add an always-on-top windowrule for floating windows",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10196",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-27T23:27:05Z",
+  "updated_at": "2025-04-27T23:27:05Z",
+  "comments": 0,
+  "reactions": 17,
+  "labels": [
+   "0: low prio",
+   "type: window management"
+  ],
+  "tags": [
+   "window-rules"
+  ],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10125\n\n## Description\nWe already have `pin` for that, but something akin to `pin`, but without the \"follow-workspace\" behavior would also be desirable for some people."
+  }
+ },
+ {
+  "id": "gh-issue-10147",
+  "kind": "issue",
+  "number": 10147,
+  "title": "Add a windowrule for blocking VRR",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10147",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-22T21:10:44Z",
+  "updated_at": "2025-04-22T21:10:44Z",
+  "comments": 0,
+  "reactions": 12,
+  "labels": [
+   "0: low prio",
+   "type: renderer"
+  ],
+  "tags": [
+   "monitors",
+   "window-rules"
+  ],
+  "raw": {
+   "body": "### Discussion link \nhttps://github.com/hyprwm/Hyprland/discussions/5315\n\n## Description\nAdd a windowrule that would blacklist a window from triggering vrr when it's fullscreen with vrr=2 / 3.\n\n"
+  }
+ },
+ {
+  "id": "gh-issue-9975",
+  "kind": "issue",
+  "number": 9975,
+  "title": "Add a dispatcher for manually triggering swallowing",
+  "url": "https://github.com/hyprwm/Hyprland/issues/9975",
+  "source": "hyprwm/Hyprland",
+  "created_at": "2025-04-07T11:00:46Z",
+  "updated_at": "2025-04-13T02:54:20Z",
+  "comments": 3,
+  "reactions": 5,
+  "labels": [
+   "0: low prio",
+   "type: window management"
+  ],
+  "tags": [],
+  "raw": {
+   "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/9882\n\n## Description\nAdd a dispatcher that looks for a parent of the window, and swallows it, on demand. (as opposed to always via the swallow feature)\n"
+  }
+ }
+]
