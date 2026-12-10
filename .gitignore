@@ -10,3 +10,7 @@ venv/
 
 # OS
 .DS_Store
+
+# Private design notes (local only, never pushed)
+DESIGN.local.md
+
