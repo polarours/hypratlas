@@ -12,6 +12,17 @@ license permits redistribution, with attribution below.
 | `docs/assets/atlas-grid.svg` | Original, generated contour pattern (MIT) |
 | `docs/assets/config-tiles/*.svg` | Original, deterministic tiles generated from repository metadata (MIT) |
 
+## Fonts
+
+Bundled from the Cppuccino Arcade design system; all under the SIL Open Font License.
+
+| Font | Files | License |
+| --- | --- | --- |
+| Inter | `docs/assets/fonts/inter-latin.woff2` | OFL (`OFL-Inter.txt`) |
+| Space Grotesk | `docs/assets/fonts/space-grotesk-latin.woff2` | OFL (`OFL-SpaceGrotesk.txt`) |
+| JetBrains Mono | `docs/assets/fonts/jetbrains-mono-*.woff2` | OFL (`OFL-JetBrainsMono.txt`) |
+| Press Start 2P | `docs/assets/fonts/press-start-2p-latin.ttf` | OFL (`OFL-PressStart2P.txt`) |
+
 ## Third-party screenshots
 
 Screenshots are only downloaded when **all** of the following hold:
