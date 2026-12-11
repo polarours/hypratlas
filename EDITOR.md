@@ -74,7 +74,9 @@ numbers currently open. For `kind: "issue"` entries in `data/items.json`:
 
 ## 5. Write the edition
 
-Create `data/briefs/<date>.json` with 3–6 highlights. Each highlight must:
+Create `data/briefs/<date>.json` with 3–6 highlights. Set `edition` to the highest
+existing edition number plus one — never to the count of dates, and never reuse a number.
+(The first edition was 1; 2026-12-11 is 3, so the next is 4.) Each highlight must:
 
 - link to one of today's items (same URL),
 - state what changed and why a reader should care,
