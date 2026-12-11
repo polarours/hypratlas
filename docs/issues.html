@@ -58,7 +58,7 @@
 <section class="page-head">
   <p class="eyebrow mono">02 // BUG LOG</p>
   <h1><span class="zh">问题库</span><span class="en">Bug log</span></h1>
-  <p class="lede"><span class="bi zh">Hyprland 官方的 issue 现在只保留经确认、可行动的问题；用户上报大多在 discussions 和官方论坛。这里把三处合并成一张可检索的索引。</span><span class="bi en">The official tracker only keeps confirmed, actionable issues; most user reports now live in discussions and the forum. This index merges all three.</span></p>
+  <p class="lede"><span class="bi zh">Hyprland 官方的 issue 现在只保留经确认、可行动的问题；用户上报大多在 discussions 和官方论坛。这里把三处合并成一张可检索的索引，并把文档变更与版本公告一并收进来。</span><span class="bi en">The official tracker only keeps confirmed, actionable issues; most user reports now live in discussions and the forum. This index merges all three, and also carries documentation changes and releases so nothing collected goes unlisted.</span></p>
   <p class="legend mono">
     <span class="legend-label"><span class="bi zh">状态图例</span><span class="bi en">Status key</span></span>
     <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
@@ -82,6 +82,9 @@
       <option value="issue">Issue</option>
       <option value="discussion">Discussion / 讨论</option>
       <option value="forum">Forum / 论坛</option>
+      <option value="wiki">Wiki / 文档</option>
+      <option value="release">Release / 版本</option>
+      <option value="news">News / 公告</option>
     </select>
   </label>
   <label>
@@ -95,13 +98,267 @@
     </select>
   </label>
   <div class="tag-filter" id="tag-filter">
-<button type="button" class="tag" data-tag="apps">#apps</button><button type="button" class="tag" data-tag="building">#building</button><button type="button" class="tag" data-tag="contributing">#contributing</button><button type="button" class="tag" data-tag="crashes">#crashes</button><button type="button" class="tag" data-tag="cursor">#cursor</button><button type="button" class="tag" data-tag="decoration">#decoration</button><button type="button" class="tag" data-tag="dispatchers">#dispatchers</button><button type="button" class="tag" data-tag="documentation">#documentation</button><button type="button" class="tag" data-tag="drag">#drag</button><button type="button" class="tag" data-tag="focus">#focus</button><button type="button" class="tag" data-tag="groups">#groups</button><button type="button" class="tag" data-tag="input">#input</button><button type="button" class="tag" data-tag="ipc">#ipc</button><button type="button" class="tag" data-tag="keybinds">#keybinds</button><button type="button" class="tag" data-tag="lua-migration">#lua-migration</button><button type="button" class="tag" data-tag="monitors">#monitors</button><button type="button" class="tag" data-tag="nix">#nix</button><button type="button" class="tag" data-tag="nvidia">#nvidia</button><button type="button" class="tag" data-tag="performance">#performance</button><button type="button" class="tag" data-tag="pinning">#pinning</button><button type="button" class="tag" data-tag="plugins">#plugins</button><button type="button" class="tag" data-tag="portals">#portals</button><button type="button" class="tag" data-tag="protocols">#protocols</button><button type="button" class="tag" data-tag="release">#release</button><button type="button" class="tag" data-tag="renderer">#renderer</button><button type="button" class="tag" data-tag="screenshare">#screenshare</button><button type="button" class="tag" data-tag="swallow">#swallow</button><button type="button" class="tag" data-tag="window-management">#window-management</button><button type="button" class="tag" data-tag="window-rules">#window-rules</button><button type="button" class="tag" data-tag="workspaces">#workspaces</button><button type="button" class="tag" data-tag="xwayland">#xwayland</button>  </div>
+<button type="button" class="tag" data-tag="ai-policy">#ai-policy</button><button type="button" class="tag" data-tag="apps">#apps</button><button type="button" class="tag" data-tag="build">#build</button><button type="button" class="tag" data-tag="building">#building</button><button type="button" class="tag" data-tag="config">#config</button><button type="button" class="tag" data-tag="contributing">#contributing</button><button type="button" class="tag" data-tag="crashes">#crashes</button><button type="button" class="tag" data-tag="cursor">#cursor</button><button type="button" class="tag" data-tag="decoration">#decoration</button><button type="button" class="tag" data-tag="dispatchers">#dispatchers</button><button type="button" class="tag" data-tag="documentation">#documentation</button><button type="button" class="tag" data-tag="drag">#drag</button><button type="button" class="tag" data-tag="ecosystem">#ecosystem</button><button type="button" class="tag" data-tag="flatpak">#flatpak</button><button type="button" class="tag" data-tag="floating">#floating</button><button type="button" class="tag" data-tag="focus">#focus</button><button type="button" class="tag" data-tag="fullscreen">#fullscreen</button><button type="button" class="tag" data-tag="groups">#groups</button><button type="button" class="tag" data-tag="input">#input</button><button type="button" class="tag" data-tag="ipc">#ipc</button><button type="button" class="tag" data-tag="keybinds">#keybinds</button><button type="button" class="tag" data-tag="keyboard">#keyboard</button><button type="button" class="tag" data-tag="layers">#layers</button><button type="button" class="tag" data-tag="lua">#lua</button><button type="button" class="tag" data-tag="lua-migration">#lua-migration</button><button type="button" class="tag" data-tag="monitors">#monitors</button><button type="button" class="tag" data-tag="nix">#nix</button><button type="button" class="tag" data-tag="nvidia">#nvidia</button><button type="button" class="tag" data-tag="performance">#performance</button><button type="button" class="tag" data-tag="pinning">#pinning</button><button type="button" class="tag" data-tag="plugins">#plugins</button><button type="button" class="tag" data-tag="portals">#portals</button><button type="button" class="tag" data-tag="protocols">#protocols</button><button type="button" class="tag" data-tag="release">#release</button><button type="button" class="tag" data-tag="renderer">#renderer</button><button type="button" class="tag" data-tag="screen-share">#screen-share</button><button type="button" class="tag" data-tag="screenshare">#screenshare</button><button type="button" class="tag" data-tag="special-workspace">#special-workspace</button><button type="button" class="tag" data-tag="swallow">#swallow</button><button type="button" class="tag" data-tag="tooling">#tooling</button><button type="button" class="tag" data-tag="wallpaper">#wallpaper</button><button type="button" class="tag" data-tag="wayland">#wayland</button><button type="button" class="tag" data-tag="window-management">#window-management</button><button type="button" class="tag" data-tag="window-rules">#window-rules</button><button type="button" class="tag" data-tag="workaround">#workaround</button><button type="button" class="tag" data-tag="workspaces">#workspaces</button><button type="button" class="tag" data-tag="xkb">#xkb</button><button type="button" class="tag" data-tag="xwayland">#xwayland</button>  </div>
 </section>
 
-<p class="result-count mono" id="count">33 entries</p>
+<p class="result-count mono" id="count">58 entries</p>
 
 <section class="entry-grid" id="issue-grid">
-<article class="card item-card" data-status="open" data-kind="discussion"
+<article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="input xkb workaround" data-search="kb_layout does not accept gb/ua layouts despite accepting us/cz kb_layout 换成 gb / ua 立刻报错，换成 us / cz 却正常 swapping cz for gb or ua in kb_layout = &#34;us,cz&#34; aborts with an invalid-layout error, even though base.lst lists all three names. the reply that untangles it is not about layout support at all: kb_variant entries are matched positionally, so the qwerty in &#34;,qwerty&#34; belongs to the second slot. czech ships a qwerty symbol file, british and ukrainian do not, so xkbcommon fails on gb(qwerty) or ua(qwerty). grepping base.lst only proves the layout exists. 把 kb_layout = &#34;us,cz&#34; 里的 cz 换成 gb 或 ua，运行时就会报无效键盘布局，可 base.lst 里三个名字都在。回帖把因果换了个地方：kb_variant 是按位置对齐的，&#34;,qwerty&#34; 里的 qwerty 其实落在第二个槽位。捷克语符号表里有 qwerty 变体，英式与乌克兰语都没有，于是 xkbcommon 在 gb(qwerty)、ua(qwerty) 上失败。grep base.lst 只能证明布局名存在，证明不了变体存在。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17213" target="_blank" rel="noopener"><span class="bi zh">kb_layout 换成 gb / ua 立刻报错，换成 us / cz 却正常</span><span class="bi en">kb_layout does not accept gb/ua layouts despite accepting us/cz</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">把 kb_layout = &#34;us,cz&#34; 里的 cz 换成 gb 或 ua，运行时就会报无效键盘布局，可 base.lst 里三个名字都在。回帖把因果换了个地方：kb_variant 是按位置对齐的，&#34;,qwerty&#34; 里的 qwerty 其实落在第二个槽位。捷克语符号表里有 qwerty 变体，英式与乌克兰语都没有，于是 xkbcommon 在 gb(qwerty)、ua(qwerty) 上失败。grep base.lst 只能证明布局名存在，证明不了变体存在。</span><span class="bi en">Swapping cz for gb or ua in kb_layout = &#34;us,cz&#34; aborts with an invalid-layout error, even though base.lst lists all three names. The reply that untangles it is not about layout support at all: kb_variant entries are matched positionally, so the qwerty in &#34;,qwerty&#34; belongs to the second slot. Czech ships a qwerty symbol file, British and Ukrainian do not, so xkbcommon fails on gb(qwerty) or ua(qwerty). Grepping base.lst only proves the layout exists.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">让布局与变体两个列表等长，变体槽留空：kb_layout = &#34;us,gb&#34;、kb_variant = &#34;,&#34;。gb 的默认变体是 basic，ua 的是 unicode，需要别的变体时按槽位写上对应的名字。</span><span class="bi en">Keep the two lists the same length and leave the variant slot empty: kb_layout = &#34;us,gb&#34; with kb_variant = &#34;,&#34;. The defaults are basic for gb and unicode for ua; name a variant explicitly in the matching slot if you need another one.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#input</span><span class="tag">#xkb</span><span class="tag">#workaround</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="window-rules lua" data-search="float and center a lone window in a workspace 让工作区里唯一的窗口浮动居中，开第二个就回到平铺 the reporter wanted one-window workspaces to float centred and go back to tiling as soon as a second window appears, and had been faking it with an oversized gaps_out rule that makes the window impossible to resize. the reason a rule cannot do this: float, center and size are static effects evaluated once when the window opens, so the first window would stay floating after the second arrives. doing it properly means reacting to window.open and window.close and re-applying the effects by dispatch. 报告者想要“单窗口工作区浮动居中、出现第二个窗口就恢复平铺”，之前是用超大的 gaps_out 把窗口挤到中间，代价是没法再拖边改尺寸。规则做不到的原因是 float、center、size 都属于静态效果，只在窗口打开时求值一次——第二个窗口来了，第一个仍然是浮动的。真正要做就得监听 window.open 与 window.close，在事件里重新派发这几个动作。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17016" target="_blank" rel="noopener"><span class="bi zh">让工作区里唯一的窗口浮动居中，开第二个就回到平铺</span><span class="bi en">Float and center a lone window in a workspace</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">报告者想要“单窗口工作区浮动居中、出现第二个窗口就恢复平铺”，之前是用超大的 gaps_out 把窗口挤到中间，代价是没法再拖边改尺寸。规则做不到的原因是 float、center、size 都属于静态效果，只在窗口打开时求值一次——第二个窗口来了，第一个仍然是浮动的。真正要做就得监听 window.open 与 window.close，在事件里重新派发这几个动作。</span><span class="bi en">The reporter wanted one-window workspaces to float centred and go back to tiling as soon as a second window appears, and had been faking it with an oversized gaps_out rule that makes the window impossible to resize. The reason a rule cannot do this: float, center and size are static effects evaluated once when the window opens, so the first window would stay floating after the second arrives. Doing it properly means reacting to window.open and window.close and re-applying the effects by dispatch.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">在 window.open 里判断该工作区窗口数：等于 1 就 float + resize + center；否则遍历同工作区的窗口，把之前被浮动的那个用 float disable 送回平铺。代价是要自己维护“谁是那个单窗口”，窗口一多容易抖。</span><span class="bi en">In a window.open handler, count the workspace&#39;s windows: if it is one, dispatch float enable, resize and center; otherwise walk the same workspace and float-disable whichever window had been floated. The cost is that you are tracking the lone-window state yourself, and it gets jittery once windows come and go quickly.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#window-rules</span><span class="tag">#lua</span>    </div>
+    <div class="meta mono">
+<span><span class="bi zh">评论</span><span class="bi en">comments</span> 4</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="discussion"
+         data-tags="monitors renderer ai-policy" data-search="sdr_eotf changes are never applied on 0.57.2 (monitor rule and render:cm_sdr_eotf) 0.57.2 上改 sdr_eotf 不生效（修复只在 master，报告已被作者撤回） withdrawn by its own author: the thread says the draft was written with an ai agent, which the developer-facing channels do not allow, and a moderator struck the account. what it described still checks out against the tree. cmonitorrule::compare() builds same_cm without m_sdreotf, so a rule that differs only in sdr_eotf compares as a full match and ensuremonitorstatus() never calls applymonitorrulesoft(), the only place that field is written. commit 7af47bc8a2 (2026-11-30) adds the field to the comparison plus a test expecting a soft mismatch; it is on main and in no release, so 0.57.2 keeps the bug. 报告已被作者撤回：帖中自述由 ai 起草，而开发者频道不允许代笔，账号因此吃了 strike。不过它描述的机制在源码里对得上。cmonitorrule::compare() 算 same_cm 时没有把 m_sdreotf 放进去，只改 sdr_eotf 的规则会被判成完全匹配，ensuremonitorstatus() 于是不调 applymonitorrulesoft()——而那正是唯一写入该字段的地方。11-30 的 7af47bc8a2 把这个字段补进比较，并加了一条期待 soft mismatch 的单测；它只进了 master，没有任何发行版包含，所以 0.57.2 上这个 bug 还在。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17215" target="_blank" rel="noopener"><span class="bi zh">0.57.2 上改 sdr_eotf 不生效（修复只在 master，报告已被作者撤回）</span><span class="bi en">sdr_eotf changes are never applied on 0.57.2 (monitor rule and render:cm_sdr_eotf)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">报告已被作者撤回：帖中自述由 AI 起草，而开发者频道不允许代笔，账号因此吃了 strike。不过它描述的机制在源码里对得上。CMonitorRule::compare() 算 SAME_CM 时没有把 m_sdrEotf 放进去，只改 sdr_eotf 的规则会被判成完全匹配，ensureMonitorStatus() 于是不调 applyMonitorRuleSoft()——而那正是唯一写入该字段的地方。11-30 的 7af47bc8a2 把这个字段补进比较，并加了一条期待 soft mismatch 的单测；它只进了 master，没有任何发行版包含，所以 0.57.2 上这个 bug 还在。</span><span class="bi en">Withdrawn by its own author: the thread says the draft was written with an AI agent, which the developer-facing channels do not allow, and a moderator struck the account. What it described still checks out against the tree. CMonitorRule::compare() builds SAME_CM without m_sdrEotf, so a rule that differs only in sdr_eotf compares as a full match and ensureMonitorStatus() never calls applyMonitorRuleSoft(), the only place that field is written. Commit 7af47bc8a2 (2026-11-30) adds the field to the comparison plus a test expecting a soft mismatch; it is on main and in no release, so 0.57.2 keeps the bug.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#monitors</span><span class="tag">#renderer</span><span class="tag">#ai-policy</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="flatpak wayland monitors" data-search="flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients flatpak 里的应用把每块显示器都看成 0,0 flatpak does not hand apps the compositor&#39;s wayland socket; it goes through a security-context socket, which hyprland treats as sandboxed and serves only the globals on the isglobalprivileged whitelist. zxdg_output_manager_v1 is not on that list — confirmed in src/managers/protocolmanager.cpp on main as of this edition — so sandboxed clients lose the global layout and every output reports logical=0,0. in practice: a proton game under flatpak steam places both monitors on top of each other and opens its window on the wrong one. no replies yet. flatpak 不把合成器的 wayland socket 直接给应用，而是走 security-context socket；hyprland 把它当沙箱客户端，只暴露 isglobalprivileged 白名单上的全局对象。zxdg_output_manager_v1 不在名单里——本期在 main 的 src/managers/protocolmanager.cpp 里核对过——于是沙箱客户端拿不到全局布局，每块屏都报 0,0。实际后果是 flatpak 版 steam 下的 proton 游戏把两块屏叠在一起，窗口开在错的那块上。目前零回复。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17216" target="_blank" rel="noopener"><span class="bi zh">Flatpak 里的应用把每块显示器都看成 0,0</span><span class="bi en">Flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Flatpak 不把合成器的 Wayland socket 直接给应用，而是走 security-context socket；Hyprland 把它当沙箱客户端，只暴露 isGlobalPrivileged 白名单上的全局对象。zxdg_output_manager_v1 不在名单里——本期在 main 的 src/managers/ProtocolManager.cpp 里核对过——于是沙箱客户端拿不到全局布局，每块屏都报 0,0。实际后果是 Flatpak 版 Steam 下的 Proton 游戏把两块屏叠在一起，窗口开在错的那块上。目前零回复。</span><span class="bi en">Flatpak does not hand apps the compositor&#39;s Wayland socket; it goes through a security-context socket, which Hyprland treats as sandboxed and serves only the globals on the isGlobalPrivileged whitelist. zxdg_output_manager_v1 is not on that list — confirmed in src/managers/ProtocolManager.cpp on main as of this edition — so sandboxed clients lose the global layout and every output reports logical=0,0. In practice: a Proton game under Flatpak Steam places both monitors on top of each other and opens its window on the wrong one. No replies yet.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#flatpak</span><span class="tag">#wayland</span><span class="tag">#monitors</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="keybinds input lua" data-search="xf86screensaver binding never fire xf86screensaver 绑定在 lua 配置里不触发 binding the mx keys lock key to xf86screensaver does nothing; code:160 works. the press really is keysym 0x1008ff2d, keycode 160. libxkbcommon has two names differing only in case, and a case-insensitive lookup returns the newer 0x10081245 instead of the x11-era 0x1008ff2d. the exact-name fallback that #5917 added in handlekeybinds covers the old string config; a second user on 0.57.2 with lua config confirms the name never reaches it, which points at the lua parser resolving names case-insensitively after refactor #15568. the reporter asks for the fix to be restored or #5892 reopened. 把 mx keys 的锁屏键绑到 xf86screensaver 不触发，改成 code:160 才行。按键确实以 keysym 0x1008ff2d、keycode 160 到达。libxkbcommon 里有两个只差大小写的名字，大小写不敏感的查找会返回较新的 0x10081245，而不是 x11 时代的 0x1008ff2d。#5917 在 handlekeybinds 里加过一次精确名回退，只覆盖旧的字符串配置；另一位 0.57.2 + lua 用户确认名字压根走不到那段回退，线索指向 #15568 重构后 lua 解析器按大小写不敏感解析名字。报告者要求恢复该修复或重开 #5892。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/16586" target="_blank" rel="noopener"><span class="bi zh">XF86ScreenSaver 绑定在 Lua 配置里不触发</span><span class="bi en">XF86ScreenSaver binding never fire</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">把 MX Keys 的锁屏键绑到 XF86ScreenSaver 不触发，改成 code:160 才行。按键确实以 keysym 0x1008ff2d、keycode 160 到达。libxkbcommon 里有两个只差大小写的名字，大小写不敏感的查找会返回较新的 0x10081245，而不是 X11 时代的 0x1008ff2d。#5917 在 handleKeybinds 里加过一次精确名回退，只覆盖旧的字符串配置；另一位 0.57.2 + Lua 用户确认名字压根走不到那段回退，线索指向 #15568 重构后 Lua 解析器按大小写不敏感解析名字。报告者要求恢复该修复或重开 #5892。</span><span class="bi en">Binding the MX Keys lock key to XF86ScreenSaver does nothing; code:160 works. The press really is keysym 0x1008ff2d, keycode 160. libxkbcommon has two names differing only in case, and a case-insensitive lookup returns the newer 0x10081245 instead of the X11-era 0x1008ff2d. The exact-name fallback that #5917 added in handleKeybinds covers the old string config; a second user on 0.57.2 with Lua config confirms the name never reaches it, which points at the Lua parser resolving names case-insensitively after refactor #15568. The reporter asks for the fix to be restored or #5892 reopened.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">改用键码绑定：o.bind(&#34;code:160&#34;, ...)，绕开名字解析这一步。</span><span class="bi en">Bind by keycode instead of by name: o.bind(&#34;code:160&#34;, ...) skips the name lookup entirely.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#keybinds</span><span class="tag">#input</span><span class="tag">#lua</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="renderer floating special-workspace" data-search="floating window keeps a stale draw offset when it leaves a special workspace during its slide animation 特殊工作区滑出时移走浮动窗口，会留下错误的绘制偏移 a floating window whose box crosses the monitor edge gets a draw-only floating offset while its special workspace slides in, sourced from workspace. move it out before the animation ends and it keeps that offset: drawn around 30 px off in the report while hyprctl clients reports the right position, until the next animation update. pointer input follows the reported position, so the window is visibly shifted but clickable where it claims to be. present on 0.57.2 and on main. the moderation bot closed the thread because the acknowledgement block was missing, so it may never be triaged. 超出显示器边缘的浮动窗口，在特殊工作区滑入时会拿到一个只影响绘制的浮动偏移，来源标记为 workspace。若在动画结束前把它移走，这个偏移会留下来：报告里画偏了约 30 px，而 hyprctl clients 报的是正确坐标，直到下一次动画更新才恢复。鼠标输入仍按报告坐标命中，于是窗口看着移位、点击却在原位。0.57.2 与 main 都存在。因为缺了确认段落，版务机器人把这个帖直接关了，所以它很可能一直没人看。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17212" target="_blank" rel="noopener"><span class="bi zh">特殊工作区滑出时移走浮动窗口，会留下错误的绘制偏移</span><span class="bi en">Floating window keeps a stale draw offset when it leaves a special workspace during its slide animation</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">超出显示器边缘的浮动窗口，在特殊工作区滑入时会拿到一个只影响绘制的浮动偏移，来源标记为 WORKSPACE。若在动画结束前把它移走，这个偏移会留下来：报告里画偏了约 30 px，而 hyprctl clients 报的是正确坐标，直到下一次动画更新才恢复。鼠标输入仍按报告坐标命中，于是窗口看着移位、点击却在原位。0.57.2 与 main 都存在。因为缺了确认段落，版务机器人把这个帖直接关了，所以它很可能一直没人看。</span><span class="bi en">A floating window whose box crosses the monitor edge gets a draw-only floating offset while its special workspace slides in, sourced from WORKSPACE. Move it out before the animation ends and it keeps that offset: drawn around 30 px off in the report while hyprctl clients reports the right position, until the next animation update. Pointer input follows the reported position, so the window is visibly shifted but clickable where it claims to be. Present on 0.57.2 and on main. The moderation bot closed the thread because the acknowledgement block was missing, so it may never be triaged.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">切一次工作区再切回来，强制该工作区走一遍动画更新，偏移即被清掉。</span><span class="bi en">Switch to another workspace and back: that forces one more animation update for the new workspace and clears the stale offset.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#renderer</span><span class="tag">#floating</span><span class="tag">#special-workspace</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="screen-share performance renderer" data-search="screen sharing is doing only 1 fps after a while and when workspace is hidden 工作区一藏起来，屏幕共享就掉到 1 fps a window shared through obs or discord holds full frame rate while it is visible on a monitor; hide its workspace for about fifteen minutes and the shared stream falls to roughly 1 fps. moving the mouse anywhere on one of the three monitors restores 60 fps instantly, so frames are being produced on demand rather than by the share session. render_unfocused plus misc:render_unfocused_fps = 60 do not help. the reporter&#39;s workaround was to create a headless output and park the window there. no replies. 通过 obs 或 discord 共享的窗口，只要还在某块显示器上可见就维持满帧；把所在工作区藏起来约十五分钟后，共享流掉到 1 fps 左右。随便在三块屏之一上动一下鼠标就立刻回到 60 帧，说明帧是在按需产出，而不是由共享会话驱动。render_unfocused 与 misc:render_unfocused_fps = 60 都无效。报告者的绕法是建一个 headless 输出，把窗口挪过去。零回复。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17211" target="_blank" rel="noopener"><span class="bi zh">工作区一藏起来，屏幕共享就掉到 1 FPS</span><span class="bi en">Screen sharing is doing only 1 FPS after a while and when workspace is hidden</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">通过 OBS 或 Discord 共享的窗口，只要还在某块显示器上可见就维持满帧；把所在工作区藏起来约十五分钟后，共享流掉到 1 FPS 左右。随便在三块屏之一上动一下鼠标就立刻回到 60 帧，说明帧是在按需产出，而不是由共享会话驱动。render_unfocused 与 misc:render_unfocused_fps = 60 都无效。报告者的绕法是建一个 headless 输出，把窗口挪过去。零回复。</span><span class="bi en">A window shared through OBS or Discord holds full frame rate while it is visible on a monitor; hide its workspace for about fifteen minutes and the shared stream falls to roughly 1 FPS. Moving the mouse anywhere on one of the three monitors restores 60 FPS instantly, so frames are being produced on demand rather than by the share session. render_unfocused plus misc:render_unfocused_fps = 60 do not help. The reporter&#39;s workaround was to create a headless output and park the window there. No replies.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">用 hyprctl 输出创建 headless 虚拟显示器，把被共享的窗口移过去；该输出始终“可见”，共享帧率就保持住。</span><span class="bi en">Create a headless virtual output with hyprctl and move the shared window onto it. That output is always visible, so the share keeps producing frames.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#screen-share</span><span class="tag">#performance</span><span class="tag">#renderer</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="input keyboard" data-search="when the capslock is on from my laptop&#39;s built in keyboard it overrides the bluetooth keyboard&#39;s capslock turn off call when i change window. 笔记本键盘的 caps 状态会盖掉蓝牙键盘的关闭操作 caps state is tracked per device, and it diverges: turn caps on with the laptop keyboard, turn it off from the bluetooth board (twice, since one press only clears the led), then switch windows and typing is uppercase again. hyprctl devices shows capslock yes for one board and no for the other, with both leds off. three more users reproduce it on 0.57.2, and one of them sees lowercase from the bluetooth keyboard and uppercase from the laptop in the same session. the only maintainer line is &#34;check on 057&#34;, so the 0.57 check is in: it still happens. caps 状态是按设备分别记录的，而两个设备会走偏：用笔记本键盘开 caps，再用蓝牙键盘关（有时得按两下，因为第一下只灭灯），切个窗口又开始打大写。hyprctl devices 里一块板子是 capslock yes、另一块是 no，两个指示灯却都灭着。另有三位用户在 0.57.2 上复现，其中一位在同一会话里看到蓝牙键盘出小写、笔记本键盘出大写。维护者只说了一句“在 0.57 上看看”，而这一轮验证结果就是：依旧复现。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/16765" target="_blank" rel="noopener"><span class="bi zh">笔记本键盘的 Caps 状态会盖掉蓝牙键盘的关闭操作</span><span class="bi en">When the capslock is on from my laptop&#39;s built in keyboard it overrides the bluetooth keyboard&#39;s capslock turn off call when i change window.</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Caps 状态是按设备分别记录的，而两个设备会走偏：用笔记本键盘开 Caps，再用蓝牙键盘关（有时得按两下，因为第一下只灭灯），切个窗口又开始打大写。hyprctl devices 里一块板子是 capsLock yes、另一块是 no，两个指示灯却都灭着。另有三位用户在 0.57.2 上复现，其中一位在同一会话里看到蓝牙键盘出小写、笔记本键盘出大写。维护者只说了一句“在 0.57 上看看”，而这一轮验证结果就是：依旧复现。</span><span class="bi en">Caps state is tracked per device, and it diverges: turn caps on with the laptop keyboard, turn it off from the Bluetooth board (twice, since one press only clears the LED), then switch windows and typing is uppercase again. hyprctl devices shows capsLock yes for one board and no for the other, with both LEDs off. Three more users reproduce it on 0.57.2, and one of them sees lowercase from the Bluetooth keyboard and uppercase from the laptop in the same session. The only maintainer line is &#34;check on 057&#34;, so the 0.57 check is in: it still happens.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#input</span><span class="tag">#keyboard</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 7</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="answered" data-kind="discussion"
+         data-tags="layers fullscreen" data-search="top layers just stays above when launched when in fullscreen. 全屏时顶层 layer 仍压在上面，维护者判为预期行为 a year-old report revived on dec 10: top layers sit above a fullscreen window; toggling a special workspace used to hide them, now only toggling fullscreen puts things back. vaxerski answered &#34;expected behavior&#34; in january, which settles the bug half of the thread — fullscreen is not supposed to reorder layers. the follow-up asking how to keep a bar above fullscreen without turning the window into a borderless floating surface is still unanswered, so the practical question is left open even though the report is not. 一条一年前的报告在 12-10 被顶上来：全屏窗口之上仍有顶层 layer，以前切一下特殊工作区它们会自己让开，现在只有切全屏才恢复。vaxerski 在一月就答了“预期行为”，等于把这半个问题结掉——全屏本来就不负责重排 layer。真正没答的是后面那句：有没有办法让状态栏压在全屏之上，又不用把窗口改成无边框浮动的全屏尺寸。问题被驳回了，需求还挂着。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-answered"><span class="bi zh">已有答复</span><span class="bi en">Answered</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/12789" target="_blank" rel="noopener"><span class="bi zh">全屏时顶层 layer 仍压在上面，维护者判为预期行为</span><span class="bi en">top layers just stays above when launched when in fullscreen.</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">一条一年前的报告在 12-10 被顶上来：全屏窗口之上仍有顶层 layer，以前切一下特殊工作区它们会自己让开，现在只有切全屏才恢复。vaxerski 在一月就答了“预期行为”，等于把这半个问题结掉——全屏本来就不负责重排 layer。真正没答的是后面那句：有没有办法让状态栏压在全屏之上，又不用把窗口改成无边框浮动的全屏尺寸。问题被驳回了，需求还挂着。</span><span class="bi en">A year-old report revived on Dec 10: top layers sit above a fullscreen window; toggling a special workspace used to hide them, now only toggling fullscreen puts things back. vaxerski answered &#34;expected behavior&#34; in January, which settles the bug half of the thread — fullscreen is not supposed to reorder layers. The follow-up asking how to keep a bar above fullscreen without turning the window into a borderless floating surface is still unanswered, so the practical question is left open even though the report is not.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#layers</span><span class="tag">#fullscreen</span>    </div>
+    <div class="meta mono">
+<span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="forum"
+         data-tags="ecosystem wallpaper tooling" data-search="wallrus puts interactive three.js wallpapers on hyprland wallrus：把可交互的 three.js 场景铺到 hyprland 背景层 a rust app from the forum&#39;s info section: the scene is composited onto wayland&#39;s background layer, so real hyprland windows keep drawing above it. inspect mode lets you orbit or walk through with wasd; esc pins the camera, and a pinned view still drifts slightly with the pointer. mit-licensed, x86_64 linux release, needs gtk 3, webkitgtk 4.1 and gtk-layer-shell. the author explicitly asks for reports on mixed-dpi and multi-monitor setups, which is where background-layer positioning usually breaks. 论坛 info 区里的一条自述项目：用 rust 写，把场景合成到 wayland 的背景层，真正的 hyprland 窗口照常画在上面。inspect 模式里可以用 wasd 走位或环绕，esc 钉住相机，钉住之后画面仍会随指针轻微漂移。mit 许可，linux 发行包只给了 x86_64，依赖 gtk 3、webkitgtk 4.1 与 gtk-layer-shell。作者点名想要混合 dpi 与多屏环境下的反馈——背景层定位出问题通常就在这两种场景里。">
+  <div class="card-top">
+    <span class="badge">Forum</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://forum.hypr.land/t/wallrus-puts-interactive-three-js-wallpapers-on-hyprland/2199" target="_blank" rel="noopener"><span class="bi zh">Wallrus：把可交互的 Three.js 场景铺到 Hyprland 背景层</span><span class="bi en">Wallrus puts interactive Three.js wallpapers on Hyprland</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">论坛 info 区里的一条自述项目：用 Rust 写，把场景合成到 Wayland 的背景层，真正的 Hyprland 窗口照常画在上面。Inspect 模式里可以用 WASD 走位或环绕，Esc 钉住相机，钉住之后画面仍会随指针轻微漂移。MIT 许可，Linux 发行包只给了 x86_64，依赖 GTK 3、WebKitGTK 4.1 与 gtk-layer-shell。作者点名想要混合 DPI 与多屏环境下的反馈——背景层定位出问题通常就在这两种场景里。</span><span class="bi en">A Rust app from the forum&#39;s info section: the scene is composited onto Wayland&#39;s background layer, so real Hyprland windows keep drawing above it. Inspect mode lets you orbit or walk through with WASD; Esc pins the camera, and a pinned view still drifts slightly with the pointer. MIT-licensed, x86_64 Linux release, needs GTK 3, WebKitGTK 4.1 and gtk-layer-shell. The author explicitly asks for reports on mixed-DPI and multi-monitor setups, which is where background-layer positioning usually breaks.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#ecosystem</span><span class="tag">#wallpaper</span><span class="tag">#tooling</span>    </div>
+    <div class="meta mono">
+<span class="src">forum.hypr.land</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="documentation build" data-search="getting-started/installation: add libcanberra to arch build deps (#1733) arch 构建依赖补上 libcanberra one line changed in the arch dependency list: libcanberra now sits at the end of the yay -s command in getting-started/installation. anyone who built hyprland from source by copying that command before dec 10 was short one package, and the failure shows up at configure time rather than as anything obvious. small change, but the installation page is the single most copied block in the wiki. arch 依赖列表里改了一行：getting-started/installation 的 yay -s 命令末尾多了 libcanberra。在 12-10 之前照抄那段命令自编译的人，实际少装了一个包，症状会在 configure 阶段冒出来而不是以明显的方式提示。改动很小，可安装页是整份 wiki 里被复制最多的代码块。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/fc8390bf7e89e3aa40a44acff63d276bde426ff6" target="_blank" rel="noopener"><span class="bi zh">Arch 构建依赖补上 libcanberra</span><span class="bi en">getting-started/installation: add libcanberra to Arch build deps (#1733)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Arch 依赖列表里改了一行：getting-started/installation 的 yay -S 命令末尾多了 libcanberra。在 12-10 之前照抄那段命令自编译的人，实际少装了一个包，症状会在 configure 阶段冒出来而不是以明显的方式提示。改动很小，可安装页是整份 wiki 里被复制最多的代码块。</span><span class="bi en">One line changed in the Arch dependency list: libcanberra now sits at the end of the yay -S command in getting-started/installation. Anyone who built Hyprland from source by copying that command before Dec 10 was short one package, and the failure shows up at configure time rather than as anything obvious. Small change, but the installation page is the single most copied block in the wiki.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#documentation</span><span class="tag">#build</span>    </div>
+    <div class="meta mono">
+<span class="src">hyprwm/hyprland-wiki/commits</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="documentation ecosystem" data-search="ecosystem,useful-utils: fix vax&#39;s lazyness (#1727) 生态页重排：侧栏顺序变了，hyprscreenshot 的 cli 表重写 a dozen pages under hypr-ecosystem/user got new weight values (hypridle 40 to 50, hyprlock 50 to 70, hyprcursor 150 to 170 and so on), which reorders the documentation sidebar that readers navigate by. hyprscreenshot&#39;s page is the substantive part: the option table gains --action, --cursor and --filename and gets an option column, so copy/save behaviour and filename templating are now documented instead of implied. useful-utilities also pointed at a path that no longer exists. hypr-ecosystem/user 下十几个页面换了 weight（hypridle 40→50、hyprlock 50→70、hyprcursor 150→170 等），读者用来找页面的侧栏顺序因此变了。真正有内容的是 hyprscreenshot：选项表补进 --action、--cursor、--filename，并加了 option 列，于是“复制还是保存、文件名怎么按 strftime 模板生成”从口头约定变成了文档。useful-utilities 里那条链接原本指向一个已不存在的路径。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/24888582283cd1ee072a11bf030acf11dc57d8a6" target="_blank" rel="noopener"><span class="bi zh">生态页重排：侧栏顺序变了，hyprscreenshot 的 CLI 表重写</span><span class="bi en">ecosystem,useful-utils: fix vax&#39;s lazyness (#1727)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">hypr-ecosystem/user 下十几个页面换了 weight（hypridle 40→50、hyprlock 50→70、hyprcursor 150→170 等），读者用来找页面的侧栏顺序因此变了。真正有内容的是 hyprscreenshot：选项表补进 --action、--cursor、--filename，并加了 Option 列，于是“复制还是保存、文件名怎么按 strftime 模板生成”从口头约定变成了文档。useful-utilities 里那条链接原本指向一个已不存在的路径。</span><span class="bi en">A dozen pages under hypr-ecosystem/user got new weight values (hypridle 40 to 50, hyprlock 50 to 70, hyprcursor 150 to 170 and so on), which reorders the documentation sidebar that readers navigate by. Hyprscreenshot&#39;s page is the substantive part: the option table gains --action, --cursor and --filename and gets an Option column, so copy/save behaviour and filename templating are now documented instead of implied. useful-utilities also pointed at a path that no longer exists.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#documentation</span><span class="tag">#ecosystem</span>    </div>
+    <div class="meta mono">
+<span class="src">hyprwm/hyprland-wiki/commits</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="documentation screen-share config" data-search="document optional screenshared-workspace persistence (#1719) misc:workspace_persist_shared 进了配置手册 the config manual now lists misc:workspace_persist_shared, a bool defaulting to true: workspaces that are being screenshared are kept alive, and the change only affects new share sessions, not ones already running. it documents behavior merged on dec 4 in pr #17030, where a share session holds an extra non-weak pointer so the workspace is not destroyed mid-session — which is what used to leave an unrecoverable black-screen share. the option is runtime editable, and it is not in 0.57.2. 配置手册里多了 misc:workspace_persist_shared，布尔值，默认 true：被屏幕共享的工作区会被保住，且只影响新的共享会话，已在跑的不变。它记录的是 12-04 合并的 pr #17030——共享会话多持有一个非弱引用，工作区就不会在会话中被销毁，而旧行为正是留下一个救不回来的黑屏共享。这个选项可在运行时改，0.57.2 里还没有。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/8e5b9d905d4cdc8854ea3c1fca9e9a364e8f804e" target="_blank" rel="noopener"><span class="bi zh">misc:workspace_persist_shared 进了配置手册</span><span class="bi en">Document optional screenshared-workspace persistence (#1719)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">配置手册里多了 misc:workspace_persist_shared，布尔值，默认 true：被屏幕共享的工作区会被保住，且只影响新的共享会话，已在跑的不变。它记录的是 12-04 合并的 PR #17030——共享会话多持有一个非弱引用，工作区就不会在会话中被销毁，而旧行为正是留下一个救不回来的黑屏共享。这个选项可在运行时改，0.57.2 里还没有。</span><span class="bi en">The config manual now lists misc:workspace_persist_shared, a bool defaulting to true: workspaces that are being screenshared are kept alive, and the change only affects new share sessions, not ones already running. It documents behavior merged on Dec 4 in PR #17030, where a share session holds an extra non-weak pointer so the workspace is not destroyed mid-session — which is what used to leave an unrecoverable black-screen share. The option is runtime editable, and it is not in 0.57.2.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#documentation</span><span class="tag">#screen-share</span><span class="tag">#config</span>    </div>
+    <div class="meta mono">
+<span>master</span><span class="src">hyprwm/hyprland-wiki/commits</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="xwayland monitors crashes" data-search="xwayland intermittent abort with &#34;couldn&#39;t add screen&#34; at logout 注销时 xwayland 偶发中止：couldn&#39;t add screen rather than filing another &#34;intermittent crash&#34;, the reporter worked backwards from ubuntu&#39;s crash buckets: one bucket holds roughly 238k crashes this year, and about 8.5% of them are attributed to hyprland, the rest to gdm. the mechanism is a race at logout — hyprland&#39;s xwm is itself an x client via -wm, so when the compositor exits that connection drops, xwayland reads it as the last client leaving and resets; the reset reruns initoutput() and calls wl_display_connect again, but the wayland socket is already gone, so xwayland hits fatalerror(&#34;couldn&#39;t add screen&#34;) and, running with -core, sigabrts into a core dump. for contrast the report notes mutter passes -noreset and wlroots passes -terminate, while hyprland passes neither. filed against 0.53.3; a reply questions the old version. downstream launchpad bug #2191477. 报告者没有停在“偶发崩溃”上，而是拿 ubuntu 的崩溃统计反推：errors.ubuntu.com 同一个桶今年约有 23.8 万次崩溃，其中约 8.5% 归到 hyprland（其余是 gdm）。机理是退出时的竞态——hyprland 的 xwm 本身就是一个 x 客户端，合成器退出让这条连接断开，xwayland 视之为最后一个客户端离开并开始重置；重置重新执行 initoutput() 并再次 wl_display_connect，而此刻 wayland socket 已随合成器消失，于是 fatalerror(&#34;couldn&#39;t add screen&#34;)，又因为 xwayland 以 -core 运行，会 sigabrt 并留下 core。作者指出对照物：mutter 用 -noreset、wlroots 用 -terminate，hyprland 两者都没用。报告基于 0.53.3，回帖有人质疑版本过旧；下游对应 launchpad #2191477。">
   <div class="card-top">
     <span class="badge">Discussion</span>
@@ -303,6 +560,96 @@
     <div class="meta mono">
 <span><span class="bi zh">评论</span><span class="bi en">comments</span> 5</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
+</article><article class="card item-card" data-status="released" data-kind="news"
+         data-tags="lua-migration release" data-search="lua-ification of hyprland configs hyprland 配置的 lua 化 vaxry&#39;s announcement of the biggest config change since the move off wlroots. from git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. the old key=value syntax is replaced by a lua api, and the announcement argues the old syntax had become unreadable and unreliable. vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 lua api 取代；文章直言旧语法已经变得难读且不可靠。">
+  <div class="card-top">
+    <span class="badge">Announcement</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://hypr.land/news/26_lua" target="_blank" rel="noopener"><span class="bi zh">Hyprland 配置的 Lua 化</span><span class="bi en">Lua-ification of Hyprland configs</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 Lua API 取代；文章直言旧语法已经变得难读且不可靠。</span><span class="bi en">Vaxry&#39;s announcement of the biggest config change since the move off wlroots. From git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. The old key=value syntax is replaced by a Lua API, and the announcement argues the old syntax had become unreadable and unreliable.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#lua-migration</span><span class="tag">#release</span>    </div>
+    <div class="meta mono">
+<span>0.55</span><span class="src">hypr.land/news</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release lua-migration" data-search="v0.55.3 v0.55.3 a patch release in the 0.55 line, after lua became an accepted config format. at this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window. 0.55 版本线上的补丁版本，此时 lua 已成为可用的配置格式。只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3" target="_blank" rel="noopener"><span class="bi zh">v0.55.3</span><span class="bi en">v0.55.3</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">0.55 版本线上的补丁版本，此时 Lua 已成为可用的配置格式。只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。</span><span class="bi en">A patch release in the 0.55 line, after Lua became an accepted config format. At this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#lua-migration</span>    </div>
+    <div class="meta mono">
+<span>0.55.3</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release plugins" data-search="v0.56.0 v0.56.0 release notes explicitly say “no breaking changes”. adds lua apis (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule. 发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 lua api，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.56.0" target="_blank" rel="noopener"><span class="bi zh">v0.56.0</span><span class="bi en">v0.56.0</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 Lua API，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。</span><span class="bi en">Release notes explicitly say “No breaking changes”. Adds Lua APIs (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#plugins</span>    </div>
+    <div class="meta mono">
+<span>0.56.0</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release lua-migration plugins" data-search="v0.57.0 v0.57.0 big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). this is the release line where legacy hyprland.conf stops being read. 大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.57.0" target="_blank" rel="noopener"><span class="bi zh">v0.57.0</span><span class="bi en">v0.57.0</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。</span><span class="bi en">Big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). This is the release line where legacy hyprland.conf stops being read.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#lua-migration</span><span class="tag">#plugins</span>    </div>
+    <div class="meta mono">
+<span>0.57.0</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="released" data-kind="release"
+         data-tags="release lua-migration performance" data-search="v0.57.2 v0.57.2 patch release backporting fixes from main: expired lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops hyprland from acquiring realtime scheduling. 补丁版本，从 main 回移了多项修复：lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。">
+  <div class="card-top">
+    <span class="badge">Release</span>
+    <span class="status status-released"><span class="bi zh">已发布</span><span class="bi en">Released</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/releases/tag/v0.57.2" target="_blank" rel="noopener"><span class="bi zh">v0.57.2</span><span class="bi en">v0.57.2</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">补丁版本，从 main 回移了多项修复：Lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。</span><span class="bi en">Patch release backporting fixes from main: expired Lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops Hyprland from acquiring realtime scheduling.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#release</span><span class="tag">#lua-migration</span><span class="tag">#performance</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span class="src">hyprwm/Hyprland</span>    </div>
+  </div>
 </article><article class="card item-card" data-status="tracker" data-kind="issue"
          data-tags="release lua-migration" data-search="breaking changes tracker 破坏性变更追踪器 the standing issue for breaking changes on -git. subscribe to it if you track main; tagged releases carry the same changes in their release notes. it is the closest thing to a single changelog of things that will break configs. 跟踪 -git 分支破坏性变更的常驻 issue。追 main 就订阅它；正式版本会在 release notes 里列出同样的变更。它基本就是「哪些东西会弄坏配置」的单一变更日志。">
   <div class="card-top">
@@ -411,23 +758,23 @@
     <div class="meta mono">
 <span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland</span>    </div>
   </div>
-</article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="keybinds input" data-search="`transparent` `release` binds do not work as expected transparent + release 绑定的行为出现回归 a 0.57.2 regression: a bind with transparent, ignore_mods and release stops firing if another key is held, even though transparent is set. the reporter&#39;s case is a super_l release bind that hides a shell bar; it worked before commit d10194c. 0.57.2 的回归：同时设置 transparent、ignore_mods、release 的绑定，在按住其他键时不再触发。报告者的用例是 super_l 松开时隐藏 shell 任务栏；在 d10194c 之前是正常的。">
+</article><article class="card item-card" data-status="fixed" data-kind="discussion"
+         data-tags="keybinds input" data-search="`transparent` `release` binds do not work as expected transparent + release 绑定的行为出现回归 a 0.57.2 regression: a bind with transparent, ignore_mods and release stops firing if another key is held, even though transparent is set. the reporter&#39;s case is a super_l release bind that hides a shell bar; it worked before commit d10194c. vaxerski replied &#34;this is fixed&#34; on dec 9; no commit hash is named in the thread. 0.57.2 的回归：同时设置 transparent、ignore_mods、release 的绑定，在按住其他键时不再触发。报告者的用例是 super_l 松开时隐藏 shell 任务栏；在 d10194c 之前是正常的。 vaxerski 于 12-09 回复“this is fixed”，帖中没有给出提交号。">
   <div class="card-top">
     <span class="badge">Discussion</span>
-    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
     <span class="spacer"></span>
     <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
   </div>
   <h3 class="card-title">
     <a href="https://github.com/hyprwm/Hyprland/discussions/17199" target="_blank" rel="noopener"><span class="bi zh">transparent + release 绑定的行为出现回归</span><span class="bi en">`transparent` `release` binds do not work as expected</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">0.57.2 的回归：同时设置 transparent、ignore_mods、release 的绑定，在按住其他键时不再触发。报告者的用例是 SUPER_L 松开时隐藏 shell 任务栏；在 d10194c 之前是正常的。</span><span class="bi en">A 0.57.2 regression: a bind with transparent, ignore_mods and release stops firing if another key is held, even though transparent is set. The reporter&#39;s case is a SUPER_L release bind that hides a shell bar; it worked before commit d10194c.</span></p>
+  <p class="card-summary"><span class="bi zh">0.57.2 的回归：同时设置 transparent、ignore_mods、release 的绑定，在按住其他键时不再触发。报告者的用例是 SUPER_L 松开时隐藏 shell 任务栏；在 d10194c 之前是正常的。 vaxerski 于 12-09 回复“this is fixed”，帖中没有给出提交号。</span><span class="bi en">A 0.57.2 regression: a bind with transparent, ignore_mods and release stops firing if another key is held, even though transparent is set. The reporter&#39;s case is a SUPER_L release bind that hides a shell bar; it worked before commit d10194c. vaxerski replied &#34;this is fixed&#34; on Dec 9; no commit hash is named in the thread.</span></p>
   <div class="card-foot">
     <div class="tags">
 <span class="tag">#keybinds</span><span class="tag">#input</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
          data-tags="monitors renderer" data-search="black screen when enabling hdr10 on msi mpg341cx over hdmi (navi 48) msi mpg341cx 走 hdmi 开启 hdr10 后黑屏（navi 48） enabling hdr10 (bitdepth 10, cm hdr, or the panel toggle) turns a 3440×1440@100 hdmi display black; it recovers to 8-bit srgb. the edid advertises hdr (scdc, 1037 nits, bt.2020) and the same cable/monitor works under kwin, so the report points at hyprland&#39;s hdr path rather than the display. 开启 hdr10（bitdepth 10、cm hdr 或面板开关）后，3440×1440@100 的 hdmi 显示器直接黑屏，退回 8-bit srgb 后恢复。edid 声明了 hdr（scdc、1037 nits、bt.2020），同一根线同一台显示器在 kwin 下正常，因此报告把问题指向 hyprland 的 hdr 路径而不是显示器。">
@@ -710,6 +1057,132 @@
 <span class="tag">#workspaces</span><span class="tag">#monitors</span>    </div>
     <div class="meta mono">
 <span>git</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">forum.hypr.land</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="lua-migration decoration" data-search="config: add lua decoration infos (#1732) 文档补充 lua 装饰相关 api vaxry added lua decoration information to the wiki — the reference for options that moved from the old decoration block into hl.config()/hl apis. configs that still set decoration through hyprlang syntax should read this page. vaxry 给 wiki 补上了 lua 装饰相关 api 的说明，也就是原先 decoration 配置块迁移到 hl.config()/hl api 后的参考。仍用 hyprlang 写法设置 decoration 的配置应先读这一页。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/b414d71027ccedd7d0f7921acf8d0736b5c6089c" target="_blank" rel="noopener"><span class="bi zh">文档补充 Lua 装饰相关 API</span><span class="bi en">config: add lua decoration infos (#1732)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Vaxry 给 wiki 补上了 Lua 装饰相关 API 的说明，也就是原先 decoration 配置块迁移到 hl.config()/hl API 后的参考。仍用 hyprlang 写法设置 decoration 的配置应先读这一页。</span><span class="bi en">Vaxry added Lua decoration information to the wiki — the reference for options that moved from the old decoration block into hl.config()/hl APIs. Configs that still set decoration through hyprlang syntax should read this page.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#lua-migration</span><span class="tag">#decoration</span>    </div>
+    <div class="meta mono">
+<span>0.57.x</span><span class="src">hyprland-wiki</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="lua-migration plugins" data-search="lua-utilities: document window:get_floating_restore_box (#1721) 文档新增 window:get_floating_restore_box 方法 the lua utilities page now documents window:get_floating_restore_box(), which returns the cached x/y/w/h restored when a floating window leaves fullscreen/maximize. useful for scripts that place floating windows. lua utilities 页面新增 window:get_floating_restore_box()：返回浮动窗口退出全屏/最大化时恢复的 x/y/w/h 缓存。对需要摆放浮动窗口的脚本有用。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/c749e44517194a6f8597f37f0471172771d7b634" target="_blank" rel="noopener"><span class="bi zh">文档新增 window:get_floating_restore_box 方法</span><span class="bi en">lua-utilities: document window:get_floating_restore_box (#1721)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Lua utilities 页面新增 window:get_floating_restore_box()：返回浮动窗口退出全屏/最大化时恢复的 x/y/w/h 缓存。对需要摆放浮动窗口的脚本有用。</span><span class="bi en">The Lua utilities page now documents window:get_floating_restore_box(), which returns the cached x/y/w/h restored when a floating window leaves fullscreen/maximize. Useful for scripts that place floating windows.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#lua-migration</span><span class="tag">#plugins</span>    </div>
+    <div class="meta mono">
+<span>0.57.x</span><span class="src">hyprland-wiki</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="decoration lua-migration" data-search="config: document per-corner rounding 文档记录按角圆角配置 the wiki now documents per-corner rounding. it is one of the decoration options whose shape changed with the lua config, so a config that sets a single rounding value may need to be checked against this page. wiki 现在记录了按角（per-corner）圆角。它属于随 lua 配置改变形态的 decoration 选项之一，只设置单一 rounding 值的配置需要对照这页确认。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/bd104c02d476c726d665e4ee14e861b97c21b67d" target="_blank" rel="noopener"><span class="bi zh">文档记录按角圆角配置</span><span class="bi en">config: document per-corner rounding</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">wiki 现在记录了按角（per-corner）圆角。它属于随 Lua 配置改变形态的 decoration 选项之一，只设置单一 rounding 值的配置需要对照这页确认。</span><span class="bi en">The wiki now documents per-corner rounding. It is one of the decoration options whose shape changed with the Lua config, so a config that sets a single rounding value may need to be checked against this page.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#decoration</span><span class="tag">#lua-migration</span>    </div>
+    <div class="meta mono">
+<span>0.57.x</span><span class="src">hyprland-wiki</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="documentation" data-search="configuring,ecosystem,nix,...: remove commented out uwsm, random todo&#39;s and outdated info (#1728) 文档清理：删掉注释掉的 uwsm/systemd 写法和过期段落 a cleanup commit by wabar strips commented-out uwsm/systemd guidance from several pages — the systemctl --user enable snippets for hypridle, hyprpaper, hyprpolkitagent, hyprsunset and waybar, plus waybar&#39;s systemd subsection. it also deletes the faq entry about a phantom &#34;unknown-1&#34; monitor causing crashes, which had sat behind a todo since may 2024, removes the flagged-as-outdated home-manager example from the nix page and rewrites a stale todo on the performance page. anyone working from an older copy of the wiki will find those paragraphs gone. wabar 的清理提交删掉了多份样式文档里被注释掉的 uwsm/systemd 服务写法——hypridle、hyprpaper、hyprpolkitagent、hyprsunset 与 waybar 各自的 systemctl --user enable 片段，以及 waybar 的 systemd 小节。同时移除 faq 中“幽灵显示器 unknown-1 引发崩溃”的整段（2024-05 起一直以 todo 挂着待确认），删掉 nix home-manager 页面里已标注过期的示例，并把 performance 页那条过时 todo 改写。对照旧版 wiki 抄配置的人，会发现这些段落已经不见了。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/29cb33fdd658930088850377a14ddf7f977fd857" target="_blank" rel="noopener"><span class="bi zh">文档清理：删掉注释掉的 uwsm/systemd 写法和过期段落</span><span class="bi en">configuring,ecosystem,nix,...: remove commented out uwsm, random todo&#39;s and outdated info (#1728)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Wabar 的清理提交删掉了多份样式文档里被注释掉的 uwsm/systemd 服务写法——hypridle、hyprpaper、hyprpolkitagent、hyprsunset 与 waybar 各自的 systemctl --user enable 片段，以及 waybar 的 systemd 小节。同时移除 FAQ 中“幽灵显示器 Unknown-1 引发崩溃”的整段（2024-05 起一直以 TODO 挂着待确认），删掉 nix home-manager 页面里已标注过期的示例，并把 performance 页那条过时 TODO 改写。对照旧版 wiki 抄配置的人，会发现这些段落已经不见了。</span><span class="bi en">A cleanup commit by Wabar strips commented-out uwsm/systemd guidance from several pages — the systemctl --user enable snippets for hypridle, hyprpaper, hyprpolkitagent, hyprsunset and waybar, plus waybar&#39;s systemd subsection. It also deletes the FAQ entry about a phantom &#34;Unknown-1&#34; monitor causing crashes, which had sat behind a TODO since May 2024, removes the flagged-as-outdated home-manager example from the Nix page and rewrites a stale TODO on the performance page. Anyone working from an older copy of the wiki will find those paragraphs gone.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#documentation</span>    </div>
+    <div class="meta mono">
+<span class="src">hyprwm/hyprland-wiki/commits</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="documentation building" data-search="getting-started/installation: fix build order (#1731) 源码编译依赖顺序修正：hyprtoolkit 提前 the installation page&#39;s dependency list now puts hyprtoolkit ahead of xdg-desktop-portal-hyprland. the portal builds against toolkit, so the previous order made first-time source builds fail at the portal step in a way that reads like a missing package rather than a sequencing mistake. 安装页的依赖清单把 hyprtoolkit 挪到 xdg-desktop-portal-hyprland 之前。portal 要基于 toolkit 构建，按原来的顺序，第一次从源码编译的人会先在 portal 这一步失败，而这个错误看起来像缺包而不是顺序问题。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/748caad291294004333c2457f52d8795762a12b0" target="_blank" rel="noopener"><span class="bi zh">源码编译依赖顺序修正：hyprtoolkit 提前</span><span class="bi en">getting-started/installation: fix build order (#1731)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">安装页的依赖清单把 hyprtoolkit 挪到 xdg-desktop-portal-hyprland 之前。portal 要基于 toolkit 构建，按原来的顺序，第一次从源码编译的人会先在 portal 这一步失败，而这个错误看起来像缺包而不是顺序问题。</span><span class="bi en">The installation page&#39;s dependency list now puts hyprtoolkit ahead of xdg-desktop-portal-hyprland. The portal builds against toolkit, so the previous order made first-time source builds fail at the portal step in a way that reads like a missing package rather than a sequencing mistake.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#documentation</span><span class="tag">#building</span>    </div>
+    <div class="meta mono">
+<span class="src">hyprwm/hyprland-wiki/commits</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="nix documentation" data-search="nix/cachix: drop trusted-{substituters,users}, as they are useless nix/cachix 配置删掉 trusted-substituters 与 trusted-users the cachix snippet drops trusted-substituters and trusted-users; the commit message calls both useless. the note goes with them — the one warning that a non-root user must be listed in trusted-users or nix ignores the client-specified trusted-public-keys. what remains is substituters plus trusted-public-keys. existing configs carrying the old snippet still work, but now hold two no-op settings and a warning that no longer applies. cachix 页的配置片段去掉了 trusted-substituters 与 trusted-users，提交说明直接写“没有用处”；与它们一起消失的还有那条提示——非 root 用户需要在 trusted-users 里登记，否则会看到 &#34;ignoring the client-specified setting &#39;trusted-public-keys&#39;&#34;。剩下的是 substituters 与 trusted-public-keys 两项。照旧片段写的 nix 配置不会坏，但会多出两条无效设置和一段不再成立的说明。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-09">2026-12-09</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/5a32de6750b7dfaa6fad96a2b5c0acb999d30e14" target="_blank" rel="noopener"><span class="bi zh">Nix/Cachix 配置删掉 trusted-substituters 与 trusted-users</span><span class="bi en">Nix/Cachix: drop trusted-{substituters,users}, as they are useless</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">Cachix 页的配置片段去掉了 trusted-substituters 与 trusted-users，提交说明直接写“没有用处”；与它们一起消失的还有那条提示——非 root 用户需要在 trusted-users 里登记，否则会看到 &#34;ignoring the client-specified setting &#39;trusted-public-keys&#39;&#34;。剩下的是 substituters 与 trusted-public-keys 两项。照旧片段写的 Nix 配置不会坏，但会多出两条无效设置和一段不再成立的说明。</span><span class="bi en">The Cachix snippet drops trusted-substituters and trusted-users; the commit message calls both useless. The note goes with them — the one warning that a non-root user must be listed in trusted-users or Nix ignores the client-specified trusted-public-keys. What remains is substituters plus trusted-public-keys. Existing configs carrying the old snippet still work, but now hold two no-op settings and a warning that no longer applies.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#nix</span><span class="tag">#documentation</span>    </div>
+    <div class="meta mono">
+<span class="src">hyprwm/hyprland-wiki/commits</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="wiki"
+         data-tags="documentation contributing" data-search="contributing/pr-guidelines: add commit rules (naming, bisect-ability) (#1729) pr 规范新增提交规则：命名格式与可 bisect the contributor guide gains a commits section: titles must read area/component: description (or area: description), where the area is normally the first directory under src/; component segments are non-empty, lowercase, at most two slashes, the whole line within 72 characters and phrased as an imperative. the second rule is bisect-ability — every commit in a pr must build cleanly, so git bisect can land on a working tree. messy histories get sent back for a rebase and a rename. 贡献指南新增“commits”一节：标题必须是 area/component: description 或 area: description，area 通常是 src/ 下的第一层目录；组件段不能为空、必须小写、斜杠最多两个，整行不超过 72 字符，动词开头（add、fix、preserve 之类）。第二条是每个提交都必须能独立编译成功，好让 git bisect 定位问题；pr 内历史混乱会被要求 rebase 并重命名。">
+  <div class="card-top">
+    <span class="badge">Wiki change</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-08">2026-12-08</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/hyprland-wiki/commit/ad3bb0110171b3782f2cb4b7cfe05b9e6dbf808b" target="_blank" rel="noopener"><span class="bi zh">PR 规范新增提交规则：命名格式与可 bisect</span><span class="bi en">contributing/pr-guidelines: add commit rules (naming, bisect-ability) (#1729)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">贡献指南新增“Commits”一节：标题必须是 area/component: description 或 area: description，area 通常是 src/ 下的第一层目录；组件段不能为空、必须小写、斜杠最多两个，整行不超过 72 字符，动词开头（add、fix、preserve 之类）。第二条是每个提交都必须能独立编译成功，好让 git bisect 定位问题；PR 内历史混乱会被要求 rebase 并重命名。</span><span class="bi en">The contributor guide gains a commits section: titles must read area/component: description (or area: description), where the area is normally the first directory under src/; component segments are non-empty, lowercase, at most two slashes, the whole line within 72 characters and phrased as an imperative. The second rule is bisect-ability — every commit in a PR must build cleanly, so git bisect can land on a working tree. Messy histories get sent back for a rebase and a rename.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#documentation</span><span class="tag">#contributing</span>    </div>
+    <div class="meta mono">
+<span class="src">hyprwm/hyprland-wiki/commits</span>    </div>
   </div>
 </article></section>
 

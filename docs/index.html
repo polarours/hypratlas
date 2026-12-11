@@ -66,17 +66,17 @@
 </section>
 
 <section class="hud" aria-label="Edition statistics">
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>45</strong></div>
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>33</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>58</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>43</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">配置</span><span class="bi en">LOADOUTS</span></span><strong>10</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">迁移对照</span><span class="bi en">PATCHES</span></span><strong>13</strong></div>
 </section>
 
 <section class="stage-card">
   <div>
-    <p class="stage-code">STG-002 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-10</p>
-    <h2><span class="bi zh">25 个微补丁塞进一个 PR：积压开始被清算</span><span class="bi en">25 small patches in one PR: the backlog starts to move</span></h2>
-    <p class="lede"><span class="bi zh">昨天讲的是配置断层，今天换成了另一条线：积压。一天之内，vaxerski 在五条沉底很久的帖子下贴了同一个链接——PR #17205，25 个微补丁，仍开放、未合并；跨屏成组交换、吞窗时拖拽崩溃、钉住窗口跳屏、X11 置顶抢焦点都在其中。同一时间，唤醒后不重绘的回归拿到了已合并的修复，并有另一位用户在主线构建上实测通过。文档侧清掉了一批 uwsm/systemd 的旧写法，抄旧版 wiki 的人会直接发现段落消失了。今天没有新的配置仓库，配置库仍是 10 个。</span><span class="bi en">Yesterday was the config break; today the thread is triage. Within a single day vaxerski attached one link — PR #17205, 25 small patches, still open and unmerged — to five long-buried reports: cross-monitor group swaps, the swallow-resize crash, pinned-window hops and X11 raise-focus theft. In parallel the post-resume repaint regression picked up a merged fix with an independent confirmation on a main build, and the wiki dropped a batch of pre-Lua uwsm/systemd advice, so anyone working from an older copy will find those paragraphs gone. No new config repos today; the gallery stays at ten.</span></p>
+    <p class="stage-code">STG-003 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-11</p>
+    <h2><span class="bi zh">枪口转向 AI 草稿：一天四次 strike，一条报告被作者自己撤回</span><span class="bi en">Moderation turns on AI drafts: four strikes in a day, and one report withdrawn by its author</span></h2>
+    <p class="lede"><span class="bi zh">昨天讲的是清账，今天的主线换成了审核。12-10 一天里版务在四条帖子里发出 strike，其中两条的技术分析被判为 AI 代笔，一条报告的作者干脆把整篇撤回。有意思的是被罚的回复里有正确的：gb 与 ua 之所以报错，跟布局支持无关，是变体按位置对齐。另一条线是回归——0.56 修过的按键绑定问题在 Lua 重构里又丢了，而一条描述得很扎实的浮动窗口偏移报告，连格式都没过就被机器人关掉。文档侧今天有两件实事：workspace_persist_shared 进了配置手册，Arch 构建依赖补上 libcanberra。</span><span class="bi en">Yesterday was triage; today the subject is moderation. On Dec 10 the moderators struck four threads, two of them for analysis written with an AI agent, and one report was withdrawn wholesale by the person who filed it. The twist is that one struck reply was right: gb and ua fail not because of layout support but because variants are matched by position. The second thread is regression — a bind bug fixed back in 0.56 got lost again in the Lua refactor, while a carefully written floating-offset report never cleared the format bot. On the docs side, two concrete changes: workspace_persist_shared reached the config manual, and libcanberra joined the Arch build deps.</span></p>
   </div>
   <div class="stage-side">
     <div>
@@ -95,117 +95,129 @@
     <p class="section-sub"><span class="bi zh">过去 30 天的问题、讨论与版本</span><span class="bi en">issues, threads and releases from the last 30 days</span></p>
   </header>
   <div class="entry-grid">
-<article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="xwayland monitors crashes" data-search="xwayland intermittent abort with &#34;couldn&#39;t add screen&#34; at logout 注销时 xwayland 偶发中止：couldn&#39;t add screen rather than filing another &#34;intermittent crash&#34;, the reporter worked backwards from ubuntu&#39;s crash buckets: one bucket holds roughly 238k crashes this year, and about 8.5% of them are attributed to hyprland, the rest to gdm. the mechanism is a race at logout — hyprland&#39;s xwm is itself an x client via -wm, so when the compositor exits that connection drops, xwayland reads it as the last client leaving and resets; the reset reruns initoutput() and calls wl_display_connect again, but the wayland socket is already gone, so xwayland hits fatalerror(&#34;couldn&#39;t add screen&#34;) and, running with -core, sigabrts into a core dump. for contrast the report notes mutter passes -noreset and wlroots passes -terminate, while hyprland passes neither. filed against 0.53.3; a reply questions the old version. downstream launchpad bug #2191477. 报告者没有停在“偶发崩溃”上，而是拿 ubuntu 的崩溃统计反推：errors.ubuntu.com 同一个桶今年约有 23.8 万次崩溃，其中约 8.5% 归到 hyprland（其余是 gdm）。机理是退出时的竞态——hyprland 的 xwm 本身就是一个 x 客户端，合成器退出让这条连接断开，xwayland 视之为最后一个客户端离开并开始重置；重置重新执行 initoutput() 并再次 wl_display_connect，而此刻 wayland socket 已随合成器消失，于是 fatalerror(&#34;couldn&#39;t add screen&#34;)，又因为 xwayland 以 -core 运行，会 sigabrt 并留下 core。作者指出对照物：mutter 用 -noreset、wlroots 用 -terminate，hyprland 两者都没用。报告基于 0.53.3，回帖有人质疑版本过旧；下游对应 launchpad #2191477。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/17208" target="_blank" rel="noopener"><span class="bi zh">注销时 Xwayland 偶发中止：Couldn&#39;t add screen</span><span class="bi en">Xwayland intermittent abort with &#34;Couldn&#39;t add screen&#34; at logout</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">报告者没有停在“偶发崩溃”上，而是拿 Ubuntu 的崩溃统计反推：errors.ubuntu.com 同一个桶今年约有 23.8 万次崩溃，其中约 8.5% 归到 Hyprland（其余是 gdm）。机理是退出时的竞态——Hyprland 的 XWM 本身就是一个 X 客户端，合成器退出让这条连接断开，Xwayland 视之为最后一个客户端离开并开始重置；重置重新执行 InitOutput() 并再次 wl_display_connect，而此刻 Wayland socket 已随合成器消失，于是 FatalError(&#34;Couldn&#39;t add screen&#34;)，又因为 Xwayland 以 -core 运行，会 SIGABRT 并留下 core。作者指出对照物：mutter 用 -noreset、wlroots 用 -terminate，Hyprland 两者都没用。报告基于 0.53.3，回帖有人质疑版本过旧；下游对应 Launchpad #2191477。</span><span class="bi en">Rather than filing another &#34;intermittent crash&#34;, the reporter worked backwards from Ubuntu&#39;s crash buckets: one bucket holds roughly 238k crashes this year, and about 8.5% of them are attributed to Hyprland, the rest to gdm. The mechanism is a race at logout — Hyprland&#39;s XWM is itself an X client via -wm, so when the compositor exits that connection drops, Xwayland reads it as the last client leaving and resets; the reset reruns InitOutput() and calls wl_display_connect again, but the Wayland socket is already gone, so Xwayland hits FatalError(&#34;Couldn&#39;t add screen&#34;) and, running with -core, SIGABRTs into a core dump. For contrast the report notes mutter passes -noreset and wlroots passes -terminate, while Hyprland passes neither. Filed against 0.53.3; a reply questions the old version. Downstream Launchpad bug #2191477.</span></p>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#xwayland</span><span class="tag">#monitors</span><span class="tag">#crashes</span>    </div>
-    <div class="meta mono">
-<span>0.53.3</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="keybinds input workspaces" data-search="keyboard stops working for some apps when switching workspaces 切换工作区后，部分应用收不到键盘输入 an input bug on 0.57.2: after switching away from intellij, typing into the dux launcher on the next workspace produced nothing. a wev window served as the control — once the bug had triggered, focusing wev with the mouse still delivered no keys, while a libinput trace shows the presses reaching the compositor. arrow keys and escape kept working. the reporter later hit the same state with a plain terminal, so the application is not the trigger. no fix or version range yet. 0.57.2 上的输入问题：从 intellij 切到别的工作区再打开 dux 启动器，敲什么都没进去；用 wev 做对照，发现即使用鼠标把焦点点到 wev 窗口上，按键依然收不到，而 libinput 生成的日志显示按键确实到达了合成器——也就是按键进了 hyprland，却没送到客户端。方向键与 esc 仍可用。报告者后来补充用普通终端也能撞上，说明与具体应用无关。目前无修复，也未确认版本范围。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/17130" target="_blank" rel="noopener"><span class="bi zh">切换工作区后，部分应用收不到键盘输入</span><span class="bi en">Keyboard stops working for some apps when switching workspaces</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">0.57.2 上的输入问题：从 IntelliJ 切到别的工作区再打开 dux 启动器，敲什么都没进去；用 wev 做对照，发现即使用鼠标把焦点点到 wev 窗口上，按键依然收不到，而 libinput 生成的日志显示按键确实到达了合成器——也就是按键进了 Hyprland，却没送到客户端。方向键与 Esc 仍可用。报告者后来补充用普通终端也能撞上，说明与具体应用无关。目前无修复，也未确认版本范围。</span><span class="bi en">An input bug on 0.57.2: after switching away from IntelliJ, typing into the dux launcher on the next workspace produced nothing. A wev window served as the control — once the bug had triggered, focusing wev with the mouse still delivered no keys, while a libinput trace shows the presses reaching the compositor. Arrow keys and Escape kept working. The reporter later hit the same state with a plain terminal, so the application is not the trigger. No fix or version range yet.</span></p>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#keybinds</span><span class="tag">#input</span><span class="tag">#workspaces</span>    </div>
-    <div class="meta mono">
-<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="confirmed" data-kind="discussion"
-         data-tags="monitors workspaces groups" data-search="grouped cross-monitor swap leaves an invisible, non-selectable tile 跨屏交换后，成组窗口变成看不见也选不中的瓦片 swapping a grouped window with one on another monitor can drop the group from the screen while the layout still holds its tile: no border, no mouse hit-test, other windows tiling around the hole — and if that workspace is then hidden, the group cannot be brought back into view. several users reproduced it on 0.56.2 across dwindle and master layouts and at both 1x and 1.25 scale, so fractional scaling is not the cause; one of them also crashed on git main with a stack trace. on 2026-12-09 vaxerski answered the thread with a single link: fix pr #17205, still open and unmerged. 把成组窗口与另一块显示器上的窗口对调，组会从画面上消失，却仍占着布局位置：没有边框、鼠标点不到，其它窗口还能围着这块空洞排布；如果该工作区随后被隐藏，就再也无法把这个组调回可见处。多位用户在 0.56.2 上复现，覆盖 dwindle 与 master、1 倍与 1.25 缩放，说明不是分数缩放的专属问题；其中一人还在 git main 上拿到了崩溃堆栈。2026-12-09，vaxerski 在该帖下只贴了一个链接：修复 pr #17205（仍开放、未合并）。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-confirmed"><span class="bi zh">已确认</span><span class="bi en">Confirmed</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/16301" target="_blank" rel="noopener"><span class="bi zh">跨屏交换后，成组窗口变成看不见也选不中的瓦片</span><span class="bi en">Grouped cross-monitor swap leaves an invisible, non-selectable tile</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">把成组窗口与另一块显示器上的窗口对调，组会从画面上消失，却仍占着布局位置：没有边框、鼠标点不到，其它窗口还能围着这块空洞排布；如果该工作区随后被隐藏，就再也无法把这个组调回可见处。多位用户在 0.56.2 上复现，覆盖 dwindle 与 master、1 倍与 1.25 缩放，说明不是分数缩放的专属问题；其中一人还在 git main 上拿到了崩溃堆栈。2026-12-09，vaxerski 在该帖下只贴了一个链接：修复 PR #17205（仍开放、未合并）。</span><span class="bi en">Swapping a grouped window with one on another monitor can drop the group from the screen while the layout still holds its tile: no border, no mouse hit-test, other windows tiling around the hole — and if that workspace is then hidden, the group cannot be brought back into view. Several users reproduced it on 0.56.2 across dwindle and master layouts and at both 1x and 1.25 scale, so fractional scaling is not the cause; one of them also crashed on git main with a stack trace. On 2026-12-09 vaxerski answered the thread with a single link: fix PR #17205, still open and unmerged.</span></p>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#monitors</span><span class="tag">#workspaces</span><span class="tag">#groups</span>    </div>
-    <div class="meta mono">
-<span>0.56.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 6</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="workaround" data-kind="discussion"
-         data-tags="keybinds monitors dispatchers" data-search="moving a window to a relative monitor shows error notification when no monitor found. 按方向搬窗口时，没有下一块屏就弹错误提示 a very common setup — three monitors in a row — breaks at the edges: monitor=&#34;l&#34;/&#34;r&#34; move binds pop &#34;?:?: invalid monitor / monitor doesn&#39;t exist&#34; on the outermost screens, where directional focus would simply do nothing. the move dispatcher treats the missing target as a named monitor that does not exist. a reply supplies a usable guard: write the bind as a function and check hl.get_monitor(&#39;l&#39;) before dispatching. vaxerski later linked this thread to pr #17205. 三屏横排的常见配置：用 monitor=&#34;l&#34; / &#34;r&#34; 让窗口跳到相邻显示器，在最左或最右屏上却弹出 &#34;?:?: invalid monitor / monitor doesn&#39;t exist&#34;，而不是像方向聚焦那样安静地什么都不做。原因是 move 派发器把空的目标当成“要找一个不存在的命名显示器”。回帖给了一个可用的绕法：把绑定写成函数，先判断 hl.get_monitor(&#39;l&#39;) 存在再派发。vaxerski 后来把这个线程挂到了 pr #17205。">
+<article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="input xkb workaround" data-search="kb_layout does not accept gb/ua layouts despite accepting us/cz kb_layout 换成 gb / ua 立刻报错，换成 us / cz 却正常 swapping cz for gb or ua in kb_layout = &#34;us,cz&#34; aborts with an invalid-layout error, even though base.lst lists all three names. the reply that untangles it is not about layout support at all: kb_variant entries are matched positionally, so the qwerty in &#34;,qwerty&#34; belongs to the second slot. czech ships a qwerty symbol file, british and ukrainian do not, so xkbcommon fails on gb(qwerty) or ua(qwerty). grepping base.lst only proves the layout exists. 把 kb_layout = &#34;us,cz&#34; 里的 cz 换成 gb 或 ua，运行时就会报无效键盘布局，可 base.lst 里三个名字都在。回帖把因果换了个地方：kb_variant 是按位置对齐的，&#34;,qwerty&#34; 里的 qwerty 其实落在第二个槽位。捷克语符号表里有 qwerty 变体，英式与乌克兰语都没有，于是 xkbcommon 在 gb(qwerty)、ua(qwerty) 上失败。grep base.lst 只能证明布局名存在，证明不了变体存在。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/16240" target="_blank" rel="noopener"><span class="bi zh">按方向搬窗口时，没有下一块屏就弹错误提示</span><span class="bi en">Moving a window to a relative monitor shows error notification when no monitor found.</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17213" target="_blank" rel="noopener"><span class="bi zh">kb_layout 换成 gb / ua 立刻报错，换成 us / cz 却正常</span><span class="bi en">kb_layout does not accept gb/ua layouts despite accepting us/cz</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">三屏横排的常见配置：用 monitor=&#34;l&#34; / &#34;r&#34; 让窗口跳到相邻显示器，在最左或最右屏上却弹出 &#34;?:?: Invalid monitor / monitor doesn&#39;t exist&#34;，而不是像方向聚焦那样安静地什么都不做。原因是 move 派发器把空的目标当成“要找一个不存在的命名显示器”。回帖给了一个可用的绕法：把绑定写成函数，先判断 hl.get_monitor(&#39;l&#39;) 存在再派发。vaxerski 后来把这个线程挂到了 PR #17205。</span><span class="bi en">A very common setup — three monitors in a row — breaks at the edges: monitor=&#34;l&#34;/&#34;r&#34; move binds pop &#34;?:?: Invalid monitor / monitor doesn&#39;t exist&#34; on the outermost screens, where directional focus would simply do nothing. The move dispatcher treats the missing target as a named monitor that does not exist. A reply supplies a usable guard: write the bind as a function and check hl.get_monitor(&#39;l&#39;) before dispatching. vaxerski later linked this thread to PR #17205.</span></p>
+  <p class="card-summary"><span class="bi zh">把 kb_layout = &#34;us,cz&#34; 里的 cz 换成 gb 或 ua，运行时就会报无效键盘布局，可 base.lst 里三个名字都在。回帖把因果换了个地方：kb_variant 是按位置对齐的，&#34;,qwerty&#34; 里的 qwerty 其实落在第二个槽位。捷克语符号表里有 qwerty 变体，英式与乌克兰语都没有，于是 xkbcommon 在 gb(qwerty)、ua(qwerty) 上失败。grep base.lst 只能证明布局名存在，证明不了变体存在。</span><span class="bi en">Swapping cz for gb or ua in kb_layout = &#34;us,cz&#34; aborts with an invalid-layout error, even though base.lst lists all three names. The reply that untangles it is not about layout support at all: kb_variant entries are matched positionally, so the qwerty in &#34;,qwerty&#34; belongs to the second slot. Czech ships a qwerty symbol file, British and Ukrainian do not, so xkbcommon fails on gb(qwerty) or ua(qwerty). Grepping base.lst only proves the layout exists.</span></p>
   <details class="workaround">
     <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
-    <p><span class="bi zh">把绑定包成函数，派发前判断目标方向是否有显示器：if hl.get_monitor(&#39;l&#39;) then hl.dispatch(hl.dsp.window.move({ monitor = &#39;l&#39; })) end。</span><span class="bi en">Wrap the bind in a function and test the direction first: if hl.get_monitor(&#39;l&#39;) then hl.dispatch(hl.dsp.window.move({ monitor = &#39;l&#39; })) end.</span></p>
+    <p><span class="bi zh">让布局与变体两个列表等长，变体槽留空：kb_layout = &#34;us,gb&#34;、kb_variant = &#34;,&#34;。gb 的默认变体是 basic，ua 的是 unicode，需要别的变体时按槽位写上对应的名字。</span><span class="bi en">Keep the two lists the same length and leave the variant slot empty: kb_layout = &#34;us,gb&#34; with kb_variant = &#34;,&#34;. The defaults are basic for gb and unicode for ua; name a variant explicitly in the matching slot if you need another one.</span></p>
   </details>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#keybinds</span><span class="tag">#monitors</span><span class="tag">#dispatchers</span>    </div>
+<span class="tag">#input</span><span class="tag">#xkb</span><span class="tag">#workaround</span>    </div>
     <div class="meta mono">
-<span>0.56.0</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
-</article><article class="card item-card" data-status="confirmed" data-kind="discussion"
-         data-tags="xwayland focus input" data-search="denied configurerequest on tiled window steals keyboard focus 被拒绝的 configurerequest 会把键盘焦点抢走 when a tiled xwayland client raises itself — qt&#39;s activatewindow(), or a bare xraisewindow — the raise arrives as an x11 configurerequest. hyprland correctly denies it, then calls g_pinputmanager-&gt;refocus(), which force-focuses whatever sits under the pointer, so the window that just took focus immediately loses it. the everyday case is single-instance vlc: opening a media file focuses vlc through misc:focus_on_activate, and milliseconds later focus snaps back to the file manager the cursor is resting on. the reporter&#39;s patch is a one-line deletion of that refocus() call; vaxerski answered with pr #17205. 平铺的 xwayland 窗口自我置顶（qt 的 activatewindow()、xraisewindow）会以 configurerequest 的形式到达；hyprland 拒绝这个请求，随后却调用 g_pinputmanager-&gt;refocus()，而 refocus 会强制把焦点交给鼠标指针下的窗口。于是刚获得焦点的窗口立刻失焦。日常场景很具体：单实例 vlc 打开文件时，misc:focus_on_activate 先把 vlc 聚焦，几毫秒后焦点又跳回指针停着的文件管理器。报告者给出了只需删除那一行 refocus() 的补丁；vaxerski 的回应是 pr #17205。">
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="window-rules lua" data-search="float and center a lone window in a workspace 让工作区里唯一的窗口浮动居中，开第二个就回到平铺 the reporter wanted one-window workspaces to float centred and go back to tiling as soon as a second window appears, and had been faking it with an oversized gaps_out rule that makes the window impossible to resize. the reason a rule cannot do this: float, center and size are static effects evaluated once when the window opens, so the first window would stay floating after the second arrives. doing it properly means reacting to window.open and window.close and re-applying the effects by dispatch. 报告者想要“单窗口工作区浮动居中、出现第二个窗口就恢复平铺”，之前是用超大的 gaps_out 把窗口挤到中间，代价是没法再拖边改尺寸。规则做不到的原因是 float、center、size 都属于静态效果，只在窗口打开时求值一次——第二个窗口来了，第一个仍然是浮动的。真正要做就得监听 window.open 与 window.close，在事件里重新派发这几个动作。">
   <div class="card-top">
     <span class="badge">Discussion</span>
-    <span class="status status-confirmed"><span class="bi zh">已确认</span><span class="bi en">Confirmed</span></span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/15699" target="_blank" rel="noopener"><span class="bi zh">被拒绝的 ConfigureRequest 会把键盘焦点抢走</span><span class="bi en">Denied ConfigureRequest on tiled window steals keyboard focus</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17016" target="_blank" rel="noopener"><span class="bi zh">让工作区里唯一的窗口浮动居中，开第二个就回到平铺</span><span class="bi en">Float and center a lone window in a workspace</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">平铺的 XWayland 窗口自我置顶（Qt 的 activateWindow()、XRaiseWindow）会以 ConfigureRequest 的形式到达；Hyprland 拒绝这个请求，随后却调用 g_pInputManager-&gt;refocus()，而 refocus 会强制把焦点交给鼠标指针下的窗口。于是刚获得焦点的窗口立刻失焦。日常场景很具体：单实例 VLC 打开文件时，misc:focus_on_activate 先把 VLC 聚焦，几毫秒后焦点又跳回指针停着的文件管理器。报告者给出了只需删除那一行 refocus() 的补丁；vaxerski 的回应是 PR #17205。</span><span class="bi en">When a tiled XWayland client raises itself — Qt&#39;s activateWindow(), or a bare XRaiseWindow — the raise arrives as an X11 ConfigureRequest. Hyprland correctly denies it, then calls g_pInputManager-&gt;refocus(), which force-focuses whatever sits under the pointer, so the window that just took focus immediately loses it. The everyday case is single-instance VLC: opening a media file focuses VLC through misc:focus_on_activate, and milliseconds later focus snaps back to the file manager the cursor is resting on. The reporter&#39;s patch is a one-line deletion of that refocus() call; vaxerski answered with PR #17205.</span></p>
+  <p class="card-summary"><span class="bi zh">报告者想要“单窗口工作区浮动居中、出现第二个窗口就恢复平铺”，之前是用超大的 gaps_out 把窗口挤到中间，代价是没法再拖边改尺寸。规则做不到的原因是 float、center、size 都属于静态效果，只在窗口打开时求值一次——第二个窗口来了，第一个仍然是浮动的。真正要做就得监听 window.open 与 window.close，在事件里重新派发这几个动作。</span><span class="bi en">The reporter wanted one-window workspaces to float centred and go back to tiling as soon as a second window appears, and had been faking it with an oversized gaps_out rule that makes the window impossible to resize. The reason a rule cannot do this: float, center and size are static effects evaluated once when the window opens, so the first window would stay floating after the second arrives. Doing it properly means reacting to window.open and window.close and re-applying the effects by dispatch.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">在 window.open 里判断该工作区窗口数：等于 1 就 float + resize + center；否则遍历同工作区的窗口，把之前被浮动的那个用 float disable 送回平铺。代价是要自己维护“谁是那个单窗口”，窗口一多容易抖。</span><span class="bi en">In a window.open handler, count the workspace&#39;s windows: if it is one, dispatch float enable, resize and center; otherwise walk the same workspace and float-disable whichever window had been floated. The cost is that you are tracking the lone-window state yourself, and it gets jittery once windows come and go quickly.</span></p>
+  </details>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#xwayland</span><span class="tag">#focus</span><span class="tag">#input</span>    </div>
+<span class="tag">#window-rules</span><span class="tag">#lua</span>    </div>
     <div class="meta mono">
-<span>0.56.0</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span><span class="bi zh">评论</span><span class="bi en">comments</span> 4</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="fixed" data-kind="discussion"
+         data-tags="monitors renderer ai-policy" data-search="sdr_eotf changes are never applied on 0.57.2 (monitor rule and render:cm_sdr_eotf) 0.57.2 上改 sdr_eotf 不生效（修复只在 master，报告已被作者撤回） withdrawn by its own author: the thread says the draft was written with an ai agent, which the developer-facing channels do not allow, and a moderator struck the account. what it described still checks out against the tree. cmonitorrule::compare() builds same_cm without m_sdreotf, so a rule that differs only in sdr_eotf compares as a full match and ensuremonitorstatus() never calls applymonitorrulesoft(), the only place that field is written. commit 7af47bc8a2 (2026-11-30) adds the field to the comparison plus a test expecting a soft mismatch; it is on main and in no release, so 0.57.2 keeps the bug. 报告已被作者撤回：帖中自述由 ai 起草，而开发者频道不允许代笔，账号因此吃了 strike。不过它描述的机制在源码里对得上。cmonitorrule::compare() 算 same_cm 时没有把 m_sdreotf 放进去，只改 sdr_eotf 的规则会被判成完全匹配，ensuremonitorstatus() 于是不调 applymonitorrulesoft()——而那正是唯一写入该字段的地方。11-30 的 7af47bc8a2 把这个字段补进比较，并加了一条期待 soft mismatch 的单测；它只进了 master，没有任何发行版包含，所以 0.57.2 上这个 bug 还在。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17215" target="_blank" rel="noopener"><span class="bi zh">0.57.2 上改 sdr_eotf 不生效（修复只在 master，报告已被作者撤回）</span><span class="bi en">sdr_eotf changes are never applied on 0.57.2 (monitor rule and render:cm_sdr_eotf)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">报告已被作者撤回：帖中自述由 AI 起草，而开发者频道不允许代笔，账号因此吃了 strike。不过它描述的机制在源码里对得上。CMonitorRule::compare() 算 SAME_CM 时没有把 m_sdrEotf 放进去，只改 sdr_eotf 的规则会被判成完全匹配，ensureMonitorStatus() 于是不调 applyMonitorRuleSoft()——而那正是唯一写入该字段的地方。11-30 的 7af47bc8a2 把这个字段补进比较，并加了一条期待 soft mismatch 的单测；它只进了 master，没有任何发行版包含，所以 0.57.2 上这个 bug 还在。</span><span class="bi en">Withdrawn by its own author: the thread says the draft was written with an AI agent, which the developer-facing channels do not allow, and a moderator struck the account. What it described still checks out against the tree. CMonitorRule::compare() builds SAME_CM without m_sdrEotf, so a rule that differs only in sdr_eotf compares as a full match and ensureMonitorStatus() never calls applyMonitorRuleSoft(), the only place that field is written. Commit 7af47bc8a2 (2026-11-30) adds the field to the comparison plus a test expecting a soft mismatch; it is on main and in no release, so 0.57.2 keeps the bug.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#monitors</span><span class="tag">#renderer</span><span class="tag">#ai-policy</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="renderer performance" data-search="anchor surface drawing to resized corner to alleviate wobbles when resizing 拖左边缘改尺寸时，另一侧内容会跟着跳 a 2025 feature request was revived with fresh 0.57.2 measurements: dragging a window&#39;s left or top edge makes content anchored to the opposite side jump by the width of each step, while dragging the right edge stays clean. the reporter traces it to dragcontroller moving the window box and sending the configure in the same update — frames rendered before the client commits its new size paint the old buffer at the new position. captures from chrome and an iced/wgpu viewer are attached, and the behaviour is said to reproduce on omarchy 4.6. a maintainer asked whether the request still holds; there is no conclusion and no fix. 一条 2025 年的老功能请求被 0.57.2 上的新测量重新捡起：从 0.57.2 起，拖窗口的左边缘或上边缘时，对面那一侧的内容会按每一步的增量来回跳动；拖右边缘则看不出问题。报告者在代码层面给出解释——dragcontroller 在同一次更新里既移动窗口盒又发送 configure，客户端尚未提交新尺寸的帧里，旧缓冲被按新位置贴上，于是看起来像在跳。他贴了 chrome 与自研 iced/wgpu 阅读器的录屏，并称在 omarchy 4.6 上稳定复现。维护者在帖中反问这条请求是否仍然成立，目前没有结论，也没有修复。">
+         data-tags="flatpak wayland monitors" data-search="flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients flatpak 里的应用把每块显示器都看成 0,0 flatpak does not hand apps the compositor&#39;s wayland socket; it goes through a security-context socket, which hyprland treats as sandboxed and serves only the globals on the isglobalprivileged whitelist. zxdg_output_manager_v1 is not on that list — confirmed in src/managers/protocolmanager.cpp on main as of this edition — so sandboxed clients lose the global layout and every output reports logical=0,0. in practice: a proton game under flatpak steam places both monitors on top of each other and opens its window on the wrong one. no replies yet. flatpak 不把合成器的 wayland socket 直接给应用，而是走 security-context socket；hyprland 把它当沙箱客户端，只暴露 isglobalprivileged 白名单上的全局对象。zxdg_output_manager_v1 不在名单里——本期在 main 的 src/managers/protocolmanager.cpp 里核对过——于是沙箱客户端拿不到全局布局，每块屏都报 0,0。实际后果是 flatpak 版 steam 下的 proton 游戏把两块屏叠在一起，窗口开在错的那块上。目前零回复。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-10">2026-12-10</time>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/9968" target="_blank" rel="noopener"><span class="bi zh">拖左边缘改尺寸时，另一侧内容会跟着跳</span><span class="bi en">Anchor surface drawing to resized corner to alleviate wobbles when resizing</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17216" target="_blank" rel="noopener"><span class="bi zh">Flatpak 里的应用把每块显示器都看成 0,0</span><span class="bi en">Flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">一条 2025 年的老功能请求被 0.57.2 上的新测量重新捡起：从 0.57.2 起，拖窗口的左边缘或上边缘时，对面那一侧的内容会按每一步的增量来回跳动；拖右边缘则看不出问题。报告者在代码层面给出解释——DragController 在同一次更新里既移动窗口盒又发送 configure，客户端尚未提交新尺寸的帧里，旧缓冲被按新位置贴上，于是看起来像在跳。他贴了 Chrome 与自研 iced/wgpu 阅读器的录屏，并称在 Omarchy 4.6 上稳定复现。维护者在帖中反问这条请求是否仍然成立，目前没有结论，也没有修复。</span><span class="bi en">A 2025 feature request was revived with fresh 0.57.2 measurements: dragging a window&#39;s left or top edge makes content anchored to the opposite side jump by the width of each step, while dragging the right edge stays clean. The reporter traces it to DragController moving the window box and sending the configure in the same update — frames rendered before the client commits its new size paint the old buffer at the new position. Captures from Chrome and an iced/wgpu viewer are attached, and the behaviour is said to reproduce on Omarchy 4.6. A maintainer asked whether the request still holds; there is no conclusion and no fix.</span></p>
+  <p class="card-summary"><span class="bi zh">Flatpak 不把合成器的 Wayland socket 直接给应用，而是走 security-context socket；Hyprland 把它当沙箱客户端，只暴露 isGlobalPrivileged 白名单上的全局对象。zxdg_output_manager_v1 不在名单里——本期在 main 的 src/managers/ProtocolManager.cpp 里核对过——于是沙箱客户端拿不到全局布局，每块屏都报 0,0。实际后果是 Flatpak 版 Steam 下的 Proton 游戏把两块屏叠在一起，窗口开在错的那块上。目前零回复。</span><span class="bi en">Flatpak does not hand apps the compositor&#39;s Wayland socket; it goes through a security-context socket, which Hyprland treats as sandboxed and serves only the globals on the isGlobalPrivileged whitelist. zxdg_output_manager_v1 is not on that list — confirmed in src/managers/ProtocolManager.cpp on main as of this edition — so sandboxed clients lose the global layout and every output reports logical=0,0. In practice: a Proton game under Flatpak Steam places both monitors on top of each other and opens its window on the wrong one. No replies yet.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#renderer</span><span class="tag">#performance</span>    </div>
+<span class="tag">#flatpak</span><span class="tag">#wayland</span><span class="tag">#monitors</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 7</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="keybinds input lua" data-search="xf86screensaver binding never fire xf86screensaver 绑定在 lua 配置里不触发 binding the mx keys lock key to xf86screensaver does nothing; code:160 works. the press really is keysym 0x1008ff2d, keycode 160. libxkbcommon has two names differing only in case, and a case-insensitive lookup returns the newer 0x10081245 instead of the x11-era 0x1008ff2d. the exact-name fallback that #5917 added in handlekeybinds covers the old string config; a second user on 0.57.2 with lua config confirms the name never reaches it, which points at the lua parser resolving names case-insensitively after refactor #15568. the reporter asks for the fix to be restored or #5892 reopened. 把 mx keys 的锁屏键绑到 xf86screensaver 不触发，改成 code:160 才行。按键确实以 keysym 0x1008ff2d、keycode 160 到达。libxkbcommon 里有两个只差大小写的名字，大小写不敏感的查找会返回较新的 0x10081245，而不是 x11 时代的 0x1008ff2d。#5917 在 handlekeybinds 里加过一次精确名回退，只覆盖旧的字符串配置；另一位 0.57.2 + lua 用户确认名字压根走不到那段回退，线索指向 #15568 重构后 lua 解析器按大小写不敏感解析名字。报告者要求恢复该修复或重开 #5892。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/16586" target="_blank" rel="noopener"><span class="bi zh">XF86ScreenSaver 绑定在 Lua 配置里不触发</span><span class="bi en">XF86ScreenSaver binding never fire</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">把 MX Keys 的锁屏键绑到 XF86ScreenSaver 不触发，改成 code:160 才行。按键确实以 keysym 0x1008ff2d、keycode 160 到达。libxkbcommon 里有两个只差大小写的名字，大小写不敏感的查找会返回较新的 0x10081245，而不是 X11 时代的 0x1008ff2d。#5917 在 handleKeybinds 里加过一次精确名回退，只覆盖旧的字符串配置；另一位 0.57.2 + Lua 用户确认名字压根走不到那段回退，线索指向 #15568 重构后 Lua 解析器按大小写不敏感解析名字。报告者要求恢复该修复或重开 #5892。</span><span class="bi en">Binding the MX Keys lock key to XF86ScreenSaver does nothing; code:160 works. The press really is keysym 0x1008ff2d, keycode 160. libxkbcommon has two names differing only in case, and a case-insensitive lookup returns the newer 0x10081245 instead of the X11-era 0x1008ff2d. The exact-name fallback that #5917 added in handleKeybinds covers the old string config; a second user on 0.57.2 with Lua config confirms the name never reaches it, which points at the Lua parser resolving names case-insensitively after refactor #15568. The reporter asks for the fix to be restored or #5892 reopened.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">改用键码绑定：o.bind(&#34;code:160&#34;, ...)，绕开名字解析这一步。</span><span class="bi en">Bind by keycode instead of by name: o.bind(&#34;code:160&#34;, ...) skips the name lookup entirely.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#keybinds</span><span class="tag">#input</span><span class="tag">#lua</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="renderer floating special-workspace" data-search="floating window keeps a stale draw offset when it leaves a special workspace during its slide animation 特殊工作区滑出时移走浮动窗口，会留下错误的绘制偏移 a floating window whose box crosses the monitor edge gets a draw-only floating offset while its special workspace slides in, sourced from workspace. move it out before the animation ends and it keeps that offset: drawn around 30 px off in the report while hyprctl clients reports the right position, until the next animation update. pointer input follows the reported position, so the window is visibly shifted but clickable where it claims to be. present on 0.57.2 and on main. the moderation bot closed the thread because the acknowledgement block was missing, so it may never be triaged. 超出显示器边缘的浮动窗口，在特殊工作区滑入时会拿到一个只影响绘制的浮动偏移，来源标记为 workspace。若在动画结束前把它移走，这个偏移会留下来：报告里画偏了约 30 px，而 hyprctl clients 报的是正确坐标，直到下一次动画更新才恢复。鼠标输入仍按报告坐标命中，于是窗口看着移位、点击却在原位。0.57.2 与 main 都存在。因为缺了确认段落，版务机器人把这个帖直接关了，所以它很可能一直没人看。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-11">2026-12-11</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17212" target="_blank" rel="noopener"><span class="bi zh">特殊工作区滑出时移走浮动窗口，会留下错误的绘制偏移</span><span class="bi en">Floating window keeps a stale draw offset when it leaves a special workspace during its slide animation</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">超出显示器边缘的浮动窗口，在特殊工作区滑入时会拿到一个只影响绘制的浮动偏移，来源标记为 WORKSPACE。若在动画结束前把它移走，这个偏移会留下来：报告里画偏了约 30 px，而 hyprctl clients 报的是正确坐标，直到下一次动画更新才恢复。鼠标输入仍按报告坐标命中，于是窗口看着移位、点击却在原位。0.57.2 与 main 都存在。因为缺了确认段落，版务机器人把这个帖直接关了，所以它很可能一直没人看。</span><span class="bi en">A floating window whose box crosses the monitor edge gets a draw-only floating offset while its special workspace slides in, sourced from WORKSPACE. Move it out before the animation ends and it keeps that offset: drawn around 30 px off in the report while hyprctl clients reports the right position, until the next animation update. Pointer input follows the reported position, so the window is visibly shifted but clickable where it claims to be. Present on 0.57.2 and on main. The moderation bot closed the thread because the acknowledgement block was missing, so it may never be triaged.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">切一次工作区再切回来，强制该工作区走一遍动画更新，偏移即被清掉。</span><span class="bi en">Switch to another workspace and back: that forces one more animation update for the new workspace and clears the stale offset.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#renderer</span><span class="tag">#floating</span><span class="tag">#special-workspace</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article>  </div>
   <p class="section-more"><a href="issues.html"><span class="bi zh">全部问题与讨论</span><span class="bi en">All issues &amp; threads</span> →</a></p>

@@ -5,7 +5,7 @@
 <section class="page-head">
   <p class="eyebrow mono">02 // BUG LOG</p>
   <h1><span class="zh">问题库</span><span class="en">Bug log</span></h1>
-  <p class="lede">{{ bi('Hyprland 官方的 issue 现在只保留经确认、可行动的问题；用户上报大多在 discussions 和官方论坛。这里把三处合并成一张可检索的索引。', 'The official tracker only keeps confirmed, actionable issues; most user reports now live in discussions and the forum. This index merges all three.') }}</p>
+  <p class="lede">{{ bi('Hyprland 官方的 issue 现在只保留经确认、可行动的问题；用户上报大多在 discussions 和官方论坛。这里把三处合并成一张可检索的索引，并把文档变更与版本公告一并收进来。', 'The official tracker only keeps confirmed, actionable issues; most user reports now live in discussions and the forum. This index merges all three, and also carries documentation changes and releases so nothing collected goes unlisted.') }}</p>
   <p class="legend mono">
     <span class="legend-label">{{ bi('状态图例', 'Status key') }}</span>
     <span class="status status-open">{{ bi('开放', 'Open') }}</span>
@@ -29,6 +29,9 @@
       <option value="issue">Issue</option>
       <option value="discussion">Discussion / 讨论</option>
       <option value="forum">Forum / 论坛</option>
+      <option value="wiki">Wiki / 文档</option>
+      <option value="release">Release / 版本</option>
+      <option value="news">News / 公告</option>
     </select>
   </label>
   <label>

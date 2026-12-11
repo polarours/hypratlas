@@ -245,7 +245,7 @@ def main() -> int:
     render(
         "issues.html",
         "issues.html",
-        items=[i for i in items if i["kind"] in ("issue", "discussion", "forum")],
+        items=[i for i in items if i["kind"] in ("issue", "discussion", "forum", "wiki", "release", "news")],
         tags=tags,
         active="issues.html",
     )

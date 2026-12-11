@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11",
+  "edition": 3,
+  "headline_zh": "枪口转向 AI 草稿：一天四次 strike，一条报告被作者自己撤回",
+  "headline_en": "Moderation turns on AI drafts: four strikes in a day, and one report withdrawn by its author",
+  "intro_zh": "昨天讲的是清账，今天的主线换成了审核。12-10 一天里版务在四条帖子里发出 strike，其中两条的技术分析被判为 AI 代笔，一条报告的作者干脆把整篇撤回。有意思的是被罚的回复里有正确的：gb 与 ua 之所以报错，跟布局支持无关，是变体按位置对齐。另一条线是回归——0.56 修过的按键绑定问题在 Lua 重构里又丢了，而一条描述得很扎实的浮动窗口偏移报告，连格式都没过就被机器人关掉。文档侧今天有两件实事：workspace_persist_shared 进了配置手册，Arch 构建依赖补上 libcanberra。",
+  "intro_en": "Yesterday was triage; today the subject is moderation. On Dec 10 the moderators struck four threads, two of them for analysis written with an AI agent, and one report was withdrawn wholesale by the person who filed it. The twist is that one struck reply was right: gb and ua fail not because of layout support but because variants are matched by position. The second thread is regression — a bind bug fixed back in 0.56 got lost again in the Lua refactor, while a carefully written floating-offset report never cleared the format bot. On the docs side, two concrete changes: workspace_persist_shared reached the config manual, and libcanberra joined the Arch build deps.",
+  "highlights": [
+    {
+      "title_zh": "一份被撤回的报告，结论却站得住：sdr_eotf 的比较漏了字段",
+      "title_en": "A withdrawn report that still holds up: sdr_eotf was missing from the comparison",
+      "body_zh": "这条帖子的正文第一句就是“撤回”——作者自述用 AI 起草，开发者频道不允许，账号吃了 strike。但它描述的机制在源码里对得上：CMonitorRule::compare() 算 SAME_CM 时没有 m_sdrEotf，只改这一项的规则被判成完全匹配，applyMonitorRuleSoft() 因此不被调用。11-30 的 7af47bc8a2 把这个字段补进比较，还加了一条期待 soft mismatch 的单测，可它只进了 master。对 0.57.2 用户的现实意义是：如果你调 sdr_eotf 毫无反应，不是写法错，是这一版没修。",
+      "body_en": "The thread opens with a withdrawal: the reporter says the write-up was drafted with an AI agent, the developer channels do not allow that, and the account took a strike. The mechanism it describes still matches the tree — CMonitorRule::compare() assembles SAME_CM without m_sdrEotf, so a rule differing only in that field compares as a full match and applyMonitorRuleSoft() never runs. Commit 7af47bc8a2 on Nov 30 added the field and a test expecting a soft mismatch, but it landed on main only. Practical read for 0.57.2: if tweaking sdr_eotf does nothing, the config is not wrong, the release is.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17215",
+      "tag": "ai-policy"
+    },
+    {
+      "title_zh": "改配置就有用的键位解析：gb 和 ua 报错跟布局支持无关",
+      "title_en": "The config fix that actually works: gb and ua fail over variant slots, not layout support",
+      "body_zh": "同一个 strike 事件里还有一条正确的回复。用户把 kb_layout 的 cz 换成 gb 或 ua，Hyprland 报无效布局，于是他 grep 了 base.lst，看到三个名字都在。问题不在那儿：kb_variant 是按位置对齐的，\",qwerty\" 里的 qwerty 落在第二个槽位；捷克语有 qwerty 符号表，英式与乌克兰语没有，xkbcommon 就在 gb(qwerty) 上失败。把变体槽留空即可。这条值得单独拎出来，因为它示范了一个通用排查顺序：先看变体，再看布局名。",
+      "body_en": "Inside the same moderation episode sits a reply that was correct. A user swapped cz for gb or ua in kb_layout, got an invalid-layout error, grepped base.lst, and found all three names present. That was the wrong place to look: variants are positional, so the qwerty in \",qwerty\" lands on the second slot; Czech has a qwerty symbol file, British and Ukrainian do not, and xkbcommon dies on gb(qwerty). Leaving the variant slot empty is the fix. Worth pulling out because it encodes a debugging order that generalises: check the variant before doubting the layout name.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17213",
+      "tag": "xkb"
+    },
+    {
+      "title_zh": "修过的又丢了：XF86ScreenSaver 在 Lua 路径上回到 0.56 之前",
+      "title_en": "Fixed, then lost again: XF86ScreenSaver regresses on the Lua path",
+      "body_zh": "#5917 曾经给旧字符串配置加过一次精确名回退，解决同一类问题；#15568 重构之后，Lua 配置走的名字解析按大小写不敏感查表，拿到的是较新的 0x10081245，而不是按键真实发出的 0x1008ff2d，那段回退根本走不到。第二位 0.57.2 + Lua 用户复现了这一点，并把 code:160 作为可用替代。这类条目的意义在于提醒：绑到 keysym 名字上是有风险的，绑键码更稳。",
+      "body_en": "#5917 once added an exact-name fallback for the old string config and closed the same class of bug. After refactor #15568 the Lua path resolves names case-insensitively, fetches the newer 0x10081245 instead of the 0x1008ff2d the key actually emits, and never reaches that fallback. A second user on 0.57.2 with Lua config reproduces it and offers code:160 as the working substitute. The lesson generalises: binding a keysym name is fragile, binding a keycode is not.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/16586",
+      "tag": "keybinds"
+    },
+    {
+      "title_zh": "沙箱里的应用看不见显示器布局：xdg-output 不在白名单",
+      "title_en": "Sandboxed apps cannot see the monitor layout: xdg-output is off the whitelist",
+      "body_zh": "Flatpak 1.18.4 给应用的不是合成器的 socket，而是 security-context socket，Hyprland 便按沙箱客户端处理，只暴露白名单上的全局对象。报告者怀疑 zxdg_output_manager_v1 不在名单上；本期在 main 的 ProtocolManager.cpp 里核对过，确实没有。后果很具体：Proton 游戏把两块屏都读成 0,0，窗口开在错的一块上。这条目前零回复，但它把一个跨层的耦合讲清楚了——沙箱策略决定了 Wayland 全局，而 Wayland 全局决定了游戏认不认你的副屏。",
+      "body_en": "Flatpak 1.18.4 hands apps a security-context socket instead of the compositor's, so Hyprland treats them as sandboxed and exposes only the whitelisted globals. The reporter suspected zxdg_output_manager_v1 was absent from that whitelist; this edition checked ProtocolManager.cpp on main and it is. The consequence is concrete: a Proton game reads both monitors as 0,0 and opens on the wrong one. Zero replies so far, but the thread lays out a cross-layer coupling worth knowing — sandbox policy decides which Wayland globals exist, and those globals decide whether a game can find your second screen.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17216",
+      "tag": "flatpak"
+    },
+    {
+      "title_zh": "藏起来的工作区不产帧：共享掉到 1 FPS，动鼠标就回来",
+      "title_en": "A hidden workspace produces no frames: shares drop to 1 FPS until the mouse moves",
+      "body_zh": "现象很适合当判据：窗口可见时满帧，工作区藏起来十五分钟后共享掉到 1 FPS，一动鼠标立刻回到 60。这说明帧是按需产出而非由共享会话驱动，render_unfocused 那套配置压不住它。报告者的绕法是建一个 headless 输出把窗口挪过去，代价是多一块虚拟屏。对经常“放着共享去开会”的人是可用方案，但根因还在帧调度那一侧。",
+      "body_en": "The symptom is a clean diagnostic: full frame rate while the window is visible, roughly 1 FPS about fifteen minutes into a hidden workspace, and an instant return to 60 the moment the pointer moves. Frames are produced on demand rather than driven by the share session, which is why render_unfocused and its fps setting do not help. The reporter's workaround is a headless output with the window parked on it — one extra virtual display in exchange for a usable share. Fine for anyone who leaves a stream running during a meeting, but the root cause stays in frame scheduling.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17211",
+      "tag": "screen-share"
+    },
+    {
+      "title_zh": "文档补上两条硬信息：共享工作区保活，构建依赖补一个包",
+      "title_en": "Two hard facts reach the docs: shared-workspace persistence, and a build dep",
+      "body_zh": "misc:workspace_persist_shared 终于有了正式条目——布尔、默认 true、只影响新的共享会话。它对应 12-04 合并的 PR #17030：共享会话多持有一个非弱引用，工作区不会在会话中被销毁，旧行为留下的就是那个救不回来的黑屏共享。另一条是一行依赖：Arch 的 yay -S 清单末尾加了 libcanberra。两件事都不大，但都属于“照旧文档操作就会踩到”的类型。",
+      "body_en": "misc:workspace_persist_shared finally has an entry of its own: bool, default true, affects only new share sessions. It documents PR #17030, merged Dec 4, where a share session holds an extra non-weak pointer so the workspace survives the session — the old behaviour being an unrecoverable black-screen share. The other change is one dependency: libcanberra appended to the Arch yay -S list. Neither is large, and both are the kind of thing that bites people following a slightly older copy of the wiki.",
+      "url": "https://github.com/hyprwm/hyprland-wiki/commit/8e5b9d905d4cdc8854ea3c1fca9e9a364e8f804e",
+      "tag": "config"
+    }
+  ],
+  "stats": {
+    "items": 58,
+    "configs": 10,
+    "migration": 13,
+    "issues_open": 50
+  }
+}
