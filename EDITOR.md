@@ -101,10 +101,10 @@ Then:
 ```bash
 git add data docs scripts templates README.md LEGAL.md config.json
 git commit -m "edition: <date>"
-git push origin main
+git push origin master
 ```
 
-GitHub Pages rebuilds `main:/docs` automatically. If the push fails, do not retry
+GitHub Pages rebuilds `master:/docs` automatically. If the push fails, do not retry
 blindly: check the credential helper and network first.
 
 ## 7. Hand-off note
