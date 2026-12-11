@@ -3,7 +3,9 @@
 {% block title %}HyprAtlas — Hyprland 生态地图{% endblock %}
 {% block main %}
 <section class="hero">
-  <p class="eyebrow"><span class="zh">每日测绘 · PRESS START</span><span class="en">DAILY SURVEY · PRESS START</span></p>
+  <p class="eyebrow">
+    {% if edition %}<span class="zh">第 {{ '%03d'|format(edition.edition) }} 期 · 每日测绘 · PRESS START</span><span class="en">ED. {{ '%03d'|format(edition.edition) }} · DAILY SURVEY · PRESS START</span>{% else %}<span class="zh">每日测绘 · PRESS START</span><span class="en">DAILY SURVEY · PRESS START</span>{% endif %}
+  </p>
   <h1><span class="zh">Hyprland 生态，<br>每天重测。</span><span class="en">Map the Hyprland ecosystem,<br>one survey a day.</span></h1>
   <p class="hero-sub">{{ bi('配置、问题、版本与迁移。一张每天更新的索引，每条都带来源与适用版本。', 'Configs, issues, releases and migrations. A daily index where every entry carries a source and the version it applies to.') }}</p>
   <div class="hero-actions">

@@ -29,6 +29,11 @@
     HYPRATLAS<span>// SURVEY</span>
   </a>
   <div class="controls">
+    {% if edition %}
+    <a class="edition-badge" href="briefs.html" aria-label="Current edition">
+      <span class="zh">第 {{ '%03d'|format(edition.edition) }} 期</span><span class="en">ED. {{ '%03d'|format(edition.edition) }}</span>
+    </a>
+    {% endif %}
     <nav class="nav" aria-label="Sections">
       {% for href, zh, en in nav %}
       <a href="{{ href }}" class="nav-link{% if (active|default('')) == href %} active{% endif %}">
