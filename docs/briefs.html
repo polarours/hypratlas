@@ -28,7 +28,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 003 期</span><span class="en">ED. 003</span>
+      <span class="zh">第 004 期</span><span class="en">ED. 004</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link">
@@ -64,6 +64,63 @@
   <p class="lede"><span class="bi zh">每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。</span><span class="bi en">One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.</span></p>
 </section>
 
+<section class="edition-full" id="ed-2026-12-12">
+  <header class="edition-full-head">
+    <div class="mono">ED. 004 <span class="dot">·</span> 2026-12-12</div>
+    <h2 class="serif"><span class="bi zh">0.57 的很多「崩溃」是资源判决：实时预算、GPU 复位，和锁屏后漏掉的 fd</span><span class="bi en">Most 0.57 &#34;crashes&#34; were resource verdicts: a realtime budget, a GPU reset, and fds leaking behind the lock screen</span></h2>
+    <p><span class="bi zh">今天的条目意外地围绕同一件事：会话怎么死。一条吵了一个月的崩溃帖终于有了结论，而结论不是 Hyprland 崩了——是主线程卡在内核里超过实时 CPU 预算，被 RLIMIT_RTTIME 直接 SIGKILL，日志自然断在半行，也没有 coredump。同一天夜里还有八次 GPU 复位把合成器推到同一行 abort，以及一个锁屏后才发作的 fd 泄漏。三者共同的教训是：看到「随机崩溃、无报告」时，先分清是内核杀了你、驱动先坏了，还是合成器自己在资源耗尽后退出——这三种情况的处置完全不同。另外两条老问题一条彻底没有进展（具名工作区动画方向），一条一年后终于拿到了能跑的 Lua 写法。</span><span class="bi en">Today&#39;s entries keep circling one question: how a session dies. A crash thread that ran for a month finally has an answer, and the answer is not that Hyprland crashed — the main thread sat inside the kernel past its realtime CPU budget and RLIMIT_RTTIME sent an SIGKILL, which is why logs stop mid-line and no coredump appears. The same evening, eight GPU resets pushed the compositor onto the same deliberate abort line, and a leak behind the lock screen made windows stop opening. The shared lesson: when a report says random crashes with no backtrace, first decide whether the kernel killed the process, the driver failed first, or the compositor bowed out after running out of a resource — the three need completely different responses. Two older threads round it out: a named-workspace animation bug with no fix in sight, and a one-year-old request that finally got Lua code that works.</span></p>
+  </header>
+  <div class="edition-body">
+    <article class="edition-item">
+      <span class="mono">01</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/16801" target="_blank" rel="noopener"><span class="bi zh">「随机崩溃、日志断在半行」：内核的实时预算，不是 Hyprland 的 bug</span><span class="bi en">&#34;Random crashes, log cut mid-line&#34;: the kernel&#39;s realtime budget, not a Hyprland bug</span></a></h3>
+        <p><span class="bi zh">四位报告者各自查到了同一处。Intel 机器上主线程卡在 i915，看门狗一秒后结束进程；nouveau 上拔插 DP 显示器，bpftrace 抓到 RLIMIT_RTTIME 触发。vaxerski 起初认为日志显示的是退出而非崩溃。真正结案的是 #16843：不再申请实时调度。落到 0.57.2 的提交是 cce85dc11，说明里写得很直白——内核调用超出预算就吃不可捕获的 SIGKILL。0.57.0/0.57.1 上还在被这类「崩溃」打断的人，升级就是修。</span><span class="bi en">Four reporters independently landed on the same cause. On Intel the main thread stalled inside i915 and the watchdog ended it a second later; on nouveau, power-cycling a DisplayPort monitor let bpftrace observe RLIMIT_RTTIME firing. vaxerski&#39;s first read was that the log showed an exit, not a crash. The thread closed on PR #16843, which stopped requesting realtime scheduling; the commit that shipped, cce85dc11 in 0.57.2, states the failure plainly — a kernel call that outruns the budget earns an uncatchable SIGKILL. Anyone still losing sessions to these &#34;crashes&#34; on 0.57.0/0.57.1 gets the fix by upgrading.</span></p>
+        <span class="tag">#crashes</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">02</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/16780" target="_blank" rel="noopener"><span class="bi zh">具名工作区的滑动方向 bug：报告者指对了行，代码在 main 上还是原样</span><span class="bi en">The named-workspace slide bug: the report points at the right line, and main still has it</span></a></h3>
+        <p><span class="bi zh">ANIMTOLEFT 由新旧工作区的 numberedID() 共同决定，具名工作区两边都拿不到数字 id，方向标志恒为 false —— 所以无论 r-1 还是 r+1，滑动都朝同一边。两位用户在 0.57.2 上分别复现。今天核对 main 的 src/output/Monitor.cpp，1371–1373 行与原报告一致，说明分析成立、也说明它没被修。对用 r+1/r-1 在具名与数字工作区之间来回切的人，这是每天都能看见的毛病。</span><span class="bi en">ANIMTOLEFT depends on numberedID() of both the outgoing and incoming workspace; a named workspace returns neither, so the flag is permanently false and both r-1 and r+1 slide the same way. Two users reproduced it on 0.57.2. Checking main&#39;s src/output/Monitor.cpp today, lines 1371–1373 read exactly as the report describes — the analysis holds and nothing has been fixed. For anyone stepping between named and numbered workspaces with r+1/r-1, that is a defect visible all day.</span></p>
+        <span class="tag">#workspaces</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">03</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17217" target="_blank" rel="noopener"><span class="bi zh">锁屏后 fd 悄悄漏光：窗口关不掉、开不出，根因在一句数据源提示里</span><span class="bi en">fds leak quietly behind the lock screen, until windows close and new ones won&#39;t open</span></a></h3>
+        <p><span class="bi zh">0.57.2 上的新报告，还没有人回复。会话锁屏时，没有 data_device 的客户端仍能写入 primary selection，日志停在「cannot send selection to a client without a data_device」，选源没有释放 —— 每次拷贝漏一个 fd。锁屏后从 ssh 跑 20 次 wl-copy --primary 就能复现，pgrep 里会剩下 wl-copy。真实症状比泄漏难认得多：fd 到顶之后，已有窗口一交互就关，新窗口和 layer surface 开不出来，看起来像整个会话坏了。</span><span class="bi en">A new 0.57.2 report with no replies yet. With the session locked, a client that has no data_device can still set primary selection; the log stops at &#34;cannot send selection to a client without a data_device&#34; and the source is never released, so every copy leaks a descriptor. Twenty wl-copy --primary calls over an ssh session reproduce it and leave wl-copy processes behind. The user-facing symptom is harder to recognise than the leak: once the fd limit is reached, existing windows close when touched and new windows and layer surfaces fail to open, which reads like a dead session rather than a leak.</span></p>
+        <span class="tag">#clipboard</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">04</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/issues/12485" target="_blank" rel="noopener"><span class="bi zh">GPU 复位：两个厂商都死在同一行刻意写下的 assert</span><span class="bi en">GPU resets: two vendors die on the same deliberate assertion</span></a></h3>
+        <p><span class="bi zh">这条 2025 年开的低优先级 issue 今天补进了一个 AMD 数据点：Navi 33 上跑 Path of Exile 2，一晚八次 GPU 复位，Xwayland 先在 Mesa 里挂，Hyprland 随后在 CHyprOpenGLImpl::begin 因 GL_INNOCENT_CONTEXT_RESET 退出。NVIDIA 那边的旧数据点同样在 Xid 32 爆发后死在同一函数，只是标志换成了 GL_GUILTY_CONTEXT_RESET。两边的共同点是故障先到、abort 由合成器自己发出——也就是说「让会话活下来」是一个明确可做的工程题（评论里提到 PR #13828），不是玄学。</span><span class="bi en">This 2025 low-priority issue gained an AMD data point today: Path of Exile 2 on a Navi 33 produced eight GPU resets in one evening, Xwayland died inside Mesa, and Hyprland then aborted in CHyprOpenGLImpl::begin with GL_INNOCENT_CONTEXT_RESET. The older NVIDIA report dies in the same function after an Xid 32 burst, only with GL_GUILTY_CONTEXT_RESET. The common shape is what matters: the fault arrives first and the abort is the compositor&#39;s own decision, so keeping the session alive is a concrete engineering task — a comment points at PR #13828 — not a mystery.</span></p>
+        <span class="tag">#renderer</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">05</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/12591" target="_blank" rel="noopener"><span class="bi zh">多显示器共用一个工作区号：一年后的可用答案，是每个数字键一个函数</span><span class="bi en">One workspace number across monitors: the working answer, a year late, is a function per digit</span></a></h3>
+        <p><span class="bi zh">这条 2025 年的请求当年以「能脚本实现」关闭，如今旧配方全废，因为 Lua 里 focusmonitor 调度器没了。帖中补出的方案是：遍历 hl.get_monitors()，对每块屏 dispatch 聚焦显示器，再聚焦 name:&lt;ws&gt;.&lt;显示器&gt; 工作区，最后还原焦点。落点是按显示器后缀命名的具名工作区，代价是 waybar 会看到同名不同 id 的一串工作区，好处是各屏互不干扰。想复刻 GNOME 那种「切一处、全屏跟」的行为，这就是目前唯一能跑的写法。</span><span class="bi en">This 2025 request was closed back then as &#34;scriptable&#34;, and every old recipe for it has since broken because Lua has no focusmonitor dispatcher. The replacement posted in the thread walks hl.get_monitors(), dispatches focus to each monitor, then to the workspace &#34;name:&lt;ws&gt;.&lt;monitor&gt;&#34;, and finally restores focus. The targets are named workspaces suffixed per monitor — bars will see a family of names rather than one number, but the screens stop fighting each other. It is currently the only working way to get GNOME-style &#34;switch once, every monitor follows&#34;.</span></p>
+        <span class="tag">#lua-migration</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">06</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17209" target="_blank" rel="noopener"><span class="bi zh">被格式机器人 strike 关掉的，可能是一条真 bug</span><span class="bi en">What the format bot struck down may still be a real bug</span></a></h3>
+        <p><span class="bi zh">容器里 headless 跑 0.57.2，发 SIGTERM 一秒内变 SIGSEGV，3/3 复现，还留下一个被收养到 PID 1 的 watchdog 帮手进程。这条帖子没有任何维护者答复，是被格式机器人连 strike 一起关的。缺的恰恰是关键证据：容器里没有 gdb 也没有 core dump，而死在关闭路径上的进程本来就不写 crash report。判断这类帖子时要分清「被机器人关」与「被维护者驳回」——前者只说明格式没过，不说明内容不成立。</span><span class="bi en">Headless 0.57.2 in a container turns SIGTERM into SIGSEGV within a second, 3/3 reproducible, and orphans a --watchdog-fd helper to PID 1. No maintainer ever replied; the format bot closed it along with a strike. The missing piece is exactly the evidence that matters — no gdb and no core dumps in the container, and processes dying inside their own shutdown path do not write crash reports anyway. The distinction to keep is &#34;closed by the bot&#34; versus &#34;rejected by a maintainer&#34;: the first says the format failed, not that the finding did.</span></p>
+        <span class="tag">#crashes</span>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="edition-full" id="ed-2026-12-11">
   <header class="edition-full-head">
     <div class="mono">ED. 003 <span class="dot">·</span> 2026-12-11</div>

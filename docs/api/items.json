@@ -22,7 +22,7 @@
   "kind_zh": "公告",
   "kind_en": "Announcement",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "release-v0.55.3",
@@ -47,7 +47,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "release-v0.56.0",
@@ -72,7 +72,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "release-v0.57.0",
@@ -98,7 +98,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "release-v0.57.2",
@@ -124,7 +124,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-8424",
@@ -151,7 +151,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-10515",
@@ -179,7 +179,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-16883",
@@ -207,7 +207,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-17066",
@@ -235,7 +235,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-16783",
@@ -263,7 +263,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-17126",
@@ -291,7 +291,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17199",
@@ -319,7 +319,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17183",
@@ -346,7 +346,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17171",
@@ -373,7 +373,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17185",
@@ -400,7 +400,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17175",
@@ -427,7 +427,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17035",
@@ -454,7 +454,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17200",
@@ -484,7 +484,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-15590",
@@ -514,7 +514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-1583",
@@ -544,7 +544,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-2163",
@@ -574,7 +574,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-2089",
@@ -602,7 +602,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-2157",
@@ -629,7 +629,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-2164",
@@ -657,7 +657,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-2156",
@@ -685,7 +685,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-2152",
@@ -712,7 +712,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "forum-2161",
@@ -740,7 +740,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "wiki-b414d710",
@@ -767,7 +767,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "wiki-c749e445",
@@ -794,7 +794,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "wiki-bd104c02",
@@ -821,7 +821,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "first_seen": "2026-12-10",
@@ -850,7 +850,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -879,7 +879,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -908,7 +908,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -939,7 +939,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -968,7 +968,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -996,7 +996,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -1024,7 +1024,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -1053,7 +1053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -1081,7 +1081,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -1109,7 +1109,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "first_seen": "2026-12-10",
@@ -1136,7 +1136,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "first_seen": "2026-12-10",
@@ -1164,7 +1164,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "first_seen": "2026-12-10",
@@ -1191,7 +1191,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 2
+  "ago": 3
  },
  {
   "first_seen": "2026-12-10",
@@ -1219,7 +1219,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-08",
-  "ago": 3
+  "ago": 4
  },
  {
   "first_seen": "2026-12-10",
@@ -1250,7 +1250,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-10",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17213",
@@ -1281,7 +1281,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17016",
@@ -1310,7 +1310,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17215",
@@ -1341,7 +1341,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17216",
@@ -1369,7 +1369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-16586",
@@ -1399,7 +1399,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17212",
@@ -1430,7 +1430,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17211",
@@ -1460,7 +1460,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-16765",
@@ -1487,7 +1487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-12789",
@@ -1514,7 +1514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "forum-2199",
@@ -1543,7 +1543,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "wiki-fc8390bf",
@@ -1570,7 +1570,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "wiki-24888582",
@@ -1597,7 +1597,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "wiki-8e5b9d90",
@@ -1626,6 +1626,299 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-16801",
+  "kind": "discussion",
+  "title": "Repeated crashes after 0.57.0",
+  "title_zh": "0.57 之后的「崩溃」，其实是被内核杀掉的",
+  "summary_en": "Four reporters converged on one mechanism: the log stops mid-line, no coredump is written, and the session comes back in --safe-mode. On Intel the main thread was stuck inside i915 and the watchdog killed it a second later; on nouveau with a DisplayPort power-cycle, bpftrace caught the kernel's realtime CPU budget (RLIMIT_RTTIME) firing. vaxerski's first reply argued the trace showed an exit rather than a real bug. What actually closed it is PR #16843, which stopped requesting realtime scheduling altogether — the commit that landed, cce85dc11 \"init: stop acquiring realtime scheduling\", ships in 0.57.2 and its message names the exact failure: a kernel call that outlives the budget earns an uncatchable SIGKILL. The hash quoted in the accepted answer (b616b54) no longer resolves in the repository.",
+  "summary_zh": "四位报告者最终收敛到同一个机制：日志断在半行里、没有生成 coredump、会话以 --safe-mode 重启。Intel 机器上主线程卡在 i915 内部，一秒后被看门狗结束；nouveau 上拔插 DP 显示器，bpftrace 抓到内核的实时 CPU 预算（RLIMIT_RTTIME）触发。vaxerski 最初的判断是这份日志更像正常退出而不是真 bug。真正结案的是 PR #16843，彻底停止申请实时调度；落到 0.57.2 的提交是 cce85dc11「init: stop acquiring realtime scheduling」，提交说明写明了失败原因：内核调用超出预算，进程收到不可捕获的 SIGKILL。被采纳的回答里引用的哈希 b616b54 在仓库里已经查不到。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16801",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "crashes",
+   "performance"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.0 → 0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 8,
+   "answered": true,
+   "fix": "PR #16843 / commit cce85dc11 (in 0.57.2)",
+   "quoted_hash_unresolvable": "b616b54"
+  },
+  "status_zh": "已修复",
+  "status_en": "Fixed",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-16780",
+  "kind": "discussion",
+  "title": "Named workspace animations don't change directions",
+  "title_zh": "具名工作区的切换动画永远朝同一个方向",
+  "summary_en": "Named workspaces have no numbered id, so the direction test in src/output/Monitor.cpp collapses: ANIMTOLEFT is built from numberedID() of the outgoing and incoming workspace, both of which are empty for a named one, leaving the flag false on every switch. Two users reproduced it on 0.57.2 by stepping r-1 and r+1 across a named workspace — both moves slide the same way. The line the report points at still reads the same on main today, so the analysis holds; nobody has fixed it.",
+  "summary_zh": "具名工作区没有数字 id，src/output/Monitor.cpp 里的方向判断因此失效：ANIMTOLEFT 由新旧两个工作区的 numberedID() 算出，具名工作区两边都取不到值，标志恒为 false。两位用户在 0.57.2 上用 r-1 与 r+1 跨越一个具名工作区，两次滑动方向一致。报告指向的那几行今天在 main 上还是原样，所以结论成立，只是还没有人修。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16780",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "workspaces",
+   "renderer"
+  ],
+  "status": "confirmed",
+  "affected_version": "0.57.0, 0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "code": "src/output/Monitor.cpp:1371-1373"
+  },
+  "status_zh": "已确认",
+  "status_en": "Confirmed",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-17217",
+  "kind": "discussion",
+  "title": "fd leak in primary selection",
+  "title_zh": "锁屏期间写 primary selection 会漏 fd",
+  "summary_en": "Filed with no replies: while the session is locked, setting primary selection from a client that has no data_device leaks one file descriptor per copy. The attached log says it plainly — setSelection reaches \"cannot send selection to a client without a data_device\" and the source is never released. Twenty wl-copy --primary calls from an ssh session over the locked screen reproduce it, and the symptom users meet first is duller than the leak: once the fd limit is hit, existing windows close when you interact with them and new ones refuse to open.",
+  "summary_zh": "一条还没有回复的报告：会话锁屏时，从一个没有 data_device 的客户端写入 primary selection，每次拷贝漏掉一个 fd。日志把失败点写得很清楚——setSelection 走到「cannot send selection to a client without a data_device」就停下，选源没有被释放。在锁屏状态下从 ssh 会话连跑 20 次 wl-copy --primary 即可复现；用户最先感知到的症状比泄漏本身更钝：fd 用尽后，已有窗口一交互就关，新窗口开不出来。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17217",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "clipboard",
+   "performance"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 0,
+   "code": "CPrimarySelectionProtocol::setSelection"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-issue-12485",
+  "kind": "issue",
+  "title": "Attempt to handle GPU resets properly",
+  "title_zh": "GPU 复位本可救活会话，合成器却选了 abort",
+  "summary_en": "A year-old low-priority renderer issue with one sentence of substance: today Hyprland aborts when the GPU resets, and it could instead survive and let reset-aware apps keep running. Today's comment widens the evidence with an AMD case — Path of Exile 2 under Proton on a Navi 33, Mesa 26.3.1, produced eight GPU resets in one evening; Xwayland died inside Mesa and Hyprland aborted in CHyprOpenGLImpl::begin with GL_INNOCENT_CONTEXT_RESET. The earlier NVIDIA data point fails identically with GL_GUILTY_CONTEXT_RESET after an Xid 32 burst, so both vendors stop on the same planned assertion: the fault arrives first, the abort is the compositor's own.",
+  "summary_zh": "一条挂了一年的低优先级渲染问题，实质只有一句：GPU 复位时 Hyprland 直接 abort，而它本可以撑过去、让支持复位的应用继续跑。今天新补的评论把证据扩到 AMD：Navi 33 上用 Proton 跑 Path of Exile 2（Mesa 26.3.1），一晚上触发八次 GPU 复位，Xwayland 先在 Mesa 里挂掉，Hyprland 随即在 CHyprOpenGLImpl::begin 因 GL_INNOCENT_CONTEXT_RESET 退出。此前的 NVIDIA 案例在 Xid 32 爆发后以 GL_GUILTY_CONTEXT_RESET 死在同一处，两个厂商都停在同一句刻意写下的断言上：故障先到，abort 是合成器自己的选择。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/12485",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "renderer",
+   "crashes",
+   "nvidia"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 7,
+   "reactions": 41,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "latest_data_point": "2026-12-12, Navi 33 / RADV"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "GitHub Issue",
+  "kind_en": "GitHub Issue",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-12591",
+  "kind": "discussion",
+  "title": "Workspace monitor wrapping",
+  "title_zh": "多显示器共享工作区号：一年后补上了可用的 Lua 写法",
+  "summary_en": "An old request: let a workspace wrap every monitor, so switching to workspace 1 moves both screens to their own workspace 1 instead of leaving the second one behind — the GNOME model. fufexan answered that this is a script or plugin away from existing, and the thread was closed as resolved. Months later the reporter came back with the part that actually matters now: in Lua there is no focusmonitor dispatcher, so every older recipe for this broke. The answer in the thread is the working replacement — bind each digit to a function that walks hl.get_monitors(), focuses each monitor, focuses a name:<ws>.<monitor> workspace there, then returns focus to the monitor you started on. The workspaces are named per monitor, which also keeps bars from listing each other's.",
+  "summary_zh": "一个老诉求：让某个工作区「包住」所有显示器，切到 1 号时两块屏各自换到自己的 1 号，而不是把第二块留在原地——也就是 GNOME 的做法。fufexan 当初的回答是这用脚本或插件就能做到，帖子以已解决关闭。几个月后报告者回来了，带来现在真正麻烦的一点：Lua 配置里没有 focusmonitor 调度器，所有旧配方全部失效。帖里给出的替代方案是能跑的：把每个数字键绑到一个函数，遍历 hl.get_monitors()，逐个聚焦显示器、再聚焦 name:<ws>.<monitor> 工作区，最后把焦点还给起始显示器。工作区按显示器命名，副作用是各屏的 bar 也不会互相串号。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12591",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "workspaces",
+   "lua-migration"
+  ],
+  "status": "answered",
+  "affected_version": "lua config",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 5,
+   "answered": true
+  },
+  "workaround_en": "In Lua, bind the digit keys to a helper that loops over hl.get_monitors(), dispatches focus to each monitor plus workspace \"name:<ws>.<monitor>\", then restores focus to the original monitor. Do not use the old focusmonitor dispatcher; it no longer exists.",
+  "workaround_zh": "在 Lua 里把数字键绑到一个辅助函数：遍历 hl.get_monitors()，对每块显示器依次 dispatch 聚焦显示器与 \"name:<ws>.<monitor>\" 工作区，最后把焦点还原到原来的显示器。旧的 focusmonitor 调度器已经不存在，不要再用。",
+  "status_zh": "已有答复",
+  "status_en": "Answered",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-17209",
+  "kind": "discussion",
+  "title": "Hyprland 0.57.2 segfaults (signal 11) on SIGTERM when running headless in a container",
+  "title_zh": "容器里跑 headless，SIGTERM 变成 signal 11",
+  "summary_en": "Reproduced 3/3 in a droidspaces container on Android: SIGTERM to the main process becomes a SIGSEGV within a second instead of a clean shutdown, and the --watchdog-fd helper is left re-parented to PID 1. No crash report is written, and the container has neither gdb nor core dumps, so the report carries no backtrace. It was closed by the format bot with a strike, not by a maintainer — nothing in it was answered. The missing artefact is the point: processes that die inside their own shutdown path are exactly the ones that leave no crash report to read.",
+  "summary_zh": "在 Android 的 droidspaces 容器里 3/3 复现：给主进程发 SIGTERM，一秒内变成 SIGSEGV，而不是干净退出，还留下一个被收养到 PID 1 的 --watchdog-fd 帮手进程。没有生成 crash report，容器里也没有 gdb 与 core dump，因此报告里没有回溯。它是被格式机器人连 strike 一起关掉的，不是维护者关的——帖子里没有任何答复。缺的那份材料才是重点：死在自身关闭路径上的进程，恰恰是不留崩溃报告的那一类。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17209",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "crashes"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "closed_by": "format bot (strike 1)",
+   "reproducible": "3/3"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-17201",
+  "kind": "discussion",
+  "title": "HDR and SDR should be first-class citizens",
+  "title_zh": "要求 HDR/SDR 亮度成为一等公民，被一句「仓库不对」关掉",
+  "summary_en": "A feature request from an OLED user: auto-detected SDR brightness and HDR sliders, plus an HDR toggle, so the behaviour users get on Windows arrives out of the box. Two things are worth keeping. The reporter had to build the SDR slider himself, and Chromium/Electron windows ignored sdrbrightness until Chrome started with --disable-features=WaylandWpColorManagerV1 — the same bypass already on record in #17200. vaxerski answered \"wrong repo?\" and closed it, so the request is not queued anywhere; the technical half is still the colour-management gap #17200 tracks.",
+  "summary_zh": "一位 OLED 用户的期待：自动探测的 SDR 亮度与 HDR 滑杆、外加一个 HDR 开关，把 Windows 上默认就有的行为搬过来。两点值得留档：SDR 滑杆是作者自己补的；Chromium 与 Electron 窗口不响应 sdrbrightness，只有加 --disable-features=WaylandWpColorManagerV1 启动 Chrome 才跟随——和 #17200 记录的绕过完全一致。vaxerski 回了句「wrong repo?」就关了帖，诉求没有进入任何队列；技术那一半仍然是 #17200 在追的颜色管理缺口。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17201",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "renderer"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "closed_by": "vaxerski",
+   "close_reason": "wrong repo?",
+   "related": "#17200"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-17210",
+  "kind": "discussion",
+  "title": "don't_fuck_with_master = true",
+  "title_zh": "给 master 布局加一个「别碰主窗口」的开关",
+  "summary_en": "A complaint about master layout that has been running for a while, now written down: new_on_top and new_status only govern windows that become tiled on the target workspace, so a window moved in from another workspace lands where the layout happens to put it and frequently displaces the master. The proposal is a don't_fuck_with_master option that freezes the master slot across relayouts, with the alternative that this simply be the default, since few people rearrange masters dynamically. No replies yet.",
+  "summary_zh": "一个拖了很久的 master 布局抱怨终于写清楚了：new_on_top 与 new_status 只管「在目标工作区里变成平铺」的窗口，从别的工作区移进来的窗口落在布局随手安排的位置，经常把主窗口挤走。提议是加一个 don't_fuck_with_master 选项，在每次重排时锁住主窗口的位置；另一个方案是直接把它做成默认行为，反正很少有人会动态地在工作区内换主窗口。目前暂无回复。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17210",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "layouts",
+   "window-management"
+  ],
+  "status": "open",
+  "affected_version": "",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 0
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-17207",
+  "kind": "discussion",
+  "title": "All new windows are fullscreen",
+  "title_zh": "新窗口全都满屏，责任在客户端的记忆尺寸",
+  "summary_en": "After playing a game that fullscreens itself, every window that opened afterwards came up fullscreen. The accepted answer points at the client, not the compositor: kitty's remember_window_size decides the geometry it asks for. The thread was then closed as a duplicate of #16404. It earns a line here because the misattribution is common — a compositor honours the size a client requests, it does not choose it.",
+  "summary_zh": "玩过一个会自己全屏的游戏之后，随后开出的每个窗口都是满屏。被采纳的回答把责任指回客户端而不是合成器：几何尺寸由 kitty 的 remember_window_size 决定。帖子随后以 #16404 的重复关闭。之所以留一条，是因为这类误判很常见：合成器只按客户端请求的尺寸布置，不替它挑尺寸。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17207",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "window-management"
+  ],
+  "status": "answered",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 3,
+   "answered": true,
+   "closed_as_duplicate": "#16404"
+  },
+  "status_zh": "已有答复",
+  "status_en": "Answered",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-16593",
+  "kind": "discussion",
+  "title": "`render_unfocused` does nothing for inactive group members: they get no frame events at all",
+  "title_zh": "render_unfocused 对组内非活动成员不起作用",
+  "summary_en": "The rule exists to keep unfocused windows drawing, but a group member that is not the active one receives no frame events at all. The reporter measured it rather than asserting it: with xwayland glxgears, the client sat at 1 FPS with the rule off — xwayland's own fallback — and at render_unfocused_fps with it on, with grouped clients getting neither. For a Unity game run as several accounts inside one group, that means frozen main loops, which is why a local patch kept it usable for weeks. The thread was closed with a link to #17205, a number that resolves to nothing in the repository today.",
+  "summary_zh": "这条规则本意是让未聚焦的窗口继续出帧，但组内非活动成员收不到任何 frame 事件。报告者是量出来的，不是断言的：用 xwayland 版 glxgears，规则关掉时停在 1 FPS（xwayland 自己的兜底值），打开时跑在 render_unfocused_fps，而被编进组的客户端两边都不占。对靠一个分组多开账号的 Unity 游戏来说，这就是主循环冻住，所以他打了一段时间本地补丁才能用。帖子以指向 #17205 关闭，而这个编号今天在仓库里解析不到任何对象。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16593",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "groups"
+  ],
+  "status": "open",
+  "affected_version": "0.56.0-git",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "closed_with_link": "#17205 (does not resolve)",
+   "measured": "1 FPS vs render_unfocused_fps"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-12",
   "ago": 0
  }
 ]

@@ -1,1283 +1,1516 @@
 [
-  {
-    "id": "news-26_lua",
-    "kind": "news",
-    "title": "Lua-ification of Hyprland configs",
-    "title_zh": "Hyprland 配置的 Lua 化",
-    "summary_en": "Vaxry's announcement of the biggest config change since the move off wlroots. From git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. The old key=value syntax is replaced by a Lua API, and the announcement argues the old syntax had become unreadable and unreliable.",
-    "summary_zh": "Vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 Lua API 取代；文章直言旧语法已经变得难读且不可靠。",
-    "url": "https://hypr.land/news/26_lua",
-    "source": "hypr.land/news",
-    "tags": [
-      "lua-migration",
-      "release"
-    ],
-    "status": "released",
-    "affected_version": "0.55",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {}
-  },
-  {
-    "id": "release-v0.55.3",
-    "kind": "release",
-    "title": "v0.55.3",
-    "title_zh": "v0.55.3",
-    "summary_en": "A patch release in the 0.55 line, after Lua became an accepted config format. At this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window.",
-    "summary_zh": "0.55 版本线上的补丁版本，此时 Lua 已成为可用的配置格式。只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。",
-    "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "release",
-      "lua-migration"
-    ],
-    "status": "released",
-    "affected_version": "0.55.3",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {}
-  },
-  {
-    "id": "release-v0.56.0",
-    "kind": "release",
-    "title": "v0.56.0",
-    "title_zh": "v0.56.0",
-    "summary_en": "Release notes explicitly say “No breaking changes”. Adds Lua APIs (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule.",
-    "summary_zh": "发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 Lua API，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。",
-    "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.56.0",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "release",
-      "plugins"
-    ],
-    "status": "released",
-    "affected_version": "0.56.0",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {}
-  },
-  {
-    "id": "release-v0.57.0",
-    "kind": "release",
-    "title": "v0.57.0",
-    "title_zh": "v0.57.0",
-    "summary_en": "Big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). This is the release line where legacy hyprland.conf stops being read.",
-    "summary_zh": "大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。",
-    "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.57.0",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "release",
-      "lua-migration",
-      "plugins"
-    ],
-    "status": "released",
-    "affected_version": "0.57.0",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {}
-  },
-  {
-    "id": "release-v0.57.2",
-    "kind": "release",
-    "title": "v0.57.2",
-    "title_zh": "v0.57.2",
-    "summary_en": "Patch release backporting fixes from main: expired Lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops Hyprland from acquiring realtime scheduling.",
-    "summary_zh": "补丁版本，从 main 回移了多项修复：Lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。",
-    "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.57.2",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "release",
-      "lua-migration",
-      "performance"
-    ],
-    "status": "released",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {}
-  },
-  {
-    "id": "gh-issue-8424",
-    "kind": "issue",
-    "title": "Breaking changes tracker",
-    "title_zh": "破坏性变更追踪器",
-    "summary_en": "The standing issue for breaking changes on -git. Subscribe to it if you track main; tagged releases carry the same changes in their release notes. It is the closest thing to a single changelog of things that will break configs.",
-    "summary_zh": "跟踪 -git 分支破坏性变更的常驻 issue。追 main 就订阅它；正式版本会在 release notes 里列出同样的变更。它基本就是「哪些东西会弄坏配置」的单一变更日志。",
-    "url": "https://github.com/hyprwm/Hyprland/issues/8424",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "release",
-      "lua-migration"
-    ],
-    "status": "tracker",
-    "affected_version": "git",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 27
-    }
-  },
-  {
-    "id": "gh-issue-10515",
-    "kind": "issue",
-    "title": "Subsurfaces get squished instead of cropped when overflowing",
-    "title_zh": "子表面溢出时被压扁而不是裁切",
-    "summary_en": "When a subsurface overflows its parent window, Hyprland squishes it instead of cropping it the way the primary surface is cropped. The report's repro is Firefox in a small window, and it notes input mapping is affected too.",
-    "summary_zh": "子表面（subsurface）超出父窗口时，Hyprland 会把它压扁，而不是像主表面那样裁切。报告给出的复现是「Firefox 放在小窗口里」，并指出输入映射也会受影响。",
-    "url": "https://github.com/hyprwm/Hyprland/issues/10515",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "renderer",
-      "input"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 10,
-      "reactions": 25
-    }
-  },
-  {
-    "id": "gh-issue-16883",
-    "kind": "issue",
-    "title": "Glow doesn't follow rounding",
-    "title_zh": "Glow 不跟随圆角",
-    "summary_en": "With glow enabled together with rounding, the glow is not clipped to the rounded edge — it renders as if the window were still square. Visual-only, but visible on every rounded window with glow.",
-    "summary_zh": "同时开启 glow 与圆角时，glow 不会沿圆角边缘裁切，仍按直角窗口渲染。纯视觉问题，但每个开启 glow 的圆角窗口都会看到。",
-    "url": "https://github.com/hyprwm/Hyprland/issues/16883",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "renderer",
-      "decoration"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 0,
-      "reactions": 2
-    }
-  },
-  {
-    "id": "gh-issue-17066",
-    "kind": "issue",
-    "title": "Focus changes can override hide_on_key_press",
-    "title_zh": "焦点变化会覆盖 hide_on_key_press",
-    "summary_en": "After the cursor has been hidden by a key press, changing focus can warp the pointer and show the cursor again. The behaviour contradicts the point of hide_on_key_press, which is to keep the pointer out of the way while typing.",
-    "summary_zh": "光标因按键隐藏之后，一旦焦点变化，指针会被 warp 并重新显示。这与 hide_on_key_press 的目的相悖——它本来就是为了打字时把指针藏起来。",
-    "url": "https://github.com/hyprwm/Hyprland/issues/17066",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "input",
-      "cursor"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 1,
-      "reactions": 2
-    }
-  },
-  {
-    "id": "gh-issue-16783",
-    "kind": "issue",
-    "title": "Desktop layout changes do not update client cursor position",
-    "title_zh": "桌面布局变化不更新客户端光标位置",
-    "summary_en": "When a window is moved by the layout and the pointer itself does not move, Hyprland does not update the cursor position stored for the surface object. Clicks can then land at the old coordinates.",
-    "summary_zh": "当窗口被布局移动、而指针本身没有移动时，Hyprland 不会更新该 surface 记录的光标位置。之后的点击可能落在旧坐标上。",
-    "url": "https://github.com/hyprwm/Hyprland/issues/16783",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "input",
-      "monitors"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 4,
-      "reactions": 4
-    }
-  },
-  {
-    "id": "gh-issue-17126",
-    "kind": "issue",
-    "title": "Layout related IPC events",
-    "title_zh": "与布局相关的 IPC 事件",
-    "summary_en": "Feature request for IPC events that describe layout changes. It is marked low priority; no event payload or naming has been agreed in the issue.",
-    "summary_zh": "请求增加描述布局变化的 IPC 事件。目前标记为低优先级，issue 内还没有确定事件名或载荷格式。",
-    "url": "https://github.com/hyprwm/Hyprland/issues/17126",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "ipc",
-      "plugins"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 0,
-      "reactions": 0
-    }
-  },
-  {
-    "id": "gh-discussion-17199",
-    "kind": "discussion",
-    "title": "`transparent` `release` binds do not work as expected",
-    "title_zh": "transparent + release 绑定的行为出现回归",
-    "summary_en": "A 0.57.2 regression: a bind with transparent, ignore_mods and release stops firing if another key is held, even though transparent is set. The reporter's case is a SUPER_L release bind that hides a shell bar; it worked before commit d10194c. vaxerski replied \"this is fixed\" on Dec 9; no commit hash is named in the thread.",
-    "summary_zh": "0.57.2 的回归：同时设置 transparent、ignore_mods、release 的绑定，在按住其他键时不再触发。报告者的用例是 SUPER_L 松开时隐藏 shell 任务栏；在 d10194c 之前是正常的。 vaxerski 于 12-09 回复“this is fixed”，帖中没有给出提交号。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17199",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "keybinds",
-      "input"
-    ],
-    "status": "fixed",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "comments": 1,
-      "maintainer_note": "vaxerski: this is fixed (2026-12-09)"
-    }
-  },
-  {
-    "id": "gh-discussion-17183",
-    "kind": "discussion",
-    "title": "Black screen when enabling HDR10 on MSI MPG341CX over HDMI (Navi 48)",
-    "title_zh": "MSI MPG341CX 走 HDMI 开启 HDR10 后黑屏（Navi 48）",
-    "summary_en": "Enabling HDR10 (bitdepth 10, cm hdr, or the panel toggle) turns a 3440×1440@100 HDMI display black; it recovers to 8-bit sRGB. The EDID advertises HDR (SCDC, 1037 nits, BT.2020) and the same cable/monitor works under KWin, so the report points at Hyprland's HDR path rather than the display.",
-    "summary_zh": "开启 HDR10（bitdepth 10、cm hdr 或面板开关）后，3440×1440@100 的 HDMI 显示器直接黑屏，退回 8-bit sRGB 后恢复。EDID 声明了 HDR（SCDC、1037 nits、BT.2020），同一根线同一台显示器在 KWin 下正常，因此报告把问题指向 Hyprland 的 HDR 路径而不是显示器。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17183",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "monitors",
-      "renderer"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 2
-    }
-  },
-  {
-    "id": "gh-discussion-17171",
-    "kind": "discussion",
-    "title": "Hyprland crash due to touch screen right after lid open, v0.56.2 (and still in current main)",
-    "title_zh": "开盖后触屏导致 Hyprland 崩溃（0.56.2，main 仍在）",
-    "summary_en": "A Dell XPS 13 9310 on Intel Iris Xe resumes from a long S3 suspend and segfaults two seconds after eDP-1 is re-modeset. The reporter links it to earlier reports with the same backtrace and says it still reproduces on 0.57.2/main as of 2026-12-05.",
-    "summary_zh": "Dell XPS 13 9310（Intel Iris Xe）从长时间 S3 睡眠唤醒，eDP-1 重新 modeset 两秒后段错误。报告者给出了相同 backtrace 的早期报告，并称截至 2026-12-05，在 0.57.2/main 上仍能复现。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17171",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "input",
-      "performance"
-    ],
-    "status": "open",
-    "affected_version": "0.56.2, 0.57.2, main",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 2
-    }
-  },
-  {
-    "id": "gh-discussion-17185",
-    "kind": "discussion",
-    "title": "Floating maximized window steals pointer input under floating windows still drawn over it",
-    "title_zh": "最大化的浮动窗口抢走绘制在它上方的浮动窗口的指针输入",
-    "summary_en": "With a maximized floating window A and another floating window B drawn above it (allowed_over_fullscreen), focusing A reorders hit-testing above B while B is still rendered on top. Clicks in the overlap go to A. Reproduced in a nested session with a minimal Lua config.",
-    "summary_zh": "浮动窗口 A 最大化、另一个浮动窗口 B 画在它上方（allowed_over_fullscreen）时，聚焦 A 会把点击命中顺序提到 B 之前，但渲染仍是 B 在上。重叠区域的点击因此落到 A。报告者在最小 Lua 配置的嵌套会话中复现。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17185",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "window-rules",
-      "input"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 4
-    }
-  },
-  {
-    "id": "gh-discussion-17175",
-    "kind": "discussion",
-    "title": "Trackpad special workspace gesture does not interpolate when hiding",
-    "title_zh": "触控板隐藏特殊工作区时不做手势插值",
-    "summary_en": "Swiping a special workspace in interpolates opacity and offset 1:1 with finger travel; swiping it away after a gesture-driven open does not — it stays fully visible until release, then snaps. Opening it first with a keybind makes the hide gesture interpolate correctly.",
-    "summary_zh": "用手势滑出特殊工作区时，透明度与位移跟手指 1:1 插值；但手势打开之后再用手势滑动隐藏，则不插值——一直全显示，松手才突然消失。先用快捷键打开，再用手势隐藏则正常。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17175",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "input",
-      "workspaces"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 3
-    }
-  },
-  {
-    "id": "gh-discussion-17035",
-    "kind": "discussion",
-    "title": "Keys being dropped while a key with no-modifier bind is held",
-    "title_zh": "按住一个无修饰键绑定时，后续按键被丢弃",
-    "summary_en": "A 0.56.2 → 0.57.2 regression: while a key with a no-modifier bind is held, the next key press is dropped until modifiers are released. The reporter's trigger was a firmware bug where the Mute key never sends a release.",
-    "summary_zh": "0.56.2 → 0.57.2 的回归：按住一个绑定为无修饰键的按键时，下一次按键会被丢弃，直到松开修饰键。报告者的触发条件是固件 bug——静音键从不发送 release。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17035",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "keybinds",
-      "input"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 1
-    }
-  },
-  {
-    "id": "gh-discussion-17200",
-    "kind": "discussion",
-    "title": "sdrbrightness / sdrsaturation are not applied to SDR clients that declare sRGB via wp-color-management",
-    "title_zh": "声明 sRGB 的 SDR 客户端不应用 sdrbrightness / sdrsaturation",
-    "summary_en": "In HDR mode, sdrbrightness changes the wallpaper and native clients such as foot, but Chromium-based clients (Chrome, Electron) do not follow it. Starting Chrome with --disable-features=WaylandWpColorManagerV1 makes it respond, which points at the wp-color-management path.",
-    "summary_zh": "HDR 模式下，sdrbrightness 会改变壁纸和 foot 等原生客户端，但 Chromium 系（Chrome、Electron）不跟随。用 --disable-features=WaylandWpColorManagerV1 启动 Chrome 后就会响应，说明问题出在 wp-color-management 路径。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17200",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "monitors",
-      "renderer"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "comments": 2,
-      "auto_closed": "missing acknowledgement block"
-    },
-    "workaround_zh": "临时验证：用 --disable-features=WaylandWpColorManagerV1 启动 Chromium 系客户端，sdrbrightness 会生效。这不是修复，只是定位手段。",
-    "workaround_en": "Diagnostic only: launch Chromium-based clients with --disable-features=WaylandWpColorManagerV1 and sdrbrightness applies. That is a probe, not a fix."
-  },
-  {
-    "id": "gh-discussion-15590",
-    "kind": "discussion",
-    "title": "Broken/stale frame after resume until mouse movement",
-    "title_zh": "唤醒后画面残留，直到移动鼠标才恢复",
-    "summary_en": "The post-resume regression that started in 0.56: after suspend the screen sits on a blend of the pre-suspend workspace and a frozen hyprlock frame, typing does nothing, and only pointer movement repaints. On Dec 4 a user traced it to 0aa7a84 (the monitor-state refactor), which removed the scheduleFrameForMonitor() call from the activation handler, leaving monitor rules invalidated with nothing requesting the next frame; their PR #17158 damages each monitor and schedules a frame on wake. The PR merged on Dec 7, and on Dec 9 another user confirmed the fix on a 0.57.0 main build.",
-    "summary_zh": "0.56 起的唤醒回归：从睡眠唤醒后，画面停在睡眠前的状态与冻结的 hyprlock 的混合帧上，打字没用，移动鼠标才刷新。12-04 有用户定位到根因——0aa7a84（重构 monitor 状态）去掉了唤醒处理里那次 scheduleFrameForMonitor()，监视器规则被标记为失效却没有任何东西请求下一帧；他提交的 PR #17158 在唤醒时对每块屏重新 damage 并调度一帧。该 PR 已于 12-07 合并，12-09 另有用户在 0.57.0 主线提交上实测通过。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/15590",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "nvidia",
-      "monitors",
-      "performance"
-    ],
-    "status": "fixed",
-    "affected_version": "0.56",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 21,
-      "fix_pr": "https://github.com/hyprwm/Hyprland/pull/17158",
-      "merged_prs": 1
-    }
-  },
-  {
-    "id": "forum-1583",
-    "kind": "forum",
-    "title": "Binds in Lua are not recognized",
-    "title_zh": "Lua 配置里的绑定不被识别",
-    "summary_en": "A user ported a working hyprland.conf to Lua and found none of the binds fired. The thread's replies identify the cause: Shift_L was used as a modifier name. Hyprland expects modifier tokens such as SHIFT/CTRL/SUPER; keysym names like Shift_L are treated as keys, not modifiers. Replies also note that typographic quotes from a text editor break Lua strings.",
-    "summary_zh": "一位用户把可用的 hyprland.conf 移植成 Lua 后，所有绑定都失效。回帖定位了原因：把 Shift_L 当成了修饰键名。Hyprland 需要 SHIFT/CTRL/SUPER 这类修饰键 token；Shift_L 这类 keysym 名会被当作按键而不是修饰键。回帖还提醒，编辑器自动替换的弯引号会破坏 Lua 字符串。",
-    "url": "https://forum.hypr.land/t/binds-in-lua-are-not-recognized/1583",
-    "source": "forum.hypr.land",
-    "tags": [
-      "keybinds",
-      "lua-migration"
-    ],
-    "status": "answered",
-    "affected_version": "0.55.1",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 7,
-      "views": 481
-    },
-    "workaround_zh": "用修饰键 token 而不是 keysym：local mainMod = \"SUPER\"; hl.bind(mainMod .. \" + SHIFT + C\", hl.dsp.window.close())。同时确认文件里没有弯引号（“ ”），Lua 只认直引号。",
-    "workaround_en": "Use modifier tokens, not keysyms: local mainMod = \"SUPER\"; hl.bind(mainMod .. \" + SHIFT + C\", hl.dsp.window.close()). Also check for typographic quotes (“ ”) — Lua only accepts straight quotes."
-  },
-  {
-    "id": "forum-2163",
-    "kind": "forum",
-    "title": "Google Meet screen share only works for Chrome tabs, not Window or Entire Screen",
-    "title_zh": "Google Meet 只能共享 Chrome 标签页，不能共享窗口或整屏",
-    "summary_en": "In Chrome on Wayland, Window/Entire Screen selection immediately falls back to tab selection. The poster traced it to xdg-desktop-portal starting before xdg-desktop-portal-hyprland is ready, and documented a restart sequence that fixes it until the next reboot.",
-    "summary_zh": "Wayland 下的 Chrome 里，选择「窗口/整屏」会立刻退回标签页选择。发帖者定位到 xdg-desktop-portal 在 xdg-desktop-portal-hyprland 就绪之前就启动了，并给出了一套重启顺序，修好后能撑到下次重启。",
-    "url": "https://forum.hypr.land/t/google-meet-screen-share-only-works-for-chrome-tabs-but-not-for-window-or-entire-screen/2163",
-    "source": "forum.hypr.land",
-    "tags": [
-      "portals",
-      "screenshare"
-    ],
-    "status": "workaround",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 0,
-      "views": 19
-    },
-    "workaround_zh": "先确认手动重启门户可用：systemctl --user restart xdg-desktop-portal.service，然后完全退出 Chrome（pkill -x chrome）再启动。根因是门户启动顺序，重启只是验证手段。",
-    "workaround_en": "Verify the portal restart first: systemctl --user restart xdg-desktop-portal.service, then fully close Chrome (pkill -x chrome) and relaunch. The root cause is portal startup order; the restart is a diagnostic."
-  },
-  {
-    "id": "forum-2089",
-    "kind": "forum",
-    "title": "Other monitor randomly steals focus, interrupting typing",
-    "title_zh": "另一块显示器随机抢焦点，打断输入",
-    "summary_en": "On a dual-monitor vertical stack running 0.56.1, focus jumps to the other output mid-typing. The thread contains the full version report; no confirmed cause or fix is recorded.",
-    "summary_zh": "双显示器竖向排列、0.56.1 环境下，打字过程中焦点会跳到另一块屏。帖子里有完整版本信息；目前没有确认的原因或修复。",
-    "url": "https://forum.hypr.land/t/other-monitor-randomly-steals-focus-interrupting-typing/2089",
-    "source": "forum.hypr.land",
-    "tags": [
-      "monitors",
-      "input"
-    ],
-    "status": "open",
-    "affected_version": "0.56.1",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 4,
-      "views": 87
-    }
-  },
-  {
-    "id": "forum-2157",
-    "kind": "forum",
-    "title": "Только скачал Arch на hyprland, версия новая, на lua — нужен гайд по настройке",
-    "title_zh": "刚装 Arch + 新版 Hyprland（Lua），求配置教程",
-    "summary_en": "A newly installed Arch user on the Lua-based Hyprland asks for a customization guide. The thread has one reply. It is a direct signal of the documentation gap created by the 0.55/0.57 switch: new users land on Lua and the older guides no longer apply.",
-    "summary_zh": "一位刚装 Arch、用上 Lua 版 Hyprland 的用户求配置教程，帖子里只有一个回复。这是 0.55/0.57 切换造成文档断层的直接信号：新用户一上手就是 Lua，而旧教程已经不适用。",
-    "url": "https://forum.hypr.land/t/2157",
-    "source": "forum.hypr.land",
-    "tags": [
-      "lua-migration"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 1,
-      "views": 36
-    }
-  },
-  {
-    "id": "forum-2164",
-    "kind": "forum",
-    "title": "Can't change window content tag through hyprctl",
-    "title_zh": "无法通过 hyprctl 修改窗口的 content 标记",
-    "summary_en": "A user's script calls hyprctl eval with hl.dsp.window.set_prop to change a window's content type (photo/video/game) and gets “Invalid prop name”. The use case is a window rule that forces full opacity for media windows; the setter needed to make it dynamic is not available.",
-    "summary_zh": "用户的脚本用 hyprctl eval 调 hl.dsp.window.set_prop，想改窗口的 content 类型（photo/video/game），得到「Invalid prop name」。用例是一条让媒体窗口保持全不透明的窗口规则；目前没有能把该属性动态改掉的 setter。",
-    "url": "https://forum.hypr.land/t/cant-change-windows-content-tag-through-hyprctl/2164",
-    "source": "forum.hypr.land",
-    "tags": [
-      "ipc",
-      "window-rules"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 1,
-      "views": 32
-    }
-  },
-  {
-    "id": "forum-2156",
-    "kind": "forum",
-    "title": "Weird glitches on GTK FileDialog",
-    "title_zh": "GTK 文件对话框出现诡异错位",
-    "summary_en": "On 0.56.2, editing the Name field in a GTK file dialog draws the suggestion popup to the left of the dialog. No repro or fix in the thread.",
-    "summary_zh": "0.56.2 下，在 GTK 文件对话框里编辑 Name 字段时，补全建议弹到对话框左侧。帖子里没有复现步骤或修复。",
-    "url": "https://forum.hypr.land/t/weird-glitches-on-gtk-filedialog/2156",
-    "source": "forum.hypr.land",
-    "tags": [
-      "renderer",
-      "xwayland"
-    ],
-    "status": "open",
-    "affected_version": "0.56.2",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 0,
-      "views": 37
-    }
-  },
-  {
-    "id": "forum-2152",
-    "kind": "forum",
-    "title": "Trackpads and right clicking",
-    "title_zh": "触控板与右键点击",
-    "summary_en": "A user wants a two-finger click (not tap) on the trackpad to register as a click; attempts changed nothing and, in one case, crashed Firefox. No configuration that works is recorded.",
-    "summary_zh": "用户想让触控板「双指按下」（而非轻点）被识别为点击；尝试没有生效，其中一次还让 Firefox 崩溃。帖子里没有可用的配置。",
-    "url": "https://forum.hypr.land/t/trackpads-and-right-clicking/2152",
-    "source": "forum.hypr.land",
-    "tags": [
-      "input"
-    ],
-    "status": "open",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 0,
-      "views": 28
-    }
-  },
-  {
-    "id": "forum-2161",
-    "kind": "forum",
-    "title": "Scratchpads (float) are not scaling well from a 4K monitor to a laptop",
-    "title_zh": "浮动 scratchpad 从 4K 显示器切到笔记本时尺寸不对",
-    "summary_en": "A user on hyprland-git with Lua switches between a docked 4K monitor and the laptop panel; scratchpads keep the wrong size/position. The post includes the monitor-detection Lua function being used.",
-    "summary_zh": "使用 hyprland-git（Lua）的用户在 4K 扩展屏与笔记本屏之间切换，scratchpad 保留错误的尺寸/位置。帖子里附了它用来检测显示器的 Lua 函数。",
-    "url": "https://forum.hypr.land/t/scratchpads-float-are-not-scaling-good-from-my-4k-monitor-to-my-laptop/2161",
-    "source": "forum.hypr.land",
-    "tags": [
-      "workspaces",
-      "monitors"
-    ],
-    "status": "open",
-    "affected_version": "git",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "comments": 0,
-      "views": 19
-    }
-  },
-  {
-    "id": "wiki-b414d710",
-    "kind": "wiki",
-    "title": "config: add lua decoration infos (#1732)",
-    "title_zh": "文档补充 Lua 装饰相关 API",
-    "summary_en": "Vaxry added Lua decoration information to the wiki — the reference for options that moved from the old decoration block into hl.config()/hl APIs. Configs that still set decoration through hyprlang syntax should read this page.",
-    "summary_zh": "Vaxry 给 wiki 补上了 Lua 装饰相关 API 的说明，也就是原先 decoration 配置块迁移到 hl.config()/hl API 后的参考。仍用 hyprlang 写法设置 decoration 的配置应先读这一页。",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/b414d71027ccedd7d0f7921acf8d0736b5c6089c",
-    "source": "hyprland-wiki",
-    "tags": [
-      "lua-migration",
-      "decoration"
-    ],
-    "status": "fixed",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "author": "Vaxry"
-    }
-  },
-  {
-    "id": "wiki-c749e445",
-    "kind": "wiki",
-    "title": "lua-utilities: document window:get_floating_restore_box (#1721)",
-    "title_zh": "文档新增 window:get_floating_restore_box 方法",
-    "summary_en": "The Lua utilities page now documents window:get_floating_restore_box(), which returns the cached x/y/w/h restored when a floating window leaves fullscreen/maximize. Useful for scripts that place floating windows.",
-    "summary_zh": "Lua utilities 页面新增 window:get_floating_restore_box()：返回浮动窗口退出全屏/最大化时恢复的 x/y/w/h 缓存。对需要摆放浮动窗口的脚本有用。",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/c749e44517194a6f8597f37f0471172771d7b634",
-    "source": "hyprland-wiki",
-    "tags": [
-      "lua-migration",
-      "plugins"
-    ],
-    "status": "fixed",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "author": "Jcollins"
-    }
-  },
-  {
-    "id": "wiki-bd104c02",
-    "kind": "wiki",
-    "title": "config: document per-corner rounding",
-    "title_zh": "文档记录按角圆角配置",
-    "summary_en": "The wiki now documents per-corner rounding. It is one of the decoration options whose shape changed with the Lua config, so a config that sets a single rounding value may need to be checked against this page.",
-    "summary_zh": "wiki 现在记录了按角（per-corner）圆角。它属于随 Lua 配置改变形态的 decoration 选项之一，只设置单一 rounding 值的配置需要对照这页确认。",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/bd104c02d476c726d665e4ee14e861b97c21b67d",
-    "source": "hyprland-wiki",
-    "tags": [
-      "decoration",
-      "lua-migration"
-    ],
-    "status": "fixed",
-    "affected_version": "0.57.x",
-    "first_seen": "2026-12-09",
-    "last_checked": "2026-12-09",
-    "meta": {
-      "author": "Vaxry"
-    }
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 1
-    },
-    "id": "gh-discussion-17208",
-    "kind": "discussion",
-    "number": 17208,
-    "title": "Xwayland intermittent abort with \"Couldn't add screen\" at logout",
-    "title_zh": "注销时 Xwayland 偶发中止：Couldn't add screen",
-    "summary_zh": "报告者没有停在“偶发崩溃”上，而是拿 Ubuntu 的崩溃统计反推：errors.ubuntu.com 同一个桶今年约有 23.8 万次崩溃，其中约 8.5% 归到 Hyprland（其余是 gdm）。机理是退出时的竞态——Hyprland 的 XWM 本身就是一个 X 客户端，合成器退出让这条连接断开，Xwayland 视之为最后一个客户端离开并开始重置；重置重新执行 InitOutput() 并再次 wl_display_connect，而此刻 Wayland socket 已随合成器消失，于是 FatalError(\"Couldn't add screen\")，又因为 Xwayland 以 -core 运行，会 SIGABRT 并留下 core。作者指出对照物：mutter 用 -noreset、wlroots 用 -terminate，Hyprland 两者都没用。报告基于 0.53.3，回帖有人质疑版本过旧；下游对应 Launchpad #2191477。",
-    "summary_en": "Rather than filing another \"intermittent crash\", the reporter worked backwards from Ubuntu's crash buckets: one bucket holds roughly 238k crashes this year, and about 8.5% of them are attributed to Hyprland, the rest to gdm. The mechanism is a race at logout — Hyprland's XWM is itself an X client via -wm, so when the compositor exits that connection drops, Xwayland reads it as the last client leaving and resets; the reset reruns InitOutput() and calls wl_display_connect again, but the Wayland socket is already gone, so Xwayland hits FatalError(\"Couldn't add screen\") and, running with -core, SIGABRTs into a core dump. For contrast the report notes mutter passes -noreset and wlroots passes -terminate, while Hyprland passes neither. Filed against 0.53.3; a reply questions the old version. Downstream Launchpad bug #2191477.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17208",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "xwayland",
-      "monitors",
-      "crashes"
-    ],
-    "status": "open",
-    "affected_version": "0.53.3"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 1
-    },
-    "id": "gh-discussion-17130",
-    "kind": "discussion",
-    "number": 17130,
-    "title": "Keyboard stops working for some apps when switching workspaces",
-    "title_zh": "切换工作区后，部分应用收不到键盘输入",
-    "summary_zh": "0.57.2 上的输入问题：从 IntelliJ 切到别的工作区再打开 dux 启动器，敲什么都没进去；用 wev 做对照，发现即使用鼠标把焦点点到 wev 窗口上，按键依然收不到，而 libinput 生成的日志显示按键确实到达了合成器——也就是按键进了 Hyprland，却没送到客户端。方向键与 Esc 仍可用。报告者后来补充用普通终端也能撞上，说明与具体应用无关。目前无修复，也未确认版本范围。",
-    "summary_en": "An input bug on 0.57.2: after switching away from IntelliJ, typing into the dux launcher on the next workspace produced nothing. A wev window served as the control — once the bug had triggered, focusing wev with the mouse still delivered no keys, while a libinput trace shows the presses reaching the compositor. Arrow keys and Escape kept working. The reporter later hit the same state with a plain terminal, so the application is not the trigger. No fix or version range yet.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17130",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "keybinds",
-      "input",
-      "workspaces"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 6
-    },
-    "id": "gh-discussion-16301",
-    "kind": "discussion",
-    "number": 16301,
-    "title": "Grouped cross-monitor swap leaves an invisible, non-selectable tile",
-    "title_zh": "跨屏交换后，成组窗口变成看不见也选不中的瓦片",
-    "summary_zh": "把成组窗口与另一块显示器上的窗口对调，组会从画面上消失，却仍占着布局位置：没有边框、鼠标点不到，其它窗口还能围着这块空洞排布；如果该工作区随后被隐藏，就再也无法把这个组调回可见处。多位用户在 0.56.2 上复现，覆盖 dwindle 与 master、1 倍与 1.25 缩放，说明不是分数缩放的专属问题；其中一人还在 git main 上拿到了崩溃堆栈。2026-12-09，vaxerski 在该帖下只贴了一个链接：修复 PR #17205（仍开放、未合并）。",
-    "summary_en": "Swapping a grouped window with one on another monitor can drop the group from the screen while the layout still holds its tile: no border, no mouse hit-test, other windows tiling around the hole — and if that workspace is then hidden, the group cannot be brought back into view. Several users reproduced it on 0.56.2 across dwindle and master layouts and at both 1x and 1.25 scale, so fractional scaling is not the cause; one of them also crashed on git main with a stack trace. On 2026-12-09 vaxerski answered the thread with a single link: fix PR #17205, still open and unmerged.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/16301",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "monitors",
-      "workspaces",
-      "groups"
-    ],
-    "status": "confirmed",
-    "affected_version": "0.56.2"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 2
-    },
-    "id": "gh-discussion-16240",
-    "kind": "discussion",
-    "number": 16240,
-    "title": "Moving a window to a relative monitor shows error notification when no monitor found.",
-    "title_zh": "按方向搬窗口时，没有下一块屏就弹错误提示",
-    "summary_zh": "三屏横排的常见配置：用 monitor=\"l\" / \"r\" 让窗口跳到相邻显示器，在最左或最右屏上却弹出 \"?:?: Invalid monitor / monitor doesn't exist\"，而不是像方向聚焦那样安静地什么都不做。原因是 move 派发器把空的目标当成“要找一个不存在的命名显示器”。回帖给了一个可用的绕法：把绑定写成函数，先判断 hl.get_monitor('l') 存在再派发。vaxerski 后来把这个线程挂到了 PR #17205。",
-    "summary_en": "A very common setup — three monitors in a row — breaks at the edges: monitor=\"l\"/\"r\" move binds pop \"?:?: Invalid monitor / monitor doesn't exist\" on the outermost screens, where directional focus would simply do nothing. The move dispatcher treats the missing target as a named monitor that does not exist. A reply supplies a usable guard: write the bind as a function and check hl.get_monitor('l') before dispatching. vaxerski later linked this thread to PR #17205.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/16240",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "keybinds",
-      "monitors",
-      "dispatchers"
-    ],
-    "status": "workaround",
-    "affected_version": "0.56.0",
-    "workaround_zh": "把绑定包成函数，派发前判断目标方向是否有显示器：if hl.get_monitor('l') then hl.dispatch(hl.dsp.window.move({ monitor = 'l' })) end。",
-    "workaround_en": "Wrap the bind in a function and test the direction first: if hl.get_monitor('l') then hl.dispatch(hl.dsp.window.move({ monitor = 'l' })) end."
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 1
-    },
-    "id": "gh-discussion-15699",
-    "kind": "discussion",
-    "number": 15699,
-    "title": "Denied ConfigureRequest on tiled window steals keyboard focus",
-    "title_zh": "被拒绝的 ConfigureRequest 会把键盘焦点抢走",
-    "summary_zh": "平铺的 XWayland 窗口自我置顶（Qt 的 activateWindow()、XRaiseWindow）会以 ConfigureRequest 的形式到达；Hyprland 拒绝这个请求，随后却调用 g_pInputManager->refocus()，而 refocus 会强制把焦点交给鼠标指针下的窗口。于是刚获得焦点的窗口立刻失焦。日常场景很具体：单实例 VLC 打开文件时，misc:focus_on_activate 先把 VLC 聚焦，几毫秒后焦点又跳回指针停着的文件管理器。报告者给出了只需删除那一行 refocus() 的补丁；vaxerski 的回应是 PR #17205。",
-    "summary_en": "When a tiled XWayland client raises itself — Qt's activateWindow(), or a bare XRaiseWindow — the raise arrives as an X11 ConfigureRequest. Hyprland correctly denies it, then calls g_pInputManager->refocus(), which force-focuses whatever sits under the pointer, so the window that just took focus immediately loses it. The everyday case is single-instance VLC: opening a media file focuses VLC through misc:focus_on_activate, and milliseconds later focus snaps back to the file manager the cursor is resting on. The reporter's patch is a one-line deletion of that refocus() call; vaxerski answered with PR #17205.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/15699",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "xwayland",
-      "focus",
-      "input"
-    ],
-    "status": "confirmed",
-    "affected_version": "0.56.0"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 7
-    },
-    "id": "gh-discussion-9968",
-    "kind": "discussion",
-    "number": 9968,
-    "title": "Anchor surface drawing to resized corner to alleviate wobbles when resizing",
-    "title_zh": "拖左边缘改尺寸时，另一侧内容会跟着跳",
-    "summary_zh": "一条 2025 年的老功能请求被 0.57.2 上的新测量重新捡起：从 0.57.2 起，拖窗口的左边缘或上边缘时，对面那一侧的内容会按每一步的增量来回跳动；拖右边缘则看不出问题。报告者在代码层面给出解释——DragController 在同一次更新里既移动窗口盒又发送 configure，客户端尚未提交新尺寸的帧里，旧缓冲被按新位置贴上，于是看起来像在跳。他贴了 Chrome 与自研 iced/wgpu 阅读器的录屏，并称在 Omarchy 4.6 上稳定复现。维护者在帖中反问这条请求是否仍然成立，目前没有结论，也没有修复。",
-    "summary_en": "A 2025 feature request was revived with fresh 0.57.2 measurements: dragging a window's left or top edge makes content anchored to the opposite side jump by the width of each step, while dragging the right edge stays clean. The reporter traces it to DragController moving the window box and sending the configure in the same update — frames rendered before the client commits its new size paint the old buffer at the new position. Captures from Chrome and an iced/wgpu viewer are attached, and the behaviour is said to reproduce on Omarchy 4.6. A maintainer asked whether the request still holds; there is no conclusion and no fix.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/9968",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "renderer",
-      "performance"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 2
-    },
-    "id": "gh-discussion-16409",
-    "kind": "discussion",
-    "number": 16409,
-    "title": "upon focus change, windows seem to think their size changed",
-    "title_zh": "切换焦点时，窗口以为自己的尺寸变了",
-    "summary_zh": "光标进入窗口或按 SUPER+←/→ 切焦点，Firefox、zed、geany 都会占满一个核约一秒：Firefox 自带的 profiler 显示它在重新计算布局，就像被 resize 过，而报告者用 hyprctl clients 对比过快照，几何并没有变。报告者据此怀疑合成器在焦点变化时误发了尺寸变更。vaxerski 的回复是：除非规则改了布局，否则不该发生，让先用不带 dms 的干净配置复现。另一位用户补充说把 gaps_in、gaps_out、border_size 置零能明显缓解，但状态像是被缓存住，直到再动一次这些值。",
-    "summary_en": "Moving the pointer into a window, or switching focus with SUPER+arrow, pins a core for about a second in Firefox, zed and geany: Firefox's own profiler shows a layout recomputation as if the window had been resized, while hyprctl clients snapshots show unchanged geometry. The reporter reads that as the compositor signalling a size change on focus. vaxerski's answer: this should not happen unless window rules alter the layout, so reproduce on a clean config without dms first. Another user adds that zeroing gaps_in, gaps_out and border_size noticeably reduces the stall, but the state seems sticky until those values are touched again.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/16409",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "performance",
-      "focus"
-    ],
-    "status": "open",
-    "affected_version": "0.56.2"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 1
-    },
-    "id": "gh-discussion-16402",
-    "kind": "discussion",
-    "number": 16402,
-    "title": "Crash when drag-resizing a window while it is being swallowed",
-    "title_zh": "窗口正被吞并时拖拽改尺寸会崩溃",
-    "summary_zh": "开启 misc:enable_swallow 并用 swallow_regex 匹配 kitty 后，在 kitty 里启动一个启动稍慢的程序，趁新窗口还没映射就抓住终端拖拽改尺寸，然后移动鼠标——Hyprland 直接崩。帖子附了崩溃报告与系统信息两个附件，步骤可以照抄。vaxerski 的回应是 PR #17205。",
-    "summary_en": "With misc:enable_swallow on and a swallow_regex matching kitty, launch an app with a slow startup inside kitty, grab the terminal to drag-resize before the new window maps, then move the mouse — Hyprland crashes outright. A crash report and a system-info dump are attached, and the steps are copy-paste reproducible. vaxerski answered with PR #17205.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/16402",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "crashes",
-      "swallow",
-      "window-management"
-    ],
-    "status": "confirmed",
-    "affected_version": "0.56.2"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "comments": 1
-    },
-    "id": "gh-discussion-15338",
-    "kind": "discussion",
-    "number": 15338,
-    "title": "pinned window from second monitor getting move to primary monitor on workspace switch",
-    "title_zh": "切换工作区时，副屏上钉住的窗口被拖到主屏",
-    "summary_zh": "主屏 0、副屏 1；副屏上钉着一个视频窗口且它是该屏最后聚焦的窗口。在主屏上依次执行 focus monitor 1 与 focus workspace 5，钉住的窗口会从副屏跳到主屏。帖子给了录屏与最小配置（no_warps、1-10 工作区绑定、pin 与 drag 绑定），复现路径短到可以当回归用例。vaxerski 的回应是 PR #17205。",
-    "summary_en": "Primary is 0, secondary is 1, and a pinned video window is the last focused window on the secondary. Focusing monitor 1 and then workspace 5 from the primary pulls the pinned window across to the primary. The thread carries a recording and a minimal config (no_warps, workspace binds 1-10, pin and drag binds), short enough to serve as a regression case. vaxerski answered with PR #17205.",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/15338",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "monitors",
-      "workspaces",
-      "pinning"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "views": 6,
-      "posts": 1
-    },
-    "id": "forum-2197",
-    "kind": "forum",
-    "title": "Monitor Blanks Out When Switching Video to Fullscreen",
-    "title_zh": "视频切全屏时主屏黑一下",
-    "summary_zh": "0.57.2，主屏切全屏会短暂黑屏再亮，副屏没有；mpv、FreeTube、OpenTubeX 会黑，Firefox 网页里的 YouTube、VLC 与 Haruna 则是正常的全屏动画。报告者在 KDE Plasma 与 Umbriel 上对照测试都不黑屏，两块屏的 output 配置除硬件规格外一致，也没有会干扰的工作区规则。视频黑完之后能正常播放。帖子尚无回复。",
-    "summary_en": "On 0.57.2 the primary monitor blanks briefly on going fullscreen while the secondary does not; mpv, FreeTube and OpenTubeX trigger it, whereas YouTube inside Firefox, VLC and Haruna get the normal fullscreen animation. The poster tested KDE Plasma and Umbriel without seeing the blank, says both outputs are configured identically apart from their hardware specs, and has no workspace rules that could interfere. Playback itself is fine afterwards. No replies yet.",
-    "url": "https://forum.hypr.land/t/monitor-blanks-out-when-switching-video-to-fullscreen/2197",
-    "source": "forum.hypr.land",
-    "tags": [
-      "monitors",
-      "apps"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "author": "Wabar",
-      "pr": 1728
-    },
-    "id": "wiki-29cb33fd",
-    "kind": "wiki",
-    "published": "2026-12-09",
-    "title": "configuring,ecosystem,nix,...: remove commented out uwsm, random todo's and outdated info (#1728)",
-    "title_zh": "文档清理：删掉注释掉的 uwsm/systemd 写法和过期段落",
-    "summary_zh": "Wabar 的清理提交删掉了多份样式文档里被注释掉的 uwsm/systemd 服务写法——hypridle、hyprpaper、hyprpolkitagent、hyprsunset 与 waybar 各自的 systemctl --user enable 片段，以及 waybar 的 systemd 小节。同时移除 FAQ 中“幽灵显示器 Unknown-1 引发崩溃”的整段（2024-05 起一直以 TODO 挂着待确认），删掉 nix home-manager 页面里已标注过期的示例，并把 performance 页那条过时 TODO 改写。对照旧版 wiki 抄配置的人，会发现这些段落已经不见了。",
-    "summary_en": "A cleanup commit by Wabar strips commented-out uwsm/systemd guidance from several pages — the systemctl --user enable snippets for hypridle, hyprpaper, hyprpolkitagent, hyprsunset and waybar, plus waybar's systemd subsection. It also deletes the FAQ entry about a phantom \"Unknown-1\" monitor causing crashes, which had sat behind a TODO since May 2024, removes the flagged-as-outdated home-manager example from the Nix page and rewrites a stale TODO on the performance page. Anyone working from an older copy of the wiki will find those paragraphs gone.",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/29cb33fdd658930088850377a14ddf7f977fd857",
-    "source": "hyprwm/hyprland-wiki/commits",
-    "tags": [
-      "documentation"
-    ],
-    "status": "fixed"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "author": "nnra",
-      "pr": 1731
-    },
-    "id": "wiki-748caad2",
-    "kind": "wiki",
-    "published": "2026-12-09",
-    "title": "getting-started/installation: fix build order (#1731)",
-    "title_zh": "源码编译依赖顺序修正：hyprtoolkit 提前",
-    "summary_zh": "安装页的依赖清单把 hyprtoolkit 挪到 xdg-desktop-portal-hyprland 之前。portal 要基于 toolkit 构建，按原来的顺序，第一次从源码编译的人会先在 portal 这一步失败，而这个错误看起来像缺包而不是顺序问题。",
-    "summary_en": "The installation page's dependency list now puts hyprtoolkit ahead of xdg-desktop-portal-hyprland. The portal builds against toolkit, so the previous order made first-time source builds fail at the portal step in a way that reads like a missing package rather than a sequencing mistake.",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/748caad291294004333c2457f52d8795762a12b0",
-    "source": "hyprwm/hyprland-wiki/commits",
-    "tags": [
-      "documentation",
-      "building"
-    ],
-    "status": "fixed"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "author": "Mihai Fufezan"
-    },
-    "id": "wiki-5a32de67",
-    "kind": "wiki",
-    "published": "2026-12-09",
-    "title": "Nix/Cachix: drop trusted-{substituters,users}, as they are useless",
-    "title_zh": "Nix/Cachix 配置删掉 trusted-substituters 与 trusted-users",
-    "summary_zh": "Cachix 页的配置片段去掉了 trusted-substituters 与 trusted-users，提交说明直接写“没有用处”；与它们一起消失的还有那条提示——非 root 用户需要在 trusted-users 里登记，否则会看到 \"ignoring the client-specified setting 'trusted-public-keys'\"。剩下的是 substituters 与 trusted-public-keys 两项。照旧片段写的 Nix 配置不会坏，但会多出两条无效设置和一段不再成立的说明。",
-    "summary_en": "The Cachix snippet drops trusted-substituters and trusted-users; the commit message calls both useless. The note goes with them — the one warning that a non-root user must be listed in trusted-users or Nix ignores the client-specified trusted-public-keys. What remains is substituters plus trusted-public-keys. Existing configs carrying the old snippet still work, but now hold two no-op settings and a warning that no longer applies.",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/5a32de6750b7dfaa6fad96a2b5c0acb999d30e14",
-    "source": "hyprwm/hyprland-wiki/commits",
-    "tags": [
-      "nix",
-      "documentation"
-    ],
-    "status": "fixed"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "author": "Lucas Ritzdorf",
-      "pr": 1729
-    },
-    "id": "wiki-ad3bb011",
-    "kind": "wiki",
-    "published": "2026-12-08",
-    "title": "contributing/pr-guidelines: add commit rules (naming, bisect-ability) (#1729)",
-    "title_zh": "PR 规范新增提交规则：命名格式与可 bisect",
-    "summary_zh": "贡献指南新增“Commits”一节：标题必须是 area/component: description 或 area: description，area 通常是 src/ 下的第一层目录；组件段不能为空、必须小写、斜杠最多两个，整行不超过 72 字符，动词开头（add、fix、preserve 之类）。第二条是每个提交都必须能独立编译成功，好让 git bisect 定位问题；PR 内历史混乱会被要求 rebase 并重命名。",
-    "summary_en": "The contributor guide gains a commits section: titles must read area/component: description (or area: description), where the area is normally the first directory under src/; component segments are non-empty, lowercase, at most two slashes, the whole line within 72 characters and phrased as an imperative. The second rule is bisect-ability — every commit in a PR must build cleanly, so git bisect can land on a working tree. Messy histories get sent back for a rebase and a rename.",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/ad3bb0110171b3782f2cb4b7cfe05b9e6dbf808b",
-    "source": "hyprwm/hyprland-wiki/commits",
-    "tags": [
-      "documentation",
-      "contributing"
-    ],
-    "status": "fixed"
-  },
-  {
-    "first_seen": "2026-12-10",
-    "last_checked": "2026-12-10",
-    "meta": {
-      "labels": [
-        "0: low prio",
-        "type: protocols"
-      ],
-      "comments": 5
-    },
-    "id": "gh-issue-10456",
-    "kind": "issue",
-    "number": 10456,
-    "title": "Support xdg_toplevel_drag",
-    "title_zh": "支持 xdg_toplevel_drag 协议",
-    "summary_zh": "请求实现 xdg_toplevel_drag，让窗口把“被拖动”这件事交给合成器处理。标签是 0: low prio 与 type: protocols，正文判断大概要先支持 XDG 的移动/缩放动作。2026-07 的讨论里有人拿 9d28438（无修饰键用鼠标直接拖窗口）当作已实现的证据，vaxerski 回了一句“那不是这件事”。至今没人接手。",
-    "summary_en": "A request to implement xdg_toplevel_drag, which hands an in-progress drag of a window over to the compositor. It carries the labels \"0: low prio\" and \"type: protocols\", and the body guesses XDG move/resize actions have to land first. In July 2026 a commenter offered commit 9d28438 — dragging windows with the bare pointer, no modifier — as evidence it was done; vaxerski replied that this is not what the issue is about. Still unclaimed.",
-    "url": "https://github.com/hyprwm/Hyprland/issues/10456",
-    "source": "hyprwm/Hyprland",
-    "tags": [
-      "protocols",
-      "drag"
-    ],
-    "status": "open"
-  },
-  {
-    "id": "gh-discussion-17213",
-    "kind": "discussion",
-    "title": "kb_layout does not accept gb/ua layouts despite accepting us/cz",
-    "title_zh": "kb_layout 换成 gb / ua 立刻报错，换成 us / cz 却正常",
-    "summary_en": "Swapping cz for gb or ua in kb_layout = \"us,cz\" aborts with an invalid-layout error, even though base.lst lists all three names. The reply that untangles it is not about layout support at all: kb_variant entries are matched positionally, so the qwerty in \",qwerty\" belongs to the second slot. Czech ships a qwerty symbol file, British and Ukrainian do not, so xkbcommon fails on gb(qwerty) or ua(qwerty). Grepping base.lst only proves the layout exists.",
-    "summary_zh": "把 kb_layout = \"us,cz\" 里的 cz 换成 gb 或 ua，运行时就会报无效键盘布局，可 base.lst 里三个名字都在。回帖把因果换了个地方：kb_variant 是按位置对齐的，\",qwerty\" 里的 qwerty 其实落在第二个槽位。捷克语符号表里有 qwerty 变体，英式与乌克兰语都没有，于是 xkbcommon 在 gb(qwerty)、ua(qwerty) 上失败。grep base.lst 只能证明布局名存在，证明不了变体存在。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17213",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "input",
-      "xkb",
-      "workaround"
-    ],
-    "status": "workaround",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "workaround_zh": "让布局与变体两个列表等长，变体槽留空：kb_layout = \"us,gb\"、kb_variant = \",\"。gb 的默认变体是 basic，ua 的是 unicode，需要别的变体时按槽位写上对应的名字。",
-    "workaround_en": "Keep the two lists the same length and leave the variant slot empty: kb_layout = \"us,gb\" with kb_variant = \",\". The defaults are basic for gb and unicode for ua; name a variant explicitly in the matching slot if you need another one.",
-    "meta": {
-      "comments": 2,
-      "ai_strike": "reply author struck 2/3"
-    }
-  },
-  {
-    "id": "gh-discussion-17016",
-    "kind": "discussion",
-    "title": "Float and center a lone window in a workspace",
-    "title_zh": "让工作区里唯一的窗口浮动居中，开第二个就回到平铺",
-    "summary_en": "The reporter wanted one-window workspaces to float centred and go back to tiling as soon as a second window appears, and had been faking it with an oversized gaps_out rule that makes the window impossible to resize. The reason a rule cannot do this: float, center and size are static effects evaluated once when the window opens, so the first window would stay floating after the second arrives. Doing it properly means reacting to window.open and window.close and re-applying the effects by dispatch.",
-    "summary_zh": "报告者想要“单窗口工作区浮动居中、出现第二个窗口就恢复平铺”，之前是用超大的 gaps_out 把窗口挤到中间，代价是没法再拖边改尺寸。规则做不到的原因是 float、center、size 都属于静态效果，只在窗口打开时求值一次——第二个窗口来了，第一个仍然是浮动的。真正要做就得监听 window.open 与 window.close，在事件里重新派发这几个动作。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17016",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "window-rules",
-      "lua"
-    ],
-    "status": "workaround",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "workaround_zh": "在 window.open 里判断该工作区窗口数：等于 1 就 float + resize + center；否则遍历同工作区的窗口，把之前被浮动的那个用 float disable 送回平铺。代价是要自己维护“谁是那个单窗口”，窗口一多容易抖。",
-    "workaround_en": "In a window.open handler, count the workspace's windows: if it is one, dispatch float enable, resize and center; otherwise walk the same workspace and float-disable whichever window had been floated. The cost is that you are tracking the lone-window state yourself, and it gets jittery once windows come and go quickly.",
-    "meta": {
-      "comments": 4,
-      "ai_strike": "reply author struck 1/3"
-    }
-  },
-  {
-    "id": "gh-discussion-17215",
-    "kind": "discussion",
-    "title": "sdr_eotf changes are never applied on 0.57.2 (monitor rule and render:cm_sdr_eotf)",
-    "title_zh": "0.57.2 上改 sdr_eotf 不生效（修复只在 master，报告已被作者撤回）",
-    "summary_en": "Withdrawn by its own author: the thread says the draft was written with an AI agent, which the developer-facing channels do not allow, and a moderator struck the account. What it described still checks out against the tree. CMonitorRule::compare() builds SAME_CM without m_sdrEotf, so a rule that differs only in sdr_eotf compares as a full match and ensureMonitorStatus() never calls applyMonitorRuleSoft(), the only place that field is written. Commit 7af47bc8a2 (2026-11-30) adds the field to the comparison plus a test expecting a soft mismatch; it is on main and in no release, so 0.57.2 keeps the bug.",
-    "summary_zh": "报告已被作者撤回：帖中自述由 AI 起草，而开发者频道不允许代笔，账号因此吃了 strike。不过它描述的机制在源码里对得上。CMonitorRule::compare() 算 SAME_CM 时没有把 m_sdrEotf 放进去，只改 sdr_eotf 的规则会被判成完全匹配，ensureMonitorStatus() 于是不调 applyMonitorRuleSoft()——而那正是唯一写入该字段的地方。11-30 的 7af47bc8a2 把这个字段补进比较，并加了一条期待 soft mismatch 的单测；它只进了 master，没有任何发行版包含，所以 0.57.2 上这个 bug 还在。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17215",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "monitors",
-      "renderer",
-      "ai-policy"
-    ],
-    "status": "fixed",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "comments": 2,
-      "withdrawn": true,
-      "fix_commit": "7af47bc8a2",
-      "in_release": false
-    }
-  },
-  {
-    "id": "gh-discussion-17216",
-    "kind": "discussion",
-    "title": "Flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients",
-    "title_zh": "Flatpak 里的应用把每块显示器都看成 0,0",
-    "summary_en": "Flatpak does not hand apps the compositor's Wayland socket; it goes through a security-context socket, which Hyprland treats as sandboxed and serves only the globals on the isGlobalPrivileged whitelist. zxdg_output_manager_v1 is not on that list — confirmed in src/managers/ProtocolManager.cpp on main as of this edition — so sandboxed clients lose the global layout and every output reports logical=0,0. In practice: a Proton game under Flatpak Steam places both monitors on top of each other and opens its window on the wrong one. No replies yet.",
-    "summary_zh": "Flatpak 不把合成器的 Wayland socket 直接给应用，而是走 security-context socket；Hyprland 把它当沙箱客户端，只暴露 isGlobalPrivileged 白名单上的全局对象。zxdg_output_manager_v1 不在名单里——本期在 main 的 src/managers/ProtocolManager.cpp 里核对过——于是沙箱客户端拿不到全局布局，每块屏都报 0,0。实际后果是 Flatpak 版 Steam 下的 Proton 游戏把两块屏叠在一起，窗口开在错的那块上。目前零回复。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17216",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "flatpak",
-      "wayland",
-      "monitors"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "comments": 0
-    }
-  },
-  {
-    "id": "gh-discussion-16586",
-    "kind": "discussion",
-    "title": "XF86ScreenSaver binding never fire",
-    "title_zh": "XF86ScreenSaver 绑定在 Lua 配置里不触发",
-    "summary_en": "Binding the MX Keys lock key to XF86ScreenSaver does nothing; code:160 works. The press really is keysym 0x1008ff2d, keycode 160. libxkbcommon has two names differing only in case, and a case-insensitive lookup returns the newer 0x10081245 instead of the X11-era 0x1008ff2d. The exact-name fallback that #5917 added in handleKeybinds covers the old string config; a second user on 0.57.2 with Lua config confirms the name never reaches it, which points at the Lua parser resolving names case-insensitively after refactor #15568. The reporter asks for the fix to be restored or #5892 reopened.",
-    "summary_zh": "把 MX Keys 的锁屏键绑到 XF86ScreenSaver 不触发，改成 code:160 才行。按键确实以 keysym 0x1008ff2d、keycode 160 到达。libxkbcommon 里有两个只差大小写的名字，大小写不敏感的查找会返回较新的 0x10081245，而不是 X11 时代的 0x1008ff2d。#5917 在 handleKeybinds 里加过一次精确名回退，只覆盖旧的字符串配置；另一位 0.57.2 + Lua 用户确认名字压根走不到那段回退，线索指向 #15568 重构后 Lua 解析器按大小写不敏感解析名字。报告者要求恢复该修复或重开 #5892。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/16586",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "keybinds",
-      "input",
-      "lua"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "workaround_zh": "改用键码绑定：o.bind(\"code:160\", ...)，绕开名字解析这一步。",
-    "workaround_en": "Bind by keycode instead of by name: o.bind(\"code:160\", ...) skips the name lookup entirely.",
-    "meta": {
-      "comments": 2
-    }
-  },
-  {
-    "id": "gh-discussion-17212",
-    "kind": "discussion",
-    "title": "Floating window keeps a stale draw offset when it leaves a special workspace during its slide animation",
-    "title_zh": "特殊工作区滑出时移走浮动窗口，会留下错误的绘制偏移",
-    "summary_en": "A floating window whose box crosses the monitor edge gets a draw-only floating offset while its special workspace slides in, sourced from WORKSPACE. Move it out before the animation ends and it keeps that offset: drawn around 30 px off in the report while hyprctl clients reports the right position, until the next animation update. Pointer input follows the reported position, so the window is visibly shifted but clickable where it claims to be. Present on 0.57.2 and on main. The moderation bot closed the thread because the acknowledgement block was missing, so it may never be triaged.",
-    "summary_zh": "超出显示器边缘的浮动窗口，在特殊工作区滑入时会拿到一个只影响绘制的浮动偏移，来源标记为 WORKSPACE。若在动画结束前把它移走，这个偏移会留下来：报告里画偏了约 30 px，而 hyprctl clients 报的是正确坐标，直到下一次动画更新才恢复。鼠标输入仍按报告坐标命中，于是窗口看着移位、点击却在原位。0.57.2 与 main 都存在。因为缺了确认段落，版务机器人把这个帖直接关了，所以它很可能一直没人看。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17212",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "renderer",
-      "floating",
-      "special-workspace"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "workaround_zh": "切一次工作区再切回来，强制该工作区走一遍动画更新，偏移即被清掉。",
-    "workaround_en": "Switch to another workspace and back: that forces one more animation update for the new workspace and clears the stale offset.",
-    "meta": {
-      "comments": 2,
-      "auto_closed": "missing acknowledgement block"
-    }
-  },
-  {
-    "id": "gh-discussion-17211",
-    "kind": "discussion",
-    "title": "Screen sharing is doing only 1 FPS after a while and when workspace is hidden",
-    "title_zh": "工作区一藏起来，屏幕共享就掉到 1 FPS",
-    "summary_en": "A window shared through OBS or Discord holds full frame rate while it is visible on a monitor; hide its workspace for about fifteen minutes and the shared stream falls to roughly 1 FPS. Moving the mouse anywhere on one of the three monitors restores 60 FPS instantly, so frames are being produced on demand rather than by the share session. render_unfocused plus misc:render_unfocused_fps = 60 do not help. The reporter's workaround was to create a headless output and park the window there. No replies.",
-    "summary_zh": "通过 OBS 或 Discord 共享的窗口，只要还在某块显示器上可见就维持满帧；把所在工作区藏起来约十五分钟后，共享流掉到 1 FPS 左右。随便在三块屏之一上动一下鼠标就立刻回到 60 帧，说明帧是在按需产出，而不是由共享会话驱动。render_unfocused 与 misc:render_unfocused_fps = 60 都无效。报告者的绕法是建一个 headless 输出，把窗口挪过去。零回复。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/17211",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "screen-share",
-      "performance",
-      "renderer"
-    ],
-    "status": "workaround",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "workaround_zh": "用 hyprctl 输出创建 headless 虚拟显示器，把被共享的窗口移过去；该输出始终“可见”，共享帧率就保持住。",
-    "workaround_en": "Create a headless virtual output with hyprctl and move the shared window onto it. That output is always visible, so the share keeps producing frames.",
-    "meta": {
-      "comments": 0
-    }
-  },
-  {
-    "id": "gh-discussion-16765",
-    "kind": "discussion",
-    "title": "When the capslock is on from my laptop's built in keyboard it overrides the bluetooth keyboard's capslock turn off call when i change window.",
-    "title_zh": "笔记本键盘的 Caps 状态会盖掉蓝牙键盘的关闭操作",
-    "summary_en": "Caps state is tracked per device, and it diverges: turn caps on with the laptop keyboard, turn it off from the Bluetooth board (twice, since one press only clears the LED), then switch windows and typing is uppercase again. hyprctl devices shows capsLock yes for one board and no for the other, with both LEDs off. Three more users reproduce it on 0.57.2, and one of them sees lowercase from the Bluetooth keyboard and uppercase from the laptop in the same session. The only maintainer line is \"check on 057\", so the 0.57 check is in: it still happens.",
-    "summary_zh": "Caps 状态是按设备分别记录的，而两个设备会走偏：用笔记本键盘开 Caps，再用蓝牙键盘关（有时得按两下，因为第一下只灭灯），切个窗口又开始打大写。hyprctl devices 里一块板子是 capsLock yes、另一块是 no，两个指示灯却都灭着。另有三位用户在 0.57.2 上复现，其中一位在同一会话里看到蓝牙键盘出小写、笔记本键盘出大写。维护者只说了一句“在 0.57 上看看”，而这一轮验证结果就是：依旧复现。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/16765",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "input",
-      "keyboard"
-    ],
-    "status": "open",
-    "affected_version": "0.57.2",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "comments": 7
-    }
-  },
-  {
-    "id": "gh-discussion-12789",
-    "kind": "discussion",
-    "title": "top layers just stays above when launched when in fullscreen.",
-    "title_zh": "全屏时顶层 layer 仍压在上面，维护者判为预期行为",
-    "summary_en": "A year-old report revived on Dec 10: top layers sit above a fullscreen window; toggling a special workspace used to hide them, now only toggling fullscreen puts things back. vaxerski answered \"expected behavior\" in January, which settles the bug half of the thread — fullscreen is not supposed to reorder layers. The follow-up asking how to keep a bar above fullscreen without turning the window into a borderless floating surface is still unanswered, so the practical question is left open even though the report is not.",
-    "summary_zh": "一条一年前的报告在 12-10 被顶上来：全屏窗口之上仍有顶层 layer，以前切一下特殊工作区它们会自己让开，现在只有切全屏才恢复。vaxerski 在一月就答了“预期行为”，等于把这半个问题结掉——全屏本来就不负责重排 layer。真正没答的是后面那句：有没有办法让状态栏压在全屏之上，又不用把窗口改成无边框浮动的全屏尺寸。问题被驳回了，需求还挂着。",
-    "url": "https://github.com/hyprwm/Hyprland/discussions/12789",
-    "source": "hyprwm/Hyprland/discussions",
-    "tags": [
-      "layers",
-      "fullscreen"
-    ],
-    "status": "answered",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "comments": 2,
-      "last_answer": "vaxerski: expected behavior (2026-01-01)"
-    }
-  },
-  {
-    "id": "forum-2199",
-    "kind": "forum",
-    "title": "Wallrus puts interactive Three.js wallpapers on Hyprland",
-    "title_zh": "Wallrus：把可交互的 Three.js 场景铺到 Hyprland 背景层",
-    "summary_en": "A Rust app from the forum's info section: the scene is composited onto Wayland's background layer, so real Hyprland windows keep drawing above it. Inspect mode lets you orbit or walk through with WASD; Esc pins the camera, and a pinned view still drifts slightly with the pointer. MIT-licensed, x86_64 Linux release, needs GTK 3, WebKitGTK 4.1 and gtk-layer-shell. The author explicitly asks for reports on mixed-DPI and multi-monitor setups, which is where background-layer positioning usually breaks.",
-    "summary_zh": "论坛 info 区里的一条自述项目：用 Rust 写，把场景合成到 Wayland 的背景层，真正的 Hyprland 窗口照常画在上面。Inspect 模式里可以用 WASD 走位或环绕，Esc 钉住相机，钉住之后画面仍会随指针轻微漂移。MIT 许可，Linux 发行包只给了 x86_64，依赖 GTK 3、WebKitGTK 4.1 与 gtk-layer-shell。作者点名想要混合 DPI 与多屏环境下的反馈——背景层定位出问题通常就在这两种场景里。",
-    "url": "https://forum.hypr.land/t/wallrus-puts-interactive-three-js-wallpapers-on-hyprland/2199",
-    "source": "forum.hypr.land",
-    "tags": [
-      "ecosystem",
-      "wallpaper",
-      "tooling"
-    ],
-    "status": "released",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "views": 2,
-      "posts": 1,
-      "forum_tag": "info"
-    }
-  },
-  {
-    "id": "wiki-fc8390bf",
-    "kind": "wiki",
-    "title": "getting-started/installation: add libcanberra to Arch build deps (#1733)",
-    "title_zh": "Arch 构建依赖补上 libcanberra",
-    "summary_en": "One line changed in the Arch dependency list: libcanberra now sits at the end of the yay -S command in getting-started/installation. Anyone who built Hyprland from source by copying that command before Dec 10 was short one package, and the failure shows up at configure time rather than as anything obvious. Small change, but the installation page is the single most copied block in the wiki.",
-    "summary_zh": "Arch 依赖列表里改了一行：getting-started/installation 的 yay -S 命令末尾多了 libcanberra。在 12-10 之前照抄那段命令自编译的人，实际少装了一个包，症状会在 configure 阶段冒出来而不是以明显的方式提示。改动很小，可安装页是整份 wiki 里被复制最多的代码块。",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/fc8390bf7e89e3aa40a44acff63d276bde426ff6",
-    "source": "hyprwm/hyprland-wiki/commits",
-    "tags": [
-      "documentation",
-      "build"
-    ],
-    "status": "fixed",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "author": "deadly",
-      "files": 1
-    }
-  },
-  {
-    "id": "wiki-24888582",
-    "kind": "wiki",
-    "title": "ecosystem,useful-utils: fix vax's lazyness (#1727)",
-    "title_zh": "生态页重排：侧栏顺序变了，hyprscreenshot 的 CLI 表重写",
-    "summary_en": "A dozen pages under hypr-ecosystem/user got new weight values (hypridle 40 to 50, hyprlock 50 to 70, hyprcursor 150 to 170 and so on), which reorders the documentation sidebar that readers navigate by. Hyprscreenshot's page is the substantive part: the option table gains --action, --cursor and --filename and gets an Option column, so copy/save behaviour and filename templating are now documented instead of implied. useful-utilities also pointed at a path that no longer exists.",
-    "summary_zh": "hypr-ecosystem/user 下十几个页面换了 weight（hypridle 40→50、hyprlock 50→70、hyprcursor 150→170 等），读者用来找页面的侧栏顺序因此变了。真正有内容的是 hyprscreenshot：选项表补进 --action、--cursor、--filename，并加了 Option 列，于是“复制还是保存、文件名怎么按 strftime 模板生成”从口头约定变成了文档。useful-utilities 里那条链接原本指向一个已不存在的路径。",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/24888582283cd1ee072a11bf030acf11dc57d8a6",
-    "source": "hyprwm/hyprland-wiki/commits",
-    "tags": [
-      "documentation",
-      "ecosystem"
-    ],
-    "status": "fixed",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "author": "Wabar",
-      "files": 17
-    }
-  },
-  {
-    "id": "wiki-8e5b9d90",
-    "kind": "wiki",
-    "title": "Document optional screenshared-workspace persistence (#1719)",
-    "title_zh": "misc:workspace_persist_shared 进了配置手册",
-    "summary_en": "The config manual now lists misc:workspace_persist_shared, a bool defaulting to true: workspaces that are being screenshared are kept alive, and the change only affects new share sessions, not ones already running. It documents behavior merged on Dec 4 in PR #17030, where a share session holds an extra non-weak pointer so the workspace is not destroyed mid-session — which is what used to leave an unrecoverable black-screen share. The option is runtime editable, and it is not in 0.57.2.",
-    "summary_zh": "配置手册里多了 misc:workspace_persist_shared，布尔值，默认 true：被屏幕共享的工作区会被保住，且只影响新的共享会话，已在跑的不变。它记录的是 12-04 合并的 PR #17030——共享会话多持有一个非弱引用，工作区就不会在会话中被销毁，而旧行为正是留下一个救不回来的黑屏共享。这个选项可在运行时改，0.57.2 里还没有。",
-    "url": "https://github.com/hyprwm/hyprland-wiki/commit/8e5b9d905d4cdc8854ea3c1fca9e9a364e8f804e",
-    "source": "hyprwm/hyprland-wiki/commits",
-    "tags": [
-      "documentation",
-      "screen-share",
-      "config"
-    ],
-    "status": "fixed",
-    "affected_version": "master",
-    "first_seen": "2026-12-11",
-    "last_checked": "2026-12-11",
-    "meta": {
-      "author": "Lucas Ritzdorf",
-      "ref_pr": 17030
-    }
+ {
+  "id": "news-26_lua",
+  "kind": "news",
+  "title": "Lua-ification of Hyprland configs",
+  "title_zh": "Hyprland 配置的 Lua 化",
+  "summary_en": "Vaxry's announcement of the biggest config change since the move off wlroots. From git (and 0.55) a hyprland.lua is loaded instead of hyprland.conf when present; the choice is made once at startup. The old key=value syntax is replaced by a Lua API, and the announcement argues the old syntax had become unreadable and unreliable.",
+  "summary_zh": "Vaxry 宣布了迁离 wlroots 以来最大的一次配置变更。从 git（以及 0.55 起），只要存在 hyprland.lua，就会加载它而不是 hyprland.conf，且只在启动时判断一次。旧的 key=value 语法被 Lua API 取代；文章直言旧语法已经变得难读且不可靠。",
+  "url": "https://hypr.land/news/26_lua",
+  "source": "hypr.land/news",
+  "tags": [
+   "lua-migration",
+   "release"
+  ],
+  "status": "released",
+  "affected_version": "0.55",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {}
+ },
+ {
+  "id": "release-v0.55.3",
+  "kind": "release",
+  "title": "v0.55.3",
+  "title_zh": "v0.55.3",
+  "summary_en": "A patch release in the 0.55 line, after Lua became an accepted config format. At this point hyprland.conf was still read when no hyprland.lua existed, which is why configs written before 0.57 can appear to work during this window.",
+  "summary_zh": "0.55 版本线上的补丁版本，此时 Lua 已成为可用的配置格式。只要没有 hyprland.lua，hyprland.conf 仍会被读取——所以 0.57 之前写的旧配置在这段窗口里看起来仍然有效。",
+  "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "release",
+   "lua-migration"
+  ],
+  "status": "released",
+  "affected_version": "0.55.3",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {}
+ },
+ {
+  "id": "release-v0.56.0",
+  "kind": "release",
+  "title": "v0.56.0",
+  "title_zh": "v0.56.0",
+  "summary_en": "Release notes explicitly say “No breaking changes”. Adds Lua APIs (change_id, get_loaded_plugins, is_key_down, clear_crashed_lockscreen, custom live gestures), gradient/angle animation for glow and shadow, and the no_auto_hdr window rule.",
+  "summary_zh": "发布说明明确写着「没有破坏性变更」。新增 change_id、get_loaded_plugins、is_key_down、clear_crashed_lockscreen、自定义实时手势等 Lua API，glow/shadow 的渐变与角度动画，以及 no_auto_hdr 窗口规则。",
+  "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.56.0",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "release",
+   "plugins"
+  ],
+  "status": "released",
+  "affected_version": "0.56.0",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {}
+ },
+ {
+  "id": "release-v0.57.0",
+  "kind": "release",
+  "title": "v0.57.0",
+  "title_zh": "v0.57.0",
+  "summary_en": "Big update: reload_config(), get_devices(), window.update_state, the minimize event, a new layers config category, deprecation notices, pointer transforms, and new window rules (no_glow, no_wobble, active_border, inactive_border, no_xdg_drags). This is the release line where legacy hyprland.conf stops being read.",
+  "summary_zh": "大版本：reload_config()、get_devices()、window.update_state、minimize 事件、新的 layers 配置分类、弃用提示、指针变换，以及 no_glow、no_wobble、active_border、inactive_border、no_xdg_drags 等新窗口规则。旧 hyprland.conf 从这条版本线起不再被读取。",
+  "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.57.0",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "release",
+   "lua-migration",
+   "plugins"
+  ],
+  "status": "released",
+  "affected_version": "0.57.0",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {}
+ },
+ {
+  "id": "release-v0.57.2",
+  "kind": "release",
+  "title": "v0.57.2",
+  "title_zh": "v0.57.2",
+  "summary_en": "Patch release backporting fixes from main: expired Lua window references, modifier resolution for remapped keys, fullscreen state handling, floating window placement, and a change that stops Hyprland from acquiring realtime scheduling.",
+  "summary_zh": "补丁版本，从 main 回移了多项修复：Lua 窗口中失效的引用、重映射按键的修饰键解析、全屏状态处理、浮动窗口位置，以及不再请求实时调度（realtime scheduling）的改动。",
+  "url": "https://github.com/hyprwm/Hyprland/releases/tag/v0.57.2",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "release",
+   "lua-migration",
+   "performance"
+  ],
+  "status": "released",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {}
+ },
+ {
+  "id": "gh-issue-8424",
+  "kind": "issue",
+  "title": "Breaking changes tracker",
+  "title_zh": "破坏性变更追踪器",
+  "summary_en": "The standing issue for breaking changes on -git. Subscribe to it if you track main; tagged releases carry the same changes in their release notes. It is the closest thing to a single changelog of things that will break configs.",
+  "summary_zh": "跟踪 -git 分支破坏性变更的常驻 issue。追 main 就订阅它；正式版本会在 release notes 里列出同样的变更。它基本就是「哪些东西会弄坏配置」的单一变更日志。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/8424",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "release",
+   "lua-migration"
+  ],
+  "status": "tracker",
+  "affected_version": "git",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 27
   }
+ },
+ {
+  "id": "gh-issue-10515",
+  "kind": "issue",
+  "title": "Subsurfaces get squished instead of cropped when overflowing",
+  "title_zh": "子表面溢出时被压扁而不是裁切",
+  "summary_en": "When a subsurface overflows its parent window, Hyprland squishes it instead of cropping it the way the primary surface is cropped. The report's repro is Firefox in a small window, and it notes input mapping is affected too.",
+  "summary_zh": "子表面（subsurface）超出父窗口时，Hyprland 会把它压扁，而不是像主表面那样裁切。报告给出的复现是「Firefox 放在小窗口里」，并指出输入映射也会受影响。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10515",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "renderer",
+   "input"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 10,
+   "reactions": 25
+  }
+ },
+ {
+  "id": "gh-issue-16883",
+  "kind": "issue",
+  "title": "Glow doesn't follow rounding",
+  "title_zh": "Glow 不跟随圆角",
+  "summary_en": "With glow enabled together with rounding, the glow is not clipped to the rounded edge — it renders as if the window were still square. Visual-only, but visible on every rounded window with glow.",
+  "summary_zh": "同时开启 glow 与圆角时，glow 不会沿圆角边缘裁切，仍按直角窗口渲染。纯视觉问题，但每个开启 glow 的圆角窗口都会看到。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16883",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "renderer",
+   "decoration"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 0,
+   "reactions": 2
+  }
+ },
+ {
+  "id": "gh-issue-17066",
+  "kind": "issue",
+  "title": "Focus changes can override hide_on_key_press",
+  "title_zh": "焦点变化会覆盖 hide_on_key_press",
+  "summary_en": "After the cursor has been hidden by a key press, changing focus can warp the pointer and show the cursor again. The behaviour contradicts the point of hide_on_key_press, which is to keep the pointer out of the way while typing.",
+  "summary_zh": "光标因按键隐藏之后，一旦焦点变化，指针会被 warp 并重新显示。这与 hide_on_key_press 的目的相悖——它本来就是为了打字时把指针藏起来。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/17066",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "input",
+   "cursor"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 1,
+   "reactions": 2
+  }
+ },
+ {
+  "id": "gh-issue-16783",
+  "kind": "issue",
+  "title": "Desktop layout changes do not update client cursor position",
+  "title_zh": "桌面布局变化不更新客户端光标位置",
+  "summary_en": "When a window is moved by the layout and the pointer itself does not move, Hyprland does not update the cursor position stored for the surface object. Clicks can then land at the old coordinates.",
+  "summary_zh": "当窗口被布局移动、而指针本身没有移动时，Hyprland 不会更新该 surface 记录的光标位置。之后的点击可能落在旧坐标上。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16783",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "input",
+   "monitors"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 4,
+   "reactions": 4
+  }
+ },
+ {
+  "id": "gh-issue-17126",
+  "kind": "issue",
+  "title": "Layout related IPC events",
+  "title_zh": "与布局相关的 IPC 事件",
+  "summary_en": "Feature request for IPC events that describe layout changes. It is marked low priority; no event payload or naming has been agreed in the issue.",
+  "summary_zh": "请求增加描述布局变化的 IPC 事件。目前标记为低优先级，issue 内还没有确定事件名或载荷格式。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/17126",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "ipc",
+   "plugins"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 0,
+   "reactions": 0
+  }
+ },
+ {
+  "id": "gh-discussion-17199",
+  "kind": "discussion",
+  "title": "`transparent` `release` binds do not work as expected",
+  "title_zh": "transparent + release 绑定的行为出现回归",
+  "summary_en": "A 0.57.2 regression: a bind with transparent, ignore_mods and release stops firing if another key is held, even though transparent is set. The reporter's case is a SUPER_L release bind that hides a shell bar; it worked before commit d10194c. vaxerski replied \"this is fixed\" on Dec 9; no commit hash is named in the thread.",
+  "summary_zh": "0.57.2 的回归：同时设置 transparent、ignore_mods、release 的绑定，在按住其他键时不再触发。报告者的用例是 SUPER_L 松开时隐藏 shell 任务栏；在 d10194c 之前是正常的。 vaxerski 于 12-09 回复“this is fixed”，帖中没有给出提交号。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17199",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "keybinds",
+   "input"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "comments": 1,
+   "maintainer_note": "vaxerski: this is fixed (2026-12-09)"
+  }
+ },
+ {
+  "id": "gh-discussion-17183",
+  "kind": "discussion",
+  "title": "Black screen when enabling HDR10 on MSI MPG341CX over HDMI (Navi 48)",
+  "title_zh": "MSI MPG341CX 走 HDMI 开启 HDR10 后黑屏（Navi 48）",
+  "summary_en": "Enabling HDR10 (bitdepth 10, cm hdr, or the panel toggle) turns a 3440×1440@100 HDMI display black; it recovers to 8-bit sRGB. The EDID advertises HDR (SCDC, 1037 nits, BT.2020) and the same cable/monitor works under KWin, so the report points at Hyprland's HDR path rather than the display.",
+  "summary_zh": "开启 HDR10（bitdepth 10、cm hdr 或面板开关）后，3440×1440@100 的 HDMI 显示器直接黑屏，退回 8-bit sRGB 后恢复。EDID 声明了 HDR（SCDC、1037 nits、BT.2020），同一根线同一台显示器在 KWin 下正常，因此报告把问题指向 Hyprland 的 HDR 路径而不是显示器。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17183",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "renderer"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 2
+  }
+ },
+ {
+  "id": "gh-discussion-17171",
+  "kind": "discussion",
+  "title": "Hyprland crash due to touch screen right after lid open, v0.56.2 (and still in current main)",
+  "title_zh": "开盖后触屏导致 Hyprland 崩溃（0.56.2，main 仍在）",
+  "summary_en": "A Dell XPS 13 9310 on Intel Iris Xe resumes from a long S3 suspend and segfaults two seconds after eDP-1 is re-modeset. The reporter links it to earlier reports with the same backtrace and says it still reproduces on 0.57.2/main as of 2026-12-05.",
+  "summary_zh": "Dell XPS 13 9310（Intel Iris Xe）从长时间 S3 睡眠唤醒，eDP-1 重新 modeset 两秒后段错误。报告者给出了相同 backtrace 的早期报告，并称截至 2026-12-05，在 0.57.2/main 上仍能复现。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17171",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "performance"
+  ],
+  "status": "open",
+  "affected_version": "0.56.2, 0.57.2, main",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 2
+  }
+ },
+ {
+  "id": "gh-discussion-17185",
+  "kind": "discussion",
+  "title": "Floating maximized window steals pointer input under floating windows still drawn over it",
+  "title_zh": "最大化的浮动窗口抢走绘制在它上方的浮动窗口的指针输入",
+  "summary_en": "With a maximized floating window A and another floating window B drawn above it (allowed_over_fullscreen), focusing A reorders hit-testing above B while B is still rendered on top. Clicks in the overlap go to A. Reproduced in a nested session with a minimal Lua config.",
+  "summary_zh": "浮动窗口 A 最大化、另一个浮动窗口 B 画在它上方（allowed_over_fullscreen）时，聚焦 A 会把点击命中顺序提到 B 之前，但渲染仍是 B 在上。重叠区域的点击因此落到 A。报告者在最小 Lua 配置的嵌套会话中复现。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17185",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "window-rules",
+   "input"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 4
+  }
+ },
+ {
+  "id": "gh-discussion-17175",
+  "kind": "discussion",
+  "title": "Trackpad special workspace gesture does not interpolate when hiding",
+  "title_zh": "触控板隐藏特殊工作区时不做手势插值",
+  "summary_en": "Swiping a special workspace in interpolates opacity and offset 1:1 with finger travel; swiping it away after a gesture-driven open does not — it stays fully visible until release, then snaps. Opening it first with a keybind makes the hide gesture interpolate correctly.",
+  "summary_zh": "用手势滑出特殊工作区时，透明度与位移跟手指 1:1 插值；但手势打开之后再用手势滑动隐藏，则不插值——一直全显示，松手才突然消失。先用快捷键打开，再用手势隐藏则正常。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17175",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "workspaces"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 3
+  }
+ },
+ {
+  "id": "gh-discussion-17035",
+  "kind": "discussion",
+  "title": "Keys being dropped while a key with no-modifier bind is held",
+  "title_zh": "按住一个无修饰键绑定时，后续按键被丢弃",
+  "summary_en": "A 0.56.2 → 0.57.2 regression: while a key with a no-modifier bind is held, the next key press is dropped until modifiers are released. The reporter's trigger was a firmware bug where the Mute key never sends a release.",
+  "summary_zh": "0.56.2 → 0.57.2 的回归：按住一个绑定为无修饰键的按键时，下一次按键会被丢弃，直到松开修饰键。报告者的触发条件是固件 bug——静音键从不发送 release。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17035",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "keybinds",
+   "input"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 1
+  }
+ },
+ {
+  "id": "gh-discussion-17200",
+  "kind": "discussion",
+  "title": "sdrbrightness / sdrsaturation are not applied to SDR clients that declare sRGB via wp-color-management",
+  "title_zh": "声明 sRGB 的 SDR 客户端不应用 sdrbrightness / sdrsaturation",
+  "summary_en": "In HDR mode, sdrbrightness changes the wallpaper and native clients such as foot, but Chromium-based clients (Chrome, Electron) do not follow it. Starting Chrome with --disable-features=WaylandWpColorManagerV1 makes it respond, which points at the wp-color-management path.",
+  "summary_zh": "HDR 模式下，sdrbrightness 会改变壁纸和 foot 等原生客户端，但 Chromium 系（Chrome、Electron）不跟随。用 --disable-features=WaylandWpColorManagerV1 启动 Chrome 后就会响应，说明问题出在 wp-color-management 路径。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17200",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "renderer"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "comments": 2,
+   "auto_closed": "missing acknowledgement block"
+  },
+  "workaround_zh": "临时验证：用 --disable-features=WaylandWpColorManagerV1 启动 Chromium 系客户端，sdrbrightness 会生效。这不是修复，只是定位手段。",
+  "workaround_en": "Diagnostic only: launch Chromium-based clients with --disable-features=WaylandWpColorManagerV1 and sdrbrightness applies. That is a probe, not a fix."
+ },
+ {
+  "id": "gh-discussion-15590",
+  "kind": "discussion",
+  "title": "Broken/stale frame after resume until mouse movement",
+  "title_zh": "唤醒后画面残留，直到移动鼠标才恢复",
+  "summary_en": "The post-resume regression that started in 0.56: after suspend the screen sits on a blend of the pre-suspend workspace and a frozen hyprlock frame, typing does nothing, and only pointer movement repaints. On Dec 4 a user traced it to 0aa7a84 (the monitor-state refactor), which removed the scheduleFrameForMonitor() call from the activation handler, leaving monitor rules invalidated with nothing requesting the next frame; their PR #17158 damages each monitor and schedules a frame on wake. The PR merged on Dec 7, and on Dec 9 another user confirmed the fix on a 0.57.0 main build.",
+  "summary_zh": "0.56 起的唤醒回归：从睡眠唤醒后，画面停在睡眠前的状态与冻结的 hyprlock 的混合帧上，打字没用，移动鼠标才刷新。12-04 有用户定位到根因——0aa7a84（重构 monitor 状态）去掉了唤醒处理里那次 scheduleFrameForMonitor()，监视器规则被标记为失效却没有任何东西请求下一帧；他提交的 PR #17158 在唤醒时对每块屏重新 damage 并调度一帧。该 PR 已于 12-07 合并，12-09 另有用户在 0.57.0 主线提交上实测通过。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15590",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "nvidia",
+   "monitors",
+   "performance"
+  ],
+  "status": "fixed",
+  "affected_version": "0.56",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 21,
+   "fix_pr": "https://github.com/hyprwm/Hyprland/pull/17158",
+   "merged_prs": 1
+  }
+ },
+ {
+  "id": "forum-1583",
+  "kind": "forum",
+  "title": "Binds in Lua are not recognized",
+  "title_zh": "Lua 配置里的绑定不被识别",
+  "summary_en": "A user ported a working hyprland.conf to Lua and found none of the binds fired. The thread's replies identify the cause: Shift_L was used as a modifier name. Hyprland expects modifier tokens such as SHIFT/CTRL/SUPER; keysym names like Shift_L are treated as keys, not modifiers. Replies also note that typographic quotes from a text editor break Lua strings.",
+  "summary_zh": "一位用户把可用的 hyprland.conf 移植成 Lua 后，所有绑定都失效。回帖定位了原因：把 Shift_L 当成了修饰键名。Hyprland 需要 SHIFT/CTRL/SUPER 这类修饰键 token；Shift_L 这类 keysym 名会被当作按键而不是修饰键。回帖还提醒，编辑器自动替换的弯引号会破坏 Lua 字符串。",
+  "url": "https://forum.hypr.land/t/binds-in-lua-are-not-recognized/1583",
+  "source": "forum.hypr.land",
+  "tags": [
+   "keybinds",
+   "lua-migration"
+  ],
+  "status": "answered",
+  "affected_version": "0.55.1",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 7,
+   "views": 481
+  },
+  "workaround_zh": "用修饰键 token 而不是 keysym：local mainMod = \"SUPER\"; hl.bind(mainMod .. \" + SHIFT + C\", hl.dsp.window.close())。同时确认文件里没有弯引号（“ ”），Lua 只认直引号。",
+  "workaround_en": "Use modifier tokens, not keysyms: local mainMod = \"SUPER\"; hl.bind(mainMod .. \" + SHIFT + C\", hl.dsp.window.close()). Also check for typographic quotes (“ ”) — Lua only accepts straight quotes."
+ },
+ {
+  "id": "forum-2163",
+  "kind": "forum",
+  "title": "Google Meet screen share only works for Chrome tabs, not Window or Entire Screen",
+  "title_zh": "Google Meet 只能共享 Chrome 标签页，不能共享窗口或整屏",
+  "summary_en": "In Chrome on Wayland, Window/Entire Screen selection immediately falls back to tab selection. The poster traced it to xdg-desktop-portal starting before xdg-desktop-portal-hyprland is ready, and documented a restart sequence that fixes it until the next reboot.",
+  "summary_zh": "Wayland 下的 Chrome 里，选择「窗口/整屏」会立刻退回标签页选择。发帖者定位到 xdg-desktop-portal 在 xdg-desktop-portal-hyprland 就绪之前就启动了，并给出了一套重启顺序，修好后能撑到下次重启。",
+  "url": "https://forum.hypr.land/t/google-meet-screen-share-only-works-for-chrome-tabs-but-not-for-window-or-entire-screen/2163",
+  "source": "forum.hypr.land",
+  "tags": [
+   "portals",
+   "screenshare"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 0,
+   "views": 19
+  },
+  "workaround_zh": "先确认手动重启门户可用：systemctl --user restart xdg-desktop-portal.service，然后完全退出 Chrome（pkill -x chrome）再启动。根因是门户启动顺序，重启只是验证手段。",
+  "workaround_en": "Verify the portal restart first: systemctl --user restart xdg-desktop-portal.service, then fully close Chrome (pkill -x chrome) and relaunch. The root cause is portal startup order; the restart is a diagnostic."
+ },
+ {
+  "id": "forum-2089",
+  "kind": "forum",
+  "title": "Other monitor randomly steals focus, interrupting typing",
+  "title_zh": "另一块显示器随机抢焦点，打断输入",
+  "summary_en": "On a dual-monitor vertical stack running 0.56.1, focus jumps to the other output mid-typing. The thread contains the full version report; no confirmed cause or fix is recorded.",
+  "summary_zh": "双显示器竖向排列、0.56.1 环境下，打字过程中焦点会跳到另一块屏。帖子里有完整版本信息；目前没有确认的原因或修复。",
+  "url": "https://forum.hypr.land/t/other-monitor-randomly-steals-focus-interrupting-typing/2089",
+  "source": "forum.hypr.land",
+  "tags": [
+   "monitors",
+   "input"
+  ],
+  "status": "open",
+  "affected_version": "0.56.1",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 4,
+   "views": 87
+  }
+ },
+ {
+  "id": "forum-2157",
+  "kind": "forum",
+  "title": "Только скачал Arch на hyprland, версия новая, на lua — нужен гайд по настройке",
+  "title_zh": "刚装 Arch + 新版 Hyprland（Lua），求配置教程",
+  "summary_en": "A newly installed Arch user on the Lua-based Hyprland asks for a customization guide. The thread has one reply. It is a direct signal of the documentation gap created by the 0.55/0.57 switch: new users land on Lua and the older guides no longer apply.",
+  "summary_zh": "一位刚装 Arch、用上 Lua 版 Hyprland 的用户求配置教程，帖子里只有一个回复。这是 0.55/0.57 切换造成文档断层的直接信号：新用户一上手就是 Lua，而旧教程已经不适用。",
+  "url": "https://forum.hypr.land/t/2157",
+  "source": "forum.hypr.land",
+  "tags": [
+   "lua-migration"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 1,
+   "views": 36
+  }
+ },
+ {
+  "id": "forum-2164",
+  "kind": "forum",
+  "title": "Can't change window content tag through hyprctl",
+  "title_zh": "无法通过 hyprctl 修改窗口的 content 标记",
+  "summary_en": "A user's script calls hyprctl eval with hl.dsp.window.set_prop to change a window's content type (photo/video/game) and gets “Invalid prop name”. The use case is a window rule that forces full opacity for media windows; the setter needed to make it dynamic is not available.",
+  "summary_zh": "用户的脚本用 hyprctl eval 调 hl.dsp.window.set_prop，想改窗口的 content 类型（photo/video/game），得到「Invalid prop name」。用例是一条让媒体窗口保持全不透明的窗口规则；目前没有能把该属性动态改掉的 setter。",
+  "url": "https://forum.hypr.land/t/cant-change-windows-content-tag-through-hyprctl/2164",
+  "source": "forum.hypr.land",
+  "tags": [
+   "ipc",
+   "window-rules"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 1,
+   "views": 32
+  }
+ },
+ {
+  "id": "forum-2156",
+  "kind": "forum",
+  "title": "Weird glitches on GTK FileDialog",
+  "title_zh": "GTK 文件对话框出现诡异错位",
+  "summary_en": "On 0.56.2, editing the Name field in a GTK file dialog draws the suggestion popup to the left of the dialog. No repro or fix in the thread.",
+  "summary_zh": "0.56.2 下，在 GTK 文件对话框里编辑 Name 字段时，补全建议弹到对话框左侧。帖子里没有复现步骤或修复。",
+  "url": "https://forum.hypr.land/t/weird-glitches-on-gtk-filedialog/2156",
+  "source": "forum.hypr.land",
+  "tags": [
+   "renderer",
+   "xwayland"
+  ],
+  "status": "open",
+  "affected_version": "0.56.2",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 0,
+   "views": 37
+  }
+ },
+ {
+  "id": "forum-2152",
+  "kind": "forum",
+  "title": "Trackpads and right clicking",
+  "title_zh": "触控板与右键点击",
+  "summary_en": "A user wants a two-finger click (not tap) on the trackpad to register as a click; attempts changed nothing and, in one case, crashed Firefox. No configuration that works is recorded.",
+  "summary_zh": "用户想让触控板「双指按下」（而非轻点）被识别为点击；尝试没有生效，其中一次还让 Firefox 崩溃。帖子里没有可用的配置。",
+  "url": "https://forum.hypr.land/t/trackpads-and-right-clicking/2152",
+  "source": "forum.hypr.land",
+  "tags": [
+   "input"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 0,
+   "views": 28
+  }
+ },
+ {
+  "id": "forum-2161",
+  "kind": "forum",
+  "title": "Scratchpads (float) are not scaling well from a 4K monitor to a laptop",
+  "title_zh": "浮动 scratchpad 从 4K 显示器切到笔记本时尺寸不对",
+  "summary_en": "A user on hyprland-git with Lua switches between a docked 4K monitor and the laptop panel; scratchpads keep the wrong size/position. The post includes the monitor-detection Lua function being used.",
+  "summary_zh": "使用 hyprland-git（Lua）的用户在 4K 扩展屏与笔记本屏之间切换，scratchpad 保留错误的尺寸/位置。帖子里附了它用来检测显示器的 Lua 函数。",
+  "url": "https://forum.hypr.land/t/scratchpads-float-are-not-scaling-good-from-my-4k-monitor-to-my-laptop/2161",
+  "source": "forum.hypr.land",
+  "tags": [
+   "workspaces",
+   "monitors"
+  ],
+  "status": "open",
+  "affected_version": "git",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "comments": 0,
+   "views": 19
+  }
+ },
+ {
+  "id": "wiki-b414d710",
+  "kind": "wiki",
+  "title": "config: add lua decoration infos (#1732)",
+  "title_zh": "文档补充 Lua 装饰相关 API",
+  "summary_en": "Vaxry added Lua decoration information to the wiki — the reference for options that moved from the old decoration block into hl.config()/hl APIs. Configs that still set decoration through hyprlang syntax should read this page.",
+  "summary_zh": "Vaxry 给 wiki 补上了 Lua 装饰相关 API 的说明，也就是原先 decoration 配置块迁移到 hl.config()/hl API 后的参考。仍用 hyprlang 写法设置 decoration 的配置应先读这一页。",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/b414d71027ccedd7d0f7921acf8d0736b5c6089c",
+  "source": "hyprland-wiki",
+  "tags": [
+   "lua-migration",
+   "decoration"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "author": "Vaxry"
+  }
+ },
+ {
+  "id": "wiki-c749e445",
+  "kind": "wiki",
+  "title": "lua-utilities: document window:get_floating_restore_box (#1721)",
+  "title_zh": "文档新增 window:get_floating_restore_box 方法",
+  "summary_en": "The Lua utilities page now documents window:get_floating_restore_box(), which returns the cached x/y/w/h restored when a floating window leaves fullscreen/maximize. Useful for scripts that place floating windows.",
+  "summary_zh": "Lua utilities 页面新增 window:get_floating_restore_box()：返回浮动窗口退出全屏/最大化时恢复的 x/y/w/h 缓存。对需要摆放浮动窗口的脚本有用。",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/c749e44517194a6f8597f37f0471172771d7b634",
+  "source": "hyprland-wiki",
+  "tags": [
+   "lua-migration",
+   "plugins"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "author": "Jcollins"
+  }
+ },
+ {
+  "id": "wiki-bd104c02",
+  "kind": "wiki",
+  "title": "config: document per-corner rounding",
+  "title_zh": "文档记录按角圆角配置",
+  "summary_en": "The wiki now documents per-corner rounding. It is one of the decoration options whose shape changed with the Lua config, so a config that sets a single rounding value may need to be checked against this page.",
+  "summary_zh": "wiki 现在记录了按角（per-corner）圆角。它属于随 Lua 配置改变形态的 decoration 选项之一，只设置单一 rounding 值的配置需要对照这页确认。",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/bd104c02d476c726d665e4ee14e861b97c21b67d",
+  "source": "hyprland-wiki",
+  "tags": [
+   "decoration",
+   "lua-migration"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-09",
+  "meta": {
+   "author": "Vaxry"
+  }
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 1
+  },
+  "id": "gh-discussion-17208",
+  "kind": "discussion",
+  "number": 17208,
+  "title": "Xwayland intermittent abort with \"Couldn't add screen\" at logout",
+  "title_zh": "注销时 Xwayland 偶发中止：Couldn't add screen",
+  "summary_zh": "报告者没有停在“偶发崩溃”上，而是拿 Ubuntu 的崩溃统计反推：errors.ubuntu.com 同一个桶今年约有 23.8 万次崩溃，其中约 8.5% 归到 Hyprland（其余是 gdm）。机理是退出时的竞态——Hyprland 的 XWM 本身就是一个 X 客户端，合成器退出让这条连接断开，Xwayland 视之为最后一个客户端离开并开始重置；重置重新执行 InitOutput() 并再次 wl_display_connect，而此刻 Wayland socket 已随合成器消失，于是 FatalError(\"Couldn't add screen\")，又因为 Xwayland 以 -core 运行，会 SIGABRT 并留下 core。作者指出对照物：mutter 用 -noreset、wlroots 用 -terminate，Hyprland 两者都没用。报告基于 0.53.3，回帖有人质疑版本过旧；下游对应 Launchpad #2191477。",
+  "summary_en": "Rather than filing another \"intermittent crash\", the reporter worked backwards from Ubuntu's crash buckets: one bucket holds roughly 238k crashes this year, and about 8.5% of them are attributed to Hyprland, the rest to gdm. The mechanism is a race at logout — Hyprland's XWM is itself an X client via -wm, so when the compositor exits that connection drops, Xwayland reads it as the last client leaving and resets; the reset reruns InitOutput() and calls wl_display_connect again, but the Wayland socket is already gone, so Xwayland hits FatalError(\"Couldn't add screen\") and, running with -core, SIGABRTs into a core dump. For contrast the report notes mutter passes -noreset and wlroots passes -terminate, while Hyprland passes neither. Filed against 0.53.3; a reply questions the old version. Downstream Launchpad bug #2191477.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17208",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "xwayland",
+   "monitors",
+   "crashes"
+  ],
+  "status": "open",
+  "affected_version": "0.53.3"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 1
+  },
+  "id": "gh-discussion-17130",
+  "kind": "discussion",
+  "number": 17130,
+  "title": "Keyboard stops working for some apps when switching workspaces",
+  "title_zh": "切换工作区后，部分应用收不到键盘输入",
+  "summary_zh": "0.57.2 上的输入问题：从 IntelliJ 切到别的工作区再打开 dux 启动器，敲什么都没进去；用 wev 做对照，发现即使用鼠标把焦点点到 wev 窗口上，按键依然收不到，而 libinput 生成的日志显示按键确实到达了合成器——也就是按键进了 Hyprland，却没送到客户端。方向键与 Esc 仍可用。报告者后来补充用普通终端也能撞上，说明与具体应用无关。目前无修复，也未确认版本范围。",
+  "summary_en": "An input bug on 0.57.2: after switching away from IntelliJ, typing into the dux launcher on the next workspace produced nothing. A wev window served as the control — once the bug had triggered, focusing wev with the mouse still delivered no keys, while a libinput trace shows the presses reaching the compositor. Arrow keys and Escape kept working. The reporter later hit the same state with a plain terminal, so the application is not the trigger. No fix or version range yet.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17130",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "keybinds",
+   "input",
+   "workspaces"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 6
+  },
+  "id": "gh-discussion-16301",
+  "kind": "discussion",
+  "number": 16301,
+  "title": "Grouped cross-monitor swap leaves an invisible, non-selectable tile",
+  "title_zh": "跨屏交换后，成组窗口变成看不见也选不中的瓦片",
+  "summary_zh": "把成组窗口与另一块显示器上的窗口对调，组会从画面上消失，却仍占着布局位置：没有边框、鼠标点不到，其它窗口还能围着这块空洞排布；如果该工作区随后被隐藏，就再也无法把这个组调回可见处。多位用户在 0.56.2 上复现，覆盖 dwindle 与 master、1 倍与 1.25 缩放，说明不是分数缩放的专属问题；其中一人还在 git main 上拿到了崩溃堆栈。2026-12-09，vaxerski 在该帖下只贴了一个链接：修复 PR #17205（仍开放、未合并）。",
+  "summary_en": "Swapping a grouped window with one on another monitor can drop the group from the screen while the layout still holds its tile: no border, no mouse hit-test, other windows tiling around the hole — and if that workspace is then hidden, the group cannot be brought back into view. Several users reproduced it on 0.56.2 across dwindle and master layouts and at both 1x and 1.25 scale, so fractional scaling is not the cause; one of them also crashed on git main with a stack trace. On 2026-12-09 vaxerski answered the thread with a single link: fix PR #17205, still open and unmerged.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16301",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "workspaces",
+   "groups"
+  ],
+  "status": "confirmed",
+  "affected_version": "0.56.2"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 2
+  },
+  "id": "gh-discussion-16240",
+  "kind": "discussion",
+  "number": 16240,
+  "title": "Moving a window to a relative monitor shows error notification when no monitor found.",
+  "title_zh": "按方向搬窗口时，没有下一块屏就弹错误提示",
+  "summary_zh": "三屏横排的常见配置：用 monitor=\"l\" / \"r\" 让窗口跳到相邻显示器，在最左或最右屏上却弹出 \"?:?: Invalid monitor / monitor doesn't exist\"，而不是像方向聚焦那样安静地什么都不做。原因是 move 派发器把空的目标当成“要找一个不存在的命名显示器”。回帖给了一个可用的绕法：把绑定写成函数，先判断 hl.get_monitor('l') 存在再派发。vaxerski 后来把这个线程挂到了 PR #17205。",
+  "summary_en": "A very common setup — three monitors in a row — breaks at the edges: monitor=\"l\"/\"r\" move binds pop \"?:?: Invalid monitor / monitor doesn't exist\" on the outermost screens, where directional focus would simply do nothing. The move dispatcher treats the missing target as a named monitor that does not exist. A reply supplies a usable guard: write the bind as a function and check hl.get_monitor('l') before dispatching. vaxerski later linked this thread to PR #17205.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16240",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "keybinds",
+   "monitors",
+   "dispatchers"
+  ],
+  "status": "workaround",
+  "affected_version": "0.56.0",
+  "workaround_zh": "把绑定包成函数，派发前判断目标方向是否有显示器：if hl.get_monitor('l') then hl.dispatch(hl.dsp.window.move({ monitor = 'l' })) end。",
+  "workaround_en": "Wrap the bind in a function and test the direction first: if hl.get_monitor('l') then hl.dispatch(hl.dsp.window.move({ monitor = 'l' })) end."
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 1
+  },
+  "id": "gh-discussion-15699",
+  "kind": "discussion",
+  "number": 15699,
+  "title": "Denied ConfigureRequest on tiled window steals keyboard focus",
+  "title_zh": "被拒绝的 ConfigureRequest 会把键盘焦点抢走",
+  "summary_zh": "平铺的 XWayland 窗口自我置顶（Qt 的 activateWindow()、XRaiseWindow）会以 ConfigureRequest 的形式到达；Hyprland 拒绝这个请求，随后却调用 g_pInputManager->refocus()，而 refocus 会强制把焦点交给鼠标指针下的窗口。于是刚获得焦点的窗口立刻失焦。日常场景很具体：单实例 VLC 打开文件时，misc:focus_on_activate 先把 VLC 聚焦，几毫秒后焦点又跳回指针停着的文件管理器。报告者给出了只需删除那一行 refocus() 的补丁；vaxerski 的回应是 PR #17205。",
+  "summary_en": "When a tiled XWayland client raises itself — Qt's activateWindow(), or a bare XRaiseWindow — the raise arrives as an X11 ConfigureRequest. Hyprland correctly denies it, then calls g_pInputManager->refocus(), which force-focuses whatever sits under the pointer, so the window that just took focus immediately loses it. The everyday case is single-instance VLC: opening a media file focuses VLC through misc:focus_on_activate, and milliseconds later focus snaps back to the file manager the cursor is resting on. The reporter's patch is a one-line deletion of that refocus() call; vaxerski answered with PR #17205.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15699",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "xwayland",
+   "focus",
+   "input"
+  ],
+  "status": "confirmed",
+  "affected_version": "0.56.0"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 7
+  },
+  "id": "gh-discussion-9968",
+  "kind": "discussion",
+  "number": 9968,
+  "title": "Anchor surface drawing to resized corner to alleviate wobbles when resizing",
+  "title_zh": "拖左边缘改尺寸时，另一侧内容会跟着跳",
+  "summary_zh": "一条 2025 年的老功能请求被 0.57.2 上的新测量重新捡起：从 0.57.2 起，拖窗口的左边缘或上边缘时，对面那一侧的内容会按每一步的增量来回跳动；拖右边缘则看不出问题。报告者在代码层面给出解释——DragController 在同一次更新里既移动窗口盒又发送 configure，客户端尚未提交新尺寸的帧里，旧缓冲被按新位置贴上，于是看起来像在跳。他贴了 Chrome 与自研 iced/wgpu 阅读器的录屏，并称在 Omarchy 4.6 上稳定复现。维护者在帖中反问这条请求是否仍然成立，目前没有结论，也没有修复。",
+  "summary_en": "A 2025 feature request was revived with fresh 0.57.2 measurements: dragging a window's left or top edge makes content anchored to the opposite side jump by the width of each step, while dragging the right edge stays clean. The reporter traces it to DragController moving the window box and sending the configure in the same update — frames rendered before the client commits its new size paint the old buffer at the new position. Captures from Chrome and an iced/wgpu viewer are attached, and the behaviour is said to reproduce on Omarchy 4.6. A maintainer asked whether the request still holds; there is no conclusion and no fix.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/9968",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "performance"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 2
+  },
+  "id": "gh-discussion-16409",
+  "kind": "discussion",
+  "number": 16409,
+  "title": "upon focus change, windows seem to think their size changed",
+  "title_zh": "切换焦点时，窗口以为自己的尺寸变了",
+  "summary_zh": "光标进入窗口或按 SUPER+←/→ 切焦点，Firefox、zed、geany 都会占满一个核约一秒：Firefox 自带的 profiler 显示它在重新计算布局，就像被 resize 过，而报告者用 hyprctl clients 对比过快照，几何并没有变。报告者据此怀疑合成器在焦点变化时误发了尺寸变更。vaxerski 的回复是：除非规则改了布局，否则不该发生，让先用不带 dms 的干净配置复现。另一位用户补充说把 gaps_in、gaps_out、border_size 置零能明显缓解，但状态像是被缓存住，直到再动一次这些值。",
+  "summary_en": "Moving the pointer into a window, or switching focus with SUPER+arrow, pins a core for about a second in Firefox, zed and geany: Firefox's own profiler shows a layout recomputation as if the window had been resized, while hyprctl clients snapshots show unchanged geometry. The reporter reads that as the compositor signalling a size change on focus. vaxerski's answer: this should not happen unless window rules alter the layout, so reproduce on a clean config without dms first. Another user adds that zeroing gaps_in, gaps_out and border_size noticeably reduces the stall, but the state seems sticky until those values are touched again.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16409",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "performance",
+   "focus"
+  ],
+  "status": "open",
+  "affected_version": "0.56.2"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 1
+  },
+  "id": "gh-discussion-16402",
+  "kind": "discussion",
+  "number": 16402,
+  "title": "Crash when drag-resizing a window while it is being swallowed",
+  "title_zh": "窗口正被吞并时拖拽改尺寸会崩溃",
+  "summary_zh": "开启 misc:enable_swallow 并用 swallow_regex 匹配 kitty 后，在 kitty 里启动一个启动稍慢的程序，趁新窗口还没映射就抓住终端拖拽改尺寸，然后移动鼠标——Hyprland 直接崩。帖子附了崩溃报告与系统信息两个附件，步骤可以照抄。vaxerski 的回应是 PR #17205。",
+  "summary_en": "With misc:enable_swallow on and a swallow_regex matching kitty, launch an app with a slow startup inside kitty, grab the terminal to drag-resize before the new window maps, then move the mouse — Hyprland crashes outright. A crash report and a system-info dump are attached, and the steps are copy-paste reproducible. vaxerski answered with PR #17205.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16402",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "crashes",
+   "swallow",
+   "window-management"
+  ],
+  "status": "confirmed",
+  "affected_version": "0.56.2"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "comments": 1
+  },
+  "id": "gh-discussion-15338",
+  "kind": "discussion",
+  "number": 15338,
+  "title": "pinned window from second monitor getting move to primary monitor on workspace switch",
+  "title_zh": "切换工作区时，副屏上钉住的窗口被拖到主屏",
+  "summary_zh": "主屏 0、副屏 1；副屏上钉着一个视频窗口且它是该屏最后聚焦的窗口。在主屏上依次执行 focus monitor 1 与 focus workspace 5，钉住的窗口会从副屏跳到主屏。帖子给了录屏与最小配置（no_warps、1-10 工作区绑定、pin 与 drag 绑定），复现路径短到可以当回归用例。vaxerski 的回应是 PR #17205。",
+  "summary_en": "Primary is 0, secondary is 1, and a pinned video window is the last focused window on the secondary. Focusing monitor 1 and then workspace 5 from the primary pulls the pinned window across to the primary. The thread carries a recording and a minimal config (no_warps, workspace binds 1-10, pin and drag binds), short enough to serve as a regression case. vaxerski answered with PR #17205.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15338",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "workspaces",
+   "pinning"
+  ],
+  "status": "confirmed"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "views": 6,
+   "posts": 1
+  },
+  "id": "forum-2197",
+  "kind": "forum",
+  "title": "Monitor Blanks Out When Switching Video to Fullscreen",
+  "title_zh": "视频切全屏时主屏黑一下",
+  "summary_zh": "0.57.2，主屏切全屏会短暂黑屏再亮，副屏没有；mpv、FreeTube、OpenTubeX 会黑，Firefox 网页里的 YouTube、VLC 与 Haruna 则是正常的全屏动画。报告者在 KDE Plasma 与 Umbriel 上对照测试都不黑屏，两块屏的 output 配置除硬件规格外一致，也没有会干扰的工作区规则。视频黑完之后能正常播放。帖子尚无回复。",
+  "summary_en": "On 0.57.2 the primary monitor blanks briefly on going fullscreen while the secondary does not; mpv, FreeTube and OpenTubeX trigger it, whereas YouTube inside Firefox, VLC and Haruna get the normal fullscreen animation. The poster tested KDE Plasma and Umbriel without seeing the blank, says both outputs are configured identically apart from their hardware specs, and has no workspace rules that could interfere. Playback itself is fine afterwards. No replies yet.",
+  "url": "https://forum.hypr.land/t/monitor-blanks-out-when-switching-video-to-fullscreen/2197",
+  "source": "forum.hypr.land",
+  "tags": [
+   "monitors",
+   "apps"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "author": "Wabar",
+   "pr": 1728
+  },
+  "id": "wiki-29cb33fd",
+  "kind": "wiki",
+  "published": "2026-12-09",
+  "title": "configuring,ecosystem,nix,...: remove commented out uwsm, random todo's and outdated info (#1728)",
+  "title_zh": "文档清理：删掉注释掉的 uwsm/systemd 写法和过期段落",
+  "summary_zh": "Wabar 的清理提交删掉了多份样式文档里被注释掉的 uwsm/systemd 服务写法——hypridle、hyprpaper、hyprpolkitagent、hyprsunset 与 waybar 各自的 systemctl --user enable 片段，以及 waybar 的 systemd 小节。同时移除 FAQ 中“幽灵显示器 Unknown-1 引发崩溃”的整段（2024-05 起一直以 TODO 挂着待确认），删掉 nix home-manager 页面里已标注过期的示例，并把 performance 页那条过时 TODO 改写。对照旧版 wiki 抄配置的人，会发现这些段落已经不见了。",
+  "summary_en": "A cleanup commit by Wabar strips commented-out uwsm/systemd guidance from several pages — the systemctl --user enable snippets for hypridle, hyprpaper, hyprpolkitagent, hyprsunset and waybar, plus waybar's systemd subsection. It also deletes the FAQ entry about a phantom \"Unknown-1\" monitor causing crashes, which had sat behind a TODO since May 2024, removes the flagged-as-outdated home-manager example from the Nix page and rewrites a stale TODO on the performance page. Anyone working from an older copy of the wiki will find those paragraphs gone.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/29cb33fdd658930088850377a14ddf7f977fd857",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation"
+  ],
+  "status": "fixed"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "author": "nnra",
+   "pr": 1731
+  },
+  "id": "wiki-748caad2",
+  "kind": "wiki",
+  "published": "2026-12-09",
+  "title": "getting-started/installation: fix build order (#1731)",
+  "title_zh": "源码编译依赖顺序修正：hyprtoolkit 提前",
+  "summary_zh": "安装页的依赖清单把 hyprtoolkit 挪到 xdg-desktop-portal-hyprland 之前。portal 要基于 toolkit 构建，按原来的顺序，第一次从源码编译的人会先在 portal 这一步失败，而这个错误看起来像缺包而不是顺序问题。",
+  "summary_en": "The installation page's dependency list now puts hyprtoolkit ahead of xdg-desktop-portal-hyprland. The portal builds against toolkit, so the previous order made first-time source builds fail at the portal step in a way that reads like a missing package rather than a sequencing mistake.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/748caad291294004333c2457f52d8795762a12b0",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "building"
+  ],
+  "status": "fixed"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "author": "Mihai Fufezan"
+  },
+  "id": "wiki-5a32de67",
+  "kind": "wiki",
+  "published": "2026-12-09",
+  "title": "Nix/Cachix: drop trusted-{substituters,users}, as they are useless",
+  "title_zh": "Nix/Cachix 配置删掉 trusted-substituters 与 trusted-users",
+  "summary_zh": "Cachix 页的配置片段去掉了 trusted-substituters 与 trusted-users，提交说明直接写“没有用处”；与它们一起消失的还有那条提示——非 root 用户需要在 trusted-users 里登记，否则会看到 \"ignoring the client-specified setting 'trusted-public-keys'\"。剩下的是 substituters 与 trusted-public-keys 两项。照旧片段写的 Nix 配置不会坏，但会多出两条无效设置和一段不再成立的说明。",
+  "summary_en": "The Cachix snippet drops trusted-substituters and trusted-users; the commit message calls both useless. The note goes with them — the one warning that a non-root user must be listed in trusted-users or Nix ignores the client-specified trusted-public-keys. What remains is substituters plus trusted-public-keys. Existing configs carrying the old snippet still work, but now hold two no-op settings and a warning that no longer applies.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/5a32de6750b7dfaa6fad96a2b5c0acb999d30e14",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "nix",
+   "documentation"
+  ],
+  "status": "fixed"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "author": "Lucas Ritzdorf",
+   "pr": 1729
+  },
+  "id": "wiki-ad3bb011",
+  "kind": "wiki",
+  "published": "2026-12-08",
+  "title": "contributing/pr-guidelines: add commit rules (naming, bisect-ability) (#1729)",
+  "title_zh": "PR 规范新增提交规则：命名格式与可 bisect",
+  "summary_zh": "贡献指南新增“Commits”一节：标题必须是 area/component: description 或 area: description，area 通常是 src/ 下的第一层目录；组件段不能为空、必须小写、斜杠最多两个，整行不超过 72 字符，动词开头（add、fix、preserve 之类）。第二条是每个提交都必须能独立编译成功，好让 git bisect 定位问题；PR 内历史混乱会被要求 rebase 并重命名。",
+  "summary_en": "The contributor guide gains a commits section: titles must read area/component: description (or area: description), where the area is normally the first directory under src/; component segments are non-empty, lowercase, at most two slashes, the whole line within 72 characters and phrased as an imperative. The second rule is bisect-ability — every commit in a PR must build cleanly, so git bisect can land on a working tree. Messy histories get sent back for a rebase and a rename.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/ad3bb0110171b3782f2cb4b7cfe05b9e6dbf808b",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "contributing"
+  ],
+  "status": "fixed"
+ },
+ {
+  "first_seen": "2026-12-10",
+  "last_checked": "2026-12-10",
+  "meta": {
+   "labels": [
+    "0: low prio",
+    "type: protocols"
+   ],
+   "comments": 5
+  },
+  "id": "gh-issue-10456",
+  "kind": "issue",
+  "number": 10456,
+  "title": "Support xdg_toplevel_drag",
+  "title_zh": "支持 xdg_toplevel_drag 协议",
+  "summary_zh": "请求实现 xdg_toplevel_drag，让窗口把“被拖动”这件事交给合成器处理。标签是 0: low prio 与 type: protocols，正文判断大概要先支持 XDG 的移动/缩放动作。2026-07 的讨论里有人拿 9d28438（无修饰键用鼠标直接拖窗口）当作已实现的证据，vaxerski 回了一句“那不是这件事”。至今没人接手。",
+  "summary_en": "A request to implement xdg_toplevel_drag, which hands an in-progress drag of a window over to the compositor. It carries the labels \"0: low prio\" and \"type: protocols\", and the body guesses XDG move/resize actions have to land first. In July 2026 a commenter offered commit 9d28438 — dragging windows with the bare pointer, no modifier — as evidence it was done; vaxerski replied that this is not what the issue is about. Still unclaimed.",
+  "url": "https://github.com/hyprwm/Hyprland/issues/10456",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "protocols",
+   "drag"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "gh-discussion-17213",
+  "kind": "discussion",
+  "title": "kb_layout does not accept gb/ua layouts despite accepting us/cz",
+  "title_zh": "kb_layout 换成 gb / ua 立刻报错，换成 us / cz 却正常",
+  "summary_en": "Swapping cz for gb or ua in kb_layout = \"us,cz\" aborts with an invalid-layout error, even though base.lst lists all three names. The reply that untangles it is not about layout support at all: kb_variant entries are matched positionally, so the qwerty in \",qwerty\" belongs to the second slot. Czech ships a qwerty symbol file, British and Ukrainian do not, so xkbcommon fails on gb(qwerty) or ua(qwerty). Grepping base.lst only proves the layout exists.",
+  "summary_zh": "把 kb_layout = \"us,cz\" 里的 cz 换成 gb 或 ua，运行时就会报无效键盘布局，可 base.lst 里三个名字都在。回帖把因果换了个地方：kb_variant 是按位置对齐的，\",qwerty\" 里的 qwerty 其实落在第二个槽位。捷克语符号表里有 qwerty 变体，英式与乌克兰语都没有，于是 xkbcommon 在 gb(qwerty)、ua(qwerty) 上失败。grep base.lst 只能证明布局名存在，证明不了变体存在。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17213",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "xkb",
+   "workaround"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "workaround_zh": "让布局与变体两个列表等长，变体槽留空：kb_layout = \"us,gb\"、kb_variant = \",\"。gb 的默认变体是 basic，ua 的是 unicode，需要别的变体时按槽位写上对应的名字。",
+  "workaround_en": "Keep the two lists the same length and leave the variant slot empty: kb_layout = \"us,gb\" with kb_variant = \",\". The defaults are basic for gb and unicode for ua; name a variant explicitly in the matching slot if you need another one.",
+  "meta": {
+   "comments": 2,
+   "ai_strike": "reply author struck 2/3"
+  }
+ },
+ {
+  "id": "gh-discussion-17016",
+  "kind": "discussion",
+  "title": "Float and center a lone window in a workspace",
+  "title_zh": "让工作区里唯一的窗口浮动居中，开第二个就回到平铺",
+  "summary_en": "The reporter wanted one-window workspaces to float centred and go back to tiling as soon as a second window appears, and had been faking it with an oversized gaps_out rule that makes the window impossible to resize. The reason a rule cannot do this: float, center and size are static effects evaluated once when the window opens, so the first window would stay floating after the second arrives. Doing it properly means reacting to window.open and window.close and re-applying the effects by dispatch.",
+  "summary_zh": "报告者想要“单窗口工作区浮动居中、出现第二个窗口就恢复平铺”，之前是用超大的 gaps_out 把窗口挤到中间，代价是没法再拖边改尺寸。规则做不到的原因是 float、center、size 都属于静态效果，只在窗口打开时求值一次——第二个窗口来了，第一个仍然是浮动的。真正要做就得监听 window.open 与 window.close，在事件里重新派发这几个动作。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17016",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "window-rules",
+   "lua"
+  ],
+  "status": "workaround",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "workaround_zh": "在 window.open 里判断该工作区窗口数：等于 1 就 float + resize + center；否则遍历同工作区的窗口，把之前被浮动的那个用 float disable 送回平铺。代价是要自己维护“谁是那个单窗口”，窗口一多容易抖。",
+  "workaround_en": "In a window.open handler, count the workspace's windows: if it is one, dispatch float enable, resize and center; otherwise walk the same workspace and float-disable whichever window had been floated. The cost is that you are tracking the lone-window state yourself, and it gets jittery once windows come and go quickly.",
+  "meta": {
+   "comments": 4,
+   "ai_strike": "reply author struck 1/3"
+  }
+ },
+ {
+  "id": "gh-discussion-17215",
+  "kind": "discussion",
+  "title": "sdr_eotf changes are never applied on 0.57.2 (monitor rule and render:cm_sdr_eotf)",
+  "title_zh": "0.57.2 上改 sdr_eotf 不生效（修复只在 master，报告已被作者撤回）",
+  "summary_en": "Withdrawn by its own author: the thread says the draft was written with an AI agent, which the developer-facing channels do not allow, and a moderator struck the account. What it described still checks out against the tree. CMonitorRule::compare() builds SAME_CM without m_sdrEotf, so a rule that differs only in sdr_eotf compares as a full match and ensureMonitorStatus() never calls applyMonitorRuleSoft(), the only place that field is written. Commit 7af47bc8a2 (2026-11-30) adds the field to the comparison plus a test expecting a soft mismatch; it is on main and in no release, so 0.57.2 keeps the bug.",
+  "summary_zh": "报告已被作者撤回：帖中自述由 AI 起草，而开发者频道不允许代笔，账号因此吃了 strike。不过它描述的机制在源码里对得上。CMonitorRule::compare() 算 SAME_CM 时没有把 m_sdrEotf 放进去，只改 sdr_eotf 的规则会被判成完全匹配，ensureMonitorStatus() 于是不调 applyMonitorRuleSoft()——而那正是唯一写入该字段的地方。11-30 的 7af47bc8a2 把这个字段补进比较，并加了一条期待 soft mismatch 的单测；它只进了 master，没有任何发行版包含，所以 0.57.2 上这个 bug 还在。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17215",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "renderer",
+   "ai-policy"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "comments": 2,
+   "withdrawn": true,
+   "fix_commit": "7af47bc8a2",
+   "in_release": false
+  }
+ },
+ {
+  "id": "gh-discussion-17216",
+  "kind": "discussion",
+  "title": "Flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients",
+  "title_zh": "Flatpak 里的应用把每块显示器都看成 0,0",
+  "summary_en": "Flatpak does not hand apps the compositor's Wayland socket; it goes through a security-context socket, which Hyprland treats as sandboxed and serves only the globals on the isGlobalPrivileged whitelist. zxdg_output_manager_v1 is not on that list — confirmed in src/managers/ProtocolManager.cpp on main as of this edition — so sandboxed clients lose the global layout and every output reports logical=0,0. In practice: a Proton game under Flatpak Steam places both monitors on top of each other and opens its window on the wrong one. No replies yet.",
+  "summary_zh": "Flatpak 不把合成器的 Wayland socket 直接给应用，而是走 security-context socket；Hyprland 把它当沙箱客户端，只暴露 isGlobalPrivileged 白名单上的全局对象。zxdg_output_manager_v1 不在名单里——本期在 main 的 src/managers/ProtocolManager.cpp 里核对过——于是沙箱客户端拿不到全局布局，每块屏都报 0,0。实际后果是 Flatpak 版 Steam 下的 Proton 游戏把两块屏叠在一起，窗口开在错的那块上。目前零回复。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17216",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "flatpak",
+   "wayland",
+   "monitors"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "comments": 0
+  }
+ },
+ {
+  "id": "gh-discussion-16586",
+  "kind": "discussion",
+  "title": "XF86ScreenSaver binding never fire",
+  "title_zh": "XF86ScreenSaver 绑定在 Lua 配置里不触发",
+  "summary_en": "Binding the MX Keys lock key to XF86ScreenSaver does nothing; code:160 works. The press really is keysym 0x1008ff2d, keycode 160. libxkbcommon has two names differing only in case, and a case-insensitive lookup returns the newer 0x10081245 instead of the X11-era 0x1008ff2d. The exact-name fallback that #5917 added in handleKeybinds covers the old string config; a second user on 0.57.2 with Lua config confirms the name never reaches it, which points at the Lua parser resolving names case-insensitively after refactor #15568. The reporter asks for the fix to be restored or #5892 reopened.",
+  "summary_zh": "把 MX Keys 的锁屏键绑到 XF86ScreenSaver 不触发，改成 code:160 才行。按键确实以 keysym 0x1008ff2d、keycode 160 到达。libxkbcommon 里有两个只差大小写的名字，大小写不敏感的查找会返回较新的 0x10081245，而不是 X11 时代的 0x1008ff2d。#5917 在 handleKeybinds 里加过一次精确名回退，只覆盖旧的字符串配置；另一位 0.57.2 + Lua 用户确认名字压根走不到那段回退，线索指向 #15568 重构后 Lua 解析器按大小写不敏感解析名字。报告者要求恢复该修复或重开 #5892。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16586",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "keybinds",
+   "input",
+   "lua"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "workaround_zh": "改用键码绑定：o.bind(\"code:160\", ...)，绕开名字解析这一步。",
+  "workaround_en": "Bind by keycode instead of by name: o.bind(\"code:160\", ...) skips the name lookup entirely.",
+  "meta": {
+   "comments": 2
+  }
+ },
+ {
+  "id": "gh-discussion-17212",
+  "kind": "discussion",
+  "title": "Floating window keeps a stale draw offset when it leaves a special workspace during its slide animation",
+  "title_zh": "特殊工作区滑出时移走浮动窗口，会留下错误的绘制偏移",
+  "summary_en": "A floating window whose box crosses the monitor edge gets a draw-only floating offset while its special workspace slides in, sourced from WORKSPACE. Move it out before the animation ends and it keeps that offset: drawn around 30 px off in the report while hyprctl clients reports the right position, until the next animation update. Pointer input follows the reported position, so the window is visibly shifted but clickable where it claims to be. Present on 0.57.2 and on main. The moderation bot closed the thread because the acknowledgement block was missing, so it may never be triaged.",
+  "summary_zh": "超出显示器边缘的浮动窗口，在特殊工作区滑入时会拿到一个只影响绘制的浮动偏移，来源标记为 WORKSPACE。若在动画结束前把它移走，这个偏移会留下来：报告里画偏了约 30 px，而 hyprctl clients 报的是正确坐标，直到下一次动画更新才恢复。鼠标输入仍按报告坐标命中，于是窗口看着移位、点击却在原位。0.57.2 与 main 都存在。因为缺了确认段落，版务机器人把这个帖直接关了，所以它很可能一直没人看。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17212",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "floating",
+   "special-workspace"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "workaround_zh": "切一次工作区再切回来，强制该工作区走一遍动画更新，偏移即被清掉。",
+  "workaround_en": "Switch to another workspace and back: that forces one more animation update for the new workspace and clears the stale offset.",
+  "meta": {
+   "comments": 2,
+   "auto_closed": "missing acknowledgement block"
+  }
+ },
+ {
+  "id": "gh-discussion-17211",
+  "kind": "discussion",
+  "title": "Screen sharing is doing only 1 FPS after a while and when workspace is hidden",
+  "title_zh": "工作区一藏起来，屏幕共享就掉到 1 FPS",
+  "summary_en": "A window shared through OBS or Discord holds full frame rate while it is visible on a monitor; hide its workspace for about fifteen minutes and the shared stream falls to roughly 1 FPS. Moving the mouse anywhere on one of the three monitors restores 60 FPS instantly, so frames are being produced on demand rather than by the share session. render_unfocused plus misc:render_unfocused_fps = 60 do not help. The reporter's workaround was to create a headless output and park the window there. No replies.",
+  "summary_zh": "通过 OBS 或 Discord 共享的窗口，只要还在某块显示器上可见就维持满帧；把所在工作区藏起来约十五分钟后，共享流掉到 1 FPS 左右。随便在三块屏之一上动一下鼠标就立刻回到 60 帧，说明帧是在按需产出，而不是由共享会话驱动。render_unfocused 与 misc:render_unfocused_fps = 60 都无效。报告者的绕法是建一个 headless 输出，把窗口挪过去。零回复。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17211",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "screen-share",
+   "performance",
+   "renderer"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "workaround_zh": "用 hyprctl 输出创建 headless 虚拟显示器，把被共享的窗口移过去；该输出始终“可见”，共享帧率就保持住。",
+  "workaround_en": "Create a headless virtual output with hyprctl and move the shared window onto it. That output is always visible, so the share keeps producing frames.",
+  "meta": {
+   "comments": 0
+  }
+ },
+ {
+  "id": "gh-discussion-16765",
+  "kind": "discussion",
+  "title": "When the capslock is on from my laptop's built in keyboard it overrides the bluetooth keyboard's capslock turn off call when i change window.",
+  "title_zh": "笔记本键盘的 Caps 状态会盖掉蓝牙键盘的关闭操作",
+  "summary_en": "Caps state is tracked per device, and it diverges: turn caps on with the laptop keyboard, turn it off from the Bluetooth board (twice, since one press only clears the LED), then switch windows and typing is uppercase again. hyprctl devices shows capsLock yes for one board and no for the other, with both LEDs off. Three more users reproduce it on 0.57.2, and one of them sees lowercase from the Bluetooth keyboard and uppercase from the laptop in the same session. The only maintainer line is \"check on 057\", so the 0.57 check is in: it still happens.",
+  "summary_zh": "Caps 状态是按设备分别记录的，而两个设备会走偏：用笔记本键盘开 Caps，再用蓝牙键盘关（有时得按两下，因为第一下只灭灯），切个窗口又开始打大写。hyprctl devices 里一块板子是 capsLock yes、另一块是 no，两个指示灯却都灭着。另有三位用户在 0.57.2 上复现，其中一位在同一会话里看到蓝牙键盘出小写、笔记本键盘出大写。维护者只说了一句“在 0.57 上看看”，而这一轮验证结果就是：依旧复现。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16765",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "keyboard"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "comments": 7
+  }
+ },
+ {
+  "id": "gh-discussion-12789",
+  "kind": "discussion",
+  "title": "top layers just stays above when launched when in fullscreen.",
+  "title_zh": "全屏时顶层 layer 仍压在上面，维护者判为预期行为",
+  "summary_en": "A year-old report revived on Dec 10: top layers sit above a fullscreen window; toggling a special workspace used to hide them, now only toggling fullscreen puts things back. vaxerski answered \"expected behavior\" in January, which settles the bug half of the thread — fullscreen is not supposed to reorder layers. The follow-up asking how to keep a bar above fullscreen without turning the window into a borderless floating surface is still unanswered, so the practical question is left open even though the report is not.",
+  "summary_zh": "一条一年前的报告在 12-10 被顶上来：全屏窗口之上仍有顶层 layer，以前切一下特殊工作区它们会自己让开，现在只有切全屏才恢复。vaxerski 在一月就答了“预期行为”，等于把这半个问题结掉——全屏本来就不负责重排 layer。真正没答的是后面那句：有没有办法让状态栏压在全屏之上，又不用把窗口改成无边框浮动的全屏尺寸。问题被驳回了，需求还挂着。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12789",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "layers",
+   "fullscreen"
+  ],
+  "status": "answered",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "comments": 2,
+   "last_answer": "vaxerski: expected behavior (2026-01-01)"
+  }
+ },
+ {
+  "id": "forum-2199",
+  "kind": "forum",
+  "title": "Wallrus puts interactive Three.js wallpapers on Hyprland",
+  "title_zh": "Wallrus：把可交互的 Three.js 场景铺到 Hyprland 背景层",
+  "summary_en": "A Rust app from the forum's info section: the scene is composited onto Wayland's background layer, so real Hyprland windows keep drawing above it. Inspect mode lets you orbit or walk through with WASD; Esc pins the camera, and a pinned view still drifts slightly with the pointer. MIT-licensed, x86_64 Linux release, needs GTK 3, WebKitGTK 4.1 and gtk-layer-shell. The author explicitly asks for reports on mixed-DPI and multi-monitor setups, which is where background-layer positioning usually breaks.",
+  "summary_zh": "论坛 info 区里的一条自述项目：用 Rust 写，把场景合成到 Wayland 的背景层，真正的 Hyprland 窗口照常画在上面。Inspect 模式里可以用 WASD 走位或环绕，Esc 钉住相机，钉住之后画面仍会随指针轻微漂移。MIT 许可，Linux 发行包只给了 x86_64，依赖 GTK 3、WebKitGTK 4.1 与 gtk-layer-shell。作者点名想要混合 DPI 与多屏环境下的反馈——背景层定位出问题通常就在这两种场景里。",
+  "url": "https://forum.hypr.land/t/wallrus-puts-interactive-three-js-wallpapers-on-hyprland/2199",
+  "source": "forum.hypr.land",
+  "tags": [
+   "ecosystem",
+   "wallpaper",
+   "tooling"
+  ],
+  "status": "released",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "views": 2,
+   "posts": 1,
+   "forum_tag": "info"
+  }
+ },
+ {
+  "id": "wiki-fc8390bf",
+  "kind": "wiki",
+  "title": "getting-started/installation: add libcanberra to Arch build deps (#1733)",
+  "title_zh": "Arch 构建依赖补上 libcanberra",
+  "summary_en": "One line changed in the Arch dependency list: libcanberra now sits at the end of the yay -S command in getting-started/installation. Anyone who built Hyprland from source by copying that command before Dec 10 was short one package, and the failure shows up at configure time rather than as anything obvious. Small change, but the installation page is the single most copied block in the wiki.",
+  "summary_zh": "Arch 依赖列表里改了一行：getting-started/installation 的 yay -S 命令末尾多了 libcanberra。在 12-10 之前照抄那段命令自编译的人，实际少装了一个包，症状会在 configure 阶段冒出来而不是以明显的方式提示。改动很小，可安装页是整份 wiki 里被复制最多的代码块。",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/fc8390bf7e89e3aa40a44acff63d276bde426ff6",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "build"
+  ],
+  "status": "fixed",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "author": "deadly",
+   "files": 1
+  }
+ },
+ {
+  "id": "wiki-24888582",
+  "kind": "wiki",
+  "title": "ecosystem,useful-utils: fix vax's lazyness (#1727)",
+  "title_zh": "生态页重排：侧栏顺序变了，hyprscreenshot 的 CLI 表重写",
+  "summary_en": "A dozen pages under hypr-ecosystem/user got new weight values (hypridle 40 to 50, hyprlock 50 to 70, hyprcursor 150 to 170 and so on), which reorders the documentation sidebar that readers navigate by. Hyprscreenshot's page is the substantive part: the option table gains --action, --cursor and --filename and gets an Option column, so copy/save behaviour and filename templating are now documented instead of implied. useful-utilities also pointed at a path that no longer exists.",
+  "summary_zh": "hypr-ecosystem/user 下十几个页面换了 weight（hypridle 40→50、hyprlock 50→70、hyprcursor 150→170 等），读者用来找页面的侧栏顺序因此变了。真正有内容的是 hyprscreenshot：选项表补进 --action、--cursor、--filename，并加了 Option 列，于是“复制还是保存、文件名怎么按 strftime 模板生成”从口头约定变成了文档。useful-utilities 里那条链接原本指向一个已不存在的路径。",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/24888582283cd1ee072a11bf030acf11dc57d8a6",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "ecosystem"
+  ],
+  "status": "fixed",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "author": "Wabar",
+   "files": 17
+  }
+ },
+ {
+  "id": "wiki-8e5b9d90",
+  "kind": "wiki",
+  "title": "Document optional screenshared-workspace persistence (#1719)",
+  "title_zh": "misc:workspace_persist_shared 进了配置手册",
+  "summary_en": "The config manual now lists misc:workspace_persist_shared, a bool defaulting to true: workspaces that are being screenshared are kept alive, and the change only affects new share sessions, not ones already running. It documents behavior merged on Dec 4 in PR #17030, where a share session holds an extra non-weak pointer so the workspace is not destroyed mid-session — which is what used to leave an unrecoverable black-screen share. The option is runtime editable, and it is not in 0.57.2.",
+  "summary_zh": "配置手册里多了 misc:workspace_persist_shared，布尔值，默认 true：被屏幕共享的工作区会被保住，且只影响新的共享会话，已在跑的不变。它记录的是 12-04 合并的 PR #17030——共享会话多持有一个非弱引用，工作区就不会在会话中被销毁，而旧行为正是留下一个救不回来的黑屏共享。这个选项可在运行时改，0.57.2 里还没有。",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/8e5b9d905d4cdc8854ea3c1fca9e9a364e8f804e",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "screen-share",
+   "config"
+  ],
+  "status": "fixed",
+  "affected_version": "master",
+  "first_seen": "2026-12-11",
+  "last_checked": "2026-12-11",
+  "meta": {
+   "author": "Lucas Ritzdorf",
+   "ref_pr": 17030
+  }
+ },
+ {
+  "id": "gh-discussion-16801",
+  "kind": "discussion",
+  "title": "Repeated crashes after 0.57.0",
+  "title_zh": "0.57 之后的「崩溃」，其实是被内核杀掉的",
+  "summary_en": "Four reporters converged on one mechanism: the log stops mid-line, no coredump is written, and the session comes back in --safe-mode. On Intel the main thread was stuck inside i915 and the watchdog killed it a second later; on nouveau with a DisplayPort power-cycle, bpftrace caught the kernel's realtime CPU budget (RLIMIT_RTTIME) firing. vaxerski's first reply argued the trace showed an exit rather than a real bug. What actually closed it is PR #16843, which stopped requesting realtime scheduling altogether — the commit that landed, cce85dc11 \"init: stop acquiring realtime scheduling\", ships in 0.57.2 and its message names the exact failure: a kernel call that outlives the budget earns an uncatchable SIGKILL. The hash quoted in the accepted answer (b616b54) no longer resolves in the repository.",
+  "summary_zh": "四位报告者最终收敛到同一个机制：日志断在半行里、没有生成 coredump、会话以 --safe-mode 重启。Intel 机器上主线程卡在 i915 内部，一秒后被看门狗结束；nouveau 上拔插 DP 显示器，bpftrace 抓到内核的实时 CPU 预算（RLIMIT_RTTIME）触发。vaxerski 最初的判断是这份日志更像正常退出而不是真 bug。真正结案的是 PR #16843，彻底停止申请实时调度；落到 0.57.2 的提交是 cce85dc11「init: stop acquiring realtime scheduling」，提交说明写明了失败原因：内核调用超出预算，进程收到不可捕获的 SIGKILL。被采纳的回答里引用的哈希 b616b54 在仓库里已经查不到。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16801",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "crashes",
+   "performance"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.0 → 0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 8,
+   "answered": true,
+   "fix": "PR #16843 / commit cce85dc11 (in 0.57.2)",
+   "quoted_hash_unresolvable": "b616b54"
+  }
+ },
+ {
+  "id": "gh-discussion-16780",
+  "kind": "discussion",
+  "title": "Named workspace animations don't change directions",
+  "title_zh": "具名工作区的切换动画永远朝同一个方向",
+  "summary_en": "Named workspaces have no numbered id, so the direction test in src/output/Monitor.cpp collapses: ANIMTOLEFT is built from numberedID() of the outgoing and incoming workspace, both of which are empty for a named one, leaving the flag false on every switch. Two users reproduced it on 0.57.2 by stepping r-1 and r+1 across a named workspace — both moves slide the same way. The line the report points at still reads the same on main today, so the analysis holds; nobody has fixed it.",
+  "summary_zh": "具名工作区没有数字 id，src/output/Monitor.cpp 里的方向判断因此失效：ANIMTOLEFT 由新旧两个工作区的 numberedID() 算出，具名工作区两边都取不到值，标志恒为 false。两位用户在 0.57.2 上用 r-1 与 r+1 跨越一个具名工作区，两次滑动方向一致。报告指向的那几行今天在 main 上还是原样，所以结论成立，只是还没有人修。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16780",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "workspaces",
+   "renderer"
+  ],
+  "status": "confirmed",
+  "affected_version": "0.57.0, 0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "code": "src/output/Monitor.cpp:1371-1373"
+  }
+ },
+ {
+  "id": "gh-discussion-17217",
+  "kind": "discussion",
+  "title": "fd leak in primary selection",
+  "title_zh": "锁屏期间写 primary selection 会漏 fd",
+  "summary_en": "Filed with no replies: while the session is locked, setting primary selection from a client that has no data_device leaks one file descriptor per copy. The attached log says it plainly — setSelection reaches \"cannot send selection to a client without a data_device\" and the source is never released. Twenty wl-copy --primary calls from an ssh session over the locked screen reproduce it, and the symptom users meet first is duller than the leak: once the fd limit is hit, existing windows close when you interact with them and new ones refuse to open.",
+  "summary_zh": "一条还没有回复的报告：会话锁屏时，从一个没有 data_device 的客户端写入 primary selection，每次拷贝漏掉一个 fd。日志把失败点写得很清楚——setSelection 走到「cannot send selection to a client without a data_device」就停下，选源没有被释放。在锁屏状态下从 ssh 会话连跑 20 次 wl-copy --primary 即可复现；用户最先感知到的症状比泄漏本身更钝：fd 用尽后，已有窗口一交互就关，新窗口开不出来。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17217",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "clipboard",
+   "performance"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 0,
+   "code": "CPrimarySelectionProtocol::setSelection"
+  }
+ },
+ {
+  "id": "gh-issue-12485",
+  "kind": "issue",
+  "title": "Attempt to handle GPU resets properly",
+  "title_zh": "GPU 复位本可救活会话，合成器却选了 abort",
+  "summary_en": "A year-old low-priority renderer issue with one sentence of substance: today Hyprland aborts when the GPU resets, and it could instead survive and let reset-aware apps keep running. Today's comment widens the evidence with an AMD case — Path of Exile 2 under Proton on a Navi 33, Mesa 26.3.1, produced eight GPU resets in one evening; Xwayland died inside Mesa and Hyprland aborted in CHyprOpenGLImpl::begin with GL_INNOCENT_CONTEXT_RESET. The earlier NVIDIA data point fails identically with GL_GUILTY_CONTEXT_RESET after an Xid 32 burst, so both vendors stop on the same planned assertion: the fault arrives first, the abort is the compositor's own.",
+  "summary_zh": "一条挂了一年的低优先级渲染问题，实质只有一句：GPU 复位时 Hyprland 直接 abort，而它本可以撑过去、让支持复位的应用继续跑。今天新补的评论把证据扩到 AMD：Navi 33 上用 Proton 跑 Path of Exile 2（Mesa 26.3.1），一晚上触发八次 GPU 复位，Xwayland 先在 Mesa 里挂掉，Hyprland 随即在 CHyprOpenGLImpl::begin 因 GL_INNOCENT_CONTEXT_RESET 退出。此前的 NVIDIA 案例在 Xid 32 爆发后以 GL_GUILTY_CONTEXT_RESET 死在同一处，两个厂商都停在同一句刻意写下的断言上：故障先到，abort 是合成器自己的选择。",
+  "url": "https://github.com/hyprwm/Hyprland/issues/12485",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "renderer",
+   "crashes",
+   "nvidia"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 7,
+   "reactions": 41,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "latest_data_point": "2026-12-12, Navi 33 / RADV"
+  }
+ },
+ {
+  "id": "gh-discussion-12591",
+  "kind": "discussion",
+  "title": "Workspace monitor wrapping",
+  "title_zh": "多显示器共享工作区号：一年后补上了可用的 Lua 写法",
+  "summary_en": "An old request: let a workspace wrap every monitor, so switching to workspace 1 moves both screens to their own workspace 1 instead of leaving the second one behind — the GNOME model. fufexan answered that this is a script or plugin away from existing, and the thread was closed as resolved. Months later the reporter came back with the part that actually matters now: in Lua there is no focusmonitor dispatcher, so every older recipe for this broke. The answer in the thread is the working replacement — bind each digit to a function that walks hl.get_monitors(), focuses each monitor, focuses a name:<ws>.<monitor> workspace there, then returns focus to the monitor you started on. The workspaces are named per monitor, which also keeps bars from listing each other's.",
+  "summary_zh": "一个老诉求：让某个工作区「包住」所有显示器，切到 1 号时两块屏各自换到自己的 1 号，而不是把第二块留在原地——也就是 GNOME 的做法。fufexan 当初的回答是这用脚本或插件就能做到，帖子以已解决关闭。几个月后报告者回来了，带来现在真正麻烦的一点：Lua 配置里没有 focusmonitor 调度器，所有旧配方全部失效。帖里给出的替代方案是能跑的：把每个数字键绑到一个函数，遍历 hl.get_monitors()，逐个聚焦显示器、再聚焦 name:<ws>.<monitor> 工作区，最后把焦点还给起始显示器。工作区按显示器命名，副作用是各屏的 bar 也不会互相串号。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12591",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "workspaces",
+   "lua-migration"
+  ],
+  "status": "answered",
+  "affected_version": "lua config",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 5,
+   "answered": true
+  },
+  "workaround_en": "In Lua, bind the digit keys to a helper that loops over hl.get_monitors(), dispatches focus to each monitor plus workspace \"name:<ws>.<monitor>\", then restores focus to the original monitor. Do not use the old focusmonitor dispatcher; it no longer exists.",
+  "workaround_zh": "在 Lua 里把数字键绑到一个辅助函数：遍历 hl.get_monitors()，对每块显示器依次 dispatch 聚焦显示器与 \"name:<ws>.<monitor>\" 工作区，最后把焦点还原到原来的显示器。旧的 focusmonitor 调度器已经不存在，不要再用。"
+ },
+ {
+  "id": "gh-discussion-17209",
+  "kind": "discussion",
+  "title": "Hyprland 0.57.2 segfaults (signal 11) on SIGTERM when running headless in a container",
+  "title_zh": "容器里跑 headless，SIGTERM 变成 signal 11",
+  "summary_en": "Reproduced 3/3 in a droidspaces container on Android: SIGTERM to the main process becomes a SIGSEGV within a second instead of a clean shutdown, and the --watchdog-fd helper is left re-parented to PID 1. No crash report is written, and the container has neither gdb nor core dumps, so the report carries no backtrace. It was closed by the format bot with a strike, not by a maintainer — nothing in it was answered. The missing artefact is the point: processes that die inside their own shutdown path are exactly the ones that leave no crash report to read.",
+  "summary_zh": "在 Android 的 droidspaces 容器里 3/3 复现：给主进程发 SIGTERM，一秒内变成 SIGSEGV，而不是干净退出，还留下一个被收养到 PID 1 的 --watchdog-fd 帮手进程。没有生成 crash report，容器里也没有 gdb 与 core dump，因此报告里没有回溯。它是被格式机器人连 strike 一起关掉的，不是维护者关的——帖子里没有任何答复。缺的那份材料才是重点：死在自身关闭路径上的进程，恰恰是不留崩溃报告的那一类。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17209",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "crashes"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "closed_by": "format bot (strike 1)",
+   "reproducible": "3/3"
+  }
+ },
+ {
+  "id": "gh-discussion-17201",
+  "kind": "discussion",
+  "title": "HDR and SDR should be first-class citizens",
+  "title_zh": "要求 HDR/SDR 亮度成为一等公民，被一句「仓库不对」关掉",
+  "summary_en": "A feature request from an OLED user: auto-detected SDR brightness and HDR sliders, plus an HDR toggle, so the behaviour users get on Windows arrives out of the box. Two things are worth keeping. The reporter had to build the SDR slider himself, and Chromium/Electron windows ignored sdrbrightness until Chrome started with --disable-features=WaylandWpColorManagerV1 — the same bypass already on record in #17200. vaxerski answered \"wrong repo?\" and closed it, so the request is not queued anywhere; the technical half is still the colour-management gap #17200 tracks.",
+  "summary_zh": "一位 OLED 用户的期待：自动探测的 SDR 亮度与 HDR 滑杆、外加一个 HDR 开关，把 Windows 上默认就有的行为搬过来。两点值得留档：SDR 滑杆是作者自己补的；Chromium 与 Electron 窗口不响应 sdrbrightness，只有加 --disable-features=WaylandWpColorManagerV1 启动 Chrome 才跟随——和 #17200 记录的绕过完全一致。vaxerski 回了句「wrong repo?」就关了帖，诉求没有进入任何队列；技术那一半仍然是 #17200 在追的颜色管理缺口。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17201",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "renderer"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "closed_by": "vaxerski",
+   "close_reason": "wrong repo?",
+   "related": "#17200"
+  }
+ },
+ {
+  "id": "gh-discussion-17210",
+  "kind": "discussion",
+  "title": "don't_fuck_with_master = true",
+  "title_zh": "给 master 布局加一个「别碰主窗口」的开关",
+  "summary_en": "A complaint about master layout that has been running for a while, now written down: new_on_top and new_status only govern windows that become tiled on the target workspace, so a window moved in from another workspace lands where the layout happens to put it and frequently displaces the master. The proposal is a don't_fuck_with_master option that freezes the master slot across relayouts, with the alternative that this simply be the default, since few people rearrange masters dynamically. No replies yet.",
+  "summary_zh": "一个拖了很久的 master 布局抱怨终于写清楚了：new_on_top 与 new_status 只管「在目标工作区里变成平铺」的窗口，从别的工作区移进来的窗口落在布局随手安排的位置，经常把主窗口挤走。提议是加一个 don't_fuck_with_master 选项，在每次重排时锁住主窗口的位置；另一个方案是直接把它做成默认行为，反正很少有人会动态地在工作区内换主窗口。目前暂无回复。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17210",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "layouts",
+   "window-management"
+  ],
+  "status": "open",
+  "affected_version": "",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 0
+  }
+ },
+ {
+  "id": "gh-discussion-17207",
+  "kind": "discussion",
+  "title": "All new windows are fullscreen",
+  "title_zh": "新窗口全都满屏，责任在客户端的记忆尺寸",
+  "summary_en": "After playing a game that fullscreens itself, every window that opened afterwards came up fullscreen. The accepted answer points at the client, not the compositor: kitty's remember_window_size decides the geometry it asks for. The thread was then closed as a duplicate of #16404. It earns a line here because the misattribution is common — a compositor honours the size a client requests, it does not choose it.",
+  "summary_zh": "玩过一个会自己全屏的游戏之后，随后开出的每个窗口都是满屏。被采纳的回答把责任指回客户端而不是合成器：几何尺寸由 kitty 的 remember_window_size 决定。帖子随后以 #16404 的重复关闭。之所以留一条，是因为这类误判很常见：合成器只按客户端请求的尺寸布置，不替它挑尺寸。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17207",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "window-management"
+  ],
+  "status": "answered",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 3,
+   "answered": true,
+   "closed_as_duplicate": "#16404"
+  }
+ },
+ {
+  "id": "gh-discussion-16593",
+  "kind": "discussion",
+  "title": "`render_unfocused` does nothing for inactive group members: they get no frame events at all",
+  "title_zh": "render_unfocused 对组内非活动成员不起作用",
+  "summary_en": "The rule exists to keep unfocused windows drawing, but a group member that is not the active one receives no frame events at all. The reporter measured it rather than asserting it: with xwayland glxgears, the client sat at 1 FPS with the rule off — xwayland's own fallback — and at render_unfocused_fps with it on, with grouped clients getting neither. For a Unity game run as several accounts inside one group, that means frozen main loops, which is why a local patch kept it usable for weeks. The thread was closed with a link to #17205, a number that resolves to nothing in the repository today.",
+  "summary_zh": "这条规则本意是让未聚焦的窗口继续出帧，但组内非活动成员收不到任何 frame 事件。报告者是量出来的，不是断言的：用 xwayland 版 glxgears，规则关掉时停在 1 FPS（xwayland 自己的兜底值），打开时跑在 render_unfocused_fps，而被编进组的客户端两边都不占。对靠一个分组多开账号的 Unity 游戏来说，这就是主循环冻住，所以他打了一段时间本地补丁才能用。帖子以指向 #17205 关闭，而这个编号今天在仓库里解析不到任何对象。",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16593",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "groups"
+  ],
+  "status": "open",
+  "affected_version": "0.56.0-git",
+  "first_seen": "2026-12-12",
+  "last_checked": "2026-12-12",
+  "meta": {
+   "comments": 2,
+   "closed_with_link": "#17205 (does not resolve)",
+   "measured": "1 FPS vs render_unfocused_fps"
+  }
+ }
 ]
