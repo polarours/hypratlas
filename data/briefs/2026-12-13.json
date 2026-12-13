@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-13",
+ "edition": 5,
+ "headline_zh": "五条报告，一个共同的缺口：协议要求的那一步没走",
+ "headline_en": "Five reports, one shared gap: the step the protocol requires never happened",
+ "intro_zh": "今天的条目几乎能归成同一类：合成器和客户端对「刚刚发生了什么」的认知只差一步，而这一步恰好是协议写明的。拒绝一把会话锁时没有把锁表面对象建出来，守规矩的客户端照规范去销毁它，Wayland 回一句 invalid object 就把连接断了；合成鼠标移动改了指针位置却没闭合指针帧，下一个真实帧里的滚动数据就被丢掉；给输入法发了 deactivate 却没跟 done，它便继续往应用里送按键；屏幕共享的遮挡盒没有跟着光标缩放一起变换，黑框就在共享流里满屏乱跑。断开、吞滚动、游戏里走路变顿、共享时漏内容——四个症状看着毫不相干，共同点只在代码里。还有一条根本不是缺陷：切工作区时背景闪一下，维护者说那正是 fade 的意思。",
+ "intro_en": "Nearly every entry today belongs to one family: the compositor and the client disagree by exactly one step, and that step is the one the protocol spells out. Refuse a session lock without creating the lock surface and a compliant client destroys an object that never existed — invalid object, connection gone. Move the pointer for simulated motion without closing the pointer frame and the next frame's scroll data is discarded. Send deactivate to the input method without the done that makes it take effect and the virtual keyboard keeps typing into the application. Draw the noscreenshare mask at unzoomed geometry and it slides across a shared screen. A dropped connection, swallowed scroll ticks, a character that stutters instead of walking, leaked content in a stream — four symptoms that share nothing on the surface and one cause pattern that only shows in the source. The last entry is not a defect at all: the wallpaper flash on a workspace switch is precisely what fade means.",
+ "highlights": [
+  {
+   "title_zh": "拒绝一把会话锁，却把守规矩的客户端踢下线",
+   "title_en": "Refusing a session lock, and dropping the client that played by the rules",
+   "body_zh": "hyprlock 已持锁、allow_session_lock_restore 保持默认 false 时，第二个 lock 客户端来申请 ext_session_lock_v1 会被拒绝——拒绝本身是对的，问题在时机：finished 是在还处理着 lock 请求时发出去的，锁已被标成 inert，于是客户端紧随其后的 get_lock_surface 只得到一行日志、锁表面对象没有创建。客户端随后按规范销毁锁与锁表面，销毁一个不存在的对象，Wayland 直接以 invalid object 50 断开它。这份报告值钱的地方是它把「协议上谁对」写清楚了：规范要求客户端在收到 finished 后必须销毁，所以断开是合成器的错，不是客户端的错。报告里还带了可跑的 QML 复现，修法一句话：即使锁已 inert 也要建出表面对象。",
+   "body_en": "When hyprlock holds the lock and allow_session_lock_restore stays at its default of false, a second lock client asking for ext_session_lock_v1 is supposed to be refused — and that refusal is correct. The bug is timing: finished goes out while the lock request is still being handled, the lock is already marked inert, so the client's immediate get_lock_surface only produces a log line and no surface object. The client then follows the spec and destroys the lock and its surfaces, destroying something that was never created, and Wayland kills the connection with invalid object 50. What makes this report worth reading is that it settles who is right: the spec obliges the client to destroy on finished, so the disconnect is the compositor's fault. A runnable QML repro is attached, and the fix is one sentence — create the surface even when the lock is inert.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17230",
+   "tag": "protocols"
+  },
+  {
+   "title_zh": "每次滚动掉一格：合成鼠标移动忘了关指针帧",
+   "title_en": "Every other scroll tick vanishes: simulated motion never closes the pointer frame",
+   "body_zh": "切工作区闪背景这类问题一眼能看出是合成器的事，这条不是：waybar 日历滚 6 格只翻 3 个月，看着像 waybar 或 GTK 的 bug。查下去才发现是 InputManager 那条合成鼠标移动的路径改了指针位置、却没有 sendPointerFrame；下一个真实输入帧到达时，GTK 的 Wayland 后端会先把上一帧还挂着的指针事件派出去，新一帧里的滚动值于是被丢掉。作者还点名两条已合并的旧 PR（#15003 绝对坐标跳转、#15599 pointer-warp）修过同样的漏洞——这说明它不是新缺陷，而是同一类「忘了闭合帧」在第三条路径上的复现，修复模式已经现成。补丁以附件提交，一行 sendPointerFrame() 就能验证。",
+   "body_en": "Some compositor bugs announce themselves; this one does not. Scrolling six ticks in a waybar calendar tooltip advances three months, which reads like a waybar or GTK defect. Following it back exposes the InputManager's simulated-motion path: it moves the pointer and never calls sendPointerFrame, so when the next genuine input frame arrives, GTK's Wayland backend delivers the pointer event still pending from the old frame and throws away the new frame's scroll data. The author also names two merged PRs (#15003 for absolute warp, #15599 for pointer warp) that closed this identical hole on other paths — which is the useful part: this is not a new defect class but the same forgotten frame on a third path, so the fix pattern already exists. A patch is attached, and a single sendPointerFrame() proves it.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17225",
+   "tag": "input"
+  },
+  {
+   "title_zh": "输入法被未聚焦窗口拉起来，deactivate 又不生效",
+   "title_en": "An unfocused window can raise the IME, and deactivate never takes effect",
+   "body_zh": "症状离题很远：在游戏里按住 W，人却一顿一顿地挪。推论是聚焦的窗口压根不支持 zwp_text_input_v3，输入法却仍是激活态，fcitx5 把按键转成了高频重复点击。两个口子都在 TextInput.cpp：onDisabled() 和 onReset() 会检查当前聚焦表面，onEnabled() 和 onCommit() 不检查；另外 commit 8eb3ecc（「input/TI: avoid UAF in destroy」，我核过，确实在该仓库）把 deactivateIME 挪进 destroy() 时传了 shouldCommit=false，结果 deactivate 发出去却没跟 zwp_input_method_v2.done——协议规定 deactivate 要等 done 才生效，所以 IME 的虚拟键盘一直在往里送输入。作者自陈这是 AI 协助的分析、接近推测，所以卡片只记 open，不当作结论。",
+   "body_en": "The symptom is far from the cause: holding W in a game makes the character move in stutters. The inference is that the focused window does not support zwp_text_input_v3 while the input method stays active, so fcitx5 converts key presses into rapid repeats. Two openings in TextInput.cpp: onDisabled() and onReset() test the focused surface, onEnabled() and onCommit() do not; and commit 8eb3ecc (input/TI: avoid UAF in destroy — I checked, it is in the repository) moved deactivateIME into destroy() with shouldCommit=false, leaving deactivate without the zwp_input_method_v2.done that the protocol says must follow before it takes effect, so the IME's virtual keyboard keeps feeding input. The author states the analysis was AI-assisted and closer to speculation than proof, so the card records it as open rather than settled.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17224",
+   "tag": "input"
+  },
+  {
+   "title_zh": "共享屏幕 + 光标缩放：遮挡盒不跟着变换，内容就漏了",
+   "title_en": "Screenshare plus cursor zoom: the mask does not transform, so content leaks",
+   "body_zh": "no_screen_share 的语义是「这块地方在共享流里不许看见」，实现方式是一块跟随窗口的遮挡盒。一旦开了光标缩放，这块盒子还按未缩放的几何画，于是它在流里漂移、把本应遮住的内容露出来——对正在共享的人来说这不是视觉小瑕疵，而是隐私边界失效。12 月 7 日有人用 0.57.2 复测确认原样存在；12 月 12 日 vaxerski 指向 PR #17231，改的正是「把光标缩放应用到遮挡盒」，+33/−16 三个文件。目前未合并、作者自己写「needs testing」，所以状态记 confirmed 而不是 fixed：原因是定位了，修复还没上路。",
+   "body_en": "no_screen_share means \"this area must not be visible in the outgoing stream\", implemented as a mask that follows the window. Turn cursor zoom on and the mask keeps its unzoomed geometry: it drifts across the stream and exposes what it is supposed to hide. For anyone actually sharing, that is not a cosmetic glitch but a broken privacy boundary. A 0.57.2 re-test on 7 December with screenshots confirms it is unchanged; on 12 December vaxerski pointed at PR #17231, which applies cursor zoom to those mask boxes — +33/−16 over three files, unmerged, with the author's own needs-testing note. Hence confirmed rather than fixed: cause located, fix not on the road yet.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/13150",
+   "tag": "screen-share"
+  },
+  {
+   "title_zh": "一年半后，overscan 终于有了不缩放画面的解法",
+   "title_en": "Eighteen months on, overscan finally has an answer that does not rescale",
+   "body_zh": "用电视当第二屏被自家 overscan 切边，这条线从 issue #277 起就一直在。8 月给出的「答复」只是把人指向 issue #11462，而这条 tracker 到今天仍然 open；PR #11464 走的是缩放渲染的路子，代价是文字变糊。今天的 #17227 换了个方向：不碰内容，在桌面外侧留一圈可调内边距，任何 GPU 都能用，边框里还能放状态信息、锁屏时也保留。它现在只是一个带两版 POC 补丁的功能请求、零回复，但对被切边的用户来说，这是目前为止第一个既不切边也不牺牲清晰度的方案——值得跟进，不能当成已修。",
+   "body_en": "A TV used as a second monitor cropping its own edges has been an open trail since issue #277. The accepted answer in August only redirected people to issue #11462, which is still open, while PR #11464 goes the scaling route and softens text. Today's #17227 turns sideways: leave the content untouched, reserve an adjustable inset outside the desktop, work on any GPU, and put status text in the frame where it survives the lock screen. It is still only a feature request with two POC patch branches and zero replies — but for someone with a cropped TV it is the first proposal that neither crops nor blurs. Worth following; not fixed.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17227",
+   "tag": "renderer"
+  }
+ ]
+}

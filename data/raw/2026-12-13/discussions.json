@@ -1,0 +1,479 @@
+[
+ {
+  "id": "gh-discussion-13150",
+  "kind": "discussion",
+  "number": 13150,
+  "title": "noscreenshare applications and layers visible on zoom in/zoom out",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13150",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-01-30T16:10:30Z",
+  "updated_at": "2026-12-12T22:21:53Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors",
+   "portals"
+  ]
+ },
+ {
+  "id": "gh-discussion-17230",
+  "kind": "discussion",
+  "number": 17230,
+  "title": "Hyprland report: refused session lock kills the client",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17230",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T19:35:54Z",
+  "updated_at": "2026-12-12T19:35:54Z",
+  "category": "Bugs - Other",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-14964",
+  "kind": "discussion",
+  "number": 14964,
+  "title": "The scrolling layout behaves oddly when switching between workspaces.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14964",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-06-04T03:15:51Z",
+  "updated_at": "2026-12-12T18:56:13Z",
+  "category": "Bugs - Layout",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17227",
+  "kind": "discussion",
+  "number": 17227,
+  "title": "Widgets that are not covered by anything (pointer, menu, window, etc.) + Hardware-agnostic and finely adjustable Underscan",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17227",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T15:47:05Z",
+  "updated_at": "2026-12-12T17:57:38Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-10092",
+  "kind": "discussion",
+  "number": 10092,
+  "title": "Overscan/Underscan support",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/10092",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-04-16T09:30:42Z",
+  "updated_at": "2026-12-12T17:44:14Z",
+  "category": "Bugs - DRM",
+  "answered": true,
+  "comments": 6,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17217",
+  "kind": "discussion",
+  "number": 17217,
+  "title": "fd leak in primary selection",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17217",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-11T08:27:56Z",
+  "updated_at": "2026-12-12T17:25:33Z",
+  "category": "Bugs - Other",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-15220",
+  "kind": "discussion",
+  "number": 15220,
+  "title": "Scrolling: fit expand not working",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15220",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-06-24T04:33:05Z",
+  "updated_at": "2026-12-12T16:34:07Z",
+  "category": "Bugs - Layout",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-16780",
+  "kind": "discussion",
+  "number": 16780,
+  "title": "Named workspace animations don't change directions",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16780",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-01T09:32:29Z",
+  "updated_at": "2026-12-12T15:35:55Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "workspaces",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17226",
+  "kind": "discussion",
+  "number": 17226,
+  "title": "Add a way to clip vertical scrolling layout to a monitor's usable area",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17226",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T13:42:26Z",
+  "updated_at": "2026-12-12T13:42:26Z",
+  "category": "Feature requests - Layouts",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17225",
+  "kind": "discussion",
+  "number": 17225,
+  "title": "Hyprland not closing the pointer frame for simulated Mouse Movements",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17225",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T09:49:42Z",
+  "updated_at": "2026-12-12T09:49:42Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-17201",
+  "kind": "discussion",
+  "number": 17201,
+  "title": "HDR and SDR should be first-class citizens",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17201",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T09:39:09Z",
+  "updated_at": "2026-12-12T09:00:20Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17224",
+  "kind": "discussion",
+  "number": 17224,
+  "title": "`zwp_input_method_v2` being wrongly activated by unfocused window & incomplete cleanup when deactivation",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17224",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T06:29:59Z",
+  "updated_at": "2026-12-12T06:29:59Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-12474",
+  "kind": "discussion",
+  "number": 12474,
+  "title": "Background flashes for a moment when switching between workspaces with fade animation",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12474",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-11-26T14:33:25Z",
+  "updated_at": "2026-12-12T05:30:44Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17222",
+  "kind": "discussion",
+  "number": 17222,
+  "title": "Cross-workspace window swap leaves the moved window suspended (xdg_toplevel.suspended never refreshed)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17222",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T04:56:16Z",
+  "updated_at": "2026-12-12T04:57:01Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17221",
+  "kind": "discussion",
+  "number": 17221,
+  "title": "Cross-GPU (AMD iGPU → NVIDIA primary) Wayland clients render blank: external-only DRM_FORMAT_MOD_LINEAR stripped & CGLTexture binds GL_TEXTURE_2D",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17221",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T03:25:04Z",
+  "updated_at": "2026-12-12T03:25:17Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "nvidia",
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-17220",
+  "kind": "discussion",
+  "number": 17220,
+  "title": "Cross-workspace window swap leaves the moved window suspended (xdg_toplevel.suspended never refreshed)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17220",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T03:17:18Z",
+  "updated_at": "2026-12-12T03:17:38Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17035",
+  "kind": "discussion",
+  "number": 17035,
+  "title": "Keys being dropped while a key with no-modifier bind is held",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17035",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-18T14:45:23Z",
+  "updated_at": "2026-12-12T00:00:18Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-16801",
+  "kind": "discussion",
+  "number": 16801,
+  "title": "Repeated crashes after 0.57.0",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16801",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-02T07:29:50Z",
+  "updated_at": "2026-12-11T18:55:37Z",
+  "category": "Bugs - Crashes",
+  "answered": true,
+  "comments": 8,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17213",
+  "kind": "discussion",
+  "number": 17213,
+  "title": "[user error] kb_layout does not accept gb/ua layouts despite accepting us/cz",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17213",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T20:15:43Z",
+  "updated_at": "2026-12-11T16:43:14Z",
+  "category": "Bugs - Config",
+  "answered": true,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17016",
+  "kind": "discussion",
+  "number": 17016,
+  "title": "Float and center a lone window in a workspace",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17016",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-16T20:20:04Z",
+  "updated_at": "2026-12-10T22:08:26Z",
+  "category": "Q&A",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17215",
+  "kind": "discussion",
+  "number": 17215,
+  "title": "sdr_eotf changes are never applied on 0.57.2 (monitor rule and render:cm_sdr_eotf)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17215",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T21:12:33Z",
+  "updated_at": "2026-12-10T21:22:38Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors",
+   "window-rules",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17216",
+  "kind": "discussion",
+  "number": 17216,
+  "title": "Flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17216",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T21:18:42Z",
+  "updated_at": "2026-12-10T21:18:42Z",
+  "category": "Bugs - Other",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17214",
+  "kind": "discussion",
+  "number": 17214,
+  "title": "[superseded] sdr_eotf changes are never applied on 0.57.2",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17214",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T21:09:38Z",
+  "updated_at": "2026-12-10T21:12:56Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-16586",
+  "kind": "discussion",
+  "number": 16586,
+  "title": "XF86ScreenSaver binding never fire",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16586",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-18T15:02:55Z",
+  "updated_at": "2026-12-10T20:51:55Z",
+  "category": "Bugs - Config",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors",
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-17212",
+  "kind": "discussion",
+  "number": 17212,
+  "title": "Floating window keeps a stale draw offset when it leaves a special workspace during its slide animation",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17212",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T19:16:16Z",
+  "updated_at": "2026-12-10T19:16:28Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17211",
+  "kind": "discussion",
+  "number": 17211,
+  "title": "Screen sharing is doing only 1 FPS after a while and when workspace is hidden",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17211",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T17:28:38Z",
+  "updated_at": "2026-12-10T17:28:38Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "monitors",
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-16765",
+  "kind": "discussion",
+  "number": 16765,
+  "title": "When the capslock is on from my laptop's built in keyboard it overrides the bluetooth keyboard's capslock turn off call when i change window.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16765",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-31T12:25:01Z",
+  "updated_at": "2026-12-10T16:09:16Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 7,
+  "tags": [
+   "keybinds",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-12789",
+  "kind": "discussion",
+  "number": 12789,
+  "title": "top layers just stays above when launched when in fullscreen.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12789",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-12-31T15:16:53Z",
+  "updated_at": "2026-12-10T13:37:22Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17210",
+  "kind": "discussion",
+  "number": 17210,
+  "title": "don't_fuck_with_master = true",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17210",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T12:56:20Z",
+  "updated_at": "2026-12-10T13:02:52Z",
+  "category": "Feature requests - Layouts",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-12591",
+  "kind": "discussion",
+  "number": 12591,
+  "title": "Workspace monitor wrapping",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12591",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-12-07T21:42:26Z",
+  "updated_at": "2026-12-10T10:08:22Z",
+  "category": "Feature requests - Window management",
+  "answered": true,
+  "comments": 5,
+  "tags": [
+   "monitors",
+   "workspaces"
+  ]
+ }
+]

@@ -28,7 +28,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 004 期</span><span class="en">ED. 004</span>
+      <span class="zh">第 005 期</span><span class="en">ED. 005</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link active">
@@ -60,7 +60,7 @@
 <main id="main">
 <section class="hero">
   <p class="eyebrow">
-<span class="zh">第 004 期 · 每日测绘 · PRESS START</span><span class="en">ED. 004 · DAILY SURVEY · PRESS START</span>  </p>
+<span class="zh">第 005 期 · 每日测绘 · PRESS START</span><span class="en">ED. 005 · DAILY SURVEY · PRESS START</span>  </p>
   <h1><span class="zh">Hyprland 生态，<br>每天重测。</span><span class="en">Map the Hyprland ecosystem,<br>one survey a day.</span></h1>
   <p class="hero-sub"><span class="bi zh">配置、问题、版本与迁移。一张每天更新的索引，每条都带来源与适用版本。</span><span class="bi en">Configs, issues, releases and migrations. A daily index where every entry carries a source and the version it applies to.</span></p>
   <div class="hero-actions">
@@ -70,22 +70,22 @@
 </section>
 
 <section class="hud" aria-label="Edition statistics">
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>68</strong></div>
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>53</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>78</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>63</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">配置</span><span class="bi en">LOADOUTS</span></span><strong>10</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">迁移对照</span><span class="bi en">PATCHES</span></span><strong>13</strong></div>
 </section>
 
 <section class="stage-card">
   <div>
-    <p class="stage-code">STG-004 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-12</p>
-    <h2><span class="bi zh">0.57 的很多「崩溃」是资源判决：实时预算、GPU 复位，和锁屏后漏掉的 fd</span><span class="bi en">Most 0.57 &#34;crashes&#34; were resource verdicts: a realtime budget, a GPU reset, and fds leaking behind the lock screen</span></h2>
-    <p class="lede"><span class="bi zh">今天的条目意外地围绕同一件事：会话怎么死。一条吵了一个月的崩溃帖终于有了结论，而结论不是 Hyprland 崩了——是主线程卡在内核里超过实时 CPU 预算，被 RLIMIT_RTTIME 直接 SIGKILL，日志自然断在半行，也没有 coredump。同一天夜里还有八次 GPU 复位把合成器推到同一行 abort，以及一个锁屏后才发作的 fd 泄漏。三者共同的教训是：看到「随机崩溃、无报告」时，先分清是内核杀了你、驱动先坏了，还是合成器自己在资源耗尽后退出——这三种情况的处置完全不同。另外两条老问题一条彻底没有进展（具名工作区动画方向），一条一年后终于拿到了能跑的 Lua 写法。</span><span class="bi en">Today&#39;s entries keep circling one question: how a session dies. A crash thread that ran for a month finally has an answer, and the answer is not that Hyprland crashed — the main thread sat inside the kernel past its realtime CPU budget and RLIMIT_RTTIME sent an SIGKILL, which is why logs stop mid-line and no coredump appears. The same evening, eight GPU resets pushed the compositor onto the same deliberate abort line, and a leak behind the lock screen made windows stop opening. The shared lesson: when a report says random crashes with no backtrace, first decide whether the kernel killed the process, the driver failed first, or the compositor bowed out after running out of a resource — the three need completely different responses. Two older threads round it out: a named-workspace animation bug with no fix in sight, and a one-year-old request that finally got Lua code that works.</span></p>
+    <p class="stage-code">STG-005 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-13</p>
+    <h2><span class="bi zh">五条报告，一个共同的缺口：协议要求的那一步没走</span><span class="bi en">Five reports, one shared gap: the step the protocol requires never happened</span></h2>
+    <p class="lede"><span class="bi zh">今天的条目几乎能归成同一类：合成器和客户端对「刚刚发生了什么」的认知只差一步，而这一步恰好是协议写明的。拒绝一把会话锁时没有把锁表面对象建出来，守规矩的客户端照规范去销毁它，Wayland 回一句 invalid object 就把连接断了；合成鼠标移动改了指针位置却没闭合指针帧，下一个真实帧里的滚动数据就被丢掉；给输入法发了 deactivate 却没跟 done，它便继续往应用里送按键；屏幕共享的遮挡盒没有跟着光标缩放一起变换，黑框就在共享流里满屏乱跑。断开、吞滚动、游戏里走路变顿、共享时漏内容——四个症状看着毫不相干，共同点只在代码里。还有一条根本不是缺陷：切工作区时背景闪一下，维护者说那正是 fade 的意思。</span><span class="bi en">Nearly every entry today belongs to one family: the compositor and the client disagree by exactly one step, and that step is the one the protocol spells out. Refuse a session lock without creating the lock surface and a compliant client destroys an object that never existed — invalid object, connection gone. Move the pointer for simulated motion without closing the pointer frame and the next frame&#39;s scroll data is discarded. Send deactivate to the input method without the done that makes it take effect and the virtual keyboard keeps typing into the application. Draw the noscreenshare mask at unzoomed geometry and it slides across a shared screen. A dropped connection, swallowed scroll ticks, a character that stutters instead of walking, leaked content in a stream — four symptoms that share nothing on the surface and one cause pattern that only shows in the source. The last entry is not a defect at all: the wallpaper flash on a workspace switch is precisely what fade means.</span></p>
   </div>
   <div class="stage-side">
     <div>
       <div class="mini-row"><span><span class="bi zh">版本线</span><span class="bi en">RELEASE</span></span><b>0.57</b></div>
-      <div class="mini-row"><span><span class="bi zh">要点</span><span class="bi en">SIGNALS</span></span><b>6</b></div>
+      <div class="mini-row"><span><span class="bi zh">要点</span><span class="bi en">SIGNALS</span></span><b>5</b></div>
       <div class="mini-row"><span><span class="bi zh">下一次</span><span class="bi en">NEXT RUN</span></span><b>08:00 HKT</b></div>
     </div>
     <a class="btn" href="briefs.html"><span class="bi zh">开始阅读</span><span class="bi en">START STAGE</span> →</a>
@@ -99,117 +99,117 @@
     <p class="section-sub"><span class="bi zh">过去 30 天的问题、讨论与版本</span><span class="bi en">issues, threads and releases from the last 30 days</span></p>
   </header>
   <div class="entry-grid">
-<article class="card item-card" data-status="fixed" data-kind="discussion"
-         data-tags="crashes performance" data-search="repeated crashes after 0.57.0 0.57 之后的「崩溃」，其实是被内核杀掉的 four reporters converged on one mechanism: the log stops mid-line, no coredump is written, and the session comes back in --safe-mode. on intel the main thread was stuck inside i915 and the watchdog killed it a second later; on nouveau with a displayport power-cycle, bpftrace caught the kernel&#39;s realtime cpu budget (rlimit_rttime) firing. vaxerski&#39;s first reply argued the trace showed an exit rather than a real bug. what actually closed it is pr #16843, which stopped requesting realtime scheduling altogether — the commit that landed, cce85dc11 &#34;init: stop acquiring realtime scheduling&#34;, ships in 0.57.2 and its message names the exact failure: a kernel call that outlives the budget earns an uncatchable sigkill. the hash quoted in the accepted answer (b616b54) no longer resolves in the repository. 四位报告者最终收敛到同一个机制：日志断在半行里、没有生成 coredump、会话以 --safe-mode 重启。intel 机器上主线程卡在 i915 内部，一秒后被看门狗结束；nouveau 上拔插 dp 显示器，bpftrace 抓到内核的实时 cpu 预算（rlimit_rttime）触发。vaxerski 最初的判断是这份日志更像正常退出而不是真 bug。真正结案的是 pr #16843，彻底停止申请实时调度；落到 0.57.2 的提交是 cce85dc11「init: stop acquiring realtime scheduling」，提交说明写明了失败原因：内核调用超出预算，进程收到不可捕获的 sigkill。被采纳的回答里引用的哈希 b616b54 在仓库里已经查不到。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-fixed"><span class="bi zh">已修复</span><span class="bi en">Fixed</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-12">2026-12-12</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/16801" target="_blank" rel="noopener"><span class="bi zh">0.57 之后的「崩溃」，其实是被内核杀掉的</span><span class="bi en">Repeated crashes after 0.57.0</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">四位报告者最终收敛到同一个机制：日志断在半行里、没有生成 coredump、会话以 --safe-mode 重启。Intel 机器上主线程卡在 i915 内部，一秒后被看门狗结束；nouveau 上拔插 DP 显示器，bpftrace 抓到内核的实时 CPU 预算（RLIMIT_RTTIME）触发。vaxerski 最初的判断是这份日志更像正常退出而不是真 bug。真正结案的是 PR #16843，彻底停止申请实时调度；落到 0.57.2 的提交是 cce85dc11「init: stop acquiring realtime scheduling」，提交说明写明了失败原因：内核调用超出预算，进程收到不可捕获的 SIGKILL。被采纳的回答里引用的哈希 b616b54 在仓库里已经查不到。</span><span class="bi en">Four reporters converged on one mechanism: the log stops mid-line, no coredump is written, and the session comes back in --safe-mode. On Intel the main thread was stuck inside i915 and the watchdog killed it a second later; on nouveau with a DisplayPort power-cycle, bpftrace caught the kernel&#39;s realtime CPU budget (RLIMIT_RTTIME) firing. vaxerski&#39;s first reply argued the trace showed an exit rather than a real bug. What actually closed it is PR #16843, which stopped requesting realtime scheduling altogether — the commit that landed, cce85dc11 &#34;init: stop acquiring realtime scheduling&#34;, ships in 0.57.2 and its message names the exact failure: a kernel call that outlives the budget earns an uncatchable SIGKILL. The hash quoted in the accepted answer (b616b54) no longer resolves in the repository.</span></p>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#crashes</span><span class="tag">#performance</span>    </div>
-    <div class="meta mono">
-<span>0.57.0 → 0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 8</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="confirmed" data-kind="discussion"
-         data-tags="workspaces renderer" data-search="named workspace animations don&#39;t change directions 具名工作区的切换动画永远朝同一个方向 named workspaces have no numbered id, so the direction test in src/output/monitor.cpp collapses: animtoleft is built from numberedid() of the outgoing and incoming workspace, both of which are empty for a named one, leaving the flag false on every switch. two users reproduced it on 0.57.2 by stepping r-1 and r+1 across a named workspace — both moves slide the same way. the line the report points at still reads the same on main today, so the analysis holds; nobody has fixed it. 具名工作区没有数字 id，src/output/monitor.cpp 里的方向判断因此失效：animtoleft 由新旧两个工作区的 numberedid() 算出，具名工作区两边都取不到值，标志恒为 false。两位用户在 0.57.2 上用 r-1 与 r+1 跨越一个具名工作区，两次滑动方向一致。报告指向的那几行今天在 main 上还是原样，所以结论成立，只是还没有人修。">
+<article class="card item-card" data-status="confirmed" data-kind="discussion"
+         data-tags="screen-share renderer cursor" data-search="noscreenshare applications and layers visible on zoom in/zoom out 开屏幕共享时，被 no_screen_share 遮住的窗口会跟着光标缩放乱跑 in an outgoing stream, a window covered by a no_screen_share rule is supposed to stay a uniform black rectangle. switch cursor zoom on and that rectangle is drawn at its unzoomed geometry: it slides across the stream and uncovers whatever sits behind it. a re-test on 0.57.2 on 7 december, with screenshots, shows the behaviour unchanged; on 12 december vaxerski pointed at pr #17231 (screenshare: apply cursor zoom to noscreenshare boxes, +33/−16 across three files), still open, with the author&#39;s own note that it needs testing. the cause is therefore pinned down — the mask is not transformed along with the zoom — while the patch has landed neither in main nor in any release. 分享屏幕时，被 no_screen_share 规则挡住的窗口在共享流里本应是一块稳定的黑框；一开光标缩放，这个黑框就按未缩放的位置画，于是满屏漂移、把下面的内容露出来。12 月 7 日有人在 0.57.2 上复测，截图说明问题原样存在；12 月 12 日维护者 vaxerski 回帖给出 pr #17231（「screenshare: apply cursor zoom to noscreenshare boxes」，+33/−16 三个文件），目前仍未合并，pr 正文自己写着「needs testing should be good tho」。也就是说成因已经定位清楚——遮挡盒没有跟着缩放变换——但补丁既没进 main，也没进任何发布版。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-confirmed"><span class="bi zh">已确认</span><span class="bi en">Confirmed</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-12">2026-12-12</time>
+    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/16780" target="_blank" rel="noopener"><span class="bi zh">具名工作区的切换动画永远朝同一个方向</span><span class="bi en">Named workspace animations don&#39;t change directions</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/13150" target="_blank" rel="noopener"><span class="bi zh">开屏幕共享时，被 no_screen_share 遮住的窗口会跟着光标缩放乱跑</span><span class="bi en">noscreenshare applications and layers visible on zoom in/zoom out</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">具名工作区没有数字 id，src/output/Monitor.cpp 里的方向判断因此失效：ANIMTOLEFT 由新旧两个工作区的 numberedID() 算出，具名工作区两边都取不到值，标志恒为 false。两位用户在 0.57.2 上用 r-1 与 r+1 跨越一个具名工作区，两次滑动方向一致。报告指向的那几行今天在 main 上还是原样，所以结论成立，只是还没有人修。</span><span class="bi en">Named workspaces have no numbered id, so the direction test in src/output/Monitor.cpp collapses: ANIMTOLEFT is built from numberedID() of the outgoing and incoming workspace, both of which are empty for a named one, leaving the flag false on every switch. Two users reproduced it on 0.57.2 by stepping r-1 and r+1 across a named workspace — both moves slide the same way. The line the report points at still reads the same on main today, so the analysis holds; nobody has fixed it.</span></p>
+  <p class="card-summary"><span class="bi zh">分享屏幕时，被 no_screen_share 规则挡住的窗口在共享流里本应是一块稳定的黑框；一开光标缩放，这个黑框就按未缩放的位置画，于是满屏漂移、把下面的内容露出来。12 月 7 日有人在 0.57.2 上复测，截图说明问题原样存在；12 月 12 日维护者 vaxerski 回帖给出 PR #17231（「screenshare: apply cursor zoom to noscreenshare boxes」，+33/−16 三个文件），目前仍未合并，PR 正文自己写着「needs testing should be good tho」。也就是说成因已经定位清楚——遮挡盒没有跟着缩放变换——但补丁既没进 main，也没进任何发布版。</span><span class="bi en">In an outgoing stream, a window covered by a no_screen_share rule is supposed to stay a uniform black rectangle. Switch cursor zoom on and that rectangle is drawn at its unzoomed geometry: it slides across the stream and uncovers whatever sits behind it. A re-test on 0.57.2 on 7 December, with screenshots, shows the behaviour unchanged; on 12 December vaxerski pointed at PR #17231 (screenshare: apply cursor zoom to noscreenshare boxes, +33/−16 across three files), still open, with the author&#39;s own note that it needs testing. The cause is therefore pinned down — the mask is not transformed along with the zoom — while the patch has landed neither in main nor in any release.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#workspaces</span><span class="tag">#renderer</span>    </div>
+<span class="tag">#screen-share</span><span class="tag">#renderer</span><span class="tag">#cursor</span>    </div>
     <div class="meta mono">
-<span>0.57.0, 0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="protocols crashes layers" data-search="hyprland report: refused session lock kills the client 被拒绝的会话锁，会把守规矩的客户端直接踢下线 a detailed new report: hyprlock already holds the lock, with misc:allow_session_lock_restore left at its default of false, and quickshell&#39;s wlsessionlock then requests ext_session_lock_v1 too. hyprland refuses and sends finished as the protocol demands — but it sends it while still handling the client&#39;s lock request, by which point the lock is already marked inert. the get_lock_surface the client sent straight after lock gets only &#34;lock is trying to send getlocksurface after it&#39;s inert&#34;, and no surface is created. the client then does exactly what the spec instructs on finished — destroy the lock and its surfaces — and destroys an object that never existed; wayland replies invalid object 50 and the connection dies (quickshell exits 255). the report attaches the wayland_debug trace and a runnable qml repro, and flags that ongetlocksurface has the same early return for an invalid output. the fix is short: create the surface even on an inert lock, so the client&#39;s destroy has a target. 一份细节很足的新报告：hyprlock 已持有锁（misc:allow_session_lock_restore 保持默认 false），此时 quickshell 的 wlsessionlock 也来申请 ext_session_lock_v1。hyprland 按协议拒绝、发 finished——但发的时候还在处理对方的 lock 请求，锁对象已被标成 inert；客户端紧跟 lock 发出的 get_lock_surface 只拿到一行「lock is trying to send getlocksurface after it&#39;s inert」，锁表面对象压根没建。客户端于是照协议在收到 finished 后销毁锁与锁表面，销毁一个从未存在的对象，wayland 回 invalid object 50，连接断开（quickshell 退出码 255）。报告附了 wayland_debug 轨迹与可直接跑的 qml 复现，并指出 ongetlocksurface 对无效 output 也有同样的提前返回。修法很短：即使锁已 inert，也要把表面对象建出来，好让客户端的 destroy 有着落。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17230" target="_blank" rel="noopener"><span class="bi zh">被拒绝的会话锁，会把守规矩的客户端直接踢下线</span><span class="bi en">Hyprland report: refused session lock kills the client</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">一份细节很足的新报告：hyprlock 已持有锁（misc:allow_session_lock_restore 保持默认 false），此时 Quickshell 的 WlSessionLock 也来申请 ext_session_lock_v1。Hyprland 按协议拒绝、发 finished——但发的时候还在处理对方的 lock 请求，锁对象已被标成 inert；客户端紧跟 lock 发出的 get_lock_surface 只拿到一行「Lock is trying to send getLockSurface after it&#39;s inert」，锁表面对象压根没建。客户端于是照协议在收到 finished 后销毁锁与锁表面，销毁一个从未存在的对象，Wayland 回 invalid object 50，连接断开（Quickshell 退出码 255）。报告附了 WAYLAND_DEBUG 轨迹与可直接跑的 QML 复现，并指出 onGetLockSurface 对无效 output 也有同样的提前返回。修法很短：即使锁已 inert，也要把表面对象建出来，好让客户端的 destroy 有着落。</span><span class="bi en">A detailed new report: hyprlock already holds the lock, with misc:allow_session_lock_restore left at its default of false, and Quickshell&#39;s WlSessionLock then requests ext_session_lock_v1 too. Hyprland refuses and sends finished as the protocol demands — but it sends it while still handling the client&#39;s lock request, by which point the lock is already marked inert. The get_lock_surface the client sent straight after lock gets only &#34;Lock is trying to send getLockSurface after it&#39;s inert&#34;, and no surface is created. The client then does exactly what the spec instructs on finished — destroy the lock and its surfaces — and destroys an object that never existed; Wayland replies invalid object 50 and the connection dies (Quickshell exits 255). The report attaches the WAYLAND_DEBUG trace and a runnable QML repro, and flags that onGetLockSurface has the same early return for an invalid output. The fix is short: create the surface even on an inert lock, so the client&#39;s destroy has a target.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">客户端侧能躲：caelestia shell 撞上同一问题后，在 #2409 里改掉了启动时恢复自己锁屏的逻辑。合成器这一侧仍未修。</span><span class="bi en">Client-side avoidance exists: caelestia shell hit this same failure and changed its startup lock-restore in #2409. The compositor side remains unfixed.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#protocols</span><span class="tag">#crashes</span><span class="tag">#layers</span>    </div>
+    <div class="meta mono">
+<span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="clipboard performance" data-search="fd leak in primary selection 锁屏期间写 primary selection 会漏 fd filed with no replies: while the session is locked, setting primary selection from a client that has no data_device leaks one file descriptor per copy. the attached log says it plainly — setselection reaches &#34;cannot send selection to a client without a data_device&#34; and the source is never released. twenty wl-copy --primary calls from an ssh session over the locked screen reproduce it, and the symptom users meet first is duller than the leak: once the fd limit is hit, existing windows close when you interact with them and new ones refuse to open. 一条还没有回复的报告：会话锁屏时，从一个没有 data_device 的客户端写入 primary selection，每次拷贝漏掉一个 fd。日志把失败点写得很清楚——setselection 走到「cannot send selection to a client without a data_device」就停下，选源没有被释放。在锁屏状态下从 ssh 会话连跑 20 次 wl-copy --primary 即可复现；用户最先感知到的症状比泄漏本身更钝：fd 用尽后，已有窗口一交互就关，新窗口开不出来。">
+         data-tags="workspaces layouts" data-search="the scrolling layout behaves oddly when switching between workspaces. scrolling 布局切工作区时会横滑一下再消失，但维护者复现不了 an old june thread was bumped on the 12th: with a scrolling layout, moving from one populated workspace to another makes the whole viewport slide sideways and then disappear mid-animation. the reporter narrowed it down himself — it only shows when you switch in without first focusing the target workspace&#39;s rightmost column; touch the last column first and it behaves. a second user posted their config (column_width 0.9, fullscreen_on_one_column, follow_focus) to show that a fade workspaces animation, and every windows style from slide to popin to gnomed, fails to suppress the slide. hachimagi could not reproduce it in november and asked whether either of them still could; nobody has answered. so it is neither a confirmed defect nor a fix — the card stays open. 六月的老帖在 12 日被顶起来：scrolling 布局下从一个有多个窗口的工作区切到另一个，整个视口会横着滑一段、然后在动画中途突然不见。报告人自己把范围收窄了——只有切过去之后没有先选到目标工作区最右侧那一列时才会出现，先聚焦最后一列就正常。另一位用户贴出自己的配置（column_width 0.9、fullscreen_on_one_column、follow_focus），说明把 workspaces 动画换成 fade、试遍 windows 的 slide/popin/gnomed 都压不住这股横向滑动。11 月 1 日 hachimagi 在当时的版本上无法复现，问两人是否还有——此后无人回复。所以现在既不能说它是 bug，也不能说它已修，卡片保持 open。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-12">2026-12-12</time>
+    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/17217" target="_blank" rel="noopener"><span class="bi zh">锁屏期间写 primary selection 会漏 fd</span><span class="bi en">fd leak in primary selection</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/14964" target="_blank" rel="noopener"><span class="bi zh">scrolling 布局切工作区时会横滑一下再消失，但维护者复现不了</span><span class="bi en">The scrolling layout behaves oddly when switching between workspaces.</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">一条还没有回复的报告：会话锁屏时，从一个没有 data_device 的客户端写入 primary selection，每次拷贝漏掉一个 fd。日志把失败点写得很清楚——setSelection 走到「cannot send selection to a client without a data_device」就停下，选源没有被释放。在锁屏状态下从 ssh 会话连跑 20 次 wl-copy --primary 即可复现；用户最先感知到的症状比泄漏本身更钝：fd 用尽后，已有窗口一交互就关，新窗口开不出来。</span><span class="bi en">Filed with no replies: while the session is locked, setting primary selection from a client that has no data_device leaks one file descriptor per copy. The attached log says it plainly — setSelection reaches &#34;cannot send selection to a client without a data_device&#34; and the source is never released. Twenty wl-copy --primary calls from an ssh session over the locked screen reproduce it, and the symptom users meet first is duller than the leak: once the fd limit is hit, existing windows close when you interact with them and new ones refuse to open.</span></p>
+  <p class="card-summary"><span class="bi zh">六月的老帖在 12 日被顶起来：scrolling 布局下从一个有多个窗口的工作区切到另一个，整个视口会横着滑一段、然后在动画中途突然不见。报告人自己把范围收窄了——只有切过去之后没有先选到目标工作区最右侧那一列时才会出现，先聚焦最后一列就正常。另一位用户贴出自己的配置（column_width 0.9、fullscreen_on_one_column、follow_focus），说明把 workspaces 动画换成 fade、试遍 windows 的 slide/popin/gnomed 都压不住这股横向滑动。11 月 1 日 hachimagi 在当时的版本上无法复现，问两人是否还有——此后无人回复。所以现在既不能说它是 bug，也不能说它已修，卡片保持 open。</span><span class="bi en">An old June thread was bumped on the 12th: with a scrolling layout, moving from one populated workspace to another makes the whole viewport slide sideways and then disappear mid-animation. The reporter narrowed it down himself — it only shows when you switch in without first focusing the target workspace&#39;s rightmost column; touch the last column first and it behaves. A second user posted their config (column_width 0.9, fullscreen_on_one_column, follow_focus) to show that a fade workspaces animation, and every windows style from slide to popin to gnomed, fails to suppress the slide. hachimagi could not reproduce it in November and asked whether either of them still could; nobody has answered. So it is neither a confirmed defect nor a fix — the card stays open.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#clipboard</span><span class="tag">#performance</span>    </div>
+<span class="tag">#workspaces</span><span class="tag">#layouts</span>    </div>
+    <div class="meta mono">
+<span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="renderer monitors layers ai-policy" data-search="widgets that are not covered by anything (pointer, menu, window, etc.) + hardware-agnostic and finely adjustable underscan 屏幕内边距 + 永不被遮挡的桌面控件：一份带两版补丁的功能请求 a feature request in french, from a 17-year-old who is building his own desktop environment. two asks. one: a class of on-screen widgets nothing can ever cover — not menus, not windows, not drag thumbnails — with the pointer either floating above them and clickable, hidden beneath them, or stopped at their edge. two: a per-monitor adjustable inset, functionally the underscan gnome and kde expose on amd through amdgpu, but on any gpu and without rescaling the desktop: the frame sits outside the usable area, so glyphs stay sharp — explicitly contrasted with #11464, which shrinks the render and softens text. he shipped two patch branches against 0.57.2 using the lua config (the second is 20 files, +353/−25) plus vm recordings: live colour changes, status text inside the frame, the frame surviving the lock screen, oversized values rejected. the request carries a subtext of its own: he says his english is too poor, the coc forbids machine translation and ai-written communication, so he wrote in his mother tongue and admits claude code did the patches and the translation. no maintainer response yet. 一份用法语写的功能请求，作者是个 17 岁、正在自建桌面环境 pxde 的法国人。他要两样：一是一类任何东西都盖不住的屏幕控件——菜单、窗口、拖拽缩略图不行，光标也只能选「浮在上面可点」「压在下面不可见」「卡在边缘」三种行为之一；二是每块屏可独立调节的内边距，作用相当于 gnome/kde 在 amd 上通过 amdgpu 提供的 underscan，但不绑显卡（nvidia/intel 同样能用），而且不缩放桌面内容——边框在可用区域之外，文字保持清晰，这正是他与 #11464 那种「缩小画面去 overscan」做法的区别。为此他给了两个基于 0.57.2、使用 lua 配置的分支补丁（后者 20 文件 +353/−25），并附 vm 录像：边框可实时改色、可在边框里放状态信息、锁屏界面上也保留、超宽会被拒绝。请求本身还带一层张力：他说自己英文太差，而仓库 coc 禁止在线翻译器与 ai 代写的沟通，于是用母语写，并承认补丁与翻译都借了 claude code。维护者暂无回应。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17227" target="_blank" rel="noopener"><span class="bi zh">屏幕内边距 + 永不被遮挡的桌面控件：一份带两版补丁的功能请求</span><span class="bi en">Widgets that are not covered by anything (pointer, menu, window, etc.) + Hardware-agnostic and finely adjustable Underscan</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">一份用法语写的功能请求，作者是个 17 岁、正在自建桌面环境 pxde 的法国人。他要两样：一是一类任何东西都盖不住的屏幕控件——菜单、窗口、拖拽缩略图不行，光标也只能选「浮在上面可点」「压在下面不可见」「卡在边缘」三种行为之一；二是每块屏可独立调节的内边距，作用相当于 GNOME/KDE 在 AMD 上通过 amdgpu 提供的 underscan，但不绑显卡（Nvidia/Intel 同样能用），而且不缩放桌面内容——边框在可用区域之外，文字保持清晰，这正是他与 #11464 那种「缩小画面去 overscan」做法的区别。为此他给了两个基于 0.57.2、使用 Lua 配置的分支补丁（后者 20 文件 +353/−25），并附 VM 录像：边框可实时改色、可在边框里放状态信息、锁屏界面上也保留、超宽会被拒绝。请求本身还带一层张力：他说自己英文太差，而仓库 CoC 禁止在线翻译器与 AI 代写的沟通，于是用母语写，并承认补丁与翻译都借了 Claude Code。维护者暂无回应。</span><span class="bi en">A feature request in French, from a 17-year-old who is building his own desktop environment. Two asks. One: a class of on-screen widgets nothing can ever cover — not menus, not windows, not drag thumbnails — with the pointer either floating above them and clickable, hidden beneath them, or stopped at their edge. Two: a per-monitor adjustable inset, functionally the underscan GNOME and KDE expose on AMD through amdgpu, but on any GPU and without rescaling the desktop: the frame sits outside the usable area, so glyphs stay sharp — explicitly contrasted with #11464, which shrinks the render and softens text. He shipped two patch branches against 0.57.2 using the Lua config (the second is 20 files, +353/−25) plus VM recordings: live colour changes, status text inside the frame, the frame surviving the lock screen, oversized values rejected. The request carries a subtext of its own: he says his English is too poor, the CoC forbids machine translation and AI-written communication, so he wrote in his mother tongue and admits Claude Code did the patches and the translation. No maintainer response yet.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#renderer</span><span class="tag">#monitors</span><span class="tag">#layers</span><span class="tag">#ai-policy</span>    </div>
     <div class="meta mono">
 <span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
-</article><article class="card item-card" data-status="open" data-kind="issue"
-         data-tags="renderer crashes nvidia" data-search="attempt to handle gpu resets properly gpu 复位本可救活会话，合成器却选了 abort a year-old low-priority renderer issue with one sentence of substance: today hyprland aborts when the gpu resets, and it could instead survive and let reset-aware apps keep running. today&#39;s comment widens the evidence with an amd case — path of exile 2 under proton on a navi 33, mesa 26.3.1, produced eight gpu resets in one evening; xwayland died inside mesa and hyprland aborted in chypropenglimpl::begin with gl_innocent_context_reset. the earlier nvidia data point fails identically with gl_guilty_context_reset after an xid 32 burst, so both vendors stop on the same planned assertion: the fault arrives first, the abort is the compositor&#39;s own. 一条挂了一年的低优先级渲染问题，实质只有一句：gpu 复位时 hyprland 直接 abort，而它本可以撑过去、让支持复位的应用继续跑。今天新补的评论把证据扩到 amd：navi 33 上用 proton 跑 path of exile 2（mesa 26.3.1），一晚上触发八次 gpu 复位，xwayland 先在 mesa 里挂掉，hyprland 随即在 chypropenglimpl::begin 因 gl_innocent_context_reset 退出。此前的 nvidia 案例在 xid 32 爆发后以 gl_guilty_context_reset 死在同一处，两个厂商都停在同一句刻意写下的断言上：故障先到，abort 是合成器自己的选择。">
-  <div class="card-top">
-    <span class="badge">GitHub Issue</span>
-    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-12">2026-12-12</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/issues/12485" target="_blank" rel="noopener"><span class="bi zh">GPU 复位本可救活会话，合成器却选了 abort</span><span class="bi en">Attempt to handle GPU resets properly</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">一条挂了一年的低优先级渲染问题，实质只有一句：GPU 复位时 Hyprland 直接 abort，而它本可以撑过去、让支持复位的应用继续跑。今天新补的评论把证据扩到 AMD：Navi 33 上用 Proton 跑 Path of Exile 2（Mesa 26.3.1），一晚上触发八次 GPU 复位，Xwayland 先在 Mesa 里挂掉，Hyprland 随即在 CHyprOpenGLImpl::begin 因 GL_INNOCENT_CONTEXT_RESET 退出。此前的 NVIDIA 案例在 Xid 32 爆发后以 GL_GUILTY_CONTEXT_RESET 死在同一处，两个厂商都停在同一句刻意写下的断言上：故障先到，abort 是合成器自己的选择。</span><span class="bi en">A year-old low-priority renderer issue with one sentence of substance: today Hyprland aborts when the GPU resets, and it could instead survive and let reset-aware apps keep running. Today&#39;s comment widens the evidence with an AMD case — Path of Exile 2 under Proton on a Navi 33, Mesa 26.3.1, produced eight GPU resets in one evening; Xwayland died inside Mesa and Hyprland aborted in CHyprOpenGLImpl::begin with GL_INNOCENT_CONTEXT_RESET. The earlier NVIDIA data point fails identically with GL_GUILTY_CONTEXT_RESET after an Xid 32 burst, so both vendors stop on the same planned assertion: the fault arrives first, the abort is the compositor&#39;s own.</span></p>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#renderer</span><span class="tag">#crashes</span><span class="tag">#nvidia</span>    </div>
-    <div class="meta mono">
-<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 7</span><span class="src">hyprwm/Hyprland</span>    </div>
-  </div>
 </article><article class="card item-card" data-status="answered" data-kind="discussion"
-         data-tags="monitors workspaces lua-migration" data-search="workspace monitor wrapping 多显示器共享工作区号：一年后补上了可用的 lua 写法 an old request: let a workspace wrap every monitor, so switching to workspace 1 moves both screens to their own workspace 1 instead of leaving the second one behind — the gnome model. fufexan answered that this is a script or plugin away from existing, and the thread was closed as resolved. months later the reporter came back with the part that actually matters now: in lua there is no focusmonitor dispatcher, so every older recipe for this broke. the answer in the thread is the working replacement — bind each digit to a function that walks hl.get_monitors(), focuses each monitor, focuses a name:&lt;ws&gt;.&lt;monitor&gt; workspace there, then returns focus to the monitor you started on. the workspaces are named per monitor, which also keeps bars from listing each other&#39;s. 一个老诉求：让某个工作区「包住」所有显示器，切到 1 号时两块屏各自换到自己的 1 号，而不是把第二块留在原地——也就是 gnome 的做法。fufexan 当初的回答是这用脚本或插件就能做到，帖子以已解决关闭。几个月后报告者回来了，带来现在真正麻烦的一点：lua 配置里没有 focusmonitor 调度器，所有旧配方全部失效。帖里给出的替代方案是能跑的：把每个数字键绑到一个函数，遍历 hl.get_monitors()，逐个聚焦显示器、再聚焦 name:&lt;ws&gt;.&lt;monitor&gt; 工作区，最后把焦点还给起始显示器。工作区按显示器命名，副作用是各屏的 bar 也不会互相串号。">
+         data-tags="monitors renderer" data-search="overscan/underscan support overscan 的老答复已经一年半了，今天有人拿出了不动缩放的替代做法 the long-running problem of a tv used as a second monitor that crops its own edges (the trail leads back to issue #277). the answer accepted back in august was little more than a redirect to issue #11462; that tracker is still open today, and pr #11464 takes the other route — scale the render down to fit — at the cost of soft text. on 12 december the pxde author returned to this thread with #17227, opened the same day, which reserves an adjustable frame outside the desktop instead of scaling anything: no cropping, no blur. the value of the update is not that it is fixed, but that after eighteen months an approach exists that does not trade sharpness away. the tracker stays open, and for someone with a cropped tv the actionable step is still to follow #11462. 拿电视当第二屏、画面被自家 overscan 切边的老问题（源头是 issue #277）。8 月维护者的「答复」其实是把人指向 issue #11462；那条 tracker 到今天仍然 open，pr #11464 走的是另一条路——把画面缩小去适配，代价是文字变糊。12 月 12 日，做 pxde 的作者回到这个老帖，贴出他当天新开的 #17227：不在内容上缩放，而是在桌面外侧留一圈可调边框，所以既不切边也不糊。这条更新的价值不在「修好了」，而在于一年半之后终于出现了不牺牲清晰度的方案；tracker 依旧 open，被切边的用户现在能做的事仍然只是关注 #11462。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-answered"><span class="bi zh">已有答复</span><span class="bi en">Answered</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-12">2026-12-12</time>
+    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/12591" target="_blank" rel="noopener"><span class="bi zh">多显示器共享工作区号：一年后补上了可用的 Lua 写法</span><span class="bi en">Workspace monitor wrapping</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/10092" target="_blank" rel="noopener"><span class="bi zh">Overscan 的老答复已经一年半了，今天有人拿出了不动缩放的替代做法</span><span class="bi en">Overscan/Underscan support</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">一个老诉求：让某个工作区「包住」所有显示器，切到 1 号时两块屏各自换到自己的 1 号，而不是把第二块留在原地——也就是 GNOME 的做法。fufexan 当初的回答是这用脚本或插件就能做到，帖子以已解决关闭。几个月后报告者回来了，带来现在真正麻烦的一点：Lua 配置里没有 focusmonitor 调度器，所有旧配方全部失效。帖里给出的替代方案是能跑的：把每个数字键绑到一个函数，遍历 hl.get_monitors()，逐个聚焦显示器、再聚焦 name:&lt;ws&gt;.&lt;monitor&gt; 工作区，最后把焦点还给起始显示器。工作区按显示器命名，副作用是各屏的 bar 也不会互相串号。</span><span class="bi en">An old request: let a workspace wrap every monitor, so switching to workspace 1 moves both screens to their own workspace 1 instead of leaving the second one behind — the GNOME model. fufexan answered that this is a script or plugin away from existing, and the thread was closed as resolved. Months later the reporter came back with the part that actually matters now: in Lua there is no focusmonitor dispatcher, so every older recipe for this broke. The answer in the thread is the working replacement — bind each digit to a function that walks hl.get_monitors(), focuses each monitor, focuses a name:&lt;ws&gt;.&lt;monitor&gt; workspace there, then returns focus to the monitor you started on. The workspaces are named per monitor, which also keeps bars from listing each other&#39;s.</span></p>
-  <details class="workaround">
-    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
-    <p><span class="bi zh">在 Lua 里把数字键绑到一个辅助函数：遍历 hl.get_monitors()，对每块显示器依次 dispatch 聚焦显示器与 &#34;name:&lt;ws&gt;.&lt;monitor&gt;&#34; 工作区，最后把焦点还原到原来的显示器。旧的 focusmonitor 调度器已经不存在，不要再用。</span><span class="bi en">In Lua, bind the digit keys to a helper that loops over hl.get_monitors(), dispatches focus to each monitor plus workspace &#34;name:&lt;ws&gt;.&lt;monitor&gt;&#34;, then restores focus to the original monitor. Do not use the old focusmonitor dispatcher; it no longer exists.</span></p>
-  </details>
+  <p class="card-summary"><span class="bi zh">拿电视当第二屏、画面被自家 overscan 切边的老问题（源头是 issue #277）。8 月维护者的「答复」其实是把人指向 issue #11462；那条 tracker 到今天仍然 open，PR #11464 走的是另一条路——把画面缩小去适配，代价是文字变糊。12 月 12 日，做 pxde 的作者回到这个老帖，贴出他当天新开的 #17227：不在内容上缩放，而是在桌面外侧留一圈可调边框，所以既不切边也不糊。这条更新的价值不在「修好了」，而在于一年半之后终于出现了不牺牲清晰度的方案；tracker 依旧 open，被切边的用户现在能做的事仍然只是关注 #11462。</span><span class="bi en">The long-running problem of a TV used as a second monitor that crops its own edges (the trail leads back to issue #277). The answer accepted back in August was little more than a redirect to issue #11462; that tracker is still open today, and PR #11464 takes the other route — scale the render down to fit — at the cost of soft text. On 12 December the pxde author returned to this thread with #17227, opened the same day, which reserves an adjustable frame outside the desktop instead of scaling anything: no cropping, no blur. The value of the update is not that it is fixed, but that after eighteen months an approach exists that does not trade sharpness away. The tracker stays open, and for someone with a cropped TV the actionable step is still to follow #11462.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#monitors</span><span class="tag">#workspaces</span><span class="tag">#lua-migration</span>    </div>
+<span class="tag">#monitors</span><span class="tag">#renderer</span>    </div>
     <div class="meta mono">
-<span>lua config</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 5</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="crashes" data-search="hyprland 0.57.2 segfaults (signal 11) on sigterm when running headless in a container 容器里跑 headless，sigterm 变成 signal 11 reproduced 3/3 in a droidspaces container on android: sigterm to the main process becomes a sigsegv within a second instead of a clean shutdown, and the --watchdog-fd helper is left re-parented to pid 1. no crash report is written, and the container has neither gdb nor core dumps, so the report carries no backtrace. it was closed by the format bot with a strike, not by a maintainer — nothing in it was answered. the missing artefact is the point: processes that die inside their own shutdown path are exactly the ones that leave no crash report to read. 在 android 的 droidspaces 容器里 3/3 复现：给主进程发 sigterm，一秒内变成 sigsegv，而不是干净退出，还留下一个被收养到 pid 1 的 --watchdog-fd 帮手进程。没有生成 crash report，容器里也没有 gdb 与 core dump，因此报告里没有回溯。它是被格式机器人连 strike 一起关掉的，不是维护者关的——帖子里没有任何答复。缺的那份材料才是重点：死在自身关闭路径上的进程，恰恰是不留崩溃报告的那一类。">
+         data-tags="layouts dispatchers" data-search="scrolling: fit expand not working fit expand 不是坏了，是对「空闲宽度」的算法与直觉不符 a june report that hl.dsp.layout(&#34;fit expand&#34;) does nothing; vaxerski said he believed it was not in a release yet, and the thread went quiet. on 12 december someone added a sharper reading: the dispatcher does work, and the active column does grow into free width — what misbehaves is its definition of free, which still counts columns that are only half on screen, so the room left for the active column is less than the empty space your eyes report. that rewrites &#34;not working&#34; as &#34;working, with a boundary rule that reads wrong&#34;, and it is the only substantive movement in the thread. status stays open: no maintainer confirmation, no patch. 六月报告 hl.dsp.layout(&#34;fit expand&#34;) 按下毫无反应，vaxerski 当时回「印象里还没进发布版」，之后没有下文。12 月 12 日有人补了更准确的一条：这个 dispatcher 其实在工作——当前列确实会撑满空闲宽度；问题在它对「空闲」的定义，被屏幕边缘切掉一半的列仍被算作占着空间，于是留给当前列的余量比肉眼看上去的空地小。这条把「不生效」改写成了「生效但边界规则读起来是错的」，也是这条帖今天唯一的实质进展。状态仍是 open：没有维护者确认，也没有补丁。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-12">2026-12-12</time>
+    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/17209" target="_blank" rel="noopener"><span class="bi zh">容器里跑 headless，SIGTERM 变成 signal 11</span><span class="bi en">Hyprland 0.57.2 segfaults (signal 11) on SIGTERM when running headless in a container</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/15220" target="_blank" rel="noopener"><span class="bi zh">fit expand 不是坏了，是对「空闲宽度」的算法与直觉不符</span><span class="bi en">Scrolling: fit expand not working</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">在 Android 的 droidspaces 容器里 3/3 复现：给主进程发 SIGTERM，一秒内变成 SIGSEGV，而不是干净退出，还留下一个被收养到 PID 1 的 --watchdog-fd 帮手进程。没有生成 crash report，容器里也没有 gdb 与 core dump，因此报告里没有回溯。它是被格式机器人连 strike 一起关掉的，不是维护者关的——帖子里没有任何答复。缺的那份材料才是重点：死在自身关闭路径上的进程，恰恰是不留崩溃报告的那一类。</span><span class="bi en">Reproduced 3/3 in a droidspaces container on Android: SIGTERM to the main process becomes a SIGSEGV within a second instead of a clean shutdown, and the --watchdog-fd helper is left re-parented to PID 1. No crash report is written, and the container has neither gdb nor core dumps, so the report carries no backtrace. It was closed by the format bot with a strike, not by a maintainer — nothing in it was answered. The missing artefact is the point: processes that die inside their own shutdown path are exactly the ones that leave no crash report to read.</span></p>
+  <p class="card-summary"><span class="bi zh">六月报告 hl.dsp.layout(&#34;fit expand&#34;) 按下毫无反应，vaxerski 当时回「印象里还没进发布版」，之后没有下文。12 月 12 日有人补了更准确的一条：这个 dispatcher 其实在工作——当前列确实会撑满空闲宽度；问题在它对「空闲」的定义，被屏幕边缘切掉一半的列仍被算作占着空间，于是留给当前列的余量比肉眼看上去的空地小。这条把「不生效」改写成了「生效但边界规则读起来是错的」，也是这条帖今天唯一的实质进展。状态仍是 open：没有维护者确认，也没有补丁。</span><span class="bi en">A June report that hl.dsp.layout(&#34;fit expand&#34;) does nothing; vaxerski said he believed it was not in a release yet, and the thread went quiet. On 12 December someone added a sharper reading: the dispatcher does work, and the active column does grow into free width — what misbehaves is its definition of free, which still counts columns that are only half on screen, so the room left for the active column is less than the empty space your eyes report. That rewrites &#34;not working&#34; as &#34;working, with a boundary rule that reads wrong&#34;, and it is the only substantive movement in the thread. Status stays open: no maintainer confirmation, no patch.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#crashes</span>    </div>
+<span class="tag">#layouts</span><span class="tag">#dispatchers</span>    </div>
     <div class="meta mono">
-<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article>  </div>
   <p class="section-more"><a href="issues.html"><span class="bi zh">全部问题与讨论</span><span class="bi en">All issues &amp; threads</span> →</a></p>

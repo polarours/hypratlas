@@ -1512,5 +1512,206 @@
    "closed_with_link": "#17205 (does not resolve)",
    "measured": "1 FPS vs render_unfocused_fps"
   }
+ },
+ {
+  "id": "gh-discussion-13150",
+  "kind": "discussion",
+  "title": "noscreenshare applications and layers visible on zoom in/zoom out",
+  "title_zh": "开屏幕共享时，被 no_screen_share 遮住的窗口会跟着光标缩放乱跑",
+  "summary_zh": "分享屏幕时，被 no_screen_share 规则挡住的窗口在共享流里本应是一块稳定的黑框；一开光标缩放，这个黑框就按未缩放的位置画，于是满屏漂移、把下面的内容露出来。12 月 7 日有人在 0.57.2 上复测，截图说明问题原样存在；12 月 12 日维护者 vaxerski 回帖给出 PR #17231（「screenshare: apply cursor zoom to noscreenshare boxes」，+33/−16 三个文件），目前仍未合并，PR 正文自己写着「needs testing should be good tho」。也就是说成因已经定位清楚——遮挡盒没有跟着缩放变换——但补丁既没进 main，也没进任何发布版。",
+  "summary_en": "In an outgoing stream, a window covered by a no_screen_share rule is supposed to stay a uniform black rectangle. Switch cursor zoom on and that rectangle is drawn at its unzoomed geometry: it slides across the stream and uncovers whatever sits behind it. A re-test on 0.57.2 on 7 December, with screenshots, shows the behaviour unchanged; on 12 December vaxerski pointed at PR #17231 (screenshare: apply cursor zoom to noscreenshare boxes, +33/−16 across three files), still open, with the author's own note that it needs testing. The cause is therefore pinned down — the mask is not transformed along with the zoom — while the patch has landed neither in main nor in any release.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13150",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "screen-share",
+   "renderer",
+   "cursor"
+  ],
+  "status": "confirmed",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 2,
+   "pr": 17231
+  }
+ },
+ {
+  "id": "gh-discussion-17230",
+  "kind": "discussion",
+  "title": "Hyprland report: refused session lock kills the client",
+  "title_zh": "被拒绝的会话锁，会把守规矩的客户端直接踢下线",
+  "summary_zh": "一份细节很足的新报告：hyprlock 已持有锁（misc:allow_session_lock_restore 保持默认 false），此时 Quickshell 的 WlSessionLock 也来申请 ext_session_lock_v1。Hyprland 按协议拒绝、发 finished——但发的时候还在处理对方的 lock 请求，锁对象已被标成 inert；客户端紧跟 lock 发出的 get_lock_surface 只拿到一行「Lock is trying to send getLockSurface after it's inert」，锁表面对象压根没建。客户端于是照协议在收到 finished 后销毁锁与锁表面，销毁一个从未存在的对象，Wayland 回 invalid object 50，连接断开（Quickshell 退出码 255）。报告附了 WAYLAND_DEBUG 轨迹与可直接跑的 QML 复现，并指出 onGetLockSurface 对无效 output 也有同样的提前返回。修法很短：即使锁已 inert，也要把表面对象建出来，好让客户端的 destroy 有着落。",
+  "summary_en": "A detailed new report: hyprlock already holds the lock, with misc:allow_session_lock_restore left at its default of false, and Quickshell's WlSessionLock then requests ext_session_lock_v1 too. Hyprland refuses and sends finished as the protocol demands — but it sends it while still handling the client's lock request, by which point the lock is already marked inert. The get_lock_surface the client sent straight after lock gets only \"Lock is trying to send getLockSurface after it's inert\", and no surface is created. The client then does exactly what the spec instructs on finished — destroy the lock and its surfaces — and destroys an object that never existed; Wayland replies invalid object 50 and the connection dies (Quickshell exits 255). The report attaches the WAYLAND_DEBUG trace and a runnable QML repro, and flags that onGetLockSurface has the same early return for an invalid output. The fix is short: create the surface even on an inert lock, so the client's destroy has a target.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17230",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "protocols",
+   "crashes",
+   "layers"
+  ],
+  "status": "workaround",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13",
+  "workaround_zh": "客户端侧能躲：caelestia shell 撞上同一问题后，在 #2409 里改掉了启动时恢复自己锁屏的逻辑。合成器这一侧仍未修。",
+  "workaround_en": "Client-side avoidance exists: caelestia shell hit this same failure and changed its startup lock-restore in #2409. The compositor side remains unfixed.",
+  "meta": {
+   "comments": 0,
+   "code": "onGetLockSurface / ext_session_lock_v1"
+  }
+ },
+ {
+  "id": "gh-discussion-14964",
+  "kind": "discussion",
+  "title": "The scrolling layout behaves oddly when switching between workspaces.",
+  "title_zh": "scrolling 布局切工作区时会横滑一下再消失，但维护者复现不了",
+  "summary_zh": "六月的老帖在 12 日被顶起来：scrolling 布局下从一个有多个窗口的工作区切到另一个，整个视口会横着滑一段、然后在动画中途突然不见。报告人自己把范围收窄了——只有切过去之后没有先选到目标工作区最右侧那一列时才会出现，先聚焦最后一列就正常。另一位用户贴出自己的配置（column_width 0.9、fullscreen_on_one_column、follow_focus），说明把 workspaces 动画换成 fade、试遍 windows 的 slide/popin/gnomed 都压不住这股横向滑动。11 月 1 日 hachimagi 在当时的版本上无法复现，问两人是否还有——此后无人回复。所以现在既不能说它是 bug，也不能说它已修，卡片保持 open。",
+  "summary_en": "An old June thread was bumped on the 12th: with a scrolling layout, moving from one populated workspace to another makes the whole viewport slide sideways and then disappear mid-animation. The reporter narrowed it down himself — it only shows when you switch in without first focusing the target workspace's rightmost column; touch the last column first and it behaves. A second user posted their config (column_width 0.9, fullscreen_on_one_column, follow_focus) to show that a fade workspaces animation, and every windows style from slide to popin to gnomed, fails to suppress the slide. hachimagi could not reproduce it in November and asked whether either of them still could; nobody has answered. So it is neither a confirmed defect nor a fix — the card stays open.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14964",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "workspaces",
+   "layouts"
+  ],
+  "status": "open",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13"
+ },
+ {
+  "id": "gh-discussion-17227",
+  "kind": "discussion",
+  "title": "Widgets that are not covered by anything (pointer, menu, window, etc.) + Hardware-agnostic and finely adjustable Underscan",
+  "title_zh": "屏幕内边距 + 永不被遮挡的桌面控件：一份带两版补丁的功能请求",
+  "summary_zh": "一份用法语写的功能请求，作者是个 17 岁、正在自建桌面环境 pxde 的法国人。他要两样：一是一类任何东西都盖不住的屏幕控件——菜单、窗口、拖拽缩略图不行，光标也只能选「浮在上面可点」「压在下面不可见」「卡在边缘」三种行为之一；二是每块屏可独立调节的内边距，作用相当于 GNOME/KDE 在 AMD 上通过 amdgpu 提供的 underscan，但不绑显卡（Nvidia/Intel 同样能用），而且不缩放桌面内容——边框在可用区域之外，文字保持清晰，这正是他与 #11464 那种「缩小画面去 overscan」做法的区别。为此他给了两个基于 0.57.2、使用 Lua 配置的分支补丁（后者 20 文件 +353/−25），并附 VM 录像：边框可实时改色、可在边框里放状态信息、锁屏界面上也保留、超宽会被拒绝。请求本身还带一层张力：他说自己英文太差，而仓库 CoC 禁止在线翻译器与 AI 代写的沟通，于是用母语写，并承认补丁与翻译都借了 Claude Code。维护者暂无回应。",
+  "summary_en": "A feature request in French, from a 17-year-old who is building his own desktop environment. Two asks. One: a class of on-screen widgets nothing can ever cover — not menus, not windows, not drag thumbnails — with the pointer either floating above them and clickable, hidden beneath them, or stopped at their edge. Two: a per-monitor adjustable inset, functionally the underscan GNOME and KDE expose on AMD through amdgpu, but on any GPU and without rescaling the desktop: the frame sits outside the usable area, so glyphs stay sharp — explicitly contrasted with #11464, which shrinks the render and softens text. He shipped two patch branches against 0.57.2 using the Lua config (the second is 20 files, +353/−25) plus VM recordings: live colour changes, status text inside the frame, the frame surviving the lock screen, oversized values rejected. The request carries a subtext of its own: he says his English is too poor, the CoC forbids machine translation and AI-written communication, so he wrote in his mother tongue and admits Claude Code did the patches and the translation. No maintainer response yet.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17227",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "monitors",
+   "layers",
+   "ai-policy"
+  ],
+  "status": "open",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 0
+  }
+ },
+ {
+  "id": "gh-discussion-10092",
+  "kind": "discussion",
+  "title": "Overscan/Underscan support",
+  "title_zh": "Overscan 的老答复已经一年半了，今天有人拿出了不动缩放的替代做法",
+  "summary_zh": "拿电视当第二屏、画面被自家 overscan 切边的老问题（源头是 issue #277）。8 月维护者的「答复」其实是把人指向 issue #11462；那条 tracker 到今天仍然 open，PR #11464 走的是另一条路——把画面缩小去适配，代价是文字变糊。12 月 12 日，做 pxde 的作者回到这个老帖，贴出他当天新开的 #17227：不在内容上缩放，而是在桌面外侧留一圈可调边框，所以既不切边也不糊。这条更新的价值不在「修好了」，而在于一年半之后终于出现了不牺牲清晰度的方案；tracker 依旧 open，被切边的用户现在能做的事仍然只是关注 #11462。",
+  "summary_en": "The long-running problem of a TV used as a second monitor that crops its own edges (the trail leads back to issue #277). The answer accepted back in August was little more than a redirect to issue #11462; that tracker is still open today, and PR #11464 takes the other route — scale the render down to fit — at the cost of soft text. On 12 December the pxde author returned to this thread with #17227, opened the same day, which reserves an adjustable frame outside the desktop instead of scaling anything: no cropping, no blur. The value of the update is not that it is fixed, but that after eighteen months an approach exists that does not trade sharpness away. The tracker stays open, and for someone with a cropped TV the actionable step is still to follow #11462.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/10092",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "monitors",
+   "renderer"
+  ],
+  "status": "answered",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13"
+ },
+ {
+  "id": "gh-discussion-15220",
+  "kind": "discussion",
+  "title": "Scrolling: fit expand not working",
+  "title_zh": "fit expand 不是坏了，是对「空闲宽度」的算法与直觉不符",
+  "summary_zh": "六月报告 hl.dsp.layout(\"fit expand\") 按下毫无反应，vaxerski 当时回「印象里还没进发布版」，之后没有下文。12 月 12 日有人补了更准确的一条：这个 dispatcher 其实在工作——当前列确实会撑满空闲宽度；问题在它对「空闲」的定义，被屏幕边缘切掉一半的列仍被算作占着空间，于是留给当前列的余量比肉眼看上去的空地小。这条把「不生效」改写成了「生效但边界规则读起来是错的」，也是这条帖今天唯一的实质进展。状态仍是 open：没有维护者确认，也没有补丁。",
+  "summary_en": "A June report that hl.dsp.layout(\"fit expand\") does nothing; vaxerski said he believed it was not in a release yet, and the thread went quiet. On 12 December someone added a sharper reading: the dispatcher does work, and the active column does grow into free width — what misbehaves is its definition of free, which still counts columns that are only half on screen, so the room left for the active column is less than the empty space your eyes report. That rewrites \"not working\" as \"working, with a boundary rule that reads wrong\", and it is the only substantive movement in the thread. Status stays open: no maintainer confirmation, no patch.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15220",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "layouts",
+   "dispatchers"
+  ],
+  "status": "open",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13"
+ },
+ {
+  "id": "gh-discussion-17226",
+  "kind": "discussion",
+  "title": "Add a way to clip vertical scrolling layout to a monitor's usable area",
+  "title_zh": "竖向 scrolling 布局应该被裁到显示器的可用区域",
+  "summary_zh": "用竖向 scrolling 加顶部 waybar 会看到布局本身压到面板上：新开一列并把焦点切过去后，新窗口会避让 waybar，可上面那列窗口还留在原位，于是透过 waybar 的半透明部分能看到它。请求的修法不是挪窗口，而是在渲染时把整条竖向条带按显示器可用区域裁掉——尺寸和位置全都不变，只是面板背后的那部分不画。属于渲染侧的裁剪行为，零回复。",
+  "summary_en": "With a vertical scrolling layout under a top waybar, the layout itself overlaps the panel: open a new column, focus it, and the new window respects the bar while the column above stays where it was, visible through the bar's translucent parts. The ask is not to move anything — every size and position stays — but to clip the vertical strip to the monitor's usable area at render time, so what belongs under the panel is simply not drawn. A renderer-side clipping request, unanswered.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17226",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "layouts",
+   "monitors",
+   "renderer"
+  ],
+  "status": "open",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13"
+ },
+ {
+  "id": "gh-discussion-17225",
+  "kind": "discussion",
+  "title": "Hyprland not closing the pointer frame for simulated Mouse Movements",
+  "title_zh": "合成鼠标移动没关指针帧，waybar 日历每隔一格就吞掉一次滚动",
+  "summary_zh": "症状完全不像 Hyprland 的错：waybar 日历 tooltip 里滚 6 格只翻 3 个月。顺藤摸下去是合成的鼠标移动没有 sendPointerFrame——InputManager 那条路径把指针位置改了却不闭合帧；下一个真实输入帧到达时，GTK 的 Wayland 后端（gdkdevice-wayland.c, 3.24.52）先把上一帧还挂着的指针事件派出去，新一帧里的滚动值就被丢掉。报告点名 #15003（绝对坐标跳转）与 #15599（pointer-warp）两条已合并的 PR 修过同类漏洞，这是第三条被漏掉的路径；作者在嵌套会话里补一行 g_pSeatManager->sendPointerFrame() 后，每一格滚动都生效，补丁以附件提交。顺带指出 GTK 与 Hyprland 两边都没有严格按 Wayland 规范的帧语义做事。零回复。",
+  "summary_en": "The symptom points nowhere near Hyprland: scrolling six ticks in a waybar calendar tooltip advances three months. Following it back, simulated mouse movement never closes the pointer frame — the InputManager path moves the pointer without calling sendPointerFrame — so when the next real input frame arrives, GTK's Wayland backend (gdkdevice-wayland.c, 3.24.52) delivers the pointer event still pending from the previous frame and discards the new frame's scroll data. The report names #15003 (absolute warp) and #15599 (pointer warp), both merged, as PRs that closed this same hole on other paths; this is a third path that was missed. One added g_pSeatManager->sendPointerFrame() in a nested session made every tick count, and the patch is attached. It also notes that neither side follows the Wayland frame semantics strictly. No replies.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17225",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "protocols"
+  ],
+  "status": "workaround",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13",
+  "workaround_zh": "报告附件里的补丁就是可用的绕法：在 CInputManager::simulateMouseMovement() 末尾补一次 g_pSeatManager->sendPointerFrame()，作者在嵌套会话里验证过，滚动不再丢格。",
+  "workaround_en": "The attached patch is the usable workaround: append g_pSeatManager->sendPointerFrame() at the end of CInputManager::simulateMouseMovement(), verified in a nested session where no scroll tick is lost.",
+  "meta": {
+   "comments": 0
+  }
+ },
+ {
+  "id": "gh-discussion-17224",
+  "kind": "discussion",
+  "title": "`zwp_input_method_v2` being wrongly activated by unfocused window & incomplete cleanup when deactivation",
+  "title_zh": "输入法被未聚焦窗口误激活，打完字的 deactivate 又没生效",
+  "summary_zh": "现象是游戏里按住 W 变成一顿一顿的小碎步。作者的推断：当前聚焦的窗口明明不支持 zwp_text_input_v3，输入法却仍是激活态，fcitx5 于是把按键转成高频重复点击。他指了两个口子：TextInput.cpp 里 onDisabled() 与 onReset() 都会检查 focusedSurface()，而 onEnabled() 与 onCommit() 不检查，未聚焦应用也能把 IME 拉起来；另一处是 commit 8eb3ecc（「input/TI: avoid UAF in destroy」，已核实存在于仓库）把 deactivateIME 挪进 destroy() 时传了 shouldCommit=false，deactivate 事件发出去了却没跟上 zwp_input_method_v2.done，而协议规定 deactivate 要等 done 才生效，于是 IME 的虚拟键盘一直在往里送输入。他的修法是在这条路径上补一次 m_inputMethod->done()，并自陈这是 AI 协助的分析、更接近推测。零回复。",
+  "summary_en": "The reported symptom is a game where holding W becomes a stutter of tiny steps. His reading: the input method stays active although the focused window does not support zwp_text_input_v3, so fcitx5 keeps turning presses into rapid repeats. Two openings, per his code walk: in TextInput.cpp, onDisabled() and onReset() check focusedSurface() while onEnabled() and onCommit() do not, so an unfocused app can raise the IME; and commit 8eb3ecc (input/TI: avoid UAF in destroy, verified to exist) moved deactivateIME into destroy() with shouldCommit=false, so deactivate goes out without the following zwp_input_method_v2.done that the protocol requires before deactivate takes effect — leaving the IME's virtual keyboard feeding input. His remedy is an extra m_inputMethod->done() on that path, and he is explicit that the analysis was AI-assisted and closer to speculation than proof. No replies.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17224",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "protocols"
+  ],
+  "status": "open",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 0,
+   "code": "CTextInput::onEnabled / CInputMethodRelay::deactivateIME"
+  }
+ },
+ {
+  "id": "gh-discussion-12474",
+  "kind": "discussion",
+  "title": "Background flashes for a moment when switching between workspaces with fade animation",
+  "title_zh": "切工作区时背景闪一下——维护者说这是设计如此",
+  "summary_zh": "用 fade 做工作区动画时，两个工作区都有窗口的情况下切换，背景会闪一瞬。报告人试过 hyprpaper 和 swaybg，也试过把 workspacesOut 拉长，都压不住；Reddit 上有人报同样的闪烁。11 月 29 日 vaxerski 一句「expected behavior」把这条定性为非缺陷：fade 本来就是让旧工作区淡出，淡出的那几帧里底下那张壁纸必然露出来，看上去就是闪——解法是换一种非 fade 的过渡，而不是等一个修复。",
+  "summary_en": "With a fade animation on workspaces, switching between two workspaces that both contain windows flashes the wallpaper for an instant. The reporter tried hyprpaper and swaybg, and tried stretching workspacesOut, and neither covers it; a Reddit thread reports the same flicker. On 29 November vaxerski called it \"expected behavior\": fade dissolves the outgoing workspace, so during those frames the wallpaper behind it necessarily shows through — which is the flash you see. The answer is a non-fade transition, not a fix.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12474",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "workspaces",
+   "wallpaper"
+  ],
+  "status": "answered",
+  "first_seen": "2026-12-13",
+  "last_checked": "2026-12-13"
  }
 ]
