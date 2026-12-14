@@ -1713,5 +1713,275 @@
   "status": "answered",
   "first_seen": "2026-12-13",
   "last_checked": "2026-12-13"
+ },
+ {
+  "id": "gh-discussion-17242",
+  "kind": "discussion",
+  "number": 17242,
+  "title": "No dithering when 16-bit client buffers are composited to 8 bpc output",
+  "title_zh": "16 位缓冲合成到 8 bpc 时没有抖动，mpv 灰阶出成色带",
+  "summary_zh": "8 bpc 输出、sRGB 色彩管理下，mpv（gpu-next，--dither-depth=auto）播放 16 位灰阶渐变会出现色带；强制 --dither-depth=8 就平滑。报告人先排除了显示器：LG 这台标称 10 bpc 输入，面板其实是 8 位，低 2 位直接被丢掉，所以 8 和 10 bpc 下 auto 都不抖。他把整条链路走了一遍，结论是没有任何一层在做抖动——客户端交来 16 位 swapchain，合成器降到 8 bpc 时没有 dither 这一步。环境写得很全（Tiger Lake / xe、Hyprland -git 6cea1c9、use_fp16 auto、mpv 55de5f1），零回复，属渲染器特性请求。",
+  "summary_en": "With an 8 bpc output under sRGB colour management, mpv (gpu-next, --dither-depth=auto) bands on a 16-bit greyscale ramp; forcing --dither-depth=8 smooths it. The reporter ruled out the panel first: LG advertises 10 bpc input but the panel is 8-bit and drops the low two bits, so auto bands at 10 bpc too. Walking the chain, nothing dithers at all — the client hands over a 16-bit swapchain and the compositor reduces it to 8 bpc without a dither step. The environment is spelled out (Tiger Lake/xe, Hyprland -git 6cea1c9, use_fp16 auto, mpv 55de5f1); no replies yet, and it is a renderer feature request.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17242",
+  "tags": [
+   "renderer",
+   "color-management"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 0
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-11883",
+  "kind": "discussion",
+  "number": 11883,
+  "title": "Floating window snapping not working on Omarchy",
+  "title_zh": "Omarchy 上浮动窗口吸附没反应——选项存在，但默认关着",
+  "summary_zh": "Omarchy 用户按 wiki 打开 general:snap 后发现毫无效果，贴了截图。vaxerski 在 2025-10-01 回复说他这边拖浮动窗口到边缘会吸附，无法复现。帖子一直搁到 2026-12-13：报告人先划掉自己那句「在 dwindle 上完全没作用」，随后以「作者放弃、行为符合预期」关闭，同一天又在 #13838 更正——Aero 式半屏吸附确实没实现。核对 wiki：general.snap 是给浮动窗口用的吸附，默认 enabled=false，配 monitor_gap / window_gap，管贴边和贴窗，不做半屏平铺；要用得先打开，并且拖的是浮动窗口。",
+  "summary_en": "An Omarchy user enabled general:snap per the wiki and saw no effect, screenshot attached. Vaxerski replied on 2025-10-01 that dragging a floating window to the edge snaps on his machine and he cannot reproduce it. The thread then sat until 2026-12-13, when the reporter struck his own \"does nothing on dwindle\" line, closed it as \"abandoned by author and works as expected\", and the same day corrected the record in #13838 that Aero-style half-screen snapping was never implemented. Per the wiki, general.snap is floating-window snapping: off by default, with monitor_gap and window_gap, sticking windows to edges and to each other, not half-tiling — it has to be enabled, and the window has to be floating.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11883",
+  "tags": [
+   "floating",
+   "window-management",
+   "config"
+  ],
+  "status": "answered",
+  "meta": {
+   "comments": 3,
+   "closed_by": "author",
+   "close_reason": "abandoned by author and works as expected"
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-13838",
+  "kind": "discussion",
+  "number": 13838,
+  "title": "Edge snapping / \"Aero Snap\" style tiling for floating windows (drag to left/right = half-screen tile, drag to top = fullscreen)",
+  "title_zh": "Aero Snap 式边缘半屏平铺仍是请求，snap 选项替代不了",
+  "summary_zh": "Windows 式操作——拖到左/右边缘变半屏、拖到顶部最大化、拖到角变四分之一屏——Hyprland 没有。2026-12-13 作者自己补了更正：他原以为 wiki 的 general:snap 就是这个，随后划掉并写「Apparently this was NOT implemented」，因为那条选项只做浮动窗口贴边/贴窗吸附，不会按边缘改尺寸；请求里还要求吸附尊重 max_size 规则。目前零维护者回复，仍是开放特性请求；配套的 #17235 要求 dwindle 里 movewindow 推到边缘时自动整高/整宽，是同一种「到边就变」的直觉。",
+  "summary_en": "Drag a floating window to the left or right edge for a half-screen tile, to the top to maximise, to a corner for a quarter — Hyprland does not do this. On 2026-12-13 the author corrected his own earlier assumption: he had taken the wiki's general:snap for exactly this, struck the claim, and wrote \"Apparently this was NOT implemented\", because that option only sticks floating windows to edges and neighbours and never resizes on edge. The request also asks that snapping respect max_size. No maintainer reply yet; the companion #17235 asks movewindow in dwindle to take full height or width at the edge, the same touch-the-edge instinct.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13838",
+  "tags": [
+   "floating",
+   "window-management",
+   "workspaces"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "meta": {
+   "comments": 2
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-17235",
+  "kind": "discussion",
+  "number": 17235,
+  "title": "Dwindle: move to edge and snap to full height/width",
+  "title_zh": "dwindle：movewindow 推到边缘不会自动占满整高/整宽",
+  "summary_zh": "dwindle 布局下，把窗口一直往工作区外缘推，movewindow 只在手势范围内继续挪，不会重构树让这个窗口占满整高或整宽、把相邻窗口挤走。报告人提议给 movewindow 加边缘检测：一碰到边缘就重排树。唯一一条回复是他自己指到浮动窗口那条 #13838，说明两个请求是同一种直觉。零维护者回复。",
+  "summary_en": "In dwindle, pushing a window at the outer edge with movewindow just keeps moving it within the gesture; the tree is never restructured so the window takes full height or width and displaces its neighbour. The proposal is to add edge detection to movewindow and re-tree on contact. The only comment is the author pointing at the floating-window request #13838 — the same touch-the-edge instinct in a different layout. No maintainer response.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17235",
+  "tags": [
+   "layouts",
+   "window-management",
+   "dispatchers"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 1
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-17002",
+  "kind": "discussion",
+  "number": 17002,
+  "title": "Black screen after resume from S3 on NVIDIA: CRTC restore fails with EINVAL and nothing is drawn until something forces a frame (`hyprctl reload` recovers instantly)",
+  "title_zh": "NVIDIA 从 S3 唤醒后黑屏：CRTC 恢复报 EINVAL，直到有东西逼出一帧",
+  "summary_zh": "0.57.1 / 0.57.2 上，单张 RTX 3070（nvidia-open-dkms 620.70.06 与 615.78.08 都能复现）从 S3 唤醒后合成器还活着、屏幕全黑，直到按键、移动鼠标或 hyprctl reload 逼出一帧才恢复；reload 是立刻恢复。报告人把日志和 hyprctl systeminfo 一并贴上，定位到 CRTC restore 以 EINVAL 失败，并说明这与他找到的 #16315（持锁 s2idle 后输出不再 present）相似但不是一回事：这里是 S3、单 NVIDIA、reload 能救。回复一条是被记 strike 2/3 的通用排障长文（建议启用 nvidia-suspend/resume、NVreg_PreserveVideoMemoryAllocations），另一条是 Intel 用户说「同样」，但他描述的是 mpv 进出全屏卡 2–3 秒，症状对不上。零维护者回复。",
+  "summary_en": "On 0.57.1 and 0.57.2 with a single RTX 3070 (reproduced on nvidia-open-dkms 620.70.06 and 615.78.08), resuming from S3 leaves the compositor alive and the screen black until a key press, pointer motion or hyprctl reload forces a frame — reload restores instantly. The reporter attached logs and hyprctl systeminfo, traced it to a CRTC restore failing with EINVAL, and separated it from the bot-closed #16315 (outputs never present again after a locked s2idle): here it is S3, one NVIDIA card, and reload rescues it. One reply is generic troubleshooting that earned a strike 2/3 (enable nvidia-suspend/resume services, NVreg_PreserveVideoMemoryAllocations); another is an Intel user saying \"same\", though what he describes is mpv stalling 2-3 seconds on fullscreen transitions — not the same symptom. No maintainer reply.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17002",
+  "tags": [
+   "nvidia",
+   "monitors",
+   "crashes"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "workaround_zh": "唤醒后执行 hyprctl reload，或制造一次新帧（例如走一次 DPMS 关/开），画面立刻恢复。",
+  "workaround_en": "After resume, run hyprctl reload or force a fresh frame (a DPMS off/on cycle works) and the display returns at once.",
+  "meta": {
+   "comments": 3,
+   "ai_strike": "reply author struck 2/3",
+   "related": "#16315"
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-16858",
+  "kind": "discussion",
+  "number": 16858,
+  "title": "Has the DPMS issue from PR #14818 resurfaced?",
+  "title_zh": "DPMS 关屏后显示器自己又亮：0.56 起丢掉的检查，PR #15139 还开着",
+  "summary_zh": "树莓派 5 上用 hl.dsp.dpms 关屏，约 10 秒后显示器丢掉 HPD、Hyprland 切 FALLBACK，0.5 秒后 HPD 回来，合成器就把 dpmsStatus 置回 true 并 modeset，屏幕自己亮；16–18 秒一轮，已超过 109 次。开帖人认为这与已关的 #16855 同源，是 PR #14818 修过又复发的问题。2026-12-13 的回复给出更硬的定位：0.57.2 上同样复现（Intel NUC10 走 HDMI，41 分钟 135 次），原因是 #14547 把代码从 CCompositor::onNewMonitor 搬到 State::CMonitorStateTracker::add 时丢了 #14818 那次检查，自 v0.56.0 起缺失；重新下发一次 dpms off 能让屏幕继续睡 32 分钟，对应的 PR #15139（6 月开的）仍在 open。其余回复是同一族的崩溃：关屏后连接断掉、Hyprland 进 safe mode。",
+  "summary_en": "On a Raspberry Pi 5, about ten seconds after disabling DPMS through hl.dsp.dpms the monitor drops HPD, Hyprland falls back, and half a second later HPD returns and the compositor sets dpmsStatus back to true with a modeset — the panel lights itself, on a 16-18 second loop, more than 109 times. The opener ties it to the closed #16855 and calls it a regression of PR #14818. A reply on 2026-12-13 pins it further: same on 0.57.2 (Intel NUC10 over HDMI, 135 cycles in 41 minutes), caused by #14547 moving the code from CCompositor::onNewMonitor into State::CMonitorStateTracker::add and dropping the #14818 check — missing since v0.56.0. Re-issuing dpms off kept the panel asleep for 32 minutes, and PR #15139, open since June, is the fix. Other replies describe the same family of crashes: the connection dies on screen-off and Hyprland lands in safe mode.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16858",
+  "tags": [
+   "monitors",
+   "crashes",
+   "dpms"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "workaround_zh": "显示器把自己点亮后再下发一次 dpms off，可以继续睡（报告里维持了 32 分钟）；根治等 PR #15139。",
+  "workaround_en": "Re-issue dpms off after the panel wakes itself; the reporter kept it asleep for 32 minutes. The real fix is PR #15139.",
+  "meta": {
+   "comments": 5,
+   "fix_pr": 15139,
+   "regression_of": "PR #14818 via #14547"
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-17237",
+  "kind": "discussion",
+  "number": 17237,
+  "title": "Hyprland crashes on resuming from hibernaiton/suspend",
+  "title_zh": "挂起/休眠唤醒后崩溃：只出现在 start-hyprland 加 lemurs 的组合",
+  "summary_zh": "Arch + Lemurs 显示管理器，hypridle/hyprlock 开着，用 /usr/bin/start-hyprland 启动：休眠、唤醒、解锁 hyprlock 时崩溃。报告人自己给的解法是改用 /usr/bin/Hyprland 直接启动（wiki 并不推荐这样做），或者干脆不用 lemurs；他引的两条论坛帖里，CachyOS + SDDM 那位也是换启动方式解决。要注意开帖当天他补了一句「EDIT：我觉得还是得先把 hypridle 关掉，得再确认」，所以这个解法还没坐实。零维护者回复。",
+  "summary_en": "Arch behind the Lemurs display manager with hypridle/hyprlock enabled, started via /usr/bin/start-hyprland: hibernate, resume, unlock hyprlock, crash. The reporter's own remedy is to launch /usr/bin/Hyprland directly — against the wiki's advice — or to drop Lemurs; the CachyOS + SDDM thread he cites was fixed the same way. Worth flagging that on the day he posted he added \"EDIT: I think this still requires hypridle to be disabled... I have to look a little bit better into this\", so the remedy is not settled. No maintainer reply.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17237",
+  "tags": [
+   "crashes",
+   "hypridle",
+   "monitors"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "workaround_zh": "把会话启动命令从 /usr/bin/start-hyprland 换成 /usr/bin/Hyprland，或去掉 Lemurs；报告人随后又怀疑需要同时停用 hypridle，尚未确认。",
+  "workaround_en": "Start the session as /usr/bin/Hyprland instead of /usr/bin/start-hyprland, or drop Lemurs; the author later suspected hypridle must also be disabled and had not confirmed it.",
+  "meta": {
+   "comments": 1
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-17222",
+  "kind": "discussion",
+  "number": 17222,
+  "title": "Cross-workspace window swap leaves the moved window suspended (xdg_toplevel.suspended never refreshed)",
+  "title_zh": "跨工作区交换窗口后客户端一直停在 suspended：PR #17236 当天合并",
+  "summary_zh": "把隐藏工作区（报告里是 special workspace）的窗口与焦点窗口交换，窗口会移到可见工作区并拿到焦点，但它的 xdg_toplevel.suspended 仍是 true，于是停在最后一帧——kitty 这类不自己重绘的客户端看着就像卡死，输入其实一直送达，切走再切回来才恢复。报告人顺着源码指出：Actions::swapWith() 最后走 CLayoutManager::switchTargets()，其中只调用 a->swap(b)；这条路径上没人调用 updateSuspendedStates()，而该函数目前只在 changeWorkspace、setSpecialWorkspace、moveWorkspaceToMonitor 等路径里被调用。vaxerski 当天开了 PR #17236（Fix suspended states on workspace move），2026-12-13 已合并。合并说明 main 上修好，但还没进任何 release。",
+  "summary_en": "Swap a window on a hidden workspace (a special workspace here) with the focused one and it moves to the visible workspace and takes focus, yet keeps xdg_toplevel.suspended = true — so it holds its last frame, and a client that does not repaint itself, kitty say, looks frozen while input keeps reaching it; switching away and back fixes it. The reporter followed the source: Actions::swapWith() ends in CLayoutManager::switchTargets(), which only calls a->swap(b); nothing on that path calls updateSuspendedStates(), which runs only from changeWorkspace, setSpecialWorkspace and moveWorkspaceToMonitor. Vaxerski opened PR #17236 (\"Fix suspended states on workspace move\") the same day, merged 2026-12-13. That fixes main, but no release carries it yet.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17222",
+  "tags": [
+   "workspaces",
+   "protocols",
+   "window-management"
+  ],
+  "status": "fixed",
+  "affected_version": "0.57.2",
+  "workaround_zh": "交换后切到别的工作区再切回来，强制 updateSuspendedStates 跑一次；临时关掉动画可少两帧闪烁。",
+  "workaround_en": "After the swap, bounce to another workspace and back so updateSuspendedStates runs; disabling animations makes the bounce brief.",
+  "meta": {
+   "comments": 2,
+   "pr": 17236,
+   "merged_on": "2026-12-13"
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-17233",
+  "kind": "discussion",
+  "number": 17233,
+  "title": "allow_workspace_cycles not working",
+  "title_zh": "allow_workspace_cycles 打开后 previous 照样来回跳，测试也只测了来回",
+  "summary_zh": "0.57.2 上打开 binds:allow_workspace_cycles，previous 和 previous_per_monitor 的行为没变：1→2→3 之后按 previous 仍是 3↔2 反复，而不是沿历史往 1 走。报告人顺手指出仓库里那条 hyprtester 用例没意义——它只在两个工作区之间来回切，最后断言的就是 3、1、3 这种往复。当天唯一一条回复（作者已被记 strike 1/3）说 0.57.2 只存一个全局 previous slot、没有 MRU 栈；我核了 v0.57.2 的代码，WorkspaceHistoryTracker 里是一份 vector 形式的 MRU 列表，Resolver 的 previous 与 previous_per_monitor 都查这份列表，所以「单一 slot」的说法和发布版对不上。报告本身仍无维护者确认。想沿 MRU 一路往回走，目前只能自己监听 socket2 维护列表。",
+  "summary_en": "With binds:allow_workspace_cycles enabled on 0.57.2, previous and previous_per_monitor behave as before: after 1→2→3, previous still bounces 3↔2 instead of walking back towards 1. The reporter also calls the repo's hyprtester case useless — it switches between two workspaces and finally asserts the 3, 1, 3 bounce. The day's only reply (its author already at strike 1/3) claims 0.57.2 keeps a single global previous slot and no MRU stack; checking v0.57.2, WorkspaceHistoryTracker holds a vector MRU list and Resolver queries it for both previous and previous_per_monitor, so that does not match the shipped code. The report itself is still unconfirmed by a maintainer. True MRU walk-back today means keeping your own list on socket2.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17233",
+  "tags": [
+   "workspaces",
+   "keybinds",
+   "dispatchers"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 2,
+   "ai_strike": "reply author struck 1/3",
+   "code": "src/desktop/history/WorkspaceHistoryTracker.cpp (v0.57.2)"
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "gh-discussion-14116",
+  "kind": "discussion",
+  "number": 14116,
+  "title": "groupbar: separate color for the current tab when the group window is unfocused",
+  "title_zh": "groupbar 想给「未聚焦时的当前标签」单独一个颜色",
+  "summary_zh": "现在 groupbar 只在组窗口持有焦点时把 col.active 用在当前标签；焦点一走，当前标签就落进 col.inactive，和其它标签一个色，屏幕上一排组里看不出各自显示的是哪个标签。请求新增四个可回退的颜色选项（col.active_unfocused 等，回退到现有颜色，保持向后兼容）。五条回复全是附和；有人提出更省事的版本——所有组的当前标签都用 col.active，靠边框颜色区分焦点；还有人指到另一条同类讨论 #15943。零维护者回复。",
+  "summary_en": "Today the groupbar applies col.active to the current tab only while the group's window holds focus; once focus leaves, the current tab falls into col.inactive and matches its neighbours, so with several groups on screen you cannot tell which tab each is showing. The request adds four optional colours (col.active_unfocused and friends) that fall back to the existing ones, keeping the change backwards compatible. All five replies agree; one suggests the cheaper route of always drawing the current tab in col.active and letting the border show focus, and another points at the earlier #15943. No maintainer reply.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14116",
+  "tags": [
+   "groups",
+   "decoration",
+   "config"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "meta": {
+   "comments": 5,
+   "related": "#15943"
+  },
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "source": "hyprwm/Hyprland/discussions"
+ },
+ {
+  "id": "wiki-54c7cd39",
+  "kind": "wiki",
+  "title": "Nix/configuring-hyprland-with-hjem: add missing semicolon (#1735)",
+  "title_zh": "wiki 补上 Nix 里写 hyprland.lua 缺的那个分号",
+  "summary_zh": "Nix 那页教人把 hyprland.lua 的内容写进 '' 多行字符串，示例结尾漏了一个分号，照抄会在 Nix 求值阶段报错。这次提交只补了这一处分号，其余内容未动。",
+  "summary_en": "The Nix page shows how to put hyprland.lua contents into a '' indented string; the example ended without its semicolon, so copying it verbatim fails at Nix evaluation. This commit adds exactly that semicolon and changes nothing else.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/54c7cd394a1069c48ca8ae1e0e6c24af1c059937",
+  "source": "hyprland-wiki",
+  "tags": [
+   "nix",
+   "lua-migration",
+   "documentation"
+  ],
+  "status": "fixed",
+  "published": "2026-12-13",
+  "meta": {
+   "author": "Akiko"
+  },
+  "affected_version": "0.57.x",
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14"
  }
 ]

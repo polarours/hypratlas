@@ -28,7 +28,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 005 期</span><span class="en">ED. 005</span>
+      <span class="zh">第 006 期</span><span class="en">ED. 006</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link active">
@@ -60,7 +60,7 @@
 <main id="main">
 <section class="hero">
   <p class="eyebrow">
-<span class="zh">第 005 期 · 每日测绘 · PRESS START</span><span class="en">ED. 005 · DAILY SURVEY · PRESS START</span>  </p>
+<span class="zh">第 006 期 · 每日测绘 · PRESS START</span><span class="en">ED. 006 · DAILY SURVEY · PRESS START</span>  </p>
   <h1><span class="zh">Hyprland 生态，<br>每天重测。</span><span class="en">Map the Hyprland ecosystem,<br>one survey a day.</span></h1>
   <p class="hero-sub"><span class="bi zh">配置、问题、版本与迁移。一张每天更新的索引，每条都带来源与适用版本。</span><span class="bi en">Configs, issues, releases and migrations. A daily index where every entry carries a source and the version it applies to.</span></p>
   <div class="hero-actions">
@@ -70,22 +70,22 @@
 </section>
 
 <section class="hud" aria-label="Edition statistics">
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>78</strong></div>
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>63</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>89</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>73</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">配置</span><span class="bi en">LOADOUTS</span></span><strong>10</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">迁移对照</span><span class="bi en">PATCHES</span></span><strong>13</strong></div>
 </section>
 
 <section class="stage-card">
   <div>
-    <p class="stage-code">STG-005 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-13</p>
-    <h2><span class="bi zh">五条报告，一个共同的缺口：协议要求的那一步没走</span><span class="bi en">Five reports, one shared gap: the step the protocol requires never happened</span></h2>
-    <p class="lede"><span class="bi zh">今天的条目几乎能归成同一类：合成器和客户端对「刚刚发生了什么」的认知只差一步，而这一步恰好是协议写明的。拒绝一把会话锁时没有把锁表面对象建出来，守规矩的客户端照规范去销毁它，Wayland 回一句 invalid object 就把连接断了；合成鼠标移动改了指针位置却没闭合指针帧，下一个真实帧里的滚动数据就被丢掉；给输入法发了 deactivate 却没跟 done，它便继续往应用里送按键；屏幕共享的遮挡盒没有跟着光标缩放一起变换，黑框就在共享流里满屏乱跑。断开、吞滚动、游戏里走路变顿、共享时漏内容——四个症状看着毫不相干，共同点只在代码里。还有一条根本不是缺陷：切工作区时背景闪一下，维护者说那正是 fade 的意思。</span><span class="bi en">Nearly every entry today belongs to one family: the compositor and the client disagree by exactly one step, and that step is the one the protocol spells out. Refuse a session lock without creating the lock surface and a compliant client destroys an object that never existed — invalid object, connection gone. Move the pointer for simulated motion without closing the pointer frame and the next frame&#39;s scroll data is discarded. Send deactivate to the input method without the done that makes it take effect and the virtual keyboard keeps typing into the application. Draw the noscreenshare mask at unzoomed geometry and it slides across a shared screen. A dropped connection, swallowed scroll ticks, a character that stutters instead of walking, leaked content in a stream — four symptoms that share nothing on the surface and one cause pattern that only shows in the source. The last entry is not a defect at all: the wallpaper flash on a workspace switch is precisely what fade means.</span></p>
+    <p class="stage-code">STG-006 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-14</p>
+    <h2><span class="bi zh">睡下去很容易，醒干净才是难点</span><span class="bi en">Going to sleep is easy; waking up cleanly is the hard part</span></h2>
+    <p class="lede"><span class="bi zh">今天的四条主线都在讲同一个动作的后半段：系统、显示器、客户端各自睡下之后，谁来把状态重新算一遍。NVIDIA 上从 S3 唤醒，没人逼出第一帧，屏幕就一直黑；DPMS 关屏后显示器自己发 HPD，合成器把它当成新显示器重新点亮；跨工作区交换窗口，客户端仍被标成 suspended，停在上一帧；挂起唤醒时 start-hyprland 与 lemurs 的组合直接崩掉。四种「醒不来、醒错」，共同点都是恢复路径上少了一次刷新。其余条目不在这个主题上：16 位缓冲降到 8 bpc 时没人抖动，边缘吸附被误当成 Aero Snap，还有一条工作区历史的回归和一个 wiki 里的分号。</span><span class="bi en">Four of today&#39;s signals are the back half of one action: after the system, the display and the client each go to sleep, something has to recompute their state. On NVIDIA, nothing forces the first frame after S3 and the screen stays black. After DPMS off the panel emits HPD on its own, and the compositor treats it as a new monitor and lights it. Swap a window across workspaces and the client stays marked suspended, holding its last frame. Resume from hibernate with start-hyprland behind lemurs and it crashes outright. Four different failures to wake, one shared shape: a refresh missing from the resume path. The rest of the edition sits outside that theme — a missing dither when 16-bit buffers land on 8 bpc, edge snapping mistaken for Aero Snap, a workspace-history regression, and a semicolon in the wiki.</span></p>
   </div>
   <div class="stage-side">
     <div>
       <div class="mini-row"><span><span class="bi zh">版本线</span><span class="bi en">RELEASE</span></span><b>0.57</b></div>
-      <div class="mini-row"><span><span class="bi zh">要点</span><span class="bi en">SIGNALS</span></span><b>5</b></div>
+      <div class="mini-row"><span><span class="bi zh">要点</span><span class="bi en">SIGNALS</span></span><b>6</b></div>
       <div class="mini-row"><span><span class="bi zh">下一次</span><span class="bi en">NEXT RUN</span></span><b>08:00 HKT</b></div>
     </div>
     <a class="btn" href="briefs.html"><span class="bi zh">开始阅读</span><span class="bi en">START STAGE</span> →</a>
@@ -99,117 +99,121 @@
     <p class="section-sub"><span class="bi zh">过去 30 天的问题、讨论与版本</span><span class="bi en">issues, threads and releases from the last 30 days</span></p>
   </header>
   <div class="entry-grid">
-<article class="card item-card" data-status="confirmed" data-kind="discussion"
-         data-tags="screen-share renderer cursor" data-search="noscreenshare applications and layers visible on zoom in/zoom out 开屏幕共享时，被 no_screen_share 遮住的窗口会跟着光标缩放乱跑 in an outgoing stream, a window covered by a no_screen_share rule is supposed to stay a uniform black rectangle. switch cursor zoom on and that rectangle is drawn at its unzoomed geometry: it slides across the stream and uncovers whatever sits behind it. a re-test on 0.57.2 on 7 december, with screenshots, shows the behaviour unchanged; on 12 december vaxerski pointed at pr #17231 (screenshare: apply cursor zoom to noscreenshare boxes, +33/−16 across three files), still open, with the author&#39;s own note that it needs testing. the cause is therefore pinned down — the mask is not transformed along with the zoom — while the patch has landed neither in main nor in any release. 分享屏幕时，被 no_screen_share 规则挡住的窗口在共享流里本应是一块稳定的黑框；一开光标缩放，这个黑框就按未缩放的位置画，于是满屏漂移、把下面的内容露出来。12 月 7 日有人在 0.57.2 上复测，截图说明问题原样存在；12 月 12 日维护者 vaxerski 回帖给出 pr #17231（「screenshare: apply cursor zoom to noscreenshare boxes」，+33/−16 三个文件），目前仍未合并，pr 正文自己写着「needs testing should be good tho」。也就是说成因已经定位清楚——遮挡盒没有跟着缩放变换——但补丁既没进 main，也没进任何发布版。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-confirmed"><span class="bi zh">已确认</span><span class="bi en">Confirmed</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/13150" target="_blank" rel="noopener"><span class="bi zh">开屏幕共享时，被 no_screen_share 遮住的窗口会跟着光标缩放乱跑</span><span class="bi en">noscreenshare applications and layers visible on zoom in/zoom out</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">分享屏幕时，被 no_screen_share 规则挡住的窗口在共享流里本应是一块稳定的黑框；一开光标缩放，这个黑框就按未缩放的位置画，于是满屏漂移、把下面的内容露出来。12 月 7 日有人在 0.57.2 上复测，截图说明问题原样存在；12 月 12 日维护者 vaxerski 回帖给出 PR #17231（「screenshare: apply cursor zoom to noscreenshare boxes」，+33/−16 三个文件），目前仍未合并，PR 正文自己写着「needs testing should be good tho」。也就是说成因已经定位清楚——遮挡盒没有跟着缩放变换——但补丁既没进 main，也没进任何发布版。</span><span class="bi en">In an outgoing stream, a window covered by a no_screen_share rule is supposed to stay a uniform black rectangle. Switch cursor zoom on and that rectangle is drawn at its unzoomed geometry: it slides across the stream and uncovers whatever sits behind it. A re-test on 0.57.2 on 7 December, with screenshots, shows the behaviour unchanged; on 12 December vaxerski pointed at PR #17231 (screenshare: apply cursor zoom to noscreenshare boxes, +33/−16 across three files), still open, with the author&#39;s own note that it needs testing. The cause is therefore pinned down — the mask is not transformed along with the zoom — while the patch has landed neither in main nor in any release.</span></p>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#screen-share</span><span class="tag">#renderer</span><span class="tag">#cursor</span>    </div>
-    <div class="meta mono">
-<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="workaround" data-kind="discussion"
-         data-tags="protocols crashes layers" data-search="hyprland report: refused session lock kills the client 被拒绝的会话锁，会把守规矩的客户端直接踢下线 a detailed new report: hyprlock already holds the lock, with misc:allow_session_lock_restore left at its default of false, and quickshell&#39;s wlsessionlock then requests ext_session_lock_v1 too. hyprland refuses and sends finished as the protocol demands — but it sends it while still handling the client&#39;s lock request, by which point the lock is already marked inert. the get_lock_surface the client sent straight after lock gets only &#34;lock is trying to send getlocksurface after it&#39;s inert&#34;, and no surface is created. the client then does exactly what the spec instructs on finished — destroy the lock and its surfaces — and destroys an object that never existed; wayland replies invalid object 50 and the connection dies (quickshell exits 255). the report attaches the wayland_debug trace and a runnable qml repro, and flags that ongetlocksurface has the same early return for an invalid output. the fix is short: create the surface even on an inert lock, so the client&#39;s destroy has a target. 一份细节很足的新报告：hyprlock 已持有锁（misc:allow_session_lock_restore 保持默认 false），此时 quickshell 的 wlsessionlock 也来申请 ext_session_lock_v1。hyprland 按协议拒绝、发 finished——但发的时候还在处理对方的 lock 请求，锁对象已被标成 inert；客户端紧跟 lock 发出的 get_lock_surface 只拿到一行「lock is trying to send getlocksurface after it&#39;s inert」，锁表面对象压根没建。客户端于是照协议在收到 finished 后销毁锁与锁表面，销毁一个从未存在的对象，wayland 回 invalid object 50，连接断开（quickshell 退出码 255）。报告附了 wayland_debug 轨迹与可直接跑的 qml 复现，并指出 ongetlocksurface 对无效 output 也有同样的提前返回。修法很短：即使锁已 inert，也要把表面对象建出来，好让客户端的 destroy 有着落。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/17230" target="_blank" rel="noopener"><span class="bi zh">被拒绝的会话锁，会把守规矩的客户端直接踢下线</span><span class="bi en">Hyprland report: refused session lock kills the client</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">一份细节很足的新报告：hyprlock 已持有锁（misc:allow_session_lock_restore 保持默认 false），此时 Quickshell 的 WlSessionLock 也来申请 ext_session_lock_v1。Hyprland 按协议拒绝、发 finished——但发的时候还在处理对方的 lock 请求，锁对象已被标成 inert；客户端紧跟 lock 发出的 get_lock_surface 只拿到一行「Lock is trying to send getLockSurface after it&#39;s inert」，锁表面对象压根没建。客户端于是照协议在收到 finished 后销毁锁与锁表面，销毁一个从未存在的对象，Wayland 回 invalid object 50，连接断开（Quickshell 退出码 255）。报告附了 WAYLAND_DEBUG 轨迹与可直接跑的 QML 复现，并指出 onGetLockSurface 对无效 output 也有同样的提前返回。修法很短：即使锁已 inert，也要把表面对象建出来，好让客户端的 destroy 有着落。</span><span class="bi en">A detailed new report: hyprlock already holds the lock, with misc:allow_session_lock_restore left at its default of false, and Quickshell&#39;s WlSessionLock then requests ext_session_lock_v1 too. Hyprland refuses and sends finished as the protocol demands — but it sends it while still handling the client&#39;s lock request, by which point the lock is already marked inert. The get_lock_surface the client sent straight after lock gets only &#34;Lock is trying to send getLockSurface after it&#39;s inert&#34;, and no surface is created. The client then does exactly what the spec instructs on finished — destroy the lock and its surfaces — and destroys an object that never existed; Wayland replies invalid object 50 and the connection dies (Quickshell exits 255). The report attaches the WAYLAND_DEBUG trace and a runnable QML repro, and flags that onGetLockSurface has the same early return for an invalid output. The fix is short: create the surface even on an inert lock, so the client&#39;s destroy has a target.</span></p>
-  <details class="workaround">
-    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
-    <p><span class="bi zh">客户端侧能躲：caelestia shell 撞上同一问题后，在 #2409 里改掉了启动时恢复自己锁屏的逻辑。合成器这一侧仍未修。</span><span class="bi en">Client-side avoidance exists: caelestia shell hit this same failure and changed its startup lock-restore in #2409. The compositor side remains unfixed.</span></p>
-  </details>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#protocols</span><span class="tag">#crashes</span><span class="tag">#layers</span>    </div>
-    <div class="meta mono">
-<span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="workspaces layouts" data-search="the scrolling layout behaves oddly when switching between workspaces. scrolling 布局切工作区时会横滑一下再消失，但维护者复现不了 an old june thread was bumped on the 12th: with a scrolling layout, moving from one populated workspace to another makes the whole viewport slide sideways and then disappear mid-animation. the reporter narrowed it down himself — it only shows when you switch in without first focusing the target workspace&#39;s rightmost column; touch the last column first and it behaves. a second user posted their config (column_width 0.9, fullscreen_on_one_column, follow_focus) to show that a fade workspaces animation, and every windows style from slide to popin to gnomed, fails to suppress the slide. hachimagi could not reproduce it in november and asked whether either of them still could; nobody has answered. so it is neither a confirmed defect nor a fix — the card stays open. 六月的老帖在 12 日被顶起来：scrolling 布局下从一个有多个窗口的工作区切到另一个，整个视口会横着滑一段、然后在动画中途突然不见。报告人自己把范围收窄了——只有切过去之后没有先选到目标工作区最右侧那一列时才会出现，先聚焦最后一列就正常。另一位用户贴出自己的配置（column_width 0.9、fullscreen_on_one_column、follow_focus），说明把 workspaces 动画换成 fade、试遍 windows 的 slide/popin/gnomed 都压不住这股横向滑动。11 月 1 日 hachimagi 在当时的版本上无法复现，问两人是否还有——此后无人回复。所以现在既不能说它是 bug，也不能说它已修，卡片保持 open。">
+<article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="renderer color-management" data-search="no dithering when 16-bit client buffers are composited to 8 bpc output 16 位缓冲合成到 8 bpc 时没有抖动，mpv 灰阶出成色带 with an 8 bpc output under srgb colour management, mpv (gpu-next, --dither-depth=auto) bands on a 16-bit greyscale ramp; forcing --dither-depth=8 smooths it. the reporter ruled out the panel first: lg advertises 10 bpc input but the panel is 8-bit and drops the low two bits, so auto bands at 10 bpc too. walking the chain, nothing dithers at all — the client hands over a 16-bit swapchain and the compositor reduces it to 8 bpc without a dither step. the environment is spelled out (tiger lake/xe, hyprland -git 6cea1c9, use_fp16 auto, mpv 55de5f1); no replies yet, and it is a renderer feature request. 8 bpc 输出、srgb 色彩管理下，mpv（gpu-next，--dither-depth=auto）播放 16 位灰阶渐变会出现色带；强制 --dither-depth=8 就平滑。报告人先排除了显示器：lg 这台标称 10 bpc 输入，面板其实是 8 位，低 2 位直接被丢掉，所以 8 和 10 bpc 下 auto 都不抖。他把整条链路走了一遍，结论是没有任何一层在做抖动——客户端交来 16 位 swapchain，合成器降到 8 bpc 时没有 dither 这一步。环境写得很全（tiger lake / xe、hyprland -git 6cea1c9、use_fp16 auto、mpv 55de5f1），零回复，属渲染器特性请求。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
+    <time class="mono muted" datetime="2026-12-14">2026-12-14</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/14964" target="_blank" rel="noopener"><span class="bi zh">scrolling 布局切工作区时会横滑一下再消失，但维护者复现不了</span><span class="bi en">The scrolling layout behaves oddly when switching between workspaces.</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17242" target="_blank" rel="noopener"><span class="bi zh">16 位缓冲合成到 8 bpc 时没有抖动，mpv 灰阶出成色带</span><span class="bi en">No dithering when 16-bit client buffers are composited to 8 bpc output</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">六月的老帖在 12 日被顶起来：scrolling 布局下从一个有多个窗口的工作区切到另一个，整个视口会横着滑一段、然后在动画中途突然不见。报告人自己把范围收窄了——只有切过去之后没有先选到目标工作区最右侧那一列时才会出现，先聚焦最后一列就正常。另一位用户贴出自己的配置（column_width 0.9、fullscreen_on_one_column、follow_focus），说明把 workspaces 动画换成 fade、试遍 windows 的 slide/popin/gnomed 都压不住这股横向滑动。11 月 1 日 hachimagi 在当时的版本上无法复现，问两人是否还有——此后无人回复。所以现在既不能说它是 bug，也不能说它已修，卡片保持 open。</span><span class="bi en">An old June thread was bumped on the 12th: with a scrolling layout, moving from one populated workspace to another makes the whole viewport slide sideways and then disappear mid-animation. The reporter narrowed it down himself — it only shows when you switch in without first focusing the target workspace&#39;s rightmost column; touch the last column first and it behaves. A second user posted their config (column_width 0.9, fullscreen_on_one_column, follow_focus) to show that a fade workspaces animation, and every windows style from slide to popin to gnomed, fails to suppress the slide. hachimagi could not reproduce it in November and asked whether either of them still could; nobody has answered. So it is neither a confirmed defect nor a fix — the card stays open.</span></p>
+  <p class="card-summary"><span class="bi zh">8 bpc 输出、sRGB 色彩管理下，mpv（gpu-next，--dither-depth=auto）播放 16 位灰阶渐变会出现色带；强制 --dither-depth=8 就平滑。报告人先排除了显示器：LG 这台标称 10 bpc 输入，面板其实是 8 位，低 2 位直接被丢掉，所以 8 和 10 bpc 下 auto 都不抖。他把整条链路走了一遍，结论是没有任何一层在做抖动——客户端交来 16 位 swapchain，合成器降到 8 bpc 时没有 dither 这一步。环境写得很全（Tiger Lake / xe、Hyprland -git 6cea1c9、use_fp16 auto、mpv 55de5f1），零回复，属渲染器特性请求。</span><span class="bi en">With an 8 bpc output under sRGB colour management, mpv (gpu-next, --dither-depth=auto) bands on a 16-bit greyscale ramp; forcing --dither-depth=8 smooths it. The reporter ruled out the panel first: LG advertises 10 bpc input but the panel is 8-bit and drops the low two bits, so auto bands at 10 bpc too. Walking the chain, nothing dithers at all — the client hands over a 16-bit swapchain and the compositor reduces it to 8 bpc without a dither step. The environment is spelled out (Tiger Lake/xe, Hyprland -git 6cea1c9, use_fp16 auto, mpv 55de5f1); no replies yet, and it is a renderer feature request.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#workspaces</span><span class="tag">#layouts</span>    </div>
-    <div class="meta mono">
-<span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="renderer monitors layers ai-policy" data-search="widgets that are not covered by anything (pointer, menu, window, etc.) + hardware-agnostic and finely adjustable underscan 屏幕内边距 + 永不被遮挡的桌面控件：一份带两版补丁的功能请求 a feature request in french, from a 17-year-old who is building his own desktop environment. two asks. one: a class of on-screen widgets nothing can ever cover — not menus, not windows, not drag thumbnails — with the pointer either floating above them and clickable, hidden beneath them, or stopped at their edge. two: a per-monitor adjustable inset, functionally the underscan gnome and kde expose on amd through amdgpu, but on any gpu and without rescaling the desktop: the frame sits outside the usable area, so glyphs stay sharp — explicitly contrasted with #11464, which shrinks the render and softens text. he shipped two patch branches against 0.57.2 using the lua config (the second is 20 files, +353/−25) plus vm recordings: live colour changes, status text inside the frame, the frame surviving the lock screen, oversized values rejected. the request carries a subtext of its own: he says his english is too poor, the coc forbids machine translation and ai-written communication, so he wrote in his mother tongue and admits claude code did the patches and the translation. no maintainer response yet. 一份用法语写的功能请求，作者是个 17 岁、正在自建桌面环境 pxde 的法国人。他要两样：一是一类任何东西都盖不住的屏幕控件——菜单、窗口、拖拽缩略图不行，光标也只能选「浮在上面可点」「压在下面不可见」「卡在边缘」三种行为之一；二是每块屏可独立调节的内边距，作用相当于 gnome/kde 在 amd 上通过 amdgpu 提供的 underscan，但不绑显卡（nvidia/intel 同样能用），而且不缩放桌面内容——边框在可用区域之外，文字保持清晰，这正是他与 #11464 那种「缩小画面去 overscan」做法的区别。为此他给了两个基于 0.57.2、使用 lua 配置的分支补丁（后者 20 文件 +353/−25），并附 vm 录像：边框可实时改色、可在边框里放状态信息、锁屏界面上也保留、超宽会被拒绝。请求本身还带一层张力：他说自己英文太差，而仓库 coc 禁止在线翻译器与 ai 代写的沟通，于是用母语写，并承认补丁与翻译都借了 claude code。维护者暂无回应。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/17227" target="_blank" rel="noopener"><span class="bi zh">屏幕内边距 + 永不被遮挡的桌面控件：一份带两版补丁的功能请求</span><span class="bi en">Widgets that are not covered by anything (pointer, menu, window, etc.) + Hardware-agnostic and finely adjustable Underscan</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">一份用法语写的功能请求，作者是个 17 岁、正在自建桌面环境 pxde 的法国人。他要两样：一是一类任何东西都盖不住的屏幕控件——菜单、窗口、拖拽缩略图不行，光标也只能选「浮在上面可点」「压在下面不可见」「卡在边缘」三种行为之一；二是每块屏可独立调节的内边距，作用相当于 GNOME/KDE 在 AMD 上通过 amdgpu 提供的 underscan，但不绑显卡（Nvidia/Intel 同样能用），而且不缩放桌面内容——边框在可用区域之外，文字保持清晰，这正是他与 #11464 那种「缩小画面去 overscan」做法的区别。为此他给了两个基于 0.57.2、使用 Lua 配置的分支补丁（后者 20 文件 +353/−25），并附 VM 录像：边框可实时改色、可在边框里放状态信息、锁屏界面上也保留、超宽会被拒绝。请求本身还带一层张力：他说自己英文太差，而仓库 CoC 禁止在线翻译器与 AI 代写的沟通，于是用母语写，并承认补丁与翻译都借了 Claude Code。维护者暂无回应。</span><span class="bi en">A feature request in French, from a 17-year-old who is building his own desktop environment. Two asks. One: a class of on-screen widgets nothing can ever cover — not menus, not windows, not drag thumbnails — with the pointer either floating above them and clickable, hidden beneath them, or stopped at their edge. Two: a per-monitor adjustable inset, functionally the underscan GNOME and KDE expose on AMD through amdgpu, but on any GPU and without rescaling the desktop: the frame sits outside the usable area, so glyphs stay sharp — explicitly contrasted with #11464, which shrinks the render and softens text. He shipped two patch branches against 0.57.2 using the Lua config (the second is 20 files, +353/−25) plus VM recordings: live colour changes, status text inside the frame, the frame surviving the lock screen, oversized values rejected. The request carries a subtext of its own: he says his English is too poor, the CoC forbids machine translation and AI-written communication, so he wrote in his mother tongue and admits Claude Code did the patches and the translation. No maintainer response yet.</span></p>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#renderer</span><span class="tag">#monitors</span><span class="tag">#layers</span><span class="tag">#ai-policy</span>    </div>
+<span class="tag">#renderer</span><span class="tag">#color-management</span>    </div>
     <div class="meta mono">
 <span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="answered" data-kind="discussion"
-         data-tags="monitors renderer" data-search="overscan/underscan support overscan 的老答复已经一年半了，今天有人拿出了不动缩放的替代做法 the long-running problem of a tv used as a second monitor that crops its own edges (the trail leads back to issue #277). the answer accepted back in august was little more than a redirect to issue #11462; that tracker is still open today, and pr #11464 takes the other route — scale the render down to fit — at the cost of soft text. on 12 december the pxde author returned to this thread with #17227, opened the same day, which reserves an adjustable frame outside the desktop instead of scaling anything: no cropping, no blur. the value of the update is not that it is fixed, but that after eighteen months an approach exists that does not trade sharpness away. the tracker stays open, and for someone with a cropped tv the actionable step is still to follow #11462. 拿电视当第二屏、画面被自家 overscan 切边的老问题（源头是 issue #277）。8 月维护者的「答复」其实是把人指向 issue #11462；那条 tracker 到今天仍然 open，pr #11464 走的是另一条路——把画面缩小去适配，代价是文字变糊。12 月 12 日，做 pxde 的作者回到这个老帖，贴出他当天新开的 #17227：不在内容上缩放，而是在桌面外侧留一圈可调边框，所以既不切边也不糊。这条更新的价值不在「修好了」，而在于一年半之后终于出现了不牺牲清晰度的方案；tracker 依旧 open，被切边的用户现在能做的事仍然只是关注 #11462。">
+         data-tags="floating window-management config" data-search="floating window snapping not working on omarchy omarchy 上浮动窗口吸附没反应——选项存在，但默认关着 an omarchy user enabled general:snap per the wiki and saw no effect, screenshot attached. vaxerski replied on 2025-10-01 that dragging a floating window to the edge snaps on his machine and he cannot reproduce it. the thread then sat until 2026-12-13, when the reporter struck his own &#34;does nothing on dwindle&#34; line, closed it as &#34;abandoned by author and works as expected&#34;, and the same day corrected the record in #13838 that aero-style half-screen snapping was never implemented. per the wiki, general.snap is floating-window snapping: off by default, with monitor_gap and window_gap, sticking windows to edges and to each other, not half-tiling — it has to be enabled, and the window has to be floating. omarchy 用户按 wiki 打开 general:snap 后发现毫无效果，贴了截图。vaxerski 在 2025-10-01 回复说他这边拖浮动窗口到边缘会吸附，无法复现。帖子一直搁到 2026-12-13：报告人先划掉自己那句「在 dwindle 上完全没作用」，随后以「作者放弃、行为符合预期」关闭，同一天又在 #13838 更正——aero 式半屏吸附确实没实现。核对 wiki：general.snap 是给浮动窗口用的吸附，默认 enabled=false，配 monitor_gap / window_gap，管贴边和贴窗，不做半屏平铺；要用得先打开，并且拖的是浮动窗口。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-answered"><span class="bi zh">已有答复</span><span class="bi en">Answered</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
+    <time class="mono muted" datetime="2026-12-14">2026-12-14</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/10092" target="_blank" rel="noopener"><span class="bi zh">Overscan 的老答复已经一年半了，今天有人拿出了不动缩放的替代做法</span><span class="bi en">Overscan/Underscan support</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/11883" target="_blank" rel="noopener"><span class="bi zh">Omarchy 上浮动窗口吸附没反应——选项存在，但默认关着</span><span class="bi en">Floating window snapping not working on Omarchy</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">拿电视当第二屏、画面被自家 overscan 切边的老问题（源头是 issue #277）。8 月维护者的「答复」其实是把人指向 issue #11462；那条 tracker 到今天仍然 open，PR #11464 走的是另一条路——把画面缩小去适配，代价是文字变糊。12 月 12 日，做 pxde 的作者回到这个老帖，贴出他当天新开的 #17227：不在内容上缩放，而是在桌面外侧留一圈可调边框，所以既不切边也不糊。这条更新的价值不在「修好了」，而在于一年半之后终于出现了不牺牲清晰度的方案；tracker 依旧 open，被切边的用户现在能做的事仍然只是关注 #11462。</span><span class="bi en">The long-running problem of a TV used as a second monitor that crops its own edges (the trail leads back to issue #277). The answer accepted back in August was little more than a redirect to issue #11462; that tracker is still open today, and PR #11464 takes the other route — scale the render down to fit — at the cost of soft text. On 12 December the pxde author returned to this thread with #17227, opened the same day, which reserves an adjustable frame outside the desktop instead of scaling anything: no cropping, no blur. The value of the update is not that it is fixed, but that after eighteen months an approach exists that does not trade sharpness away. The tracker stays open, and for someone with a cropped TV the actionable step is still to follow #11462.</span></p>
+  <p class="card-summary"><span class="bi zh">Omarchy 用户按 wiki 打开 general:snap 后发现毫无效果，贴了截图。vaxerski 在 2025-10-01 回复说他这边拖浮动窗口到边缘会吸附，无法复现。帖子一直搁到 2026-12-13：报告人先划掉自己那句「在 dwindle 上完全没作用」，随后以「作者放弃、行为符合预期」关闭，同一天又在 #13838 更正——Aero 式半屏吸附确实没实现。核对 wiki：general.snap 是给浮动窗口用的吸附，默认 enabled=false，配 monitor_gap / window_gap，管贴边和贴窗，不做半屏平铺；要用得先打开，并且拖的是浮动窗口。</span><span class="bi en">An Omarchy user enabled general:snap per the wiki and saw no effect, screenshot attached. Vaxerski replied on 2025-10-01 that dragging a floating window to the edge snaps on his machine and he cannot reproduce it. The thread then sat until 2026-12-13, when the reporter struck his own &#34;does nothing on dwindle&#34; line, closed it as &#34;abandoned by author and works as expected&#34;, and the same day corrected the record in #13838 that Aero-style half-screen snapping was never implemented. Per the wiki, general.snap is floating-window snapping: off by default, with monitor_gap and window_gap, sticking windows to edges and to each other, not half-tiling — it has to be enabled, and the window has to be floating.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#monitors</span><span class="tag">#renderer</span>    </div>
+<span class="tag">#floating</span><span class="tag">#window-management</span><span class="tag">#config</span>    </div>
     <div class="meta mono">
-<span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span><span class="bi zh">评论</span><span class="bi en">comments</span> 3</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article><article class="card item-card" data-status="open" data-kind="discussion"
-         data-tags="layouts dispatchers" data-search="scrolling: fit expand not working fit expand 不是坏了，是对「空闲宽度」的算法与直觉不符 a june report that hl.dsp.layout(&#34;fit expand&#34;) does nothing; vaxerski said he believed it was not in a release yet, and the thread went quiet. on 12 december someone added a sharper reading: the dispatcher does work, and the active column does grow into free width — what misbehaves is its definition of free, which still counts columns that are only half on screen, so the room left for the active column is less than the empty space your eyes report. that rewrites &#34;not working&#34; as &#34;working, with a boundary rule that reads wrong&#34;, and it is the only substantive movement in the thread. status stays open: no maintainer confirmation, no patch. 六月报告 hl.dsp.layout(&#34;fit expand&#34;) 按下毫无反应，vaxerski 当时回「印象里还没进发布版」，之后没有下文。12 月 12 日有人补了更准确的一条：这个 dispatcher 其实在工作——当前列确实会撑满空闲宽度；问题在它对「空闲」的定义，被屏幕边缘切掉一半的列仍被算作占着空间，于是留给当前列的余量比肉眼看上去的空地小。这条把「不生效」改写成了「生效但边界规则读起来是错的」，也是这条帖今天唯一的实质进展。状态仍是 open：没有维护者确认，也没有补丁。">
+         data-tags="floating window-management workspaces" data-search="edge snapping / &#34;aero snap&#34; style tiling for floating windows (drag to left/right = half-screen tile, drag to top = fullscreen) aero snap 式边缘半屏平铺仍是请求，snap 选项替代不了 drag a floating window to the left or right edge for a half-screen tile, to the top to maximise, to a corner for a quarter — hyprland does not do this. on 2026-12-13 the author corrected his own earlier assumption: he had taken the wiki&#39;s general:snap for exactly this, struck the claim, and wrote &#34;apparently this was not implemented&#34;, because that option only sticks floating windows to edges and neighbours and never resizes on edge. the request also asks that snapping respect max_size. no maintainer reply yet; the companion #17235 asks movewindow in dwindle to take full height or width at the edge, the same touch-the-edge instinct. windows 式操作——拖到左/右边缘变半屏、拖到顶部最大化、拖到角变四分之一屏——hyprland 没有。2026-12-13 作者自己补了更正：他原以为 wiki 的 general:snap 就是这个，随后划掉并写「apparently this was not implemented」，因为那条选项只做浮动窗口贴边/贴窗吸附，不会按边缘改尺寸；请求里还要求吸附尊重 max_size 规则。目前零维护者回复，仍是开放特性请求；配套的 #17235 要求 dwindle 里 movewindow 推到边缘时自动整高/整宽，是同一种「到边就变」的直觉。">
   <div class="card-top">
     <span class="badge">Discussion</span>
     <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
     <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-13">2026-12-13</time>
+    <time class="mono muted" datetime="2026-12-14">2026-12-14</time>
   </div>
   <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/15220" target="_blank" rel="noopener"><span class="bi zh">fit expand 不是坏了，是对「空闲宽度」的算法与直觉不符</span><span class="bi en">Scrolling: fit expand not working</span></a>
+    <a href="https://github.com/hyprwm/Hyprland/discussions/13838" target="_blank" rel="noopener"><span class="bi zh">Aero Snap 式边缘半屏平铺仍是请求，snap 选项替代不了</span><span class="bi en">Edge snapping / &#34;Aero Snap&#34; style tiling for floating windows (drag to left/right = half-screen tile, drag to top = fullscreen)</span></a>
   </h3>
-  <p class="card-summary"><span class="bi zh">六月报告 hl.dsp.layout(&#34;fit expand&#34;) 按下毫无反应，vaxerski 当时回「印象里还没进发布版」，之后没有下文。12 月 12 日有人补了更准确的一条：这个 dispatcher 其实在工作——当前列确实会撑满空闲宽度；问题在它对「空闲」的定义，被屏幕边缘切掉一半的列仍被算作占着空间，于是留给当前列的余量比肉眼看上去的空地小。这条把「不生效」改写成了「生效但边界规则读起来是错的」，也是这条帖今天唯一的实质进展。状态仍是 open：没有维护者确认，也没有补丁。</span><span class="bi en">A June report that hl.dsp.layout(&#34;fit expand&#34;) does nothing; vaxerski said he believed it was not in a release yet, and the thread went quiet. On 12 December someone added a sharper reading: the dispatcher does work, and the active column does grow into free width — what misbehaves is its definition of free, which still counts columns that are only half on screen, so the room left for the active column is less than the empty space your eyes report. That rewrites &#34;not working&#34; as &#34;working, with a boundary rule that reads wrong&#34;, and it is the only substantive movement in the thread. Status stays open: no maintainer confirmation, no patch.</span></p>
+  <p class="card-summary"><span class="bi zh">Windows 式操作——拖到左/右边缘变半屏、拖到顶部最大化、拖到角变四分之一屏——Hyprland 没有。2026-12-13 作者自己补了更正：他原以为 wiki 的 general:snap 就是这个，随后划掉并写「Apparently this was NOT implemented」，因为那条选项只做浮动窗口贴边/贴窗吸附，不会按边缘改尺寸；请求里还要求吸附尊重 max_size 规则。目前零维护者回复，仍是开放特性请求；配套的 #17235 要求 dwindle 里 movewindow 推到边缘时自动整高/整宽，是同一种「到边就变」的直觉。</span><span class="bi en">Drag a floating window to the left or right edge for a half-screen tile, to the top to maximise, to a corner for a quarter — Hyprland does not do this. On 2026-12-13 the author corrected his own earlier assumption: he had taken the wiki&#39;s general:snap for exactly this, struck the claim, and wrote &#34;Apparently this was NOT implemented&#34;, because that option only sticks floating windows to edges and neighbours and never resizes on edge. The request also asks that snapping respect max_size. No maintainer reply yet; the companion #17235 asks movewindow in dwindle to take full height or width at the edge, the same touch-the-edge instinct.</span></p>
   <div class="card-foot">
     <div class="tags">
-<span class="tag">#layouts</span><span class="tag">#dispatchers</span>    </div>
+<span class="tag">#floating</span><span class="tag">#window-management</span><span class="tag">#workspaces</span>    </div>
     <div class="meta mono">
-<span class="src">hyprwm/Hyprland/discussions</span>    </div>
+<span>0.57.x</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 2</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="open" data-kind="discussion"
+         data-tags="layouts window-management dispatchers" data-search="dwindle: move to edge and snap to full height/width dwindle：movewindow 推到边缘不会自动占满整高/整宽 in dwindle, pushing a window at the outer edge with movewindow just keeps moving it within the gesture; the tree is never restructured so the window takes full height or width and displaces its neighbour. the proposal is to add edge detection to movewindow and re-tree on contact. the only comment is the author pointing at the floating-window request #13838 — the same touch-the-edge instinct in a different layout. no maintainer response. dwindle 布局下，把窗口一直往工作区外缘推，movewindow 只在手势范围内继续挪，不会重构树让这个窗口占满整高或整宽、把相邻窗口挤走。报告人提议给 movewindow 加边缘检测：一碰到边缘就重排树。唯一一条回复是他自己指到浮动窗口那条 #13838，说明两个请求是同一种直觉。零维护者回复。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-14">2026-12-14</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17235" target="_blank" rel="noopener"><span class="bi zh">dwindle：movewindow 推到边缘不会自动占满整高/整宽</span><span class="bi en">Dwindle: move to edge and snap to full height/width</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">dwindle 布局下，把窗口一直往工作区外缘推，movewindow 只在手势范围内继续挪，不会重构树让这个窗口占满整高或整宽、把相邻窗口挤走。报告人提议给 movewindow 加边缘检测：一碰到边缘就重排树。唯一一条回复是他自己指到浮动窗口那条 #13838，说明两个请求是同一种直觉。零维护者回复。</span><span class="bi en">In dwindle, pushing a window at the outer edge with movewindow just keeps moving it within the gesture; the tree is never restructured so the window takes full height or width and displaces its neighbour. The proposal is to add edge detection to movewindow and re-tree on contact. The only comment is the author pointing at the floating-window request #13838 — the same touch-the-edge instinct in a different layout. No maintainer response.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#layouts</span><span class="tag">#window-management</span><span class="tag">#dispatchers</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 1</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="nvidia monitors crashes" data-search="black screen after resume from s3 on nvidia: crtc restore fails with einval and nothing is drawn until something forces a frame (`hyprctl reload` recovers instantly) nvidia 从 s3 唤醒后黑屏：crtc 恢复报 einval，直到有东西逼出一帧 on 0.57.1 and 0.57.2 with a single rtx 3070 (reproduced on nvidia-open-dkms 620.70.06 and 615.78.08), resuming from s3 leaves the compositor alive and the screen black until a key press, pointer motion or hyprctl reload forces a frame — reload restores instantly. the reporter attached logs and hyprctl systeminfo, traced it to a crtc restore failing with einval, and separated it from the bot-closed #16315 (outputs never present again after a locked s2idle): here it is s3, one nvidia card, and reload rescues it. one reply is generic troubleshooting that earned a strike 2/3 (enable nvidia-suspend/resume services, nvreg_preservevideomemoryallocations); another is an intel user saying &#34;same&#34;, though what he describes is mpv stalling 2-3 seconds on fullscreen transitions — not the same symptom. no maintainer reply. 0.57.1 / 0.57.2 上，单张 rtx 3070（nvidia-open-dkms 620.70.06 与 615.78.08 都能复现）从 s3 唤醒后合成器还活着、屏幕全黑，直到按键、移动鼠标或 hyprctl reload 逼出一帧才恢复；reload 是立刻恢复。报告人把日志和 hyprctl systeminfo 一并贴上，定位到 crtc restore 以 einval 失败，并说明这与他找到的 #16315（持锁 s2idle 后输出不再 present）相似但不是一回事：这里是 s3、单 nvidia、reload 能救。回复一条是被记 strike 2/3 的通用排障长文（建议启用 nvidia-suspend/resume、nvreg_preservevideomemoryallocations），另一条是 intel 用户说「同样」，但他描述的是 mpv 进出全屏卡 2–3 秒，症状对不上。零维护者回复。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-14">2026-12-14</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/17002" target="_blank" rel="noopener"><span class="bi zh">NVIDIA 从 S3 唤醒后黑屏：CRTC 恢复报 EINVAL，直到有东西逼出一帧</span><span class="bi en">Black screen after resume from S3 on NVIDIA: CRTC restore fails with EINVAL and nothing is drawn until something forces a frame (`hyprctl reload` recovers instantly)</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">0.57.1 / 0.57.2 上，单张 RTX 3070（nvidia-open-dkms 620.70.06 与 615.78.08 都能复现）从 S3 唤醒后合成器还活着、屏幕全黑，直到按键、移动鼠标或 hyprctl reload 逼出一帧才恢复；reload 是立刻恢复。报告人把日志和 hyprctl systeminfo 一并贴上，定位到 CRTC restore 以 EINVAL 失败，并说明这与他找到的 #16315（持锁 s2idle 后输出不再 present）相似但不是一回事：这里是 S3、单 NVIDIA、reload 能救。回复一条是被记 strike 2/3 的通用排障长文（建议启用 nvidia-suspend/resume、NVreg_PreserveVideoMemoryAllocations），另一条是 Intel 用户说「同样」，但他描述的是 mpv 进出全屏卡 2–3 秒，症状对不上。零维护者回复。</span><span class="bi en">On 0.57.1 and 0.57.2 with a single RTX 3070 (reproduced on nvidia-open-dkms 620.70.06 and 615.78.08), resuming from S3 leaves the compositor alive and the screen black until a key press, pointer motion or hyprctl reload forces a frame — reload restores instantly. The reporter attached logs and hyprctl systeminfo, traced it to a CRTC restore failing with EINVAL, and separated it from the bot-closed #16315 (outputs never present again after a locked s2idle): here it is S3, one NVIDIA card, and reload rescues it. One reply is generic troubleshooting that earned a strike 2/3 (enable nvidia-suspend/resume services, NVreg_PreserveVideoMemoryAllocations); another is an Intel user saying &#34;same&#34;, though what he describes is mpv stalling 2-3 seconds on fullscreen transitions — not the same symptom. No maintainer reply.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">唤醒后执行 hyprctl reload，或制造一次新帧（例如走一次 DPMS 关/开），画面立刻恢复。</span><span class="bi en">After resume, run hyprctl reload or force a fresh frame (a DPMS off/on cycle works) and the display returns at once.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#nvidia</span><span class="tag">#monitors</span><span class="tag">#crashes</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 3</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
+         data-tags="monitors crashes dpms" data-search="has the dpms issue from pr #14818 resurfaced? dpms 关屏后显示器自己又亮：0.56 起丢掉的检查，pr #15139 还开着 on a raspberry pi 5, about ten seconds after disabling dpms through hl.dsp.dpms the monitor drops hpd, hyprland falls back, and half a second later hpd returns and the compositor sets dpmsstatus back to true with a modeset — the panel lights itself, on a 16-18 second loop, more than 109 times. the opener ties it to the closed #16855 and calls it a regression of pr #14818. a reply on 2026-12-13 pins it further: same on 0.57.2 (intel nuc10 over hdmi, 135 cycles in 41 minutes), caused by #14547 moving the code from ccompositor::onnewmonitor into state::cmonitorstatetracker::add and dropping the #14818 check — missing since v0.56.0. re-issuing dpms off kept the panel asleep for 32 minutes, and pr #15139, open since june, is the fix. other replies describe the same family of crashes: the connection dies on screen-off and hyprland lands in safe mode. 树莓派 5 上用 hl.dsp.dpms 关屏，约 10 秒后显示器丢掉 hpd、hyprland 切 fallback，0.5 秒后 hpd 回来，合成器就把 dpmsstatus 置回 true 并 modeset，屏幕自己亮；16–18 秒一轮，已超过 109 次。开帖人认为这与已关的 #16855 同源，是 pr #14818 修过又复发的问题。2026-12-13 的回复给出更硬的定位：0.57.2 上同样复现（intel nuc10 走 hdmi，41 分钟 135 次），原因是 #14547 把代码从 ccompositor::onnewmonitor 搬到 state::cmonitorstatetracker::add 时丢了 #14818 那次检查，自 v0.56.0 起缺失；重新下发一次 dpms off 能让屏幕继续睡 32 分钟，对应的 pr #15139（6 月开的）仍在 open。其余回复是同一族的崩溃：关屏后连接断掉、hyprland 进 safe mode。">
+  <div class="card-top">
+    <span class="badge">Discussion</span>
+    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-14">2026-12-14</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://github.com/hyprwm/Hyprland/discussions/16858" target="_blank" rel="noopener"><span class="bi zh">DPMS 关屏后显示器自己又亮：0.56 起丢掉的检查，PR #15139 还开着</span><span class="bi en">Has the DPMS issue from PR #14818 resurfaced?</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">树莓派 5 上用 hl.dsp.dpms 关屏，约 10 秒后显示器丢掉 HPD、Hyprland 切 FALLBACK，0.5 秒后 HPD 回来，合成器就把 dpmsStatus 置回 true 并 modeset，屏幕自己亮；16–18 秒一轮，已超过 109 次。开帖人认为这与已关的 #16855 同源，是 PR #14818 修过又复发的问题。2026-12-13 的回复给出更硬的定位：0.57.2 上同样复现（Intel NUC10 走 HDMI，41 分钟 135 次），原因是 #14547 把代码从 CCompositor::onNewMonitor 搬到 State::CMonitorStateTracker::add 时丢了 #14818 那次检查，自 v0.56.0 起缺失；重新下发一次 dpms off 能让屏幕继续睡 32 分钟，对应的 PR #15139（6 月开的）仍在 open。其余回复是同一族的崩溃：关屏后连接断掉、Hyprland 进 safe mode。</span><span class="bi en">On a Raspberry Pi 5, about ten seconds after disabling DPMS through hl.dsp.dpms the monitor drops HPD, Hyprland falls back, and half a second later HPD returns and the compositor sets dpmsStatus back to true with a modeset — the panel lights itself, on a 16-18 second loop, more than 109 times. The opener ties it to the closed #16855 and calls it a regression of PR #14818. A reply on 2026-12-13 pins it further: same on 0.57.2 (Intel NUC10 over HDMI, 135 cycles in 41 minutes), caused by #14547 moving the code from CCompositor::onNewMonitor into State::CMonitorStateTracker::add and dropping the #14818 check — missing since v0.56.0. Re-issuing dpms off kept the panel asleep for 32 minutes, and PR #15139, open since June, is the fix. Other replies describe the same family of crashes: the connection dies on screen-off and Hyprland lands in safe mode.</span></p>
+  <details class="workaround">
+    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
+    <p><span class="bi zh">显示器把自己点亮后再下发一次 dpms off，可以继续睡（报告里维持了 32 分钟）；根治等 PR #15139。</span><span class="bi en">Re-issue dpms off after the panel wakes itself; the reporter kept it asleep for 32 minutes. The real fix is PR #15139.</span></p>
+  </details>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#monitors</span><span class="tag">#crashes</span><span class="tag">#dpms</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 5</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article>  </div>
   <p class="section-more"><a href="issues.html"><span class="bi zh">全部问题与讨论</span><span class="bi en">All issues &amp; threads</span> →</a></p>

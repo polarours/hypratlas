@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-14",
+ "edition": 6,
+ "headline_zh": "睡下去很容易，醒干净才是难点",
+ "headline_en": "Going to sleep is easy; waking up cleanly is the hard part",
+ "intro_zh": "今天的四条主线都在讲同一个动作的后半段：系统、显示器、客户端各自睡下之后，谁来把状态重新算一遍。NVIDIA 上从 S3 唤醒，没人逼出第一帧，屏幕就一直黑；DPMS 关屏后显示器自己发 HPD，合成器把它当成新显示器重新点亮；跨工作区交换窗口，客户端仍被标成 suspended，停在上一帧；挂起唤醒时 start-hyprland 与 lemurs 的组合直接崩掉。四种「醒不来、醒错」，共同点都是恢复路径上少了一次刷新。其余条目不在这个主题上：16 位缓冲降到 8 bpc 时没人抖动，边缘吸附被误当成 Aero Snap，还有一条工作区历史的回归和一个 wiki 里的分号。",
+ "intro_en": "Four of today's signals are the back half of one action: after the system, the display and the client each go to sleep, something has to recompute their state. On NVIDIA, nothing forces the first frame after S3 and the screen stays black. After DPMS off the panel emits HPD on its own, and the compositor treats it as a new monitor and lights it. Swap a window across workspaces and the client stays marked suspended, holding its last frame. Resume from hibernate with start-hyprland behind lemurs and it crashes outright. Four different failures to wake, one shared shape: a refresh missing from the resume path. The rest of the edition sits outside that theme — a missing dither when 16-bit buffers land on 8 bpc, edge snapping mistaken for Aero Snap, a workspace-history regression, and a semicolon in the wiki.",
+ "highlights": [
+  {
+   "title_zh": "关掉的屏幕自己亮回来：一次检查丢了，循环 135 次",
+   "title_en": "A screen you turned off keeps waking itself: one dropped check, 135 cycles",
+   "body_zh": "DPMS 关屏之后显示器掉 HPD 再回来，本来该被忽略；现在合成器把这次重连当普通的新显示器，重下 monitor rule、modeset，屏幕亮起，16–18 秒一轮。树莓派 5 的原始报告数到 109 次，12 月 13 日的回复在 0.57.2 的 Intel 机器上数到 41 分钟 135 次，并把根因落到代码：PR #14547 把这段逻辑从 CCompositor::onNewMonitor 搬进 State::CMonitorStateTracker::add 时，丢了 PR #14818 的那次判断，v0.56.0 起就没有了。为什么值得跟：这不是某块面板的怪癖，任何在休眠时还发 HPD 的显示器都会中招，而屏幕反复亮起会打断锁屏和无人值守场景。修它的 PR #15139 六月就开了，还挂着；临时办法是醒来自动再下发一次 dpms off。",
+   "body_en": "When a monitor drops HPD and comes back after DPMS off, that reconnect is supposed to be ignored. The compositor instead treats it as a fresh monitor add, reapplies the monitor rule, modesets, and the panel lights up — every 16-18 seconds. The original Raspberry Pi 5 report counted 109 cycles; a 13 December reply counted 135 in 41 minutes on a 0.57.2 Intel box and traced the cause into the source: PR #14547 moved this logic from CCompositor::onNewMonitor into State::CMonitorStateTracker::add and dropped the check from PR #14818, so it has been missing since v0.56.0. Why it matters: this is not one panel's quirk — any display that emits HPD while asleep will hit it, and a screen that keeps turning itself on breaks lock screens and unattended machines. PR #15139, which fixes it, has been open since June; the stopgap is to re-issue dpms off after each wake.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16858",
+   "tag": "monitors"
+  },
+  {
+   "title_zh": "唤醒后屏幕全黑，直到有人逼出一帧",
+   "title_en": "A black screen after resume, until something forces a frame",
+   "body_zh": "S3 唤醒后合成器还活着，屏幕却什么都没有；按一下键、动一下鼠标、或者 hyprctl reload，画面立刻回来，reload 是最稳的那个。这条报告的价值在于它把「看起来像崩溃」和「其实只是没画」分开了：CRTC restore 以 EINVAL 失败，之后再没有东西推进渲染，所以显示器停在最后一次提交的帧。报告人复现了两版 nvidia-open-dkms、两个内核，并明确区分了已关的 #16315（持锁 s2idle 后输出不再 present）。零维护者回复，回复区一条通用排障长文被记 strike 2/3，说明「先关掉服务再试」这类答案在这里没人买账。",
+   "body_en": "After an S3 resume the compositor is alive but the screen shows nothing; a key press, a pointer move or hyprctl reload brings it back, with reload the reliable one. What makes this report useful is that it separates \"looks like a crash\" from \"simply never drew\": the CRTC restore fails with EINVAL and nothing pushes a frame afterwards, so the panel sits on the last submitted one. The reporter reproduced across two nvidia-open-dkms versions and two kernels, and explicitly distinguished the bot-closed #16315 (outputs never present again after a locked s2idle). No maintainer reply; the one long generic troubleshooting answer drew a strike 2/3, which suggests \"disable the services and retry\" is not landing here.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17002",
+   "tag": "nvidia"
+  },
+  {
+   "title_zh": "交换窗口修好了，但还没有任何 release 带上它",
+   "title_en": "The swap bug is fixed, and no release carries the fix",
+   "body_zh": "从 special workspace 换进可见工作区的窗口会拿到焦点，却仍被标成 xdg_toplevel.suspended，于是停在最后一帧；kitty 看着像死机，输入其实一直送达。报告人顺着源码找到了缺口：swapWith() 结尾的 switchTargets() 只调用 a->swap(b)，updateSuspendedStates() 在整条路径上没人调用，它只挂在 changeWorkspace、setSpecialWorkspace、moveWorkspaceToMonitor 上。vaxerski 当天开了 PR #17236 并在 2026-12-13 合并，所以这是今天唯一一条能改状态的：main 修好，0.57.2 及之前仍会中招。等 release 的人先用「切走再切回」逼一次状态刷新。",
+   "body_en": "A window swapped in from a special workspace takes focus but stays marked xdg_toplevel.suspended, so it holds its last frame; kitty looks hung while input keeps arriving. The reporter found the hole in the source: switchTargets() at the end of swapWith() only calls a->swap(b), and updateSuspendedStates() is never invoked on that path — it hangs off changeWorkspace, setSpecialWorkspace and moveWorkspaceToMonitor. Vaxerski opened PR #17236 the same day and it merged on 2026-12-13, which makes this the one entry today whose status actually changed: fixed on main, still broken on 0.57.2 and earlier. Until a release, bounce to another workspace and back to force the state refresh.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17222",
+   "tag": "workspaces"
+  },
+  {
+   "title_zh": "崩溃只在 start-hyprland 加 lemurs 时出现，解法与 wiki 相左",
+   "title_en": "The crash only shows up with start-hyprland behind lemurs, and the fix contradicts the wiki",
+   "body_zh": "Arch + Lemurs + hypridle/hyprlock，休眠唤醒、解锁时崩。报告人把范围缩得很小：换成 /usr/bin/Hyprland 直接启动就好，或者不用 Lemurs；他引的 CachyOS + SDDM 那条论坛帖也是换启动方式解决的。麻烦在于 wiki 推荐用 start-hyprland，所以这条「解法」实际上是在让人绕开推荐路径，而开帖当天他自己又补了一句「我觉得还是得先把 hypridle 关掉，要再确认」。对读者来说，这条现在只能当排查线索：遇到唤醒崩溃，先看是不是 start-hyprland + DM 的组合，再看 hypridle。",
+   "body_en": "Arch with Lemurs, hypridle and hyprlock: hibernate, resume, unlock, crash. The reporter narrowed it down hard — launch /usr/bin/Hyprland directly and it stops, or drop Lemurs entirely; the CachyOS + SDDM forum thread he cites was fixed the same way. The awkward part is that the wiki recommends start-hyprland, so this \"solution\" is really an instruction to bypass the recommended path, and the same day he added \"I think this still requires hypridle to be disabled... I have to look a little bit better into this\". For readers it is a lead rather than a fix: on a resume crash, first check whether start-hyprland plus a display manager is in the chain, then hypridle.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17237",
+   "tag": "crashes"
+  },
+  {
+   "title_zh": "先把 wiki 读对：snap 不是 Aero Snap",
+   "title_en": "Read the wiki first: snap is not Aero Snap",
+   "body_zh": "同一天里，Omarchy 的 Q&A 以「行为符合预期」关闭，作者随即在另一条特性请求里更正自己：他原以为 general:snap 就是 Windows 式的半屏吸附，实际那条选项只管浮动窗口贴边、贴窗，不按边缘改尺寸，默认还是关的。于是这组讨论的价值变成一份澄清：贴边吸附现在就有（打开 general.snap，配 monitor_gap/window_gap），拖到边缘变半屏、拖到顶部最大化仍然没有，配套的 #17235 想让 dwindle 的 movewindow 到边自动整高/整宽，也在等。为什么值得写进日报：这类「以为是 bug、其实是没开选项或选项不是那个意思」的误报每周都有，把界线画清比多一条抱怨有用。",
+   "body_en": "The same day an Omarchy Q&A was closed as working-as-expected and its author corrected himself in a feature request: he had assumed general:snap was Windows-style half-screen snapping, when that option only sticks floating windows to edges and to each other, never resizes on edge, and ships off by default. That turns the pair into a clarification: edge-and-neighbour snapping exists today (enable general.snap, tune monitor_gap and window_gap), while drag-to-edge half tiles, drag-to-top maximise and corner quarters still do not — and the companion #17235, which asks movewindow in dwindle to take full height or width at the edge, is still waiting. Why it earns a slot: false reports that turn out to be an option left off, or an option that means something else, arrive every week, and drawing that line is more useful than one more complaint.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/13838",
+   "tag": "window-management"
+  },
+  {
+   "title_zh": "allow_workspace_cycles 的测试，只测了它自己的来回",
+   "title_en": "The allow_workspace_cycles test only tests its own bounce",
+   "body_zh": "打开这个选项后，previous 仍然在 3 和 2 之间来回，不往 1 走；报告人顺手把仓库里的 hyprtester 用例也点了出来——它只在两个工作区之间切换，最后断言的就是 3、1、3 这种往复，等于把缺陷写进了期望值。当天唯一的回复说 0.57.2 只存一个全局 previous slot，我核了 v0.57.2 的代码：WorkspaceHistoryTracker 是一份 vector MRU 列表，Resolver 的 previous 和 previous_per_monitor 都查它，所以那个解释与发布版不符。这也说明为什么这条要收：一个真实的行为回归，加上一个不成立的解释，如果只读评论会得出错误结论。",
+   "body_en": "With the option on, previous still bounces between 3 and 2 instead of walking back to 1, and the reporter also flags the repo's hyprtester case: it switches between two workspaces and finally asserts the 3, 1, 3 bounce, which writes the bug into the expectation. The day's only reply says 0.57.2 keeps a single global previous slot; checking v0.57.2, WorkspaceHistoryTracker is a vector MRU list and Resolver queries it for both previous and previous_per_monitor, so that explanation does not match the shipped code. That is why this one is here: a real behaviour regression next to an explanation that does not hold — read only the comments and you reach the wrong conclusion.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17233",
+   "tag": "keybinds"
+  }
+ ]
+}

@@ -377,7 +377,11 @@ def fetch_config_candidates(client: Client, cfg: dict) -> list[dict]:
         meta["compat_057"] = True if lua else (False if conf else None)
         meta["screenshot"] = None
         if cfg.get("allow_screenshots") and meta["license"]:
-            shot = find_screenshot(client, full, meta["default_branch"], paths)
+            try:
+                shot = find_screenshot(client, full, meta["default_branch"], paths)
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! screenshot probe failed for {full}: {e}", file=sys.stderr)
+                shot = None
             if shot:
                 meta["screenshot"] = shot
         out.append(meta)
@@ -416,7 +420,11 @@ def find_screenshot(client: Client, repo: str, branch: str, paths: list[str]) ->
     for rel, url in candidates:
         if not rel.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
             continue
-        head = client.s.get(url, timeout=TIMEOUT, stream=True)
+        try:
+            head = client.s.get(url, timeout=TIMEOUT, stream=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! image probe failed {url}: {e}", file=sys.stderr)
+            continue
         size = int(head.headers.get("Content-Length", 0))
         if head.status_code == 200 and 0 < size <= CFG["configs"]["max_image_bytes"]:
             return {"path_in_repo": rel, "url": url, "bytes": size}
