@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-15",
+ "edition": 7,
+ "headline_zh": "状态记住了，但没记住是谁的",
+ "headline_en": "The state was saved, but not whose it was",
+ "intro_zh": "今天四条输入报告共用同一个形状：某一份状态被存了下来，却没有存它是谁的。`m_pressed` 记 keycode 不记键盘，于是耳机热插后每串 Shift+键的第一个字符被当成「已经按下」（#17246）；同一个 `m_pressed` 在键盘设备销毁时不清空，挂起唤醒后第一次按键被吞（#17255）；键名解析的缓存只按「键盘指针 + 键名」做键、不含布局组，切到俄语组就找不到 `C`（#17256）；滚轮事件与按键的区分全靠 keysym 是否为 0，于是虚拟键盘的 NoSymbol 按键在 Super 下被当成滚轮（#17234）。渲染侧是另外三条：屏幕黑着换壁纸会漏 GEM 缓冲直到 OOM（#16607，维护者称已修）、光标 surface 不看 wp_viewport（#15883）、以及双显卡下 sunshine 一连接就崩（#13336，sunshine 侧改 KMS 捕获可绕）。",
+ "intro_en": "Four of today's input reports share one shape: a piece of state gets stored without storing whose it is. `m_pressed` keeps keycodes and no keyboard identity, so a hotplugged headset turns the first character of every Shift burst into \"already pressed\" (#17246); the same list is never cleared when a keyboard device is destroyed, so the first key press after resume is swallowed (#17255); the key-name cache is keyed by keyboard pointer plus key string with no layout group, so switching to Russian makes `C` disappear (#17256); and wheel input is distinguished from a key press only by keysym being 0, so a NoSymbol tap from a virtual keyboard scrolls the workspace strip under Super (#17234). The renderer side is three more: buffers leak while the screens are dark until the machine OOMs (#16607, the maintainer says fixed), cursor surfaces ignore `wp_viewport` (#15883), and Sunshine crashes the compositor when both GPUs are live (#13336, worked around on Sunshine's side with KMS capture).",
+ "highlights": [
+  {
+   "title_zh": "插上耳机的第一个感叹号：全局按下表里没有「哪只键盘」",
+   "title_en": "The first exclamation mark after plugging in a headset: the global pressed list has no keyboard identity",
+   "body_zh": "这不是玄学丢键。作者在 `input.keyboard.key` 上挂了只读钩子，一串里 23 次 Shift+1 只有 15 次出字符，剩下 8 次在 `onKeyboardKey` 里就被丢了；把耳机拔掉就干净，插回来就复发。根因指向两处合并逻辑：按下的去重只看 keycode、不看是哪个设备按的，于是热插后 Consumer Control 那类媒体键盘让合并状态与物理键盘对不上，第一次按下被当成重复丢弃；抬起抑制又信任任何「共享状态」的键盘，而媒体键设备压根没有可共享的修饰键状态。为什么值得跟：任何会冒充键盘的设备——带 USB 的显示器、KVM、dock、MIDI 键盘、VR 头显——都会踩，而它表现为「我打字漏字」这种最容易被归罪于输入法的症状。报告还给了一个能长期存活的绕法：按名字把 phantom 接口禁掉，热插时会重放配置，代价只是那只设备的媒体键失效。",
+   "body_en": "This is not a mystery keystroke. An observe-only hook on `input.keyboard.key` logged 23 Shift+1 presses in one burst with only 15 producing characters; the other 8 were dropped inside `onKeyboardKey`. Unplug the headset and it is clean, plug it back and the drops return. The cause is in the cross-keyboard merge: press dedup looks only at the keycode and never at which device sent it, so once a Consumer Control collection is hotplugged the merged state disagrees with the physical keyboard and the first press of a burst is discarded as a duplicate; release suppression then defers to any state-sharing keyboard, including one that has no meaningful modifier state to share. Why it matters: anything that impersonates a keyboard — a monitor with USB ports, a KVM, a dock, a MIDI keyboard, a VR headset — can trigger it, and it shows up as missing characters, the symptom most easily blamed on the input method. The report also carries a workaround that outlives reconnects: disable the phantom interfaces by name, since the explicit device config is replayed on every hotplug, at the cost of that device's media buttons.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17246",
+   "tag": "input"
+  },
+  {
+   "title_zh": "唤醒后的第一下按键，只靠重启 Hyprland 才救回来",
+   "title_en": "The first key press after resume only comes back with a full Hyprland restart",
+   "body_zh": "同一条 `m_pressed` 的另一面：键盘设备销毁时它不清空，于是唤醒后某些键的第一次按下被合成器吞掉，客户端一个事件都收不到，松手再按就正常。作者把排查做得很干净——5 个键盘设备（含 fcitx5 虚拟键盘），#15962 的报告人也是 5 个；重启 fcitx5、重启 Quickshell、`hyprctl reload` 连 Lua 状态一起清，全都不管用，只有重启 Hyprland 有效，且多次确认。为什么值得跟：它解释了「用输入法的人为什么感受不同」——IME 路径走 `IME->sendKey`，不碰这张全局按下表，所以同一个坑在两套路径上表现不同；也说明这类状态必须跟着设备生命周期清理，而不是等到下一次物理按键。",
+   "body_en": "The other face of the same `m_pressed`: it is not cleared when a keyboard device is destroyed, so after a resume the first press of certain keys is swallowed and no event reaches the client, while releasing and pressing again works. The diagnosis is clean — five keyboard devices, including fcitx5's virtual keyboard, the same count the #15962 reporter had; restarting fcitx5, restarting Quickshell, and `hyprctl reload` with its Lua state reset all fail to clear it, and a Hyprland restart does, repeatedly. Why it matters: it explains why input-method users experience the bug differently — the IME path goes through `IME->sendKey` and never touches the global pressed list, so the same defect surfaces differently on the two paths — and it says this kind of state has to be cleared along with the device's lifetime, not on the next physical key press.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17255",
+   "tag": "keyboard"
+  },
+  {
+   "title_zh": "切到俄语，Lua 的 send_key_state 就找不到「C」",
+   "title_en": "Switch to Russian and Lua's send_key_state cannot find \"C\"",
+   "body_zh": "`resolveKeycode` 用 `xkb_state_key_get_one_sym` 遍历所有 keycode，而这个调用只回报当前激活组的那一个 keysym；`us,ru` 布局下切到俄语组，没有任何 keycode 给出拉丁 `C`，派发在送进窗口前就返回 `key not found`。受影响的不只是自定义脚本：Omarchy 的 Super+A/C/V/X 通用剪贴板在非拉丁组下直接不可用，下游 PR 的止血办法是把这些派发改成发 `code:NN` 原始 keycode。报告里还有一条容易忽略的线索——查找缓存的键是「键盘指针 + 键名」，不含布局组，换组后仍复用旧结果，这大概就是换组瞬间偶发失败的来源。为什么值得跟：这是 Lua 化之后新的派发 API 第一次被系统性指出「按字符串解析键名」的代价，用 `code:NN` 能立刻绕开，但键名要真正做到布局无关得改解析本身。",
+   "body_en": "`resolveKeycode` walks every keycode with `xkb_state_key_get_one_sym`, and that call only reports the keysym of the active group; with `us,ru` and Russian selected, no keycode yields the Latin `C`, so the dispatch returns `key not found` before anything reaches the window. It is not only custom scripts: Omarchy's Super+A/C/V/X clipboard shortcuts stop working entirely while a non-Latin group is active, and its downstream PR stops the bleeding by sending raw `code:NN` keycodes instead of names. One easily missed clue in the report: the lookup cache is keyed by keyboard pointer plus key string with no group component, so entries are reused after a group switch — most likely the source of the intermittent failures people see right at the moment of switching. Why it matters: this is the first systematic accounting of what resolving key names by string costs in the post-Lua dispatch API; `code:NN` is an immediate escape, but making names truly layout-independent means changing the resolver itself.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17256",
+   "tag": "keybinds"
+  },
+  {
+   "title_zh": "屏幕黑着时换壁纸，一小时漏 6 GB 直到 OOM",
+   "title_en": "Rotating wallpaper with the screens dark leaks 6 GB an hour until the machine OOMs",
+   "body_zh": "所有输出 DPMS 关掉之后，每次 layer surface 被换掉（壁纸脚本起新的 `swaybg`、旧的退出），旧 surface 的 GPU 缓冲就被留着，直到某块屏亮起、真正渲染一帧才释放；屏幕开着时同样循环内存是平的。作者把账算得很实：合成器的 `drm-total-system0` 计数器逐轮上涨，`/proc/meminfo` 的 `Shmem` 同步上涨却没有进程映射它，一分钟换图的脚本在黑屏期每小时涨约 6 GB，64 GB 机器几小时就被 OOM 杀掉退回登录页。为什么值得跟：这是一条典型的「不渲染就不回收」的路径——省电状态恰好让释放逻辑停摆，而黑屏是最不该出事的时段；报告还带一个几十行的复现脚本，任何人可以自己复验。维护者 12 月 9 日回复称已修，但没给提交或版本。",
+   "body_en": "With every output DPMS-off, each replaced layer surface — the wallpaper script starting a new `swaybg` while the old one exits — keeps its GPU buffers until some output turns on and actually renders; the same loop with the screens lit stays flat. The accounting is solid: the compositor's `drm-total-system0` counters climb each round, `Shmem` in `/proc/meminfo` climbs with them while no process maps the pages, and a one-image-per-minute rotation adds roughly 6 GB an hour while the screens are dark, OOM-killing a 64 GB machine within a few hours back to the greeter. Why it matters: this is the classic \"no render, no reclaim\" shape, where the power-saving state is exactly what stalls the free path, and the dark hours are when it should be safest. The report includes a short reproduction script anyone can rerun. The maintainer said on 9 December that it is fixed, without naming a commit or a version.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16607",
+   "tag": "dpms"
+  },
+  {
+   "title_zh": "光标也是 surface，可它的 viewport 没人看",
+   "title_en": "A cursor is a surface too, but nobody reads its viewport",
+   "body_zh": "`wp_viewport` 在光标上完全不生效：`set_destination` 和 `set_source` 都被忽略，客户端按输出缩放算好尺寸、再用 viewport 声明逻辑大小的光标，就被按缓冲原尺寸画了出来。12 月 14 日补进来的 Bitwig Studio 一例把数字摊开了——输出缩放 1.6667，40×40 缓冲配 `set_destination(24,24)`，该是 24 逻辑 / 40 物理，实际 40 逻辑、约 67 物理且糊，热点因为按 viewport 单位给，偏移同一个倍率。11 月的 SDL3/FreeRDP 那例是同一形状：远端 48×48 的光标在 1.6 缩放下被画成 77 物理像素。为什么值得跟：这是一个纯客户端侧就能拍到的协议缺口，凡是走分数缩放又自己画光标的程序（远程桌面、专业软件、游戏引擎）都会中招，而它看起来像「光标变糊了」这种没人报的细节。",
+   "body_en": "`wp_viewport` simply does not apply to cursors: both `set_destination` and `set_source` are ignored, so a client that sized its cursor for the output scale and declared the logical extent through the viewport gets it drawn at the buffer's own size. The Bitwig Studio case added on 14 December lays out the numbers: a 1.6667 output, a 40×40 buffer with `set_destination(24,24)`, which should be 24 logical / 40 physical, arrives as 40 logical and roughly 67 physical and blurry, with the hotspot off by the same factor because it is given in viewport units. The November SDL3/FreeRDP report is the same shape: a 48×48 remote cursor drawn at 77 physical on a 1.6 output. Why it matters: this is a protocol gap any client can hit on a fractional scale, and every program that draws its own cursor — remote desktop clients, professional tools, game engines — is exposed; it only looks like \"my cursor got blurry\", which few people report.",
+   "url": "https://github.com/hyprwm/Hyprland/issues/15883",
+   "tag": "cursor"
+  },
+  {
+   "title_zh": "双显卡都活着，sunshine 一连上来就崩；绕法在 sunshine 那边",
+   "title_en": "Both GPUs alive, Sunshine connects, the compositor dies — and the fix lives on Sunshine's side",
+   "body_zh": "集显与独显同时启用时，sunshine 连上来共享屏幕会让 Hyprland 直接崩；禁掉任一块就没事。报告原版是 Intel UHD 770 + RTX 4060 Max-Q，4 月有人补了 AMD 860M + NVIDIA 5060 mobile 的同样症状，说明这不是单一厂商驱动的问题。12 月 13 日的回复给了一个能立刻用的绕法，但它在 sunshine 那边：把捕获方式从 `wlr` 改回 `kms`，崩就不再复现——这与原作者当时「KMS 捕获不崩」的观察一致，代价是 headless Wayland 显示器不能再串流。为什么值得跟：这是少见的「合成器崩、修在别的项目里」的例子，读它的人该知道先改客户端捕获方式撑住生产，而不是等 Hyprland 侧的修复。",
+   "body_en": "With both the integrated and the discrete GPU enabled, connecting Sunshine to share the screen takes Hyprland down; disabling either GPU avoids it. The original report is an Intel UHD 770 with an RTX 4060 Max-Q, and an April reply adds AMD 860M with an NVIDIA 5060 mobile — evidence that it is not one vendor's driver. The 13 December reply offers something usable immediately, but it lives on Sunshine's side: switch capture from `wlr` back to `kms` and the crash stops, matching the original observation that KMS capture never crashed, at the price of streaming to headless Wayland outputs. Why it matters: this is one of the rare \"the compositor crashes, the fix is in another project\" cases; readers should keep their setup alive by changing the client's capture method rather than waiting on a Hyprland-side repair.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/13336",
+   "tag": "screenshare"
+  }
+ ]
+}
