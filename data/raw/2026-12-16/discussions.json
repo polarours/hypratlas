@@ -1,0 +1,467 @@
+[
+ {
+  "id": "gh-discussion-17263",
+  "kind": "discussion",
+  "number": 17263,
+  "title": "Disabled GPU debug overlay remains until the underlying area is repainted.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17263",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-15T18:18:37Z",
+  "updated_at": "2026-12-15T21:39:07Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 1,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17035",
+  "kind": "discussion",
+  "number": 17035,
+  "title": "Keys being dropped while a key with no-modifier bind is held",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17035",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-18T14:45:23Z",
+  "updated_at": "2026-12-15T20:17:16Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-16720",
+  "kind": "discussion",
+  "number": 16720,
+  "title": "HDR-capable monitor with NVIDIA goes black, zoomed out, flooded logs",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16720",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-29T21:36:52Z",
+  "updated_at": "2026-12-15T19:17:22Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 7,
+  "tags": [
+   "nvidia",
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17258",
+  "kind": "discussion",
+  "number": 17258,
+  "title": "Make keybindings for workspace switching universal",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17258",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-15T12:50:50Z",
+  "updated_at": "2026-12-15T12:55:47Z",
+  "category": "Feature requests - Config",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "keybinds",
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-14723",
+  "kind": "discussion",
+  "number": 14723,
+  "title": "Inverted scrolling gesture direction",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14723",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-05-20T23:40:19Z",
+  "updated_at": "2026-12-15T12:07:32Z",
+  "category": "Feature requests - Config",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-17256",
+  "kind": "discussion",
+  "number": 17256,
+  "title": "send_key_state / send_shortcut: key names resolve only against the active layout group, so they fail with \"key not found\" on non-Latin layouts",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17256",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-14T23:35:01Z",
+  "updated_at": "2026-12-15T01:01:36Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17255",
+  "kind": "discussion",
+  "number": 17255,
+  "title": "First keypress after suspend/resume silently dropped — still present in 0.57.2 (ref #15962)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17255",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-14T23:31:42Z",
+  "updated_at": "2026-12-15T00:59:30Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 3,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17226",
+  "kind": "discussion",
+  "number": 17226,
+  "title": "Add a way to clip vertical scrolling layout to a monitor's usable area",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17226",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T13:42:26Z",
+  "updated_at": "2026-12-15T00:47:15Z",
+  "category": "Feature requests - Layouts",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17225",
+  "kind": "discussion",
+  "number": 17225,
+  "title": "Hyprland not closing the pointer frame for simulated Mouse Movements",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17225",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T09:49:42Z",
+  "updated_at": "2026-12-15T00:44:09Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-17203",
+  "kind": "discussion",
+  "number": 17203,
+  "title": "First keypress after suspend/resume silently dropped — still present in 0.57.2 (ref #15962)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17203",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T10:26:56Z",
+  "updated_at": "2026-12-14T23:16:06Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17202",
+  "kind": "discussion",
+  "number": 17202,
+  "title": "send_key_state / send_shortcut: key names resolve only against the active layout group, so they fail with \"key not found\" on non-Latin layouts",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17202",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-09T10:26:43Z",
+  "updated_at": "2026-12-14T23:16:05Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17224",
+  "kind": "discussion",
+  "number": 17224,
+  "title": "`zwp_input_method_v2` being wrongly activated by unfocused window & incomplete cleanup when deactivation",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17224",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T06:29:59Z",
+  "updated_at": "2026-12-14T16:05:34Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-17246",
+  "kind": "discussion",
+  "number": 17246,
+  "title": "USB headset hotplug: Hyprland eats the first key of Shift+key bursts (first '!' missing)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17246",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-14T11:12:47Z",
+  "updated_at": "2026-12-14T11:12:47Z",
+  "category": "General",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17244",
+  "kind": "discussion",
+  "number": 17244,
+  "title": "Artifacts/chunks left after sending a window to a hidden workspace on another monitor",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17244",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-14T03:04:20Z",
+  "updated_at": "2026-12-14T03:04:20Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "monitors",
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17235",
+  "kind": "discussion",
+  "number": 17235,
+  "title": "Dwindle: move to edge and snap to full height/width",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17235",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-13T06:22:38Z",
+  "updated_at": "2026-12-14T02:23:32Z",
+  "category": "Feature requests - Layouts",
+  "answered": false,
+  "comments": 1,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17242",
+  "kind": "discussion",
+  "number": 17242,
+  "title": "No dithering when 16-bit client buffers are composited to 8 bpc output",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17242",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-13T23:33:59Z",
+  "updated_at": "2026-12-13T23:33:59Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-11883",
+  "kind": "discussion",
+  "number": 11883,
+  "title": "Floating window snapping not working on Omarchy",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11883",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-09-30T20:45:54Z",
+  "updated_at": "2026-12-13T22:06:11Z",
+  "category": "Q&A",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "packaging"
+  ]
+ },
+ {
+  "id": "gh-discussion-13838",
+  "kind": "discussion",
+  "number": 13838,
+  "title": "Edge snapping / \"Aero Snap\" style tiling for floating windows (drag to left/right = half-screen tile, drag to top = fullscreen)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13838",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-03-24T18:51:02Z",
+  "updated_at": "2026-12-13T22:03:55Z",
+  "category": "Feature requests - Window management",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17002",
+  "kind": "discussion",
+  "number": 17002,
+  "title": "Black screen after resume from S3 on NVIDIA: CRTC restore fails with EINVAL and nothing is drawn until something forces a frame (`hyprctl reload` recovers instantly)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17002",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-15T14:42:05Z",
+  "updated_at": "2026-12-13T20:52:48Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "nvidia",
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17227",
+  "kind": "discussion",
+  "number": 17227,
+  "title": "Widgets that are not covered by anything (pointer, menu, window, etc.) + Hardware-agnostic and finely adjustable Underscan",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17227",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T15:47:05Z",
+  "updated_at": "2026-12-13T19:16:34Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-16858",
+  "kind": "discussion",
+  "number": 16858,
+  "title": "Has the DPMS issue from PR #14818 resurfaced?",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16858",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-05T04:39:14Z",
+  "updated_at": "2026-12-13T18:44:52Z",
+  "category": "Feature requests - Other",
+  "answered": false,
+  "comments": 5,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17237",
+  "kind": "discussion",
+  "number": 17237,
+  "title": "Hyprland crashes on resuming from hibernaiton/suspend",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17237",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-13T17:04:47Z",
+  "updated_at": "2026-12-13T17:09:40Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17222",
+  "kind": "discussion",
+  "number": 17222,
+  "title": "Cross-workspace window swap leaves the moved window suspended (xdg_toplevel.suspended never refreshed)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17222",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T04:56:16Z",
+  "updated_at": "2026-12-14T02:53:17Z",
+  "category": "Bugs - Window management",
+  "answered": true,
+  "comments": 2,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17216",
+  "kind": "discussion",
+  "number": 17216,
+  "title": "Flatpak apps see every monitor at 0,0 because xdg-output is hidden from security-context clients",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17216",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-10T21:18:42Z",
+  "updated_at": "2026-12-13T16:03:16Z",
+  "category": "Bugs - Other",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17233",
+  "kind": "discussion",
+  "number": 17233,
+  "title": "allow_workspace_cycles not working",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17233",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-13T00:08:21Z",
+  "updated_at": "2026-12-13T12:24:00Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-14116",
+  "kind": "discussion",
+  "number": 14116,
+  "title": "groupbar: separate color for the current tab when the group window is unfocused",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14116",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-04-18T16:39:54Z",
+  "updated_at": "2026-12-13T11:40:13Z",
+  "category": "Feature requests - Config",
+  "answered": false,
+  "comments": 5,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-16607",
+  "kind": "discussion",
+  "number": 16607,
+  "title": "Buffers from replaced layer surfaces are retained while outputs are DPMS-off, growing memory until OOM",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16607",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-20T17:14:21Z",
+  "updated_at": "2026-12-13T08:12:25Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-13336",
+  "kind": "discussion",
+  "number": 13336,
+  "title": "Crash with sunshine in multiple gpus case",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13336",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-02-23T02:06:28Z",
+  "updated_at": "2026-12-13T05:07:07Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17234",
+  "kind": "discussion",
+  "number": 17234,
+  "title": "Keysym-less key press from a virtual keyboard is handled as wheel input under a held modifier",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17234",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-13T01:24:32Z",
+  "updated_at": "2026-12-13T01:24:44Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "keybinds",
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-11744",
+  "kind": "discussion",
+  "number": 11744,
+  "title": "Wide color gamut is enabled but the display is not in 10bit mode",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11744",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-09-17T21:22:53Z",
+  "updated_at": "2026-12-13T00:40:08Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 10,
+  "tags": [
+   "monitors"
+  ]
+ }
+]

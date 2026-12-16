@@ -1,6 +1,6 @@
 {
- "date": "2026-12-15",
- "generated_at": "2026-12-15T00:01:56Z",
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T00:15:46Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,201 +9,17 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 113,
- "items": [
-  {
-   "id": "gh-discussion-17256",
-   "kind": "discussion",
-   "number": 17256,
-   "title": "send_key_state / send_shortcut: key names resolve only against the active layout group, so they fail with \"key not found\" on non-Latin layouts",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17256",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-14T23:35:01Z",
-   "updated_at": "2026-12-14T23:35:01Z",
-   "category": "Bugs - Input",
-   "answered": false,
-   "comments": 0,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17255",
-   "kind": "discussion",
-   "number": 17255,
-   "title": "First keypress after suspend/resume silently dropped — still present in 0.57.2 (ref #15962)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17255",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-14T23:31:42Z",
-   "updated_at": "2026-12-14T23:31:42Z",
-   "category": "Bugs - Input",
-   "answered": false,
-   "comments": 0,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17203",
-   "kind": "discussion",
-   "number": 17203,
-   "title": "First keypress after suspend/resume silently dropped — still present in 0.57.2 (ref #15962)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17203",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-09T10:26:56Z",
-   "updated_at": "2026-12-14T23:16:06Z",
-   "category": "Bugs - Input",
-   "answered": false,
-   "comments": 2,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17202",
-   "kind": "discussion",
-   "number": 17202,
-   "title": "send_key_state / send_shortcut: key names resolve only against the active layout group, so they fail with \"key not found\" on non-Latin layouts",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17202",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-09T10:26:43Z",
-   "updated_at": "2026-12-14T23:16:05Z",
-   "category": "Bugs - Input",
-   "answered": false,
-   "comments": 2,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-issue-15883",
-   "kind": "issue",
-   "number": 15883,
-   "title": "Cursor surface ignores wp_viewporter",
-   "url": "https://github.com/hyprwm/Hyprland/issues/15883",
-   "source": "hyprwm/Hyprland",
-   "created_at": "2026-08-17T16:56:35Z",
-   "updated_at": "2026-12-14T15:32:43Z",
-   "comments": 2,
-   "reactions": 3,
-   "labels": [
-    "0: low prio",
-    "type: protocols"
-   ],
-   "tags": [],
-   "raw": {
-    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/15860\n\n## Description\n\nAs above. "
-   },
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17246",
-   "kind": "discussion",
-   "number": 17246,
-   "title": "USB headset hotplug: Hyprland eats the first key of Shift+key bursts (first '!' missing)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17246",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-14T11:12:47Z",
-   "updated_at": "2026-12-14T11:12:47Z",
-   "category": "General",
-   "answered": false,
-   "comments": 0,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17244",
-   "kind": "discussion",
-   "number": 17244,
-   "title": "Artifacts/chunks left after sending a window to a hidden workspace on another monitor",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17244",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-14T03:04:20Z",
-   "updated_at": "2026-12-14T03:04:20Z",
-   "category": "Bugs - Renderer",
-   "answered": false,
-   "comments": 0,
-   "tags": [
-    "monitors",
-    "workspaces"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-16607",
-   "kind": "discussion",
-   "number": 16607,
-   "title": "Buffers from replaced layer surfaces are retained while outputs are DPMS-off, growing memory until OOM",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/16607",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-10-20T17:14:21Z",
-   "updated_at": "2026-12-13T08:12:25Z",
-   "category": "Bugs - Crashes",
-   "answered": false,
-   "comments": 1,
-   "tags": [
-    "monitors"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-13336",
-   "kind": "discussion",
-   "number": 13336,
-   "title": "Crash with sunshine in multiple gpus case",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/13336",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-02-23T02:06:28Z",
-   "updated_at": "2026-12-13T05:07:07Z",
-   "category": "Bugs - Crashes",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "performance"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17234",
-   "kind": "discussion",
-   "number": 17234,
-   "title": "Keysym-less key press from a virtual keyboard is handled as wheel input under a held modifier",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17234",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-13T01:24:32Z",
-   "updated_at": "2026-12-13T01:24:44Z",
-   "category": "Bugs - Input",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "keybinds",
-    "input"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-11744",
-   "kind": "discussion",
-   "number": 11744,
-   "title": "Wide color gamut is enabled but the display is not in 10bit mode",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/11744",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2025-09-17T21:22:53Z",
-   "updated_at": "2026-12-13T00:40:08Z",
-   "category": "Bugs - Renderer",
-   "answered": false,
-   "comments": 10,
-   "tags": [
-    "monitors"
-   ],
-   "needs_summary": true
-  }
- ],
+ "dropped_older_than_window": 112,
+ "items": [],
  "configs": [],
  "open_issue_numbers": [
+  16783,
   15883,
   10456,
   12485,
   17126,
   17067,
   17066,
-  16783,
   16925,
   10515,
   9969,

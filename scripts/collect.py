@@ -464,6 +464,13 @@ def main() -> int:
     items_path = DATA / "items.json"
     reviewed = json.loads(items_path.read_text()) if items_path.exists() else []
     known_urls = {i["url"] for i in reviewed}
+    # data/ignored.json is the editor's record of reviewed-and-skipped candidates
+    # (superseded duplicates, bot artefacts). Without this filter they come back
+    # in staging every day until they fall out of the freshness window.
+    ignored_path = DATA / "ignored.json"
+    ignored_ids = set()
+    if ignored_path.exists():
+        ignored_ids = {e["id"] for e in json.loads(ignored_path.read_text()) if "id" in e}
     known_configs = set()
     configs_path = DATA / "configs.json"
     if configs_path.exists():
@@ -488,7 +495,7 @@ def main() -> int:
     dropped = 0
     for name in ("releases", "issues", "discussions", "forum", "news", "wiki_commits"):
         for item in sources[name]:
-            if item["url"] in known_urls:
+            if item["url"] in known_urls or item.get("id") in ignored_ids:
                 continue
             if not fresh(item):
                 dropped += 1

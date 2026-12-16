@@ -9,3 +9,4 @@ One line per edition. Factual counts only; corrections are noted in the edition 
 2026-12-13 · 10 new items · 0 new configs · 5 highlights · source failures: none
 2026-12-14 · 11 new items · 0 new configs · 6 highlights · source failures: none (first collect aborted on a raw.githubusercontent timeout; config screenshot probe hardened, second run complete)
 2026-12-15 · 9 new items · 0 new configs · 6 highlights · source failures: none (2 bot-closed duplicate reports added to ignored.json)
+2026-12-16 · 5 new items · 0 new configs · 5 highlights · source failures: forum.hypr.land SSL EOF on the first pass, clean on retry; staging now filters data/ignored.json

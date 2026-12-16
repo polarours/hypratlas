@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-16",
+ "edition": 8,
+ "headline_zh": "默认值失灵，办法其实早就在手里",
+ "headline_en": "The defaults break, and the escape hatch was already there",
+ "intro_zh": "今天五条里有四条是同一个结构：功能没坏，只是默认路径不通，而真正的做法早就存在于配置里或文档里，只是没人往那儿指。NVIDIA 接 HDR 屏登录黑屏，能治的是显示器规则里一句 `supports_hdr = -1`（#16720）；关掉 GPU 调试覆盖层留下残影，要的是关掉之后再补一条 `forcerendererreload`（#17263）；AZERTY 上默认工作区绑定按不出来，wiki 早就写了用 `code:10`–`code:19` 代替数字（#17258）；`scroll_move` 想反着滑，维护者五月就提过给它负的 scale，主仓测试里也确实这么用（#14723）。最后一条是 0.57 改坏了 wiki 里抄来的换布局脚本，绕法是去掉 `name:` 前缀（forum #2177）。",
+ "intro_en": "Four of today's five share one shape: the feature is not broken, the default path just does not work, and the real answer has been sitting in the config schema or the documentation all along with nothing pointing at it. An HDR panel on NVIDIA goes black at login and the cure is one line in the monitor rule, `supports_hdr = -1` (#16720); turning the GPU debug overlay off leaves its pixels behind and the stopgap is a `forcerendererreload` after the toggle (#17263); the stock workspace binds cannot be pressed on AZERTY and the wiki has documented `code:10`–`code:19` in place of digit names for a while (#17258); inverting the `scroll_move` gesture was answered by the maintainer back in May with a negative scale, which the upstream tests do use (#14723). The last one is a layout cycler copied from the wiki that 0.57 broke, fixed by dropping the `name:` prefix (forum #2177).",
+ "highlights": [
+  {
+   "title_zh": "HDR 屏 + NVIDIA：黑屏不是驱动版本问题，是提交本身在被拒",
+   "title_en": "HDR on NVIDIA: the black screen is not a driver version, it is every commit being rejected",
+   "body_zh": "画面黑、`hyprctl monitors` 却报一切正常，日志每秒 300–500 行 `failed to commit: Invalid argument`，内核侧对应 `[nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 …)`——症状组合得这么齐的报告不多。作者把能想到的开关都试过：运行期 `supports_hdr = -1`、`bitdepth = 8`、`vrr = 0`、关色彩管理、降 60Hz、换驱动，全部无效；真正有效的是从启动就在显示器规则里写 `supports_hdr = -1`。为什么值得跟：这是一条 0.56.2 → 0.57.0 的明确回归，今天又多了 RTX 3090、4080、5060 mobile 和一例 `supports_wide_color = -1` 的替代绕法，而昨天的 #17183 是 AMD/Navi 48 的同名症状——两家驱动同时中招，说明落点在合成器新增的 HDR 元数据路径，而不是某一版驱动。附带的代价也写清楚了：这两个绕法会把 GPU 钉在 P0，笔记型机器上就是待机功耗变差。",
+   "body_en": "A black panel while `hyprctl monitors` reports everything normal, 300–500 `failed to commit: Invalid argument` lines a second, and the kernel answering each one with `[nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 …)` — few reports line up that neatly. The author tried every knob in reach: `supports_hdr = -1` applied at runtime, `bitdepth = 8`, `vrr = 0`, colour management off, 60 Hz, a driver swap; none moved it. What works is `supports_hdr = -1` in the monitor rule from startup. Why it matters: this is a clean 0.56.2 → 0.57.0 regression, and the thread now carries RTX 3090, 4080 and 5060 mobile data points plus a second knob, `supports_wide_color = -1`, while yesterday's #17183 is the same symptom on AMD/Navi 48 — two vendors at once points at the HDR metadata path added in the compositor, not at one driver release. The price is documented too: both knobs keep the GPU in P0, which on a laptop is worse idle power.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16720",
+   "tag": "hdr"
+  },
+  {
+   "title_zh": "关掉调试覆盖层，屏幕上的像素还在：关闭路径没人打 damage",
+   "title_en": "Turn the debug overlay off and its pixels stay: nothing damages them on the way out",
+   "body_zh": "这不是「看起来没关掉」的错觉，残留是真的留在 framebuffer 里。今天的回复把机制讲清了，我按 main 的 `src/debug/Overlay.cpp` 对了一遍：`damageBox(m_lastDrawnBox)` 只在 `draw()` 内部、且 `cacheUpdated || newDrawnBox != m_lastDrawnBox` 时才执行——换句话说，覆盖层报「我占了哪块」这件事，本身依赖它还在被调用。配置一翻成 false，合成器不再调 `draw()`，于是没有任何人告诉渲染器「这块该重画」，残影就留在那儿等下一个无关事件。为什么值得跟：这是所有开关键（debug 覆盖层、HUD、指示器）共同的陷阱——关闭路径必须自己负责擦除，否则「不画了」并不等于「清掉了」。现成的止血办法只有一行：关掉之后 `hyprctl dispatch forcerendererreload`。",
+   "body_en": "This is not the illusion of a switch that failed to take: the leftovers really stay in the framebuffer. Today's reply explains why, and it holds against `src/debug/Overlay.cpp` on main — `damageBox(m_lastDrawnBox)` runs only inside `draw()` and only when `cacheUpdated || newDrawnBox != m_lastDrawnBox`, so the overlay's report of \"this is the area I own\" depends on it still being called. Set `debug:overlay` to false and the compositor stops calling `draw()`, nobody tells the renderer that region needs a repaint, and the ghost waits for some unrelated event to sweep it away. Why it matters: this is the trap every toggle shares — debug overlay, HUD, indicators — the off path has to clear up after itself, because \"stop drawing\" is not \"remove\". The available stopgap is a single command: `hyprctl dispatch forcerendererreload` after switching it off.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17263",
+   "tag": "renderer"
+  },
+  {
+   "title_zh": "AZERTY 上默认工作区绑定完全按不出来，而 wiki 早就写了解法",
+   "title_en": "The stock workspace binds cannot be pressed on AZERTY, and the wiki already had the fix",
+   "body_zh": "默认的 `mainMod + 1..0` 假设数字键不加修饰键就能按到；AZERTY 上要先按 Shift，于是「切换工作区」这个最基本的功能在装好系统第一天就是坏的。提议的改法只有一行：把键名换成 `\"code:\" .. (i+9)`，让 1–0 落到物理 keycode 10–19。有意思的细节有两个：作者直接说明这个补丁是 AI 给的，只动了一行；而唯一的回复没有讨论要不要合并，只是给了 wiki 的「非 QWERTY 布局的工作区绑定」一节——那里写的就是同一件事，`code:int` 与布局 XKB 里的通用键名是两条官方解法。为什么值得跟：这类「默认值只为 QWERTY 服务」的坑，用户通常归因于自己配错了，而正确姿势其实一直在文档里；`code:` 还能顺带解决 #17256 那类按布局组解析键名失败的问题。",
+   "body_en": "The stock `mainMod + 1..0` binds assume the digits are reachable without a modifier; on AZERTY they need Shift, so switching workspaces — about the most basic thing a window manager does — is broken from day one. The proposed patch is a single line: build the key as `\"code:\" .. (i+9)`, putting 1–0 on physical keycodes 10–19. Two details make it interesting: the author volunteers that an AI supplied the patch and that it touches one operation, and the only reply does not argue about merging it at all — it just links the wiki's \"Workspace bindings on non-QWERTY layouts\" section, which already states the same rule and names `code:int` and generic key names as the two sanctioned escapes. Why it matters: defaults that only serve QWERTY tend to be blamed on the user's config, while the correct move has been in the documentation the whole time; `code:` also sidesteps the group-dependent key-name resolution that fails in #17256.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17258",
+   "tag": "keybinds"
+  },
+  {
+   "title_zh": "想让 scroll_move 反着滑，不用等新开关：负的 scale 就反",
+   "title_en": "To invert scroll_move you do not need a new option: a negative scale already flips it",
+   "body_zh": "五月的功能请求至今没实现，理由却站得住：`workspace_swipe_invert` 早就存在，`scroll_move` 却没有对应开关，而默认的「自然方向」并不是所有人都喜欢。12 个赞，今天又被顶上来问进度。我核对了 main：hyprtester 的滚动测试里就写着 `hl.gesture({ fingers = 6, direction = 'left', action = 'scroll_move', scale = -2 })`，并且故意用 -1、-2 与正数交替做对照——负 scale 反转方向这件事是被测试锁住的行为，不是猜测。所以维护者当年那句「不能用 -1 delta scale 吗」其实已经给了答案，只是没人写成文档。评论里还有一条值得记：scrolling 布局把 `direction` 从 left 换成 right 时手势本身会镜像，这时同样得用负 scale 才能保持手感一致。为什么值得跟：手势方向的偏好在配置里就能解决，等 PR 只是白等七个月。",
+   "body_en": "The May feature request is still unimplemented, on fair grounds: `workspace_swipe_invert` has existed for years, `scroll_move` has no equivalent, and the \"natural\" default is not to everyone's taste. It has 12 upvotes and got nudged again today. On main, the upstream scroll test drives `hl.gesture({ fingers = 6, direction = 'left', action = 'scroll_move', scale = -2 })` and deliberately alternates -1, -2 and positive values as controls — reversal by negative scale is behaviour the tests pin down, not a guess. So the maintainer's \"can't you use a -1 delta scale?\" was already the answer; it just never reached the documentation. One further comment worth keeping: with a scrolling layout, flipping `direction` from left to right mirrors the gesture, and that is another place where a negative scale is what keeps the hand-feel consistent. Why it matters: gesture direction is a preference you can settle in your own config instead of waiting seven months for a PR.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/14723",
+   "tag": "gestures"
+  },
+  {
+   "title_zh": "0.57 之后 wiki 那段换布局脚本不灵了：`name:` 前缀是罪魁",
+   "title_en": "The wiki's layout cycler stopped working after 0.57 — the `name:` prefix is the culprit",
+   "body_zh": "论坛上有人照 wiki 抄了 master ↔ monocle 的循环切换，0.57.0 之后按下去没反应。原代码把工作区规则写成 `hl.workspace_rule({ workspace = \"name:\" .. workspace.name, layout = … })`，并且为特殊工作区分了一支不带前缀的写法；两条回复给出的修法都在这个前缀上——要么直接传 `tostring(workspace.name)`（if-else 随之多余），要么把判断搬进 bash 脚本、用 `hyprctl eval` 写回规则。为什么值得跟：这是升级后最典型的一类故障——不是功能被移除，而是旧写法悄悄不解析了，且失败是静默的（没有报错，只是键没反应），最容易让人怀疑键盘或绑定语法。另外提醒一句：这条主题 10 月 30 日发起，12 月 15 日原作者删掉了自己最后一帖才重新回到最新列表，别把它的出现当成新问题。",
+   "body_en": "Someone copied the wiki's master ↔ monocle cycler and after 0.57.0 the keybind does nothing. The original code writes `hl.workspace_rule({ workspace = \"name:\" .. workspace.name, layout = … })` and keeps a second branch for special workspaces without the prefix; both replies converge on that prefix — pass `tostring(workspace.name)` straight through, which also makes the if-else redundant, or move the decision into a bash script and write the rule back via `hyprctl eval`. Why it matters: this is the most typical post-upgrade failure — nothing was removed, an old spelling just quietly stopped parsing, and it fails silently, with no error and simply a dead key, which sends people hunting for keyboard or bind-syntax problems. One caveat: the topic was opened on 30 October and only returned to the latest list on 15 December because the original poster deleted their last post, so its reappearance is not a new report.",
+   "url": "https://forum.hypr.land/t/cant-cycle-layouts-after-recent-update-v0-57-0/2177",
+   "tag": "lua"
+  }
+ ]
+}
