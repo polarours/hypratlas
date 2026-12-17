@@ -25,6 +25,7 @@
     {% for cat in migration|map(attribute='category')|unique %}<button type="button" class="tag" data-cat="{{ cat }}">{{ cat }}</button>{% endfor %}
   </div>
 </section>
+<p class="result-count mono" id="mig-count" aria-live="polite">{{ migration|length }} / {{ migration|length }}</p>
 
 <section class="migration-list" id="migration-list">
   {% for m in migration %}
@@ -37,11 +38,11 @@
     </div>
     <div class="code-pair">
       <div class="code-block old">
-        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="{{ m.old|e }}">copy</button></div>
+        <div class="code-head"><span class="code-tag mono">hyprlang</span><button type="button" class="copy mono" data-copy="{{ m.old|e }}" aria-label="Copy hyprlang example">copy</button></div>
         <pre><code>{{ m.old }}</code></pre>
       </div>
       <div class="code-block new">
-        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="{{ m.new|e }}">copy</button></div>
+        <div class="code-head"><span class="code-tag mono">lua</span><button type="button" class="copy mono" data-copy="{{ m.new|e }}" aria-label="Copy Lua example">copy</button></div>
         <pre><code>{{ m.new }}</code></pre>
       </div>
     </div>
