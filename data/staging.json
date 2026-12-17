@@ -1,6 +1,6 @@
 {
- "date": "2026-12-16",
- "generated_at": "2026-12-16T00:15:46Z",
+ "date": "2026-12-17",
+ "generated_at": "2026-12-17T00:01:24Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,8 +9,150 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 112,
- "items": [],
+ "dropped_older_than_window": 110,
+ "items": [
+  {
+   "id": "gh-discussion-17272",
+   "kind": "discussion",
+   "number": 17272,
+   "title": "Hyprland crashing due to touchpad?",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17272",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-16T22:59:38Z",
+   "updated_at": "2026-12-16T23:35:36Z",
+   "category": "Bugs - Crashes",
+   "answered": false,
+   "comments": 1,
+   "tags": [
+    "input",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17270",
+   "kind": "discussion",
+   "number": 17270,
+   "title": "0.57.2: SIGABRT in CPointerManager::resetCursorImage when a touch-motion event lands as an external DP output disconnects (3 occurrences, Legion Go touchscreen)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17270",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-16T19:08:22Z",
+   "updated_at": "2026-12-16T21:14:09Z",
+   "category": "Bugs - Crashes",
+   "answered": false,
+   "comments": 4,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17269",
+   "kind": "discussion",
+   "number": 17269,
+   "title": "Caelestia Kali,",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17269",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-16T18:31:15Z",
+   "updated_at": "2026-12-16T21:02:18Z",
+   "category": "Show and tell",
+   "answered": false,
+   "comments": 1,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17271",
+   "kind": "discussion",
+   "number": 17271,
+   "title": "IPC events for Caps/Num/Scroll Lock state changes",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17271",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-16T19:19:23Z",
+   "updated_at": "2026-12-16T19:19:23Z",
+   "category": "Feature requests - Protocols / Integrations",
+   "answered": false,
+   "comments": 0,
+   "tags": [
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17265",
+   "kind": "discussion",
+   "number": 17265,
+   "title": "Support for Direct YUV scanout",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17265",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-16T06:05:25Z",
+   "updated_at": "2026-12-16T14:42:32Z",
+   "category": "Feature requests - Renderer",
+   "answered": false,
+   "comments": 1,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16211",
+   "kind": "discussion",
+   "number": 16211,
+   "title": "wl_output grace period is keyed on hasBoundResources(), so in-flight binds still hit a destroyed global — Xwayland dies every boot and is never respawned",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16211",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-10T17:29:30Z",
+   "updated_at": "2026-12-16T13:47:41Z",
+   "category": "Bugs - XWayland",
+   "answered": false,
+   "comments": 7,
+   "tags": [
+    "keybinds",
+    "xwayland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17266",
+   "kind": "discussion",
+   "number": 17266,
+   "title": "Window focusing bug",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17266",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-16T10:38:41Z",
+   "updated_at": "2026-12-16T10:38:41Z",
+   "category": "Bugs - Window management",
+   "answered": false,
+   "comments": 0,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-e0f3892f",
+   "kind": "wiki",
+   "title": "rules/window-rules: document shortcuts_inhibit (#1702)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/e0f3892f2265e892204f9ec2d89dd9580e4949d9",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-16",
+   "author": "Dregu",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-cdf111e0",
+   "kind": "wiki",
+   "title": "hyprlauncher: add missing configuration fields (#1736)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/cdf111e01d7f8d4b582e6c70012f7abbc7ec4db4",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-16",
+   "author": "davc0n",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  }
+ ],
  "configs": [],
  "open_issue_numbers": [
   16783,

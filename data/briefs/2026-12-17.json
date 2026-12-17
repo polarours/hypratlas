@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-17",
+ "edition": 9,
+ "headline_zh": "拔插那一下：三个崩溃都发生在设备刚走、事件还在路上",
+ "headline_en": "The instant between unplug and delivery",
+ "intro_zh": "今天八条，三条崩溃共享同一个时间窗：硬件已经被摘下，客户端或合成器手里的引用还没跟上。两处能在 main 里查到代码——`wl_output` 的宽限期只保住已绑定的客户端，YUV 直扫被整类挡在合成路径上，今天都原位不动；第三处是 libinput 的多指轻触断言，修复昨天已合并，只差一个发布版本，所以降级仍是正解。剩下的几条是可用性与文档：锁键状态能查不能订阅，动画中的窗口会丢 focus，以及窗口规则新增 `shortcuts_inhibit`、hyprlauncher 补了四个配置项。",
+ "intro_en": "Eight entries today, and three of the crashes share a single time window: the hardware is already gone while the reference held by a client or by the compositor has not caught up yet. Two of those are checkable in main and both are still in place — the `wl_output` grace period preserves only clients that already finished binding, and YUV scanout is blocked wholesale on the composition path. The third is libinput's multi-finger tap assertion, merged upstream yesterday and waiting on a release, which is why downgrading remains the right move. The rest is usability and documentation: lock-key state can be queried but not subscribed, a window in flight can lose focus, window rules gained `shortcuts_inhibit`, and hyprlauncher documented four more options.",
+ "highlights": [
+  {
+   "title_zh": ":1 socket 还在监听，Xwayland 却已经死了——客户端只会永久挂住",
+   "title_en": "The :1 socket keeps listening after Xwayland dies",
+   "body_zh": "这条 9 月开的长帖今天因为一条新回复重新值得看。作者把两处设计缺陷摆在一起：保留被摘除 `wl_output` 的宽限期写成 `if (old->hasBoundResources())`，只保住已完成绑定的客户端，正在 bind 的照样撞上「global is unavailable」；而 Xwayland 死掉后不重拉、`:1` socket 照旧监听，于是之后所有 X11 程序在 `connect()` 里卡死，几小时后才表现为「Steam 打不开」。七条评论凑出四个独立触发面：DP 重训练、坞站在挂起中断开、显示器 OSD 切分辨率、HDMI 热插拔。今天 kresbeatz 带着 0.57.2-4 + RTX 5080 说 Omarchy 的补丁治好了他全部问题——补丁就是把摘除的 global 留 5 秒再销毁，仿 wlroots，自注「Not yet upstream」。我核了 main：`ProtocolManager.cpp` 里那句前置条件原样还在，所以这不是旧帖翻新，而是今天仍未修的洞。为什么值得跟：外接屏用户几乎都会踩到，代价是整个 X11 应用层悄无声息地死掉，而 Hyprland 看起来一切正常。",
+   "body_en": "A long September thread that is worth reading again because of one reply today. The author places two design faults side by side: the grace period that keeps a removed `wl_output` alive is written as `if (old->hasBoundResources())`, so it preserves clients that already bound and drops the ones whose bind is still in flight — those hit `global is unavailable`; and Xwayland, once dead, is neither respawned nor unadvertised, because the `:1` socket stays listening, so every later X11 program blocks in `connect()` and the symptom arrives hours later as \\\"Steam never opens\\\". Seven comments add four independent triggers: DP retraining, a dock unplugged while suspended, a monitor OSD mode switch, HDMI hotplug. Today kresbeatz reports on 0.57.2-4 with an RTX 5080 that Omarchy's patch fixed everything — keep removed globals for five seconds, as wlroots does, annotated \\\"Not yet upstream\\\". Main still carries that precondition in `ProtocolManager.cpp`, so this is an open hole today, not an old thread reheated. Why it matters: almost anyone with an external display will meet it, and the price is the whole X11 layer dying quietly while Hyprland looks perfectly healthy.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16211",
+   "tag": "wayland"
+  },
+  {
+   "title_zh": "触摸板一崩就是整个会话：断言在 libinput 1.33.0 里，修复已合并但没发布",
+   "title_en": "A touchpad crash takes the session, and the fix is merged but unreleased",
+   "body_zh": "v0.57.2 更新后随机崩，安全模式照崩，作者能复现的手法只是把手掌压进触摸板边缘。回复只有一条但方向明确：最新版 libinput 的问题，降级等更新。顺着查下去结论站得住：libinput 1.33.0 于 12-15 发布，上游那条报告是 `tp_tap_handle_state` 里 `tp->tap.nfingers_down <= tp->nfingers_down` 断言失败，12-16 已被合并机器人关闭——修复在主线、还没有发版，所以「降级」不是敷衍而是今天唯一有效的建议。为什么值得跟：libinput 跑在 Hyprland 进程里，一次断言失败等于整个会话没了，而症状看起来像「Hyprland 坏了」，容易让人去追错方向。",
+   "body_en": "Crashes after the v0.57.2 update, still crashing in safe mode, and the only reproduction the reporter can manage is pressing a palm into the touchpad's edge. One reply, but it points the right way: a bug in the newest libinput, so roll back and wait. The lead survives scrutiny — libinput 1.33.0 shipped on 15 December, the upstream report is `tp->tap.nfingers_down <= tp->nfingers_down` failing in `tp_tap_handle_state`, and it was closed by the merge bot on 16 December, meaning the fix is in mainline and no release carries it. Downgrading is therefore the only effective advice today, not a brush-off. Why it matters: libinput runs inside the Hyprland process, so one failed assertion ends the whole session while the symptom reads as \\\"Hyprland is broken\\\", which sends people hunting in the wrong direction.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17272",
+   "tag": "input"
+  },
+  {
+   "title_zh": "被格式机器人关掉的报告里，作者用 objdump 纠正了自己的栈",
+   "title_en": "A bot-closed report whose author corrected his own backtrace with objdump",
+   "body_zh": "两天三次同样的 abort，全在外接 DP 输出掉线的一瞬，且都有触摸移动事件在场。报告最初把帧标成 `CPointerManager::resetCursorImage`；十一分钟后作者拆了发行二进制（0.57.2 / `11cbc6c`）自己更正：那个返回地址属于一次对 `CInputManager::onTouchMove` 的调用，光标管理器根本不在栈上，真正触发的是触摸处理函数按设备 id 查显示器得到空共享指针，随后解引用撞上空指针断言。他连自己栈里两帧不可信的最近符号猜测也一并否掉了——这种自我纠正在 bug 报告里很少见，值得照它的方法读。另外，帖子是被格式机器人以「Discussion format is NOT optional」关掉并记了 strike 的：机器人关帖不等于维护者驳回，正文分析完好，这一点跟昨天直接丢进 ignored 的那些重复投稿要区别对待。",
+   "body_en": "Three identical aborts in two days, each at the instant an external DisplayPort output drops, each with a touch-motion event in flight. The report first named the frame `CPointerManager::resetCursorImage`; eleven minutes later the author disassembled the shipped binary (0.57.2 / `11cbc6c`) and corrected himself — that return address belongs to a call of `CInputManager::onTouchMove`, the cursor manager is never on the stack, and what fires is the touch handler resolving a monitor by device id, getting a null shared pointer, and tripping the null assertion on the next dereference. He even discards two nearest-symbol guesses in his own trace as plainly wrong, which is rare honesty in a bug report and makes the method worth copying. The thread was closed by the format bot for `Discussion format is NOT optional` and carries strikes; a bot closure is not a maintainer dismissal, and the analysis is intact — a different case from the duplicate resubmissions dropped into the ignore list yesterday.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17270",
+   "tag": "crashes"
+  },
+  {
+   "title_zh": "10-bit 视频掉精度的根因：所有 YUV dmabuf 都停在合成路径上",
+   "title_en": "Why 10-bit video loses precision: every YUV dmabuf stops at composition",
+   "body_zh": "一个 Firefox 精度问题被一路追到合成器：Mozilla 的开发者说 Hyprland 不做 YUV 直扫，建议反向说服上游。作者在 RTX 5070 上实测（驱动自报 P010/NV12），带 PR #17048 的补丁确认 YUV 合成可用，直扫仍被关掉，指到 `Monitor.cpp` 里排除 P010/NV12 的那段。我核了 main：拦截还在，而且已经写成通用判据——`NFormatUtils::isFormatYUV()` 一律置 `DS_BLOCK_DMA`，注释理由是「不给平面设颜色编码」。所以问题比报告写的更宽：不是漏了这两个格式，而是所有 YUV dmabuf 都不能直扫；要修就得先教会平面颜色编码。为什么值得跟：HDR 与 10-bit 播放是今年最大的画质议题，而这条把「合成能用」和「直扫不能用」的边界画得很清楚。",
+   "body_en": "A Firefox precision complaint traced all the way into the compositor: a Mozilla developer attributes it to Hyprland's missing direct YUV scanout and suggests lobbying upstream. The reporter measures on an RTX 5070 whose driver advertises P010 and NV12, applies PR #17048 to confirm YUV composition works, and finds direct scanout still disabled, pointing at the code that excludes those two formats in `Monitor.cpp`. Main still blocks it, and the block has become general: `NFormatUtils::isFormatYUV()` always sets `DS_BLOCK_DMA`, justified by the plane's colour encoding never being set. The problem is therefore wider than the report suggests — not two missing formats but every YUV dmabuf kept off the scanout path, and fixing it starts with teaching the plane its colour encoding. Why it matters: HDR and 10-bit playback are the year's biggest picture-quality thread, and this entry draws the line between \\\"composition works\\\" and \\\"scanout does not\\\" precisely.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17265",
+   "tag": "renderer"
+  },
+  {
+   "title_zh": "CapsLock 能查不能订阅：缺的是事件，不是值",
+   "title_en": "Lock keys can be read but not subscribed: the gap is the event, not the value",
+   "body_zh": "请求给 CapsLock、NumLock、ScrollLock 各加一个 IPC 事件，载荷 `KEYBOARDNAME,STATE`，理由是要写状态栏小组件。对着 main 核了一遍：状态本身查得到，`hyprctl devices` 每个键盘都带 `capsLock` 与 `numLock`（JSON 与人读输出都有），所以零回复的这条请求真正的缺口是变更通知——没有事件，组件只能轮询；ScrollLock 则连查询字段都没有，三件事里只有它是真空白。为什么值得跟：这类请求容易被当成「已经有了」而略过，而状态栏作者们需要的恰恰是从「能查」到「能订阅」的那一步。",
+   "body_en": "A request to add one IPC event each for CapsLock, NumLock and ScrollLock carrying `KEYBOARDNAME,STATE`, motivated by status-bar widgets. Checked against main: the values are already there — `hyprctl devices` reports `capsLock` and `numLock` per keyboard in both JSON and text output — so the real gap behind this unanswered request is the change notification; without an event a widget can only poll, and scroll lock has no queryable field at all, which makes it the only genuine blank of the three. Why it matters: requests like this get waved off as \\\"already available\\\", while what bar authors need is precisely the step from queryable to subscribable.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17271",
+   "tag": "ipc"
+  },
+  {
+   "title_zh": "窗口还在飞：focus 会穿过去，关掉动画就稳了",
+   "title_en": "Worth noting: a moving window loses focus, and no animation means no loss",
+   "body_zh": "作者贴了一段 Lua：按标题找到 Nautilus，挪到当前工作区，`alter_zorder` 后 `focus`。目标窗口正处在跨屏动画里时，焦点偶尔落到它下面的 Firefox，鼠标在文件管理器正中也不算数，得晃一下指针。最有价值的是他给的对照：动画全关，不加任何补偿也能稳定拿到焦点——于是故障落在「动画期间的命中测试」，而不是绑定写法。他自己的绕法是 500ms 后 oneshot 再 focus 一次，注释写「Hacky hack」。为什么值得跟：这类时序问题在脚本化窗口操作里很常见，作者的对照实验比结论本身更有用。另外今天 wiki 补的两条也顺手记了：窗口规则新增 `shortcuts_inhibit`（跑 dev 构建时不必再改自己的修饰键），hyprlauncher 补了 `desktop_terminal` 等四个配置项。",
+   "body_en": "The reporter posts a Lua bind that finds Nautilus by title, moves it to the active workspace, orders it to the top and focuses it. While the target is animating across monitors, focus sometimes lands on the Firefox underneath, with the pointer in the middle of the file manager and a cursor shake needed to correct it. The control experiment is the valuable part: with animations disabled, focus is reliable with no compensation at all, which places the fault in hit-testing during animation rather than in the bind. His stopgap is a re-focus in a 500 ms one-shot timer, annotated `Hacky hack`. Why it matters: this timing class shows up constantly in scripted window work, and the control experiment teaches more than the conclusion. Also logged today from the wiki: window rules gained `shortcuts_inhibit`, so a dev build no longer requires changing your own modifier, and hyprlauncher documented `desktop_terminal` among four options.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17266",
+   "tag": "window-management"
+  }
+ ]
+}

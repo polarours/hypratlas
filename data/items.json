@@ -2340,5 +2340,206 @@
   },
   "first_seen": "2026-12-16",
   "last_checked": "2026-12-16"
+ },
+ {
+  "id": "gh-discussion-17272",
+  "kind": "discussion",
+  "number": 17272,
+  "title": "Hyprland crashing due to touchpad?",
+  "title_zh": "手掌压到触摸板边缘就整机崩：这次落在 libinput 1.33.0 的断言上",
+  "summary_zh": "v0.57.2 更新后随机崩溃，安全模式下照崩；作者能稳定复现的手法是把手掌压进笔记本触摸板边缘，其余触发条件说不清，附了崩溃报告。唯一一条回复把方向指向上游：这是最新版 libinput 的问题，降级、等下一个版本。按这条线索核到实处：libinput 1.33.0 于 12-15 发布，12-16 开的同类报告是 `tp_tap_handle_state` 里断言 `tp->tap.nfingers_down <= tp->nfingers_down` 失败——多指轻触的手指数对不上；那份报告当天已被合并机器人关闭，意味着修复进了主线但还没发版。所以「降级、等更新」今天仍然准确，不是推诿。死在进程里的是合成器本身，因为 libinput 就在 Hyprland 进程内跑，一次断言失败等于整个会话没了。",
+  "summary_en": "Random crashes after updating to v0.57.2, still crashing in safe mode. The reporter can trigger it on purpose by pressing a palm into the edge of the laptop touchpad, cannot describe the remaining triggers, and attached the crash report. The one reply points upstream: this is a bug in the newest libinput release, so roll back and wait for the next one. That lead checks out — libinput 1.33.0 shipped on 15 December, the matching upstream report is an assertion in `tp_tap_handle_state` (`tp->tap.nfingers_down <= tp->nfingers_down`) failing when multi-finger tap bookkeeping goes wrong, and it was closed by the merge bot the next day, which means the fix is in mainline libinput but not in any release yet. Rolling back is still sound advice today. What dies is the compositor process itself, because libinput runs inside it: one failed assertion takes the whole session with it.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17272",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "crashes"
+  ],
+  "status": "workaround",
+  "workaround_zh": "把 libinput 固定在 1.32.x（发行版里把 libinput 包降级并 hold），等带上修复的下一个版本发布再升；触发面是触摸板多指轻触时的计数，触摸板用户尤其不该在 1.33.0 上硬扛。",
+  "workaround_en": "Pin libinput to 1.32.x — downgrade the package and hold it — and upgrade once a release carries the fix; the trigger is multi-finger tap accounting, so touchpad users in particular should not stay on 1.33.0.",
+  "affected_version": "0.57.2 / libinput 1.33.0",
+  "meta": {
+   "comments": 1,
+   "upstream": "freedesktop/libinput#1389",
+   "upstream_state": "fixed 2026-12-16, unreleased"
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
+ },
+ {
+  "id": "gh-discussion-17270",
+  "kind": "discussion",
+  "number": 17270,
+  "title": "0.57.2: SIGABRT in CPointerManager::resetCursorImage when a touch-motion event lands as an external DP output disconnects (3 occurrences, Legion Go touchscreen)",
+  "title_zh": "外接屏断开的一瞬来了触摸事件：abort 前那一帧其实是显示器查找返回空",
+  "summary_zh": "两天三次同样的 abort，`coredumpctl` 记的是 SIGABRT / SI_TKILL，也就是 Hyprland 自己的 RASSERT 触发，且每次都发生在外部 DP 输出掉线的同一刻、都有触摸移动事件在场。崩溃报告把出事的帧标成 `CPointerManager::resetCursorImage`。作者十一分钟后自己用 objdump 拆了发行二进制（0.57.2，commit `11cbc6c`）并更正：那个返回地址属于一次对 `CInputManager::onTouchMove` 的调用，光标管理器根本不在栈上；真正触发的断言在触摸处理函数里，它按触摸设备的 id 查显示器（`State::monitorState()->query().id(...).run()`），输出刚被摘掉时这个查询返回空共享指针，紧跟着的解引用就撞上空指针断言。可信度还在于作者主动否定了两帧不可靠的最近符号猜测。帖子被格式机器人以「Discussion format is NOT optional」自动关闭并累计两次 strike：机器人关帖不等于维护者驳回，正文里的分析不受影响。",
+  "summary_en": "Three identical aborts in two days, each logged as SIGABRT / SI_TKILL — a RASSERT inside Hyprland — each landing in the instant an external DisplayPort output drops, each with a touch-motion event in flight. The crash report names the frame `CPointerManager::resetCursorImage`. Eleven minutes later the reporter disassembled the shipped binary (0.57.2, commit `11cbc6c`) and corrected his own report: that return address belongs to a call of `CInputManager::onTouchMove`, the cursor manager is never on the stack, and the assertion that actually fires sits in the touch handler, which resolves a monitor by touch-device id (`State::monitorState()->query().id(...).run()`) — once the output is gone that lookup hands back a null shared pointer and the next dereference trips the null check. Worth trusting because he also discards two nearest-symbol guesses in his own backtrace as plainly wrong. The thread was auto-closed by the format bot for `Discussion format is NOT optional` and has collected two strikes; a bot closure is not a maintainer dismissal, and the analysis in the body is untouched by it.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17270",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "monitors",
+   "crashes"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 4,
+   "reporter_binary": "11cbc6c",
+   "closing_agent": "format bot (strike 1/3, 2/3)"
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
+ },
+ {
+  "id": "gh-discussion-17271",
+  "kind": "discussion",
+  "number": 17271,
+  "title": "IPC events for Caps/Num/Scroll Lock state changes",
+  "title_zh": "CapsLock 与 NumLock 能查不能订阅，请求三个 IPC 事件",
+  "summary_zh": "功能请求：给 CapsLock、NumLock、ScrollLock 各加一个 IPC 事件，载荷是 `KEYBOARDNAME,STATE`，好让状态栏显示锁键状态。作者的理由是：键盘布局能通过 IPC 拿到，锁键状态拿不到。今天对 main 核了一下，前半句对、后半句只对一半——状态本身查得到：`hyprctl devices` 的输出里每个键盘本就带 `capsLock` 与 `numLock`（`src/ipc/s1/Commands.cpp` 的 JSON 格式串和逐键盘人读输出里都有，人读版是 yes/no），所以缺的不是值而是变更通知；没有事件，小组件只能轮询。ScrollLock 则连查询字段都没有，三件事里它才是真空白。零回复、零赞。",
+  "summary_en": "A feature request for three IPC events, one each for CapsLock, NumLock and ScrollLock, each carrying `KEYBOARDNAME,STATE`, so a status bar can show lock-key state. The motivation is that the keyboard layout is reachable over IPC while the lock states are not. Against main, the first half holds and the second only half: the values are already queryable — `hyprctl devices` prints `capsLock` and `numLock` for every keyboard, in both the JSON payload and the per-keyboard text output (`src/ipc/s1/Commands.cpp`) — so what is absent is the change notification, and without an event a widget can do nothing but poll. Scroll lock has no queryable field at all, which makes it the one genuine gap of the three. No replies and no votes yet.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17271",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "ipc",
+   "input"
+  ],
+  "status": "open",
+  "affected_version": "0.57.x",
+  "meta": {
+   "comments": 0
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
+ },
+ {
+  "id": "gh-discussion-17265",
+  "kind": "discussion",
+  "number": 17265,
+  "title": "Support for Direct YUV scanout",
+  "title_zh": "10-bit 视频在 Firefox 掉精度：YUV 直扫今天在 main 里仍被整类拦掉",
+  "summary_zh": "起点是一次看得见的精度损失：10-bit 视频在 Firefox 上被降级。Mozilla 那边的开发者把原因归到 Hyprland 不做 YUV 直扫，并建议去说服 Hyprland 加 YUV DMA-BUF 支持。作者有实测：RTX 5070，驱动自报支持 P010 与 NV12，带着 PR #17048 的补丁确认 YUV 合成可用，但直扫仍被显式关掉，并指到 `Monitor.cpp` 里排除 P010/NV12 的那段。今天对 main 核对：拦截还在，而且已经写成通用判据——`NFormatUtils::isFormatYUV(params.format)` 一律记 `DS_BLOCK_DMA`，注释的理由是「不给平面设颜色编码，所以 shm 与 yuv 都不能直扫」。也就是说漏掉的不是这两个格式，而是所有 YUV dmabuf 都被挡在合成路径上；要让 10-bit 视频走直扫，先得补平面的颜色编码，再把这条判据放宽。帖子里唯一的回复只问了版本/commit。",
+  "summary_en": "It starts with a visible loss: 10-bit video gets downgraded in Firefox, and the Mozilla developer who looked at it blames the absence of direct YUV scanout in Hyprland, suggesting the reporter convince Hyprland's developers to take YUV DMA-BUF. The reporter brings measurements: an RTX 5070 whose DRM driver advertises P010 and NV12, with PR #17048 applied to confirm YUV composition works, while direct scanout stays explicitly disabled — pointing at the block that excludes P010 and NV12 in `Monitor.cpp`. Checked against main today: the block is still there and is now generic — `NFormatUtils::isFormatYUV(params.format)` always sets `DS_BLOCK_DMA`, justified by the comment that the plane's colour encoding is never set, so neither shm nor YUV can be scanned out. The gap is therefore not those two formats but every YUV dmabuf, all held on the composition path; enabling 10-bit direct scanout means teaching the plane its colour encoding first and relaxing that test second. The only reply asks which version or commit was tested.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17265",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "direct-scanout",
+   "color-management"
+  ],
+  "status": "open",
+  "affected_version": "master",
+  "meta": {
+   "comments": 1,
+   "related": "src/output/Monitor.cpp direct-scanout eligibility, PR #17048"
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
+ },
+ {
+  "id": "gh-discussion-16211",
+  "kind": "discussion",
+  "number": 16211,
+  "title": "wl_output grace period is keyed on hasBoundResources(), so in-flight binds still hit a destroyed global — Xwayland dies every boot and is never respawned",
+  "title_zh": "wl_output 的宽限期只认「已绑定」，正在 bind 的客户端照样撞死；而 Xwayland 死了没人重拉",
+  "summary_zh": "两个问题叠在一起才致命：一是保留被摘除 `wl_output` 的宽限期写成 `if (old->hasBoundResources())`，只保住已经完成绑定的客户端，恰好漏掉「bind 请求还在途中」的那一类——而那正是宽限期存在的理由；二是 Xwayland 死掉后 Hyprland 不重启它，却让 `:1` socket 继续监听，之后每个 X11 客户端都在 `connect()` 上永久挂住，症状几小时后才以「Steam 打不开」的形式出现。此后七条评论给出四个独立触发面：DP 重训练、坞站在挂起中断开、显示器 OSD 切分辨率、HDMI 热插拔与 DPMS 唤醒。今天新增的一条来自 kresbeatz（0.57.2-4 + RTX 5080）：Omarchy 那个 `wl-output-global-grace.patch` 把他所有问题都治好了——补丁做法是把摘除的 global 像 wlroots 一样留 5 秒再销毁，补丁里自注「Not yet upstream」。对 main 核对：`ProtocolManager.cpp` 仍是 `if (old->hasBoundResources()) PROTO::defunctOutputs.emplace_back(old);`，这个洞今天没有补上。",
+  "summary_en": "Two problems compound: the grace period meant to keep a removed `wl_output` alive is written as `if (old->hasBoundResources())`, which preserves only clients that already finished a bind and drops exactly the ones with a bind still in flight — the race the grace period exists for. Then, when Xwayland dies, Hyprland does not respawn it and leaves the `:1` socket listening, so every later X11 client blocks forever in `connect()` and the symptom only surfaces hours later as \\\"Steam never opens\\\". Seven comments since add four independent triggers: DP retraining, a dock unplugged while suspended, a monitor OSD mode switch, and HDMI hotplug or DPMS wake. Today's new comment, from kresbeatz on 0.57.2-4 with an RTX 5080, says Omarchy's `wl-output-global-grace.patch` fixed everything for him — the patch keeps a removed global for five seconds before destroying it, wlroots' behaviour, and is annotated \\\"Not yet upstream\\\". Checked against main: `ProtocolManager.cpp` still gates `defunctOutputs.emplace_back` on `hasBoundResources()`, so the hole is open upstream today.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16211",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "wayland",
+   "xwayland",
+   "monitors"
+  ],
+  "status": "workaround",
+  "workaround_zh": "打 Omarchy 的 `wl-output-global-grace.patch`：去掉 `hasBoundResources()` 这个前置条件，把摘除的 global 保留 5 秒再销毁（wlroots 就是这么做的），补丁自称尚未上游。已经中招的会话里 Xwayland 不会自己回来，用 `env -u DISPLAY` 启动 X11 程序可绕过死掉的 `:0` socket，彻底恢复只能重启 Hyprland 或退出重新登录；不再靠开关 `xwayland:enabled` 重载配置——评论里验证过那样无效。",
+  "workaround_en": "Apply Omarchy's `wl-output-global-grace.patch`: it drops the `hasBoundResources()` precondition and keeps a removed global alive for five seconds before destruction, as wlroots does — the patch itself says it is not upstream. In an already-affected session Xwayland never comes back on its own; launching X11 apps with `env -u DISPLAY` sidesteps the dead `:0` socket, and a full recovery needs a Hyprland restart or a fresh login. Toggling `xwayland:enabled` and reloading does not work, per the comments.",
+  "affected_version": "0.56.2 – 0.57.2",
+  "meta": {
+   "comments": 7,
+   "confirms": 5,
+   "patch": "omacom-io/omarchy-pkgs wl-output-global-grace.patch"
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
+ },
+ {
+  "id": "gh-discussion-17266",
+  "kind": "discussion",
+  "number": 17266,
+  "title": "Window focusing bug",
+  "title_zh": "窗口还在飞的时候，focus 请求会从它身上穿过去",
+  "summary_zh": "场景很具体：一段 Lua 绑定按窗口标题找到开着 Home 目录的 Nautilus，把它挪到当前工作区，然后 `alter_zorder` + `focus`。如果目标窗口正处在跨显示器移动的动画里，focus 偶尔不落在它身上，而是落到它下面那个 Firefox——鼠标明明在文件管理器正中，得晃一下指针 Hyprland 才重新认账。作者自己给出了对照实验：把动画整个关掉，不加任何补偿也能稳定拿到焦点，于是结论落在「动画期间的命中测试/焦点解析」上；同时发现先 `alter_zorder` 再 `focus` 比反过来成功率高。帖子里贴了完整代码，末尾那个 500ms oneshot 定时器就是作者自己的绕法，注释直写「Hacky hack」。零回复。",
+  "summary_en": "The setup is concrete: a Lua bind finds a Nautilus window showing the home directory by title, moves it onto the active workspace, then calls `alter_zorder` followed by `focus`. If the target is still animating across monitors, focus sometimes does not land on it but on the Firefox beneath — with the pointer sitting in the middle of the file manager, and a cursor shake is needed before Hyprland notices the different window. The reporter supplies the control experiment: with animations disabled entirely, focus is reliable with no compensation at all, which puts the fault in hit-testing or focus resolution during animation. He also found that `alter_zorder` before `focus` succeeds more often than the reverse. The full bind is in the post, and the 500 ms one-shot timer at its end is his own stopgap, labelled `Hacky hack` in the comment. No replies.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17266",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "window-management",
+   "focus",
+   "lua",
+   "animations"
+  ],
+  "status": "workaround",
+  "workaround_zh": "移动/居中之后先 `alter_zorder(mode = \"top\")` 再 `focus`，然后在 500 ms 后用一个 oneshot `hl.timer` 检查 `hl.get_active_window()` 是否就是目标窗口，不是就再 focus 一次；彻底避开这条路径的办法是关掉动画。",
+  "workaround_en": "After moving and centring the window, call `alter_zorder` with mode `top` before `focus`, then re-check with a 500 ms one-shot `hl.timer` that `hl.get_active_window()` is the intended window and focus it again if not; disabling animations avoids the path entirely.",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 0,
+   "repro": "example-config animations on, Nautilus moved across monitors"
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
+ },
+ {
+  "id": "wiki-e0f3892f",
+  "kind": "wiki",
+  "title": "rules/window-rules: document shortcuts_inhibit (#1702)",
+  "title_zh": "窗口规则多了 shortcuts_inhibit，跑 dev 构建不用再改自己的键位",
+  "summary_zh": "两条文档改动，实质在第二条：窗口规则表补进 `shortcuts_inhibit`（bool，聚焦时强制该窗口抑制快捷键），同时调试文档在「改默认修饰键」之外给出替代做法——用 `hl.window_rule({ match = { class = \"aquamarine\" }, shortcuts_inhibit = true })`，对 aquamarine 这个类名的窗口抑制快捷键，于是嵌套/dev 合成器拿走按键时，你自己的 SUPER 绑定照旧可用。注意它是窗口规则属性，不是配置选项，匹配靠 class 而不是进程名。",
+  "summary_en": "Two documentation changes, and the second is the useful one: the window-rule table gains `shortcuts_inhibit` (bool, forces the window to inhibit shortcuts while focused), and the debug guide now offers an alternative to swapping the default modifier — `hl.window_rule({ match = { class = \"aquamarine\" }, shortcuts_inhibit = true })` inhibits shortcuts for windows of that class, so your own SUPER binds keep working while the nested or dev compositor takes the keys. It is a rule property, not a config option, and the match is on class rather than process name.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/e0f3892f2265e892204f9ec2d89dd9580e4949d9",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "window-rules",
+   "debugging"
+  ],
+  "status": "fixed",
+  "affected_version": "master",
+  "published": "2026-12-16",
+  "meta": {
+   "author": "Dregu",
+   "files": 2,
+   "reviewed_by": "wabarTM"
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
+ },
+ {
+  "id": "wiki-cdf111e0",
+  "kind": "wiki",
+  "title": "hyprlauncher: add missing configuration fields (#1736)",
+  "title_zh": "hyprlauncher 文档补齐：字体查找器、Terminal=true 的启动终端、界面语言",
+  "summary_zh": "hyprlauncher 的配置页补了四个原先只在代码里存在的项：`show_apps_on_open`（搜索为空时是否列出默认查找器的结果，默认 false）、`[locale]` 段的 `override`（如 `it_IT`，留空则跟随系统）、查找器列表里正式加入 `font`、以及 `desktop_terminal`（给 `.desktop` 里 `Terminal=true` 的条目指定终端，vim、htop 这类靠它）。其中 `desktop_terminal` 最实用：不填时这类桌面条目在启动器里基本等于坏掉。纯文档，不改变默认行为，除了 `show_apps_on_open` 的 false 与 `desktop_icons` 的 true 都写清了。",
+  "summary_en": "The hyprlauncher configuration page now documents four options that only existed in code: `show_apps_on_open` (whether the default finder lists results when the query is empty, default false), a `[locale]` section with an `override` such as `it_IT` that falls back to the system locale when empty, `font` graduating into the list of available finders, and `desktop_terminal` for `.desktop` entries marked `Terminal=true` — vim and htop need it. `desktop_terminal` is the one with teeth: left empty, such entries are effectively broken from the launcher. Documentation only; the stated defaults are `false` for `show_apps_on_open` and `true` for `desktop_icons`.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/cdf111e01d7f8d4b582e6c70012f7abbc7ec4db4",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "ecosystem",
+   "hyprlauncher"
+  ],
+  "status": "fixed",
+  "affected_version": "master",
+  "published": "2026-12-16",
+  "meta": {
+   "author": "davc0n",
+   "files": 1,
+   "reviewed_by": "wabarTM"
+  },
+  "first_seen": "2026-12-17",
+  "last_checked": "2026-12-17"
  }
 ]
