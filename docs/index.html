@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 009 期</span><span class="en">ED. 009</span>
+      <span class="zh">第 010 期</span><span class="en">ED. 010</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link active">
@@ -61,7 +61,7 @@
 <main id="main">
 <section class="hero">
   <p class="eyebrow">
-<span class="zh">第 009 期 · 每日测绘 · PRESS START</span><span class="en">ED. 009 · DAILY SURVEY · PRESS START</span>  </p>
+<span class="zh">第 010 期 · 每日测绘 · PRESS START</span><span class="en">ED. 010 · DAILY SURVEY · PRESS START</span>  </p>
   <h1><span class="zh">Hyprland 生态，<br>每天重测。</span><span class="en">Map the Hyprland ecosystem,<br>one survey a day.</span></h1>
   <p class="hero-sub"><span class="bi zh">配置、问题、版本与迁移。一张每天更新的索引，每条都带来源与适用版本。</span><span class="bi en">Configs, issues, releases and migrations. A daily index where every entry carries a source and the version it applies to.</span></p>
   <div class="hero-actions">
@@ -71,22 +71,22 @@
 </section>
 
 <section class="hud" aria-label="Edition statistics">
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>111</strong></div>
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>93</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>112</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>94</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">配置</span><span class="bi en">LOADOUTS</span></span><strong>10</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">迁移对照</span><span class="bi en">PATCHES</span></span><strong>13</strong></div>
 </section>
 
 <section class="stage-card">
   <div>
-    <p class="stage-code">STG-009 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-17</p>
-    <h2><span class="bi zh">拔插那一下：三个崩溃都发生在设备刚走、事件还在路上</span><span class="bi en">The instant between unplug and delivery</span></h2>
-    <p class="lede"><span class="bi zh">今天八条，三条崩溃共享同一个时间窗：硬件已经被摘下，客户端或合成器手里的引用还没跟上。两处能在 main 里查到代码——`wl_output` 的宽限期只保住已绑定的客户端，YUV 直扫被整类挡在合成路径上，今天都原位不动；第三处是 libinput 的多指轻触断言，修复昨天已合并，只差一个发布版本，所以降级仍是正解。剩下的几条是可用性与文档：锁键状态能查不能订阅，动画中的窗口会丢 focus，以及窗口规则新增 `shortcuts_inhibit`、hyprlauncher 补了四个配置项。</span><span class="bi en">Eight entries today, and three of the crashes share a single time window: the hardware is already gone while the reference held by a client or by the compositor has not caught up yet. Two of those are checkable in main and both are still in place — the `wl_output` grace period preserves only clients that already finished binding, and YUV scanout is blocked wholesale on the composition path. The third is libinput&#39;s multi-finger tap assertion, merged upstream yesterday and waiting on a release, which is why downgrading remains the right move. The rest is usability and documentation: lock-key state can be queried but not subscribed, a window in flight can lose focus, window rules gained `shortcuts_inhibit`, and hyprlauncher documented four more options.</span></p>
+    <p class="stage-code">STG-010 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-18</p>
+    <h2><span class="bi zh">urgent 不是「有人找我」，是「我刚才求过焦点」</span><span class="bi en">Urgency is a leftover request, not a signal</span></h2>
+    <p class="lede"><span class="bi zh">今天只有一条新材料：论坛上一份零回复的报告，说 `urgent_or_last` 像在随机挑窗口。量少，这一期就把它拆开——报告说了什么、代码什么时候给窗口打标记、标记什么时候消失、以及它到底是不是 0.57.2 引入的回归。结论是机制一直在原地，「随机」来自标记堆叠撞上一个「取第一个」的查法；真正会变的是客户端启动时发不发激活请求。</span><span class="bi en">One new item today: an unanswered forum report that `urgent_or_last` picks windows as if at random. With that little material the edition stays on this single report — what it claims, when the code marks a window urgent, when the mark goes away, and whether 0.57.2 caused any of it. The mechanism has not moved; &#34;random&#34; is stacked flags meeting a first-match lookup, and the variable is whether clients ask for activation while starting.</span></p>
   </div>
   <div class="stage-side">
     <div>
       <div class="mini-row"><span><span class="bi zh">版本线</span><span class="bi en">RELEASE</span></span><b>0.57</b></div>
-      <div class="mini-row"><span><span class="bi zh">要点</span><span class="bi en">SIGNALS</span></span><b>6</b></div>
+      <div class="mini-row"><span><span class="bi zh">要点</span><span class="bi en">SIGNALS</span></span><b>3</b></div>
       <div class="mini-row"><span><span class="bi zh">下一次</span><span class="bi en">NEXT RUN</span></span><b>08:00 HKT</b></div>
     </div>
     <a class="btn" href="briefs.html"><span class="bi zh">开始阅读</span><span class="bi en">START STAGE</span> →</a>
@@ -100,7 +100,25 @@
     <p class="section-sub"><span class="bi zh">过去 30 天的问题、讨论与版本</span><span class="bi en">issues, threads and releases from the last 30 days</span></p>
   </header>
   <div class="entry-grid">
-<article class="card item-card" data-status="workaround" data-kind="discussion"
+<article class="card item-card" data-status="open" data-kind="forum"
+         data-tags="focus dispatchers lua" data-search="hl.dsp.focus({ urgent_or_last = true }) unexpected behavior / applications being flagged as urgent at startup 启动时请求激活的窗口会被标成 urgent，`urgent_or_last` 于是先挑中它 a new, unanswered forum report. on 0.57.2 (`11cbc6c`) the author finds that `hl.dsp.focus({ urgent_or_last = true })` no longer lands on the newest urgent window (falling back to the previous one only when none exists); instead it appears to pick a window at random. his own instrumentation, a lua handler on `window.urgent` that raises a desktop notification, shows chrome, qutebrowser and nautilus being marked urgent the moment they start, and the mark survives merely looking at the window. three things check out in the tree. `actions::focusurgentorlast` delegates to `viewstate()-&gt;query().urgent().runwindow()`, and `cviewquery::urgentwindow()` returns the first mapped window still carrying `window_hint_urgent` in tracker order — first match, not most recent — with no workspace filter on that query. the mark comes from `cwindow::activate()`, which calls `markurgent()` before it consults `misc:focus_on_activate` (default false) and the request-suppression flags; in the xdg-activation path a token without activation rights is logged as &#34;will be urgent-only&#34;. the mark is removed in exactly one place, `focusstate::fullwindowfocus`. accumulated flags plus first-match selection is the whole explanation for &#34;random&#34;. the same three code sites look identical in the v0.57.2 tag and on main, so 0.57.2 did not regress this — what varies is whether clients ask for activation while starting. 论坛上一条零回复的新报告。作者在 0.57.2（`11cbc6c`）上发现 `hl.dsp.focus({ urgent_or_last = true })` 不再按「最新 urgent 窗口，没有就退回上一个窗口」工作，而像在随机挑窗口。他自己的诊断手法是在 `hl.on(&#34;window.urgent&#34;, ...)` 上挂桌面通知，结果看到 chrome、qutebrowser、nautilus 在启动瞬间就被标成 urgent，而且「只是看过」窗口标记也不会消失。顺着代码核了三处：`actions::focusurgentorlast` 交给 `viewstate()-&gt;query().urgent().runwindow()`，`cviewquery::urgentwindow()` 返回遍历顺序里第一个命中 `window_hint_urgent` 的已映射窗口——是「第一个」而非「最近一个」，而且这条查询没有工作区过滤；标记来自 `cwindow::activate()`，它在检查 `misc:focus_on_activate`（默认 false）和请求抑制标志之前就先调了 `markurgent()`，xdg-activation 路径上没有激活权的令牌在日志里就写着 “will be urgent-only”；清除标记只有一处，`focusstate::fullwindowfocus`，也就是窗口真的拿到焦点时。「标记堆着 + dispatcher 取第一个」正好解释了「随机」。我又比对了 v0.57.2 标签与 main：这三处代码在两边一致，所以这不是 0.57.2 引入的回归，变的是客户端启动时发不发激活请求。">
+  <div class="card-top">
+    <span class="badge">Forum</span>
+    <span class="status status-open"><span class="bi zh">开放</span><span class="bi en">Open</span></span>
+    <span class="spacer"></span>
+    <time class="mono muted" datetime="2026-12-18">2026-12-18</time>
+  </div>
+  <h3 class="card-title">
+    <a href="https://forum.hypr.land/t/hl-dsp-focus-urgent-or-last-true-unexpected-behavior-applications-being-flagged-as-urgent-at-startup/2201" target="_blank" rel="noopener"><span class="bi zh">启动时请求激活的窗口会被标成 urgent，`urgent_or_last` 于是先挑中它</span><span class="bi en">Hl.dsp.focus({ urgent_or_last = true }) unexpected behavior / applications being flagged as urgent at startup</span></a>
+  </h3>
+  <p class="card-summary"><span class="bi zh">论坛上一条零回复的新报告。作者在 0.57.2（`11cbc6c`）上发现 `hl.dsp.focus({ urgent_or_last = true })` 不再按「最新 urgent 窗口，没有就退回上一个窗口」工作，而像在随机挑窗口。他自己的诊断手法是在 `hl.on(&#34;window.urgent&#34;, ...)` 上挂桌面通知，结果看到 Chrome、qutebrowser、Nautilus 在启动瞬间就被标成 urgent，而且「只是看过」窗口标记也不会消失。顺着代码核了三处：`Actions::focusUrgentOrLast` 交给 `viewState()-&gt;query().urgent().runWindow()`，`CViewQuery::urgentWindow()` 返回遍历顺序里第一个命中 `WINDOW_HINT_URGENT` 的已映射窗口——是「第一个」而非「最近一个」，而且这条查询没有工作区过滤；标记来自 `CWindow::activate()`，它在检查 `misc:focus_on_activate`（默认 false）和请求抑制标志之前就先调了 `markUrgent()`，xdg-activation 路径上没有激活权的令牌在日志里就写着 “will be urgent-only”；清除标记只有一处，`FocusState::fullWindowFocus`，也就是窗口真的拿到焦点时。「标记堆着 + dispatcher 取第一个」正好解释了「随机」。我又比对了 v0.57.2 标签与 main：这三处代码在两边一致，所以这不是 0.57.2 引入的回归，变的是客户端启动时发不发激活请求。</span><span class="bi en">A new, unanswered forum report. On 0.57.2 (`11cbc6c`) the author finds that `hl.dsp.focus({ urgent_or_last = true })` no longer lands on the newest urgent window (falling back to the previous one only when none exists); instead it appears to pick a window at random. His own instrumentation, a Lua handler on `window.urgent` that raises a desktop notification, shows Chrome, qutebrowser and Nautilus being marked urgent the moment they start, and the mark survives merely looking at the window. Three things check out in the tree. `Actions::focusUrgentOrLast` delegates to `viewState()-&gt;query().urgent().runWindow()`, and `CViewQuery::urgentWindow()` returns the first mapped window still carrying `WINDOW_HINT_URGENT` in tracker order — first match, not most recent — with no workspace filter on that query. The mark comes from `CWindow::activate()`, which calls `markUrgent()` before it consults `misc:focus_on_activate` (default false) and the request-suppression flags; in the xdg-activation path a token without activation rights is logged as &#34;will be urgent-only&#34;. The mark is removed in exactly one place, `FocusState::fullWindowFocus`. Accumulated flags plus first-match selection is the whole explanation for &#34;random&#34;. The same three code sites look identical in the v0.57.2 tag and on main, so 0.57.2 did not regress this — what varies is whether clients ask for activation while starting.</span></p>
+  <div class="card-foot">
+    <div class="tags">
+<span class="tag">#focus</span><span class="tag">#dispatchers</span><span class="tag">#lua</span>    </div>
+    <div class="meta mono">
+<span>0.57.2</span><span class="src">forum.hypr.land</span>    </div>
+  </div>
+</article><article class="card item-card" data-status="workaround" data-kind="discussion"
          data-tags="input crashes" data-search="hyprland crashing due to touchpad? 手掌压到触摸板边缘就整机崩：这次落在 libinput 1.33.0 的断言上 random crashes after updating to v0.57.2, still crashing in safe mode. the reporter can trigger it on purpose by pressing a palm into the edge of the laptop touchpad, cannot describe the remaining triggers, and attached the crash report. the one reply points upstream: this is a bug in the newest libinput release, so roll back and wait for the next one. that lead checks out — libinput 1.33.0 shipped on 15 december, the matching upstream report is an assertion in `tp_tap_handle_state` (`tp-&gt;tap.nfingers_down &lt;= tp-&gt;nfingers_down`) failing when multi-finger tap bookkeeping goes wrong, and it was closed by the merge bot the next day, which means the fix is in mainline libinput but not in any release yet. rolling back is still sound advice today. what dies is the compositor process itself, because libinput runs inside it: one failed assertion takes the whole session with it. v0.57.2 更新后随机崩溃，安全模式下照崩；作者能稳定复现的手法是把手掌压进笔记本触摸板边缘，其余触发条件说不清，附了崩溃报告。唯一一条回复把方向指向上游：这是最新版 libinput 的问题，降级、等下一个版本。按这条线索核到实处：libinput 1.33.0 于 12-15 发布，12-16 开的同类报告是 `tp_tap_handle_state` 里断言 `tp-&gt;tap.nfingers_down &lt;= tp-&gt;nfingers_down` 失败——多指轻触的手指数对不上；那份报告当天已被合并机器人关闭，意味着修复进了主线但还没发版。所以「降级、等更新」今天仍然准确，不是推诿。死在进程里的是合成器本身，因为 libinput 就在 hyprland 进程内跑，一次断言失败等于整个会话没了。">
   <div class="card-top">
     <span class="badge">Discussion</span>
@@ -197,28 +215,6 @@
 <span class="tag">#wayland</span><span class="tag">#xwayland</span><span class="tag">#monitors</span>    </div>
     <div class="meta mono">
 <span>0.56.2 – 0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 7</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
-  </div>
-</article><article class="card item-card" data-status="workaround" data-kind="discussion"
-         data-tags="window-management focus lua animations" data-search="window focusing bug 窗口还在飞的时候，focus 请求会从它身上穿过去 the setup is concrete: a lua bind finds a nautilus window showing the home directory by title, moves it onto the active workspace, then calls `alter_zorder` followed by `focus`. if the target is still animating across monitors, focus sometimes does not land on it but on the firefox beneath — with the pointer sitting in the middle of the file manager, and a cursor shake is needed before hyprland notices the different window. the reporter supplies the control experiment: with animations disabled entirely, focus is reliable with no compensation at all, which puts the fault in hit-testing or focus resolution during animation. he also found that `alter_zorder` before `focus` succeeds more often than the reverse. the full bind is in the post, and the 500 ms one-shot timer at its end is his own stopgap, labelled `hacky hack` in the comment. no replies. 场景很具体：一段 lua 绑定按窗口标题找到开着 home 目录的 nautilus，把它挪到当前工作区，然后 `alter_zorder` + `focus`。如果目标窗口正处在跨显示器移动的动画里，focus 偶尔不落在它身上，而是落到它下面那个 firefox——鼠标明明在文件管理器正中，得晃一下指针 hyprland 才重新认账。作者自己给出了对照实验：把动画整个关掉，不加任何补偿也能稳定拿到焦点，于是结论落在「动画期间的命中测试/焦点解析」上；同时发现先 `alter_zorder` 再 `focus` 比反过来成功率高。帖子里贴了完整代码，末尾那个 500ms oneshot 定时器就是作者自己的绕法，注释直写「hacky hack」。零回复。">
-  <div class="card-top">
-    <span class="badge">Discussion</span>
-    <span class="status status-workaround"><span class="bi zh">有绕行方案</span><span class="bi en">Workaround</span></span>
-    <span class="spacer"></span>
-    <time class="mono muted" datetime="2026-12-17">2026-12-17</time>
-  </div>
-  <h3 class="card-title">
-    <a href="https://github.com/hyprwm/Hyprland/discussions/17266" target="_blank" rel="noopener"><span class="bi zh">窗口还在飞的时候，focus 请求会从它身上穿过去</span><span class="bi en">Window focusing bug</span></a>
-  </h3>
-  <p class="card-summary"><span class="bi zh">场景很具体：一段 Lua 绑定按窗口标题找到开着 Home 目录的 Nautilus，把它挪到当前工作区，然后 `alter_zorder` + `focus`。如果目标窗口正处在跨显示器移动的动画里，focus 偶尔不落在它身上，而是落到它下面那个 Firefox——鼠标明明在文件管理器正中，得晃一下指针 Hyprland 才重新认账。作者自己给出了对照实验：把动画整个关掉，不加任何补偿也能稳定拿到焦点，于是结论落在「动画期间的命中测试/焦点解析」上；同时发现先 `alter_zorder` 再 `focus` 比反过来成功率高。帖子里贴了完整代码，末尾那个 500ms oneshot 定时器就是作者自己的绕法，注释直写「Hacky hack」。零回复。</span><span class="bi en">The setup is concrete: a Lua bind finds a Nautilus window showing the home directory by title, moves it onto the active workspace, then calls `alter_zorder` followed by `focus`. If the target is still animating across monitors, focus sometimes does not land on it but on the Firefox beneath — with the pointer sitting in the middle of the file manager, and a cursor shake is needed before Hyprland notices the different window. The reporter supplies the control experiment: with animations disabled entirely, focus is reliable with no compensation at all, which puts the fault in hit-testing or focus resolution during animation. He also found that `alter_zorder` before `focus` succeeds more often than the reverse. The full bind is in the post, and the 500 ms one-shot timer at its end is his own stopgap, labelled `Hacky hack` in the comment. No replies.</span></p>
-  <details class="workaround">
-    <summary><span class="bi zh">绕行方案</span><span class="bi en">Workaround</span></summary>
-    <p><span class="bi zh">移动/居中之后先 `alter_zorder(mode = &#34;top&#34;)` 再 `focus`，然后在 500 ms 后用一个 oneshot `hl.timer` 检查 `hl.get_active_window()` 是否就是目标窗口，不是就再 focus 一次；彻底避开这条路径的办法是关掉动画。</span><span class="bi en">After moving and centring the window, call `alter_zorder` with mode `top` before `focus`, then re-check with a 500 ms one-shot `hl.timer` that `hl.get_active_window()` is the intended window and focus it again if not; disabling animations avoids the path entirely.</span></p>
-  </details>
-  <div class="card-foot">
-    <div class="tags">
-<span class="tag">#window-management</span><span class="tag">#focus</span><span class="tag">#lua</span><span class="tag">#animations</span>    </div>
-    <div class="meta mono">
-<span>0.57.2</span><span><span class="bi zh">评论</span><span class="bi en">comments</span> 0</span><span class="src">hyprwm/Hyprland/discussions</span>    </div>
   </div>
 </article>  </div>
   <p class="section-more"><a href="issues.html"><span class="bi zh">全部问题与讨论</span><span class="bi en">All issues &amp; threads</span> →</a></p>

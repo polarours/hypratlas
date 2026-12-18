@@ -22,7 +22,7 @@
   "kind_zh": "公告",
   "kind_en": "Announcement",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "release-v0.55.3",
@@ -47,7 +47,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "release-v0.56.0",
@@ -72,7 +72,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "release-v0.57.0",
@@ -98,7 +98,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "release-v0.57.2",
@@ -124,7 +124,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-8424",
@@ -151,7 +151,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-10515",
@@ -179,7 +179,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-16883",
@@ -207,7 +207,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-17066",
@@ -235,7 +235,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-16783",
@@ -263,7 +263,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-17126",
@@ -291,7 +291,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17199",
@@ -319,7 +319,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17183",
@@ -346,7 +346,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17171",
@@ -373,7 +373,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17185",
@@ -400,7 +400,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17175",
@@ -427,7 +427,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17035",
@@ -454,7 +454,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17200",
@@ -484,7 +484,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-15590",
@@ -514,7 +514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-1583",
@@ -544,7 +544,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-2163",
@@ -574,7 +574,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-2089",
@@ -602,7 +602,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-2157",
@@ -629,7 +629,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-2164",
@@ -657,7 +657,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-2156",
@@ -685,7 +685,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-2152",
@@ -712,7 +712,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "forum-2161",
@@ -740,7 +740,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "wiki-b414d710",
@@ -767,7 +767,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "wiki-c749e445",
@@ -794,7 +794,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "wiki-bd104c02",
@@ -821,7 +821,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "first_seen": "2026-12-10",
@@ -850,7 +850,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -879,7 +879,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -908,7 +908,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -939,7 +939,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -968,7 +968,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -996,7 +996,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -1024,7 +1024,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -1053,7 +1053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -1081,7 +1081,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -1109,7 +1109,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "first_seen": "2026-12-10",
@@ -1136,7 +1136,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "first_seen": "2026-12-10",
@@ -1164,7 +1164,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "first_seen": "2026-12-10",
@@ -1191,7 +1191,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 8
+  "ago": 9
  },
  {
   "first_seen": "2026-12-10",
@@ -1219,7 +1219,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-08",
-  "ago": 9
+  "ago": 10
  },
  {
   "first_seen": "2026-12-10",
@@ -1250,7 +1250,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-10",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17213",
@@ -1281,7 +1281,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17016",
@@ -1310,7 +1310,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17215",
@@ -1341,7 +1341,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17216",
@@ -1369,7 +1369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-16586",
@@ -1399,7 +1399,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17212",
@@ -1430,7 +1430,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17211",
@@ -1460,7 +1460,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-16765",
@@ -1487,7 +1487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-12789",
@@ -1514,7 +1514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "forum-2199",
@@ -1543,7 +1543,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "wiki-fc8390bf",
@@ -1570,7 +1570,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "wiki-24888582",
@@ -1597,7 +1597,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "wiki-8e5b9d90",
@@ -1626,7 +1626,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-16801",
@@ -1656,7 +1656,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-16780",
@@ -1684,7 +1684,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17217",
@@ -1712,7 +1712,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-issue-12485",
@@ -1746,7 +1746,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-12591",
@@ -1777,7 +1777,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17209",
@@ -1805,7 +1805,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17201",
@@ -1835,7 +1835,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17210",
@@ -1862,7 +1862,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17207",
@@ -1890,7 +1890,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-16593",
@@ -1919,7 +1919,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-13150",
@@ -1948,7 +1948,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17230",
@@ -1978,7 +1978,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-14964",
@@ -2001,7 +2001,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17227",
@@ -2030,7 +2030,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-10092",
@@ -2053,7 +2053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-15220",
@@ -2076,7 +2076,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17226",
@@ -2100,7 +2100,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17225",
@@ -2128,7 +2128,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17224",
@@ -2156,7 +2156,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-12474",
@@ -2180,7 +2180,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17242",
@@ -2208,7 +2208,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-11883",
@@ -2238,7 +2238,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-13838",
@@ -2267,7 +2267,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17235",
@@ -2296,7 +2296,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17002",
@@ -2329,7 +2329,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-16858",
@@ -2362,7 +2362,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17237",
@@ -2393,7 +2393,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17222",
@@ -2426,7 +2426,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17233",
@@ -2457,7 +2457,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-14116",
@@ -2487,7 +2487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "wiki-54c7cd39",
@@ -2516,7 +2516,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-13",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17256",
@@ -2549,7 +2549,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17255",
@@ -2578,7 +2578,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-15883",
@@ -2608,7 +2608,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17246",
@@ -2640,7 +2640,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17244",
@@ -2672,7 +2672,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-16607",
@@ -2703,7 +2703,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-13336",
@@ -2735,7 +2735,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17234",
@@ -2765,7 +2765,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-11744",
@@ -2797,7 +2797,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17263",
@@ -2828,7 +2828,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-16720",
@@ -2861,7 +2861,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17258",
@@ -2893,7 +2893,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-14723",
@@ -2925,7 +2925,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "forum-2177",
@@ -2957,7 +2957,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-16",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17272",
@@ -2989,7 +2989,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17270",
@@ -3020,7 +3020,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17271",
@@ -3048,7 +3048,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17265",
@@ -3078,7 +3078,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-16211",
@@ -3111,7 +3111,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17266",
@@ -3144,7 +3144,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "wiki-e0f3892f",
@@ -3175,7 +3175,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "wiki-cdf111e0",
@@ -3206,6 +3206,35 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 1
+  "ago": 2
+ },
+ {
+  "id": "forum-2201",
+  "kind": "forum",
+  "title": "Hl.dsp.focus({ urgent_or_last = true }) unexpected behavior / applications being flagged as urgent at startup",
+  "title_zh": "启动时请求激活的窗口会被标成 urgent，`urgent_or_last` 于是先挑中它",
+  "summary_en": "A new, unanswered forum report. On 0.57.2 (`11cbc6c`) the author finds that `hl.dsp.focus({ urgent_or_last = true })` no longer lands on the newest urgent window (falling back to the previous one only when none exists); instead it appears to pick a window at random. His own instrumentation, a Lua handler on `window.urgent` that raises a desktop notification, shows Chrome, qutebrowser and Nautilus being marked urgent the moment they start, and the mark survives merely looking at the window. Three things check out in the tree. `Actions::focusUrgentOrLast` delegates to `viewState()->query().urgent().runWindow()`, and `CViewQuery::urgentWindow()` returns the first mapped window still carrying `WINDOW_HINT_URGENT` in tracker order — first match, not most recent — with no workspace filter on that query. The mark comes from `CWindow::activate()`, which calls `markUrgent()` before it consults `misc:focus_on_activate` (default false) and the request-suppression flags; in the xdg-activation path a token without activation rights is logged as \"will be urgent-only\". The mark is removed in exactly one place, `FocusState::fullWindowFocus`. Accumulated flags plus first-match selection is the whole explanation for \"random\". The same three code sites look identical in the v0.57.2 tag and on main, so 0.57.2 did not regress this — what varies is whether clients ask for activation while starting.",
+  "summary_zh": "论坛上一条零回复的新报告。作者在 0.57.2（`11cbc6c`）上发现 `hl.dsp.focus({ urgent_or_last = true })` 不再按「最新 urgent 窗口，没有就退回上一个窗口」工作，而像在随机挑窗口。他自己的诊断手法是在 `hl.on(\"window.urgent\", ...)` 上挂桌面通知，结果看到 Chrome、qutebrowser、Nautilus 在启动瞬间就被标成 urgent，而且「只是看过」窗口标记也不会消失。顺着代码核了三处：`Actions::focusUrgentOrLast` 交给 `viewState()->query().urgent().runWindow()`，`CViewQuery::urgentWindow()` 返回遍历顺序里第一个命中 `WINDOW_HINT_URGENT` 的已映射窗口——是「第一个」而非「最近一个」，而且这条查询没有工作区过滤；标记来自 `CWindow::activate()`，它在检查 `misc:focus_on_activate`（默认 false）和请求抑制标志之前就先调了 `markUrgent()`，xdg-activation 路径上没有激活权的令牌在日志里就写着 “will be urgent-only”；清除标记只有一处，`FocusState::fullWindowFocus`，也就是窗口真的拿到焦点时。「标记堆着 + dispatcher 取第一个」正好解释了「随机」。我又比对了 v0.57.2 标签与 main：这三处代码在两边一致，所以这不是 0.57.2 引入的回归，变的是客户端启动时发不发激活请求。",
+  "url": "https://forum.hypr.land/t/hl-dsp-focus-urgent-or-last-true-unexpected-behavior-applications-being-flagged-as-urgent-at-startup/2201",
+  "source": "forum.hypr.land",
+  "tags": [
+   "focus",
+   "dispatchers",
+   "lua"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-18",
+  "last_checked": "2026-12-18",
+  "meta": {
+   "replies": 0,
+   "views": 3
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "论坛",
+  "kind_en": "Forum",
+  "date": "2026-12-18",
+  "ago": 0
  }
 ]

@@ -2541,5 +2541,28 @@
   },
   "first_seen": "2026-12-17",
   "last_checked": "2026-12-17"
+ },
+ {
+  "id": "forum-2201",
+  "kind": "forum",
+  "title": "Hl.dsp.focus({ urgent_or_last = true }) unexpected behavior / applications being flagged as urgent at startup",
+  "title_zh": "启动时请求激活的窗口会被标成 urgent，`urgent_or_last` 于是先挑中它",
+  "summary_en": "A new, unanswered forum report. On 0.57.2 (`11cbc6c`) the author finds that `hl.dsp.focus({ urgent_or_last = true })` no longer lands on the newest urgent window (falling back to the previous one only when none exists); instead it appears to pick a window at random. His own instrumentation, a Lua handler on `window.urgent` that raises a desktop notification, shows Chrome, qutebrowser and Nautilus being marked urgent the moment they start, and the mark survives merely looking at the window. Three things check out in the tree. `Actions::focusUrgentOrLast` delegates to `viewState()->query().urgent().runWindow()`, and `CViewQuery::urgentWindow()` returns the first mapped window still carrying `WINDOW_HINT_URGENT` in tracker order — first match, not most recent — with no workspace filter on that query. The mark comes from `CWindow::activate()`, which calls `markUrgent()` before it consults `misc:focus_on_activate` (default false) and the request-suppression flags; in the xdg-activation path a token without activation rights is logged as \"will be urgent-only\". The mark is removed in exactly one place, `FocusState::fullWindowFocus`. Accumulated flags plus first-match selection is the whole explanation for \"random\". The same three code sites look identical in the v0.57.2 tag and on main, so 0.57.2 did not regress this — what varies is whether clients ask for activation while starting.",
+  "summary_zh": "论坛上一条零回复的新报告。作者在 0.57.2（`11cbc6c`）上发现 `hl.dsp.focus({ urgent_or_last = true })` 不再按「最新 urgent 窗口，没有就退回上一个窗口」工作，而像在随机挑窗口。他自己的诊断手法是在 `hl.on(\"window.urgent\", ...)` 上挂桌面通知，结果看到 Chrome、qutebrowser、Nautilus 在启动瞬间就被标成 urgent，而且「只是看过」窗口标记也不会消失。顺着代码核了三处：`Actions::focusUrgentOrLast` 交给 `viewState()->query().urgent().runWindow()`，`CViewQuery::urgentWindow()` 返回遍历顺序里第一个命中 `WINDOW_HINT_URGENT` 的已映射窗口——是「第一个」而非「最近一个」，而且这条查询没有工作区过滤；标记来自 `CWindow::activate()`，它在检查 `misc:focus_on_activate`（默认 false）和请求抑制标志之前就先调了 `markUrgent()`，xdg-activation 路径上没有激活权的令牌在日志里就写着 “will be urgent-only”；清除标记只有一处，`FocusState::fullWindowFocus`，也就是窗口真的拿到焦点时。「标记堆着 + dispatcher 取第一个」正好解释了「随机」。我又比对了 v0.57.2 标签与 main：这三处代码在两边一致，所以这不是 0.57.2 引入的回归，变的是客户端启动时发不发激活请求。",
+  "url": "https://forum.hypr.land/t/hl-dsp-focus-urgent-or-last-true-unexpected-behavior-applications-being-flagged-as-urgent-at-startup/2201",
+  "source": "forum.hypr.land",
+  "tags": [
+   "focus",
+   "dispatchers",
+   "lua"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "first_seen": "2026-12-18",
+  "last_checked": "2026-12-18",
+  "meta": {
+   "replies": 0,
+   "views": 3
+  }
  }
 ]

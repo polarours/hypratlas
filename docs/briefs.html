@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 009 期</span><span class="en">ED. 009</span>
+      <span class="zh">第 010 期</span><span class="en">ED. 010</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link">
@@ -65,6 +65,39 @@
   <p class="lede"><span class="bi zh">每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。</span><span class="bi en">One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.</span></p>
 </section>
 
+<section class="edition-full" id="ed-2026-12-18">
+  <header class="edition-full-head">
+    <div class="mono">ED. 010 <span class="dot">·</span> 2026-12-18</div>
+    <h2 class="serif"><span class="bi zh">urgent 不是「有人找我」，是「我刚才求过焦点」</span><span class="bi en">Urgency is a leftover request, not a signal</span></h2>
+    <p><span class="bi zh">今天只有一条新材料：论坛上一份零回复的报告，说 `urgent_or_last` 像在随机挑窗口。量少，这一期就把它拆开——报告说了什么、代码什么时候给窗口打标记、标记什么时候消失、以及它到底是不是 0.57.2 引入的回归。结论是机制一直在原地，「随机」来自标记堆叠撞上一个「取第一个」的查法；真正会变的是客户端启动时发不发激活请求。</span><span class="bi en">One new item today: an unanswered forum report that `urgent_or_last` picks windows as if at random. With that little material the edition stays on this single report — what it claims, when the code marks a window urgent, when the mark goes away, and whether 0.57.2 caused any of it. The mechanism has not moved; &#34;random&#34; is stacked flags meeting a first-match lookup, and the variable is whether clients ask for activation while starting.</span></p>
+  </header>
+  <div class="edition-body">
+    <article class="edition-item">
+      <span class="mono">01</span>
+      <div>
+        <h3><a href="https://forum.hypr.land/t/hl-dsp-focus-urgent-or-last-true-unexpected-behavior-applications-being-flagged-as-urgent-at-startup/2201" target="_blank" rel="noopener"><span class="bi zh">标记只在真正拿到焦点时消失，光「看过」不算</span><span class="bi en">The mark clears on real focus, and only there</span></a></h3>
+        <p><span class="bi zh">报告里最有信息量的一句是「看过那些窗口，标记也没掉」。对着代码这完全对得上：`WINDOW_HINT_URGENT` 的清除只有一处，`FocusState::fullWindowFocus` 里那两行按位与取反，也就是窗口真的成为焦点窗口时；切工作区、让窗口可见、鼠标扫过去都不算。而标记的产生在 `CWindow::activate()`：它先无条件 `markUrgent()`，然后才看 `misc:focus_on_activate`（默认 false）和请求抑制标志，不满足就直接 return——焦点不给，标记留下。想从规则层面绕开也没有开关：2024 年那条「让 silent 工作区规则同时标 urgent」的请求在 2025-04 以 not_planned 关掉，树里也没有任何与 urgent 有关的窗口规则。所以这条报告今天仍无解，只能等第一次真正的 focus 把它清掉。</span><span class="bi en">The most informative line in the report is that looking at those windows does not drop the mark, and the code agrees exactly: `WINDOW_HINT_URGENT` is cleared in one place only, the two lines in `FocusState::fullWindowFocus` that mask the bit off when the window actually becomes the focused one. Switching workspace, making the window visible, or sweeping the pointer over it does nothing. The mark is created in `CWindow::activate()`, which calls `markUrgent()` unconditionally and only then consults `misc:focus_on_activate` (default false) and the request-suppression flags — when they say no, it returns with no focus granted and the mark left behind. There is no rule-level escape either: the 2024 request to let a silent workspace rule still mark the window urgent was closed not planned in April 2025, and no window rule in the tree touches urgency. The report therefore has no cure today beyond the first real focus clearing the bit.</span></p>
+        <span class="tag">#focus</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">02</span>
+      <div>
+        <h3><a href="https://forum.hypr.land/t/hl-dsp-focus-urgent-or-last-true-unexpected-behavior-applications-being-flagged-as-urgent-at-startup/2201" target="_blank" rel="noopener"><span class="bi zh">「随机」的来源：要的是第一个命中，不是最近一个</span><span class="bi en">Where &#34;random&#34; comes from: first match, not latest</span></a></h3>
+        <p><span class="bi zh">`Actions::focusUrgentOrLast` 本身只做一件简单事——有 urgent 窗口就用它，否则退回历史里的上一个窗口。问题在于「有 urgent 窗口」的判定：`CViewQuery::urgentWindow()` 顺着 tracker 的窗口列表往下走，遇到第一个「已映射且带 urgent 标记」的就返回。于是当 Chrome、qutebrowser、Nautilus 各自在启动时留一个标记，最后被选中的不是最近被标的那一个，而是列表顺序里靠前的那个；对用户来说这就是「每次都挑不同的、看起来无关的窗口」。这条查询还只过滤「已映射」，不看工作区与显示器，跨工作区把焦点拽走也在此列。报告者的观察与这段代码一一对应，不是玄学。</span><span class="bi en">`Actions::focusUrgentOrLast` itself does one simple thing: use an urgent window when there is one, otherwise fall back to the previous window in history. The judgement of &#34;there is one&#34; is the problem. `CViewQuery::urgentWindow()` walks the tracker&#39;s window list and returns the first entry that is mapped and still carries the urgent bit. Once Chrome, qutebrowser and Nautilus have each left a flag at startup, the winner is not the most recently marked window but whichever sits earlier in that list — which, from the outside, is a different and apparently unrelated window every time. The query filters on mapped alone, ignoring workspace and monitor, so pulling focus across a workspace is in scope too. The reporter&#39;s observations line up with this code one for one; nothing mystical is happening.</span></p>
+        <span class="tag">#dispatchers</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">03</span>
+      <div>
+        <h3><a href="https://forum.hypr.land/t/hl-dsp-focus-urgent-or-last-true-unexpected-behavior-applications-being-flagged-as-urgent-at-startup/2201" target="_blank" rel="noopener"><span class="bi zh">不是 0.57.2 的回归：三处代码在标签和 main 上一致</span><span class="bi en">Not a 0.57.2 regression: the same code ships in the tag</span></a></h3>
+        <p><span class="bi zh">报告把时间点归到「最新版本」，所以值得核。v0.57.2 标签里，`ConfigActions.cpp` 的 `focusUrgentOrLast`、`Window.cpp` 的 `markUrgent` 与 `activate`、`FocusState.cpp` 的清除点，与 main 上的实现完全一致；xdg-activation 那条「没有激活权的令牌只走 urgent」的日志在标签里也已经存在。也就是说 0.57.2 没有改动这条链路，变的是链路输入端：哪些客户端在启动阶段发激活请求、发几次。为什么值得记：这类「升级后行为变了」的报告，一半的答案是上游没改，改的是身边的应用；先分清这一点，才不会花几天去 bisect 一个不存在的提交。</span><span class="bi en">The report pins the change on &#34;the latest release&#34;, which is worth checking. In the v0.57.2 tag, `focusUrgentOrLast` in `ConfigActions.cpp`, `markUrgent` and `activate` in `Window.cpp`, and the clearing site in `FocusState.cpp` all match what main contains, and the xdg-activation log line about a token without activation rights being &#34;urgent-only&#34; is already there in the tag. 0.57.2 did not touch this path; what changes is the input to it — which clients request activation during startup and how often. Why it matters: for reports of the form &#34;this changed after the upgrade&#34;, the answer is often that upstream did not change and the neighbours did, and sorting that out first saves bisecting a commit that does not exist.</span></p>
+        <span class="tag">#dispatchers</span>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="edition-full" id="ed-2026-12-17">
   <header class="edition-full-head">
     <div class="mono">ED. 009 <span class="dot">·</span> 2026-12-17</div>
