@@ -1,6 +1,6 @@
 {
- "date": "2026-12-18",
- "generated_at": "2026-12-18T00:03:17Z",
+ "date": "2026-12-19",
+ "generated_at": "2026-12-19T00:10:28Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,44 +9,29 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 109,
+ "dropped_older_than_window": 107,
  "items": [
   {
-   "id": "forum-2201",
-   "kind": "forum",
-   "title": "Hl.dsp.focus({ urgent_or_last = true }) unexpected behavior / applications being flagged as urgent at startup",
-   "url": "https://forum.hypr.land/t/hl-dsp-focus-urgent-or-last-true-unexpected-behavior-applications-being-flagged-as-urgent-at-startup/2201",
-   "source": "forum.hypr.land",
-   "created_at": "2026-12-17T00:10:47.175Z",
-   "updated_at": "2026-12-17T00:10:47.196Z",
-   "replies": 0,
-   "views": 3,
+   "id": "gh-discussion-13428",
+   "kind": "discussion",
+   "number": 13428,
+   "title": "`animate_mouse_windowdragging` broken",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/13428",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-02-28T18:08:43Z",
+   "updated_at": "2026-12-19T00:06:20Z",
+   "category": "Bugs - Config",
+   "answered": false,
+   "comments": 3,
    "tags": [
-    {
-     "id": 7,
-     "name": "hyprland",
-     "slug": "hyprland"
-    },
-    {
-     "id": 21,
-     "name": "bug",
-     "slug": "bug"
-    },
-    {
-     "id": 37,
-     "name": "other",
-     "slug": "other"
-    }
+    "input"
    ],
-   "raw": {
-    "excerpt": null,
-    "category_id": 13
-   },
    "needs_summary": true
   }
  ],
  "configs": [],
  "open_issue_numbers": [
+  16623,
   10456,
   16783,
   15883,
@@ -60,7 +45,6 @@
   16883,
   16466,
   14509,
-  16623,
   15670,
   16329,
   9894,

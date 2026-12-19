@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 010 期</span><span class="en">ED. 010</span>
+      <span class="zh">第 011 期</span><span class="en">ED. 011</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link">
@@ -65,6 +65,63 @@
   <p class="lede"><span class="bi zh">每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。</span><span class="bi en">One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.</span></p>
 </section>
 
+<section class="edition-full" id="ed-2026-12-19">
+  <header class="edition-full-head">
+    <div class="mono">ED. 011 <span class="dot">·</span> 2026-12-19</div>
+    <h2 class="serif"><span class="bi zh">输入被谁吞掉：五份带行号的 0.57.2 报告</span><span class="bi en">Who ate the input: five 0.57.2 reports with line numbers</span></h2>
+    <p><span class="bi zh">今天 10 条新材料，9 条来自 12 月 18 日下午的 GitHub 上（外加一条 wiki 拼写修正），还有一条是 2 月的老帖在凌晨被贴上补丁。核心那几条是玩家自己读源码读出来的：指针约束为什么不认浮层、浮窗盖在全屏上为什么一碰鼠标就丢焦点、子表面默认不同步为什么让界面冻住。本期把这三条拆到代码层，核对了 v0.57.2 与 main 的实际写法；另外补上一条 10 月的低优先级缩放 issue（它现在有 PR 在推，但没合并）和一条被顶上来的 DRM 色彩管线请求。需要说明的是：这些全部还是报告，没有维护者确认，也没有任何补丁进树——凡是有可用绕法的，我按来源如实标注。</span><span class="bi en">Ten new entries today: nine from the same December 18 afternoon on GitHub, plus one wiki typo fix, and one February thread that got a patch overnight. The core ones are written by players who read the source themselves: why native pointer confinement ignores overlay subsurfaces, why a floating window over a fullscreen one loses focus on the first mouse move, and why subsurfaces defaulting to unsynchronized freezes a whole UI. This edition takes those three down to the code, checked against both v0.57.2 and main, and adds an October single-axis resize issue that now has an unmerged PR pushing it plus a revived DRM colour pipeline request. All of it is still reports: no maintainer confirmation, no patch in the tree. Where a workaround exists, it is labelled as one.</span></p>
+  </header>
+  <div class="edition-body">
+    <article class="edition-item">
+      <span class="mono">01</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17276" target="_blank" rel="noopener"><span class="bi zh">子表面默认不同步，这个默认值两边都没改过</span><span class="bi en">Subsurfaces still start desynchronized, on both refs</span></a></h3>
+        <p><span class="bi zh">这条报告的价值在于它把一个「偶发界面冻结」指到了具体一行。协议要求新建子表面处于同步模式，而 `Subcompositor.hpp` 里 `m_sync` 默认 false；jellium-desktop 的界面卡死、视频却正常播，正好是子表面与父表面提交节奏脱节的样子。我核了 v0.57.2 和 main，两处都是 `bool m_sync = false;`——所以别等某个版本升级来修，它是个长期默认。作者自己也留了半句：NVIDIA 那边还有提交时间戳被外推到未来的问题，光改默认值不够。</span><span class="bi en">The value of this report is that it pins an intermittent freeze to a specific line. The protocol says new subsurfaces start synchronized; `Subcompositor.hpp` defaults `m_sync` to false. A frozen jellium-desktop UI with video still playing is exactly what decoupled subsurface and parent commits look like. I checked v0.57.2 and main: `bool m_sync = false;` in both. So do not wait for a version bump to fix it — it is a long-standing default. The author adds the other half himself: NVIDIA also extrapolates commit timestamps into the future, so flipping the default alone is not enough.</span></p>
+        <span class="tag">#renderer</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">02</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17277" target="_blank" rel="noopener"><span class="bi zh">原生约束只钳位置、不做命中测试</span><span class="bi en">Native confinement clamps the pointer and never hit-tests</span></a></h3>
+        <p><span class="bi zh">全屏游戏用 `zwp_confined_pointer` 把自己锁住时，Hyprland 的原生分支只做一件事：把光标拉回约束区域的最近点然后发 motion。窗口规则那条路径会调 `windowSurfaceAt()` 判断光标下面到底是谁，原生路径没有这一步。所以浮层子表面的按钮点不到、浮在上面的 Telegram 也收不到指针，全屏游戏的整屏约束区域把它们一起吞了。这条解释了「为什么有些浮窗在游戏里就是不可用」，也说明修复方向是给原生分支补命中测试，而不是让应用改行为。</span><span class="bi en">When a fullscreen game grabs the pointer with `zwp_confined_pointer`, Hyprland&#39;s native branch does one thing: pull the cursor to the closest point inside the constraint region and send motion. The window-rule path calls `windowSurfaceAt()` to decide what is actually under the cursor; the native path has no such step. That is why overlay-subsurface buttons are unclickable and why a floating Telegram window above the game never receives the pointer — the game&#39;s whole-screen constraint region swallows both. It explains a class of &#34;floating windows just do not work over this game&#34; reports and points the fix at the native branch&#39;s missing hit test rather than at client behaviour.</span></p>
+        <span class="tag">#input</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">03</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17278" target="_blank" rel="noopener"><span class="bi zh">被 focus 的浮窗没有 raise，命中测试就找不到它</span><span class="bi en">A focused floating window that is never raised</span></a></h3>
+        <p><span class="bi zh">这个 bug 的形状很典型：快捷键把焦点给了盖在全屏窗口上的浮窗，代码只设了 `allowedOverFullscreen`，没同步调整 z 序。于是渲染顺序和命中测试顺序对不上——画在最上面，点下去却落到全屏窗口，第一次鼠标移动就把焦点交回去。对用 Steam 的读者，报告给了现成绕法：给游戏写 `float = false`，别让它先浮动再全屏。</span><span class="bi en">The shape of this bug is textbook: a keybind moves focus to a floating window stacked over a fullscreen one, and the code only sets `allowedOverFullscreen` without touching z-order. Rendering order and hit-test order then disagree — it is drawn on top, but a click lands on the fullscreen window, and the first mouse move returns focus. For Steam users the report includes a working escape: a `float = false` rule on the game, so it never floats before going fullscreen.</span></p>
+        <span class="tag">#floating</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">04</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/issues/16623" target="_blank" rel="noopener"><span class="bi zh">单轴缩放的 PR 开了三周，仍未合并</span><span class="bi en">The single-axis resize PR is open, not merged</span></a></h3>
+        <p><span class="bi zh">10 月那条「从边拖动只该动一个轴」的 issue 一直挂着 `0: low prio`，直到 12 月 18 日有人在评论里点名 PR #16894。查过之后：PR 仍 open、未合并，所以 issue 也仍然是 open。这条值得收录，是因为它演示了索引里最容易犯的错——看到「有 PR 在推」就写成已修；实际上低优先级队列里的东西可以挂很久。</span><span class="bi en">The October issue asking that an edge-drag resize move only one axis has sat on `0: low prio` until December 18, when a comment named PR #16894. Checked: the PR is still open and unmerged, so the issue stays open too. It earns a slot because it demonstrates the easiest mistake this index can make — treating &#34;a PR is working on it&#34; as fixed. Low-priority work can sit for a long time.</span></p>
+        <span class="tag">#window-management</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">05</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/16942" target="_blank" rel="noopener"><span class="bi zh">色彩管线：生态都准备好了，Hyprland 这边还没有</span><span class="bi en">Color pipeline: everyone else shipped, Hyprland has not</span></a></h3>
+        <p><span class="bi zh">内核 6.19 有 API、KWin 6.6 有实现、NVIDIA 610.43.02 驱动支持，缺的是合成器侧接线。对玩家最直接的影响是「非 sRGB 色彩管理 + 直接扫描输出」时 CM 被跳过，进出全屏会闪一次颜色。作者给的绕法是把 Hyprland 留在 sRGB、用显示器出厂校准配置兜底——这也意味着现在想要准色，就得放弃软件侧的色彩管理。</span><span class="bi en">The kernel API landed in 6.19, KWin 6.6 implemented it, NVIDIA&#39;s 610.43.02 driver supports it; what is missing is the compositor wiring. The visible cost for gamers is that non-sRGB colour management plus direct scanout silently skips CM, flashing the colour once on every fullscreen transition. The reporter&#39;s workaround is to keep Hyprland on sRGB and let the monitor&#39;s factory profile do the work — which also means giving up software-side colour management to get accurate colours today.</span></p>
+        <span class="tag">#protocols</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">06</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17274" target="_blank" rel="noopener"><span class="bi zh">VMware 复制粘贴的竞态，已经有人写了脚本</span><span class="bi en">The VMware clipboard race already has a scripted fix</span></a></h3>
+        <p><span class="bi zh">Hyprland 会丢掉未聚焦 X11 应用的剪贴板变更；`follow_mouse` 又让焦点在 VMware 执行复制的那一刻通常已经在别处，于是粘出来还是旧内容。这一条少见的地方是报告者顺手把解法也交了：Lua 脚本加辅助程序，gist 里可直接抄。它同时也提醒一件事——这类「鼠标一动焦点就走」的麻烦，很多都能在配置层绕开，不必等合成器改。</span><span class="bi en">Hyprland drops clipboard changes from unfocused X11 clients, and with `follow_mouse` the focus has usually left by the time VMware performs the copy, so you paste stale content. What makes this entry unusual is that the reporter shipped the fix with the complaint: a Lua script plus helper, published as a gist you can copy. It is also a reminder that a lot of &#34;focus leaves when I move the mouse&#34; pain can be worked around in config rather than waiting on the compositor.</span></p>
+        <span class="tag">#xwayland</span>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="edition-full" id="ed-2026-12-18">
   <header class="edition-full-head">
     <div class="mono">ED. 010 <span class="dot">·</span> 2026-12-18</div>

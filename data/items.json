@@ -2564,5 +2564,267 @@
    "replies": 0,
    "views": 3
   }
+ },
+ {
+  "id": "gh-discussion-17276",
+  "kind": "discussion",
+  "number": 17276,
+  "title": "subsurfaces are by default desynchronized causing FIFO stalls on nvidia",
+  "title_zh": "子表面默认以 desync 创建：NVIDIA 上 FIFO 提交时间被推到未来，界面整块冻住",
+  "summary_zh": "0.57.2 上的渲染问题报告，目前零回复。作者用 jellium-desktop 复现：视频继续播、UI 也还在收事件，唯独画面停住。他把线索定在 `src/protocols/core/Subcompositor.hpp`——子表面创建时 `m_sync` 默认是 false，等于新子表面一开始就处于去同步模式，而 Wayland 协议规定新建子表面应当以同步模式启动。他的建议是把默认值改为 true，同时明确说这只是一半：NVIDIA 驱动侧还有一个问题，空闲之后 FIFO 提交的时间戳会被外推到数分钟之后，他贴了 NVIDIA 开发者论坛的相关帖子。我核对了 v0.57.2 标签与 main，两处声明都仍是 `bool m_sync = false;`，所以这不是某个版本引入的回归，而是长期默认值。改这个默认值会影响所有用子表面的客户端，目前没有维护者表态，也没有对应 PR。",
+  "summary_en": "An unanswered renderer report on 0.57.2. The reproducer is jellium-desktop: video keeps playing and the UI still receives events, but the picture itself freezes. The author traces it to `src/protocols/core/Subcompositor.hpp`, where a subsurface is created with `m_sync` defaulting to false, so new subsurfaces start desynchronized even though the Wayland spec says they should start synchronized. His proposal is to flip the default to true, and he is explicit that this is only half a fix: NVIDIA has its own issue where a FIFO commit timestamp is extrapolated minutes into the future after an idle gap, and he links the NVIDIA developer forum thread. I checked both the v0.57.2 tag and main: `bool m_sync = false;` is still there in each, so this is a long-standing default rather than a regression. Flipping it touches every subsurface-using client; no maintainer has replied and no PR exists.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17276",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "nvidia",
+   "protocols"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 0,
+   "verified": "m_sync = false in src/protocols/core/Subcompositor.hpp at v0.57.2 and main"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18"
+ },
+ {
+  "id": "gh-discussion-17277",
+  "kind": "discussion",
+  "number": 17277,
+  "title": "Pointer confinement blocks input to overlay subsurfaces and windows above the confined window",
+  "title_zh": "原生指针约束没有命中测试：游戏吞掉浮层子表面与浮在全屏之上的窗口的输入",
+  "summary_zh": "0.57.2 上的输入报告。作者用 Proton + Wine Wayland 驱动跑全屏《流放之路 2》，游戏通过 `zwp_confined_pointer` 原生约束指针，结果两处坏掉：一是 `wl_subsurface` 浮层（poe-waytrade）的按钮点不到；二是 Telegram 浮窗浮在全屏游戏上时，光标移回游戏会让约束重新生效，再移回 Telegram 就再也拿不到焦点。他的定位是 `PointerConstraintController::apply()` 把运动闷在约束表面上、不做命中测试，子表面命中测试只发生在窗口规则约束那条路径上。我对着 v0.57.2 的 `src/managers/input/PointerConstraintController.cpp` 核了这段：只有 `RULEWINDOW` 分支会调 `windowSurfaceAt()` 并在命中时改派焦点，原生分支直接取 `logicConstraintRegion()` 的最近点、warp 指针再发 motion；全屏游戏的约束区域覆盖整屏，浮在上面的窗口自然被一起吞掉。报告附了自己改的补丁，还顺带指出 `Window.cpp:1519` 处新窗口在被约束时不拿初始焦点。无维护者回复。",
+  "summary_en": "An input report against 0.57.2. Running Path of Exile 2 fullscreen through Proton's Wayland driver, the game confines the pointer natively via `zwp_confined_pointer`, and two things break: buttons on a Vulkan overlay drawn as a `wl_subsurface` (poe-waytrade) cannot be clicked, and a floating Telegram window over the game loses focus permanently once the cursor crosses back over the game and confinement re-engages. His diagnosis is that `PointerConstraintController::apply()` clamps motion to the confined surface without any hit test, and that subsurface hit testing only happens on the window-rule confinement path. In v0.57.2's `src/managers/input/PointerConstraintController.cpp` the code matches: only the `RULEWINDOW` branch calls `windowSurfaceAt()` and re-targets focus on a hit; the native branch takes the closest point inside `logicConstraintRegion()`, warps the pointer and sends motion. Because a fullscreen game's constraint region covers the whole screen, windows drawn above it get swallowed too. The report ships a patch and also flags `Window.cpp:1519`, where a new window under an active constraint gets no initial focus. No maintainer reply.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17277",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "protocols",
+   "window-management"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 1,
+   "patch": "attached pointer-constraint-controller.patch",
+   "verified": "apply() in v0.57.2: RULEWINDOW branch hit-tests, native branch does not"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18"
+ },
+ {
+  "id": "gh-discussion-17278",
+  "kind": "discussion",
+  "number": 17278,
+  "title": "Floating window focused over a floating fullscreen window doesn't get input",
+  "title_zh": "浮窗盖在「浮动的全屏窗口」上时，键盘聚焦了但鼠标一动焦点就被抢回去",
+  "summary_zh": "0.57.2 上的输入问题，作者自己定性为「烦人，不算坏」。场景是 Steam 游戏被自动浮动（固定尺寸窗口或 `float = true` 规则）之后又进全屏：鼠标点全屏窗口会把它在 z 序里抬起来（`InputManager.cpp:913`），但用快捷键把焦点切到盖在它上面的另一个浮窗时，代码只设了 `allowedOverFullscreen`（`FocusState.cpp:43`），没有同时 raise；于是新窗口画在上面，命中测试却按浮动窗口自上而下先撞到全屏窗口，第一次鼠标移动就把焦点还回去了。报告附了补丁，并给出一个普通用户能用的绕法：给游戏写 `float = false`。零回复。",
+  "summary_en": "A 0.57.2 input report the author himself calls annoying rather than broken. Steam games can end up floating — auto-floated as fixed-size windows or by a `float = true` rule — and then go fullscreen. Clicking the fullscreen window raises it in z-order (`InputManager.cpp:913`), but focusing another floating window stacked above it by keybind only sets `allowedOverFullscreen` (`FocusState.cpp:43`) without raising it. The window is therefore drawn on top while the hit test, walking floating windows top-down, still finds the fullscreen one first, so the first mouse move hands focus back. A patch is attached, and there is a practical escape hatch for users: set `float = false` on the game. No replies.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17278",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "floating",
+   "window-rules"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "workaround_zh": "给游戏加 `float = false` 窗口规则，避免它先浮动再全屏（报告作者验证过的绕法）。",
+  "workaround_en": "Add a `float = false` window rule for the game so it does not float before going fullscreen; the reporter confirms this avoids the problem.",
+  "meta": {
+   "comments": 0,
+   "patch": "attached focus-state.patch"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18"
+ },
+ {
+  "id": "gh-discussion-17275",
+  "kind": "discussion",
+  "number": 17275,
+  "title": "Question about the DRM device advertised as DMA-BUF main_device",
+  "title_zh": "DMA-BUF 的 `main_device` 到底报的是渲染节点还是主节点？嵌套会话里暴露单节点就会失败",
+  "summary_zh": "一条面向维护者的提问，零回复。作者在 Aquamarine 0.16 的 Wayland 后端上跑嵌套 Hyprland（EndeavourOS、0.57.2、Intel Alder Lake 核显，主节点 `/dev/dri/card1`、渲染节点 `/dev/dri/renderD128`）。他读了 `src/protocols/LinuxDMABUF.cpp`：初始化时优先用 `m_drmRenderNode.fd`，无效才退回 `m_drm.fd`，再用 `fstat()` 填 `m_mainDevice` 并通过默认反馈广播。他想确认三件事——核显正常情况下是不是报渲染节点、有没有「渲染走 renderD128 但反馈报主节点」的情形、有没有日志能直接看到 `main_device` 而不必挂调试器。动机很实际：Aquamarine 用 `drmGetDeviceFromDevId()` 解析这个值，在只暴露 renderD128 的隔离环境里，226:1 会直接 `-ENODEV`。他自己也说明还没抓到运行中的实际反馈，所以不下结论。",
+  "summary_en": "A question aimed at maintainers, with no answer yet. The author runs a nested Hyprland session on Aquamarine 0.16's Wayland backend (EndeavourOS, 0.57.2, Intel Alder Lake iGPU, primary node `/dev/dri/card1`, render node `/dev/dri/renderD128`). Reading `src/protocols/LinuxDMABUF.cpp`, he finds initialization prefers `m_drmRenderNode.fd`, falls back to `m_drm.fd`, then fills `m_mainDevice` from `fstat()` and advertises it in the default feedback. He wants to know whether integrated graphics normally advertise the render node, whether there are cases where rendering uses renderD128 while the feedback still advertises the primary node, and whether any log line exposes the actual `main_device` without a debugger. The stakes are concrete: Aquamarine resolves the advertised value through `drmGetDeviceFromDevId()`, and in a sandbox that only exposes renderD128, id 226:1 fails with `-ENODEV`. He is careful to say he has not captured the live feedback and is not asserting which id is sent.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17275",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "protocols",
+   "renderer"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 0,
+   "environment": "nested Hyprland on Aquamarine 0.16, Intel i915"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18"
+ },
+ {
+  "id": "gh-discussion-17274",
+  "kind": "discussion",
+  "number": 17274,
+  "title": "Allowing proper copy and paste from VMWare and probably other X11 apps (and solution)",
+  "title_zh": "未聚焦 X11 窗口的剪贴板更新会被丢掉：VMware 里复制完再粘出来还是旧内容",
+  "summary_zh": "XWayland 相关的剪贴板报告，作者已经自己解决，所以这一条同时是问题和解法。现象：在 VMware 客户机里复制文本或文件，然后把鼠标移出窗口（不是用 Ctrl+Alt 抢焦点），再回 Linux 应用里粘贴，拿到的还是上一次的内容。原因是 Hyprland 会丢弃未聚焦 X11 应用的剪贴板变更，而 `follow_mouse` 让焦点跟着鼠标走，VMware 复制的那一刻焦点往往已经在别处，形成竞态。作者的绕法是一段 Lua 脚本加一个辅助程序，放在 gist 里，并说这大概是 Wayland 语义下的固有问题、以后值得有个更优雅的方案。零回复。",
+  "summary_en": "A clipboard report on the XWayland side that doubles as a solution, since the author fixed it himself. Copy text or a file inside a VMware guest, move the mouse out of the window without grabbing focus with Ctrl+Alt, then paste in a Linux app: you get whatever was on the clipboard before. The cause is that Hyprland drops clipboard changes coming from unfocused X11 clients, and with `follow_mouse` the focus has usually moved elsewhere by the moment VMware performs the copy, so it becomes a race. His workaround is a Lua script plus a helper program published as a gist, and he expects the proper fix to be some more elegant mechanism later, since the semantics are partly inherent to Wayland. No replies.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17274",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "xwayland",
+   "clipboard",
+   "config"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "workaround_zh": "用作者放在 gist 的 Lua 脚本加辅助程序，接管未聚焦 X11 客户端的剪贴板变更：https://gist.github.com/rsd/b3c897d9a129d476d05956bb70e75832",
+  "workaround_en": "A Lua script plus helper from the reporter's gist intercepts clipboard updates from unfocused X11 clients: https://gist.github.com/rsd/b3c897d9a129d476d05956bb70e75832",
+  "meta": {
+   "comments": 0,
+   "gist": "https://gist.github.com/rsd/b3c897d9a129d476d05956bb70e75832"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18"
+ },
+ {
+  "id": "gh-discussion-17078",
+  "kind": "discussion",
+  "number": 17078,
+  "title": "Don't release mouse binds if the mouse button is held while modifier is released",
+  "title_zh": "按住鼠标键却松开 Super 就中断拖拽/缩放——第二个人在 0.57.2 上复现",
+  "summary_zh": "Lua 鼠标绑定的一条特性请求，11 月 23 日提出，12 月 18 日被顶上来说明「不是我一个人」。作者用 `hl.bind('SUPER + mouse:272', hl.dsp.window.drag(), { mouse = true })`（以及 274 的 resize）时发现：拖拽或缩放进行中只要松开 Super，动作立刻结束，鼠标键还按着也没用。他想要的是「按下时用来启动、之后由按住的鼠标键维持」，这样 MX Master 3 的拇指键映射成 Super、按下即启动拖动、松开拇指键后仍能继续拖。12-18 的回复者在 0.57.2 的 Lua 鼠标绑定上遇到完全一样的行为，并说保持整个拖拽过程按住修饰键很别扭。无维护者回复，未实现。",
+  "summary_en": "A Lua mouse-binding feature request from November 23, bumped on December 18 by a second user saying it is not isolated. With `hl.bind('SUPER + mouse:272', hl.dsp.window.drag(), { mouse = true })`, and the 274 variant for resize, letting go of Super mid-drag or mid-resize ends the action even though the mouse button is still held. What the author wants is for the modifier to start the action and the held button to sustain it — which would also enable the MX Master 3 workflow of mapping the thumb button to Super with logiops: press and start dragging, release the thumb button, keep dragging with the mouse. The December 18 reply confirms the exact same behaviour on 0.57.2's Lua mouse binds and calls holding the modifier for the whole drag awkward. No maintainer response, nothing implemented.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17078",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "keybinds",
+   "lua"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "comments": 1,
+   "second_reporter": "TS2Kk, 2026-12-18"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18"
+ },
+ {
+  "id": "gh-issue-16623",
+  "kind": "issue",
+  "number": 16623,
+  "title": "Single-axis resize with the mouse",
+  "title_zh": "从边而非角拖动缩放时，应该锁在单轴上",
+  "summary_zh": "一条 10 月 22 日提出的低优先级 issue，12 月 18 日因为有人提到对应 PR 又被翻出来。诉求很短：不是从角、而是从窗口边触发鼠标 resize 时，把缩放锁在单一轴上，别让另一个轴向跟着抖。它挂着 `0: low prio` 与 `type: input` 两个标签，4 个赞。12-18 的评论点出了正在推进它的 PR #16894（标题就是「加入鼠标单轴缩放」）；我查了这个 PR，仍是 open、未合并，所以这条 issue 也还不能算已修。",
+  "summary_en": "A low-priority issue from October 22, resurfaced on December 18 when someone mentioned the PR carrying it. The ask is short: when a mouse resize starts from an edge rather than a corner, lock the resize to that single axis instead of letting the other axis wobble along. It is labelled `0: low prio` and `type: input`, with four reactions. The December 18 comment points at PR #16894, literally titled \"Added ability for single-axis resize using mouse\"; I checked that PR — it is still open and unmerged, so the issue is not fixed and should not be counted as such.",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16623",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "input",
+   "window-management"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "meta": {
+   "labels": [
+    "0: low prio",
+    "type: input"
+   ],
+   "reactions": 4,
+   "comments": 1,
+   "linked_pr": "https://github.com/hyprwm/Hyprland/pull/16894"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18T07:21:14Z"
+ },
+ {
+  "id": "gh-discussion-16942",
+  "kind": "discussion",
+  "number": 16942,
+  "title": "Support DRM Color Pipeline",
+  "title_zh": "给 Hyprland 接上内核 DRM color pipeline：色彩管理 + 直接扫描输出不再互相打架",
+  "summary_zh": "11 月 11 日提出、12 月 18 日被一条 +1 评论顶上来的特性请求。痛点在游戏场景：把色彩管理设成非 sRGB 再开直接扫描输出（DS），色彩管理基本被整个跳过；进出 DS 时会先不钳制、再钳制，画面明显闪一次颜色。作者现在的绕法是干脆把 Hyprland 侧留在 sRGB，改由显示器自带的出厂校准 sRGB 配置兜底。他提议实现内核 6.19 引入的 DRM color pipeline API，让色彩变换交给 GPU，并建议用 `render:color_pipeline` 取代 `render:non_shader_cm`。外部条件已经齐了：KWin 6.6 已合并对应支持，NVIDIA 610.43.02 驱动也支持。12-18 的评论只有一句 +1 并 @ 了 vaxerski，维护者尚未表态。",
+  "summary_en": "A feature request filed November 11 and bumped on December 18 by a one-line +1. The pain is in gaming: set colour management to anything other than sRGB and enable direct scanout, and CM is effectively skipped; entering and leaving DS produces an unclamped-then-clamped colour shift that looks like a flash. The author's current escape is to leave Hyprland on sRGB and rely on his monitor's factory-calibrated sRGB profile instead. He proposes implementing the kernel's DRM colour pipeline API (landed in 6.19) so colour transforms run on the GPU, and suggests replacing `render:non_shader_cm` with something like `render:color_pipeline`. The ecosystem pieces already exist: KWin 6.6 merged support, and NVIDIA's 610.43.02 driver supports it. The December 18 comment is just a +1 that pings vaxerski; no maintainer has answered.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16942",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "renderer",
+   "protocols"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "workaround_zh": "把 Hyprland 侧色彩管理保持在 sRGB，改用显示器内置的出厂校准 sRGB 配置，作者这样在 DS 与非 DS 场景都能保持准确颜色。",
+  "workaround_en": "Keep Hyprland's colour management on sRGB and use the monitor's factory-calibrated sRGB profile instead; the reporter uses this to keep colours accurate in both DS and non-DS cases.",
+  "meta": {
+   "comments": 1,
+   "upvotes": 6,
+   "ecosystem": "kernel 6.19, KWin 6.6, NVIDIA 610.43.02"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-18"
+ },
+ {
+  "id": "wiki-27783e78",
+  "kind": "wiki",
+  "title": "docs(core): fix typos in Lua error behavior section (#1739)",
+  "title_zh": "Lua 错误处理那节的两处拼写错误已修：\"an errors occurs\"、\"Hypland\"",
+  "summary_zh": "hyprland-wiki 的一处小修，改的是 `content/configuring/core/_index.md` 里「Lua 错误行为」一节的两处拼写：`If an errors occurs` → `If an error occurs`，以及紧急快捷键回退说明里的 `Hypland` → `Hyprland`。内容本身没变——绑定注册之前就出错时，Hyprland 会注册 `SUPER+Q` 开终端、`SUPER+R` 开 hyprlauncher、`SUPER+M` 退出，并弹窗告知。对读者来说价值不在文字，而在于这段回退机制写清楚了：Lua 配置写崩了还有三条键能救回来。",
+  "summary_en": "A small wiki fix in `content/configuring/core/_index.md`, in the Lua error behaviour section: `If an errors occurs` becomes `If an error occurs`, and `Hypland` in the emergency-keybind paragraph becomes `Hyprland`. Nothing about the behaviour changed — when an error happens before any binds are registered, Hyprland registers `SUPER+Q` for a terminal, `SUPER+R` for hyprlauncher and `SUPER+M` to quit, and says so in the popup. The value for readers is that this fallback is documented at all: a broken Lua config still leaves three keys that get you out.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/27783e787872cdfd22bec19c2ce0d405ad3728a7",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "lua-migration"
+  ],
+  "status": "fixed",
+  "affected_version": "master",
+  "published": "2026-12-18",
+  "meta": {
+   "author": "HARISH V",
+   "files": 1
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19"
+ },
+ {
+  "id": "gh-discussion-13428",
+  "kind": "discussion",
+  "number": 13428,
+  "title": "`animate_mouse_windowdragging` broken",
+  "title_zh": "拖动/缩放动画从 0.54 起失效，今天凌晨有人贴了恢复补丁（哈希查不到）",
+  "summary_zh": "2 月 28 日的老报告今天凌晨被顶上来的：升级到 0.54 之后，给浮动窗口配的拖动/缩放动画不再起作用，想「甩」窗口时没有平滑过渡。3 月有人确认，7 月有人指出和 #15508 重复，然后帖子一直沉到 12 月 19 日 00:06——一位自称不是程序员的用户贴出 `hyprland-0.57.2-restore-drag-resize.patch`，说它恢复了被删掉的 resize/drag 动画检查，并把引入点归到提交 `7238703`，同时声明补丁由 AI 生成、自己不打算提 PR。我核了两处：该哈希在 GitHub 上 `GET /commits/7238703` 返回 422，仓库里解析不到（与评论里常见的「引用未合并 SHA」情形一致）；另外在 main 上搜 `animate_mouse_windowdragging`，只在 `src/config/values/ConfigValues.cpp` 里注册，没有找到消费它的代码，这和「设置不生效」是对得上的。补丁本身未经维护者审核，也无人回复。",
+  "summary_en": "An old February 28 report revived overnight: after updating to 0.54 the drag/resize animation settings stopped doing anything, so flinging a floating window lost its smoothing. Someone confirmed it in March, someone else called it a duplicate of #15508 in July, and the thread then sat idle until 00:06 on December 19, when a user who describes himself as not a programmer attached `hyprland-0.57.2-restore-drag-resize.patch`. The patch claims to restore the animation checks that were removed for resize and drag, blames commit `7238703`, and comes with an AI disclaimer plus a refusal to open a PR. Two checks: `GET /commits/7238703` returns 422, so that hash does not resolve in the repository (the familiar case of a SHA quoted from a branch that never landed); and on main, `animate_mouse_windowdragging` appears only in `src/config/values/ConfigValues.cpp`, with no consumer, which fits the \"setting does nothing\" complaint. The patch is unreviewed and nobody has replied.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13428",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "config",
+   "decoration"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "workaround_zh": "回复里附了 `hyprland-0.57.2-restore-drag-resize.patch`（恢复拖动/缩放动画检查），但作者声明由 AI 生成、未经维护者审核，所引用的引入提交在仓库里查不到。",
+  "workaround_en": "The reply attaches `hyprland-0.57.2-restore-drag-resize.patch`, which restores the drag/resize animation checks; it is AI-written per the author, unreviewed, and the commit it blames does not resolve.",
+  "meta": {
+   "comments": 3,
+   "first_author": "notmugi patch 2026-12-19",
+   "dupe_of": "discussion #15508",
+   "unverified_commit": "7238703"
+  },
+  "first_seen": "2026-12-19",
+  "last_checked": "2026-12-19",
+  "updated_at": "2026-12-19"
  }
 ]
