@@ -13,3 +13,4 @@ One line per edition. Factual counts only; corrections are noted in the edition 
 2026-12-17 · 8 new items · 0 new configs · 6 highlights · source failures: none (1 off-topic show-and-tell added to ignored.json)
 2026-12-18 · 1 new items · 0 new configs · 3 highlights · source failures: none (single candidate; edition is a deep-dive on one unanswered forum report)
 2026-12-19 · 10 new items · 0 new configs · 6 highlights · source failures: none (second collect pass picked up a Feb thread bumped overnight; its quoted commit SHA does not resolve)
+2026-12-20 · 6 new items · 0 new configs · 5 highlights · source failures: none

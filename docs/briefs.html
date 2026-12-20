@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 011 期</span><span class="en">ED. 011</span>
+      <span class="zh">第 012 期</span><span class="en">ED. 012</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link">
@@ -65,6 +65,55 @@
   <p class="lede"><span class="bi zh">每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。</span><span class="bi en">One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.</span></p>
 </section>
 
+<section class="edition-full" id="ed-2026-12-20">
+  <header class="edition-full-head">
+    <div class="mono">ED. 012 <span class="dot">·</span> 2026-12-20</div>
+    <h2 class="serif"><span class="bi zh">写了不生效：三处被代码路径与流程提前关死的东西</span><span class="bi en">Written but never reached: three paths closed by code and by process</span></h2>
+    <p><span class="bi zh">今天 6 条：4 条新报告、1 条 AI 政策下的登记帖、1 条 wiki 提交。主线不是「又坏了什么」，而是「设置或修复能不能走到该执行的那一行」。滚动布局的 `follow_min_visible` 在 main 上已经是不可达的死分支，用户报的「没有任何效果」因此可以按字面理解；微信表情面板的中文输入有 MIT 插件可以绕，但同因的 issue 在一分钟内被机器人关掉，线索无处积累；色彩管理的 `experimental:wp_cm_1_2` 变成 deprecation 空操作，wiki 顺手删了那一段；嵌套 Hyprland 污染 systemd 环境的修复 PR 在七秒内被 unvouched 策略自动关闭。另外两条是纯报告：一条零回复但自测完整的「开机首次会话里 SUPER 单击绑定不触发」，和一条维护者自己开的跨屏边缘阻力——今天有人实测了「摆一道缝隙」这个常见建议，快速甩动时挡不住。没有任何一条拿到维护者确认，也没有补丁进树。</span><span class="bi en">Six entries today: four new reports, one registration post under the AI policy, and one wiki commit. The thread running through them is not &#34;what broke now&#34; but &#34;whether a setting or a fix can reach the line that would act on it&#34;. The scrolling layout&#39;s `follow_min_visible` is an unreachable dead branch on main, so a user&#39;s &#34;it has no effect&#34; can be taken literally; the WeChat sticker-panel IME bug has an MIT plugin that routes around it, while the identical issue one user pointed at was closed by a bot within a minute and can never accumulate replies; the colour-management flag `experimental:wp_cm_1_2` became a deprecation no-op and the wiki dropped its section; and the fix for nested Hyprland clobbering the systemd environment was auto-closed by the unvouched policy seven seconds after it opened. The other two are plain reports: a zero-reply but carefully self-tested &#34;lone-SUPER release bind never fires in the first session after boot&#34;, and a maintainer-filed cross-monitor edge-resistance issue where someone finally measured the popular &#34;just add a gap&#34; advice and found it fails at flick speed. Nothing here has a maintainer confirmation and nothing is merged into the tree.</span></p>
+  </header>
+  <div class="edition-body">
+    <article class="edition-item">
+      <span class="mono">01</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17283" target="_blank" rel="noopener"><span class="bi zh">follow_min_visible 不是「失灵」，是走不进那一行</span><span class="bi en">follow_min_visible is not flaky, its branch is unreachable</span></a></h3>
+        <p><span class="bi zh">用户 voidarclabs 的说法很朴素：0.57 之后悬停到可见比例超过 10% 的窗口，滚动布局不再把视图移过去。我核代码得到的结论更直接——在 main 上，这个选项所在的判断只对 `INPUT_MODE_SOFT`（悬停）生效，而焦点回调的第一行就是「不是硬输入焦点就直接 return」。软焦点连函数都进不去，能进去的硬焦点又会跳过可见比例检查。两头一夹，选项没有可达的作用。把功劳归给版本要谨慎：v0.56.2 到 v0.57.2 这四个标签里这段逻辑没变，所以标签版上的原因在焦点事件的上游，报告者的构建日期写的是 12 月 15 日。这也是本期提醒读者的事：看到「设置没反应」，先确认那条代码路径当前是否还被调用。</span><span class="bi en">The report from voidarclabs is plain: since 0.57, hovering a window that is more than ten percent visible no longer makes the scrolling layout slide the view over. Reading the code gives a sharper answer — on main, the check that honours the option only runs for `INPUT_MODE_SOFT` (hover), while the focus callback bails out on its first line whenever the reason is not a hard input focus. A soft reason never enters the function, and a hard reason that does enter skips the visibility check. Wedged from both ends, the option has no reachable effect. Be careful about blaming a version: the logic is unchanged across v0.56.2, 0.57.0, 0.57.1 and 0.57.2, so on the tagged releases the cause sits upstream in the focus reason, and the reporter&#39;s build string reads December 15. The general lesson for readers: when a setting &#34;does nothing&#34;, first ask whether its code path is still called at all.</span></p>
+        <span class="tag">#layouts</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">02</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/16360" target="_blank" rel="noopener"><span class="bi zh">微信表情面板打不出中文：两个会话确认，一个 1 分钟内被关的 issue，一个 MIT 插件</span><span class="bi en">WeChat&#39;s sticker box and Chinese input: two confirmations, a one-minute issue, an MIT plugin</span></a></h3>
+        <p><span class="bi zh">报告的机制写得比多数 bug 单清楚：弹窗请求 grab 时还没 map，合成器按指针位置挑焦点表面，于是挑中父 toplevel，`text-input-v3` 的 enter 就发给了主窗口；ASCII 还能打进去是因为 Qt 自己把按键路由给它认为有焦点的弹窗，而预编辑必须走输入法协议，所以拼音不出现。今天 GoranKovac 复现并给出相同调试结论，顺手引了 #17169；我去看那条，发现它 12 月 6 日 05:58 创建、05:59 就被 github-actions 以「现在不允许用户自己开 issue」关掉。结果是：技术线索只能活在 discussion 里，而修复也不在上游——作者自己维护的 `hyprland-ime-popup-fix` 是个 hyprpm 插件，钩住 grab 与 popup map 的时机把输入法焦点补上，MIT 授权，版本对不上会拒载。写微信输入法问题的人，值得知道这条能直接用。</span><span class="bi en">The report explains itself better than most bug threads: the popup has not been mapped when it requests its grab, the compositor picks a focus surface by pointer position and lands on the parent toplevel, so the `text-input-v3` enter goes to the main window. ASCII keys still arrive because Qt routes them to the popup it considers focused, but preedit must travel over the input-method protocol, which is why pinyin never shows up. GoranKovac reproduced it today with the same debugging conclusion and pointed at #17169; that issue, I found, was opened at 05:58 on December 6 and closed at 05:59 by github-actions with the note that users may no longer open issues. So the technical trail can only live in discussions, and the fix is not upstream either: the author&#39;s own `hyprland-ime-popup-fix` is a hyprpm plugin that hooks the grab and the popup map to restore input-method focus, MIT licensed, refusing to load on a version mismatch. Anyone writing up WeChat IME trouble should know this exists.</span></p>
+        <span class="tag">#input</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">03</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/hyprland-wiki/commit/bb9e935510ddeb983ae5b64eb3756d3eb94eea76" target="_blank" rel="noopener"><span class="bi zh">色彩管理的开关变成空操作：v2 恒开，bt1886 也换对了</span><span class="bi en">The colour-management switch became a no-op: v2 always on, bt1886 fixed</span></a></h3>
+        <p><span class="bi zh">wiki 删掉 `experimental:wp_cm_1_2` 那一段不是文档整理，它跟的是 12 月 18 日合并的 PR #17151。键名没删，但值带上了 deprecationNotice：不再做任何事，最新的 wp-color-management-v1 版本总是启用；协议管理里也把「开则版本 3、否则 1」改成恒为 3。对用家的意义：客户端能不能拿到 v2 特性不再取决于你填了哪个开关，而取决于 `render:cm_enabled` 与客户端本身。同一 PR 还把 bt1886 的色调曲线从「bt709 相机曲线反向」换成协议附录里的显示曲线，作者用 mpv 做了前后对比。最后一句现实提醒：v0.57.2 标签里这行还是普通 bool，这一整套只在 main。</span><span class="bi en">The wiki dropping the `experimental:wp_cm_1_2` section is not housekeeping; it follows PR #17151, merged December 18. The key survives, but its value now carries a deprecationNotice: it no longer does anything, because the latest wp-color-management-v1 version is always enabled, and protocol setup no longer chooses version 3 or 1 by that bool but always uses 3. Practically, whether a client can use the v2 features no longer depends on a flag you set, only on `render:cm_enabled` and the client itself. The same PR also swapped the bt1886 tone curve from the inverse of the bt709 camera curve to the display curve in the protocol appendix, with an mpv before/after to prove it. One grounding note: at the v0.57.2 tag the row is still a plain bool, so the whole set lives on main.</span></p>
+        <span class="tag">#color-management</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">04</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17281" target="_blank" rel="noopener"><span class="bi zh">嵌套 Hyprland 污染 systemd 环境：修了，但流程在七秒内关掉</span><span class="bi en">Nested Hyprland clobbers the systemd env: fixed, then closed in seven seconds</span></a></h3>
+        <p><span class="bi zh">这条值得收录不是因为登记帖写得好，而是它把「为什么一个真 bug 迟迟不修」拍在了时间线上。嵌套实例开不到真 seat，libseat 回退 builtin 后端照样给 session，`hasSession()` 那个「nest 没有会话」的假设就破了；嵌套实例于是把 `WAYLAND_DISPLAY`、`HYPRLAND_INSTANCE_SIGNATURE`、`PATH` 写进真实会话的 systemd 用户管理器与 dbus 激活环境，之后启动的 user unit 全部继承，退出时再 unset，留下一堆错的或缺失的变量。修法很克制：`shouldManageSdEnv()` 在存在 wayland 后端实现时也拒绝管理共享环境。然后 12:39:24 开 PR，12:39:46 被 unvouched 自动关闭策略关掉，未合并，不会重开。读到这类条目时请把「关」和「驳回」分开——机器人关不等于维护者说这个补丁不对。</span><span class="bi en">This is worth indexing not because the registration post is good, but because it puts &#34;why a real bug stays unfixed&#34; on a timestamped line. A nested instance cannot get a real seat, libseat falls back to its builtin backend and hands out a session anyway, breaking the `hasSession()` assumption that a nest has none. The nested instance then writes `WAYLAND_DISPLAY`, `HYPRLAND_INSTANCE_SIGNATURE` and `PATH` into the real session&#39;s systemd user manager and dbus activation environment, every later user unit inherits them, and on exit it unsets the same names, leaving them wrong or absent. The proposed fix is restrained: make `shouldManageSdEnv()` refuse to manage the shared environment when a wayland backend implementation is present. Then the PR opened at 12:39:24 and was auto-closed by the unvouched policy at 12:39:46, unmerged, never to be reopened. Keep &#34;closed&#34; and &#34;rejected&#34; apart when reading entries like this: a bot closing it is not a maintainer saying the patch is wrong.</span></p>
+        <span class="tag">#ai-policy</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">05</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/issues/16466" target="_blank" rel="noopener"><span class="bi zh">「在两块屏之间留条缝」：慢着走能停住，甩一下就穿过去了</span><span class="bi en">The gap-between-monitors trick holds at slow speed and fails at flick speed</span></a></h3>
+        <p><span class="bi zh">跨屏边缘阻力这个需求，是 vaxerski 自己在 10 月 3 日开 issue 立的项，正文只有两行，指回同名 discussion。今天 xlotlu 把最常见的绕法实测了：留缝隙确实「某种程度上」有效，但前提是你慢慢贴过去；速度一起来，除荒唐大的缝隙外照样越界，他试到 200px 都不够，而缝隙真开那么大，想跨屏时又变成新的烦人点。他的场景也很典型——上下两块屏，下方是 Firefox，点标签页靠肌肉记忆甩过去，期望被上边缘接住。仓库里提到 edge resistance 的只有这一条 issue、没有关联 PR，所以它还是 open、还挂着 low prio。把缝隙当解法的人，应该知道它在真实手势下不成立。</span><span class="bi en">The cross-monitor edge-resistance request is vaxerski&#39;s own issue from October 3, two lines long, pointing back at the older discussion of the same name. Today xlotlu measured the usual workaround: a gap does help, but only if you approach slowly; at flick speed the cursor crosses anyway for anything short of an absurd gap, 200px was not enough for him, and a gap that large turns into its own annoyance when you do want to cross. His setup is the common one: two stacked monitors, Firefox on the lower, aiming at a tab at muscle-memory speed and expecting the top edge to catch him. This is the only issue in the repo that mentions edge resistance, with no linked PR, so it stays open under `0: low prio`. Anyone treating the gap as a solution should know it does not survive a real gesture.</span></p>
+        <span class="tag">#monitors</span>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="edition-full" id="ed-2026-12-19">
   <header class="edition-full-head">
     <div class="mono">ED. 011 <span class="dot">·</span> 2026-12-19</div>
