@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-21",
+ "edition": 13,
+ "headline_zh": "到 plane 之前的三处提前 return",
+ "headline_en": "Three early returns between the frame and the plane",
+ "intro_zh": "今天 6 条：5 条新讨论、1 条长期追踪 issue；配置库没有新仓库。主线是一条很窄的路径——一帧画面从被画出来到真正落到输出的 plane 上，中间有几处 `return`。直扫输出期间，光标缓冲用 FULL_FAKE 渲染画完没人 flush，`cursorRendered` 又只由 preCommit 钩子清，而直扫恰恰绕过那个提交封装，于是游戏里看到的是桌面光标；另一块屏上的指针被锁定后，`apply()` 在区域判断之前就无条件 `warpTo` 并返回真，触摸的 refocus 拿到的是一组已被清空的命中结果；一份 Chromium 崩溃报告的栈顶真实帧也落在同一个提交路径里，是子表面 damage 遍历，崩前日志全在重导光标缓冲。另外两条是行为而非渲染：拖放成功后拖拽状态只清了一半，第二次 `leave()` 会迟到几百毫秒再发给同一个客户端；以及想要两块 master 并排其实今天就能配出来，只是得把主区转到 top。没有任何一条拿到维护者确认，也没有补丁进树；那条色彩管理总账的正文 12 月 19 日被改过，但 GitHub 不留正文编辑历史，本期只按「改过」记录。",
+ "intro_en": "Six entries today: five new discussions and one long-running tracker issue, with no new repositories for the config gallery. The thread is a narrow one — the route a frame takes from being drawn to landing on the output's plane, and the `return` statements in the middle of it. During direct scanout the cursor buffer is drawn through a full-fake render that never gets flushed, while the flag that would trigger a redraw is only cleared by the preCommit hook, which direct scanout bypasses by committing the output directly; the result is a game showing the desktop cursor. On a second monitor, a locked pointer makes `apply()` warp and return true before any region test, so a touch refocus ends up reading a set of hit-test results that were just cleared. The topmost real frame of a Chromium crash report lands in the same commit path too, inside the subsurface damage walk, with the log tail showing cursor buffer re-imports. The other two items are behaviour rather than rendering: after a successful drop the drag state is only half cleared, so a second `leave()` arrives at the same client a few hundred milliseconds later; and side-by-side master windows are configurable today, provided the master area is rotated to the top. Nothing here is maintainer-confirmed and no patch has landed; the colour-management ledger's body was edited on December 19, and since GitHub keeps no body-edit history this edition records only that it changed.",
+ "highlights": [
+  {
+   "title_zh": "光标画了，但没人把它送到 plane",
+   "title_en": "The cursor is drawn, then never reaches the plane",
+   "body_zh": "报告者 francomeisterm 的描述很具体：`render:direct_scanout = 2`、AMD、全屏游戏里光标是桌面的，切一次工作区就恢复。沿着他给的行号核对 v0.57.2，三件事同时成立——光标用 `beginFullFakeRender` 画进 cursor framebuffer（PointerManager.cpp:710），而 `endRender` 对 FULL_FAKE 在 GLRenderer.cpp:150-151 直接返回，跳过了后面的 flush；`cursorRendered` 只由 preCommit 钩子清零（:101-107），而直扫走 `m_output->commit()`（Monitor.cpp:2023），不经过 emit preCommit 的 `CMonitorState::commit()`（:2604-2611）。也就是说直扫期间既没有新帧触发 flush，也没有人把「已经画过」的标记放下。绕法 `cursor:use_cpu_buffer = 1` 在代码里确实存在，代价是这条 CPU 缓冲分支还没做色彩管理。",
+   "body_en": "francomeisterm's description is specific: `render:direct_scanout = 2` on AMD, a desktop cursor inside a fullscreen game, fixed by a workspace round-trip. Following his line numbers against v0.57.2, three things hold at once: the cursor goes into the cursor framebuffer through `beginFullFakeRender` (PointerManager.cpp:710), and `endRender` returns immediately for FULL_FAKE at GLRenderer.cpp:150-151, skipping the flush that follows; `cursorRendered` is cleared only by the preCommit hook (:101-107), while direct scanout calls `m_output->commit()` (Monitor.cpp:2023) instead of `CMonitorState::commit()`, the only path that emits preCommit (:2604-2611). So during scanout nothing flushes and nothing resets the \"already drawn\" flag. The `cursor:use_cpu_buffer = 1` workaround genuinely exists; the catch is that this CPU-buffer branch is not colour managed yet.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17291",
+   "tag": "cursor"
+  },
+  {
+   "title_zh": "一块屏上的锁，锁住了另一块屏的触摸",
+   "title_en": "A lock on one screen silences touch on another",
+   "body_zh": "把触摸屏绑到副屏（`input:touchdevice:output = DP-2`）当触摸面板，主屏上跑全屏游戏并持锁指针，副屏就完全收不到触摸——这条报告读源码读得很准，我核了 v0.57.2 每一行。`onTouchDown` 调 `refocus`（Touch.cpp:62 → InputManager.cpp:1842），后者先清空三个「找到什么」字段（:279-281），再在第 318 行因为指针约束命中而提前返回；而 `CPointerConstraintController::apply` 在原生约束已激活且 locked 时是无条件 `warpTo` + `return true`（PointerConstraintController.cpp:190-193），区域判断排在它之后。于是「另一块屏」这个事实根本没被问过，触摸拿到的是一组空结果。帖子在 16 秒后被格式机器人关掉并记 strike，这不是维护者驳回。",
+   "body_en": "Bind a touchscreen to a second output (`input:touchdevice:output = DP-2`) as a touch panel, run a fullscreen game on the main output with a locked pointer, and the second output receives no touch at all. This report read the source accurately, and every line checks out on v0.57.2. `onTouchDown` calls `refocus` (Touch.cpp:62 into InputManager.cpp:1842), which clears the three \"what did we find\" fields at :279-281 and then bails at :318 because a pointer constraint applied; and `CPointerConstraintController::apply` returns true unconditionally once a native constraint is active and locked, warping first (PointerConstraintController.cpp:190-193), with the region test placed after it. Which output the touch is on was never asked, and the touch gets an empty answer. The thread was closed by the format bot after sixteen seconds with a strike; that is not a maintainer rejection.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17292",
+   "tag": "input"
+  },
+  {
+   "title_zh": "「无处可崩」的崩溃报告，栈里有名字",
+   "title_en": "The crash report with \"nowhere to crash\" has named frames",
+   "body_zh": "Chromium 一天崩两次、没有复现步骤，回复说看不出哪里能崩。附件里的崩溃报告其实给了可读的栈：`CSubsurface::recheckDamageForSubsurfaces` ← `CWindow::commitWindow` ← `CWaylandBackend::updateMetadata` ← `CXDGToplevelResource::setMaximized` ← `commitState`。v0.57.2 的 commitWindow 在非 X11 上就是调这条子表面遍历（Window.cpp:1807-1809），函数体在 Subsurface.cpp:185-212 对每个子表面解引用几何。崩溃前最后刷屏的日志是 `Cursor buffer imported into KMS`，和上一条走的是同一条光标路径——两条报告放在一起看，比单看任何一条都更有指向性。",
+   "body_en": "Chromium crashing twice a day with no reproduction steps, and a reply saying there is nothing that looks crashable. The attached crash report does have readable frames: `CSubsurface::recheckDamageForSubsurfaces`, called from `CWindow::commitWindow`, under `CWaylandBackend::updateMetadata`, `CXDGToplevelResource::setMaximized` and `commitState`. In v0.57.2 `commitWindow` calls precisely that subsurface walk for non-X11 windows (Window.cpp:1807-1809), and its body at Subsurface.cpp:185-212 dereferences each child's geometry. What the log was spewing right before the crash was `Cursor buffer imported into KMS`, the same cursor path as the previous item — the two reports are more informative read together than apart.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17293",
+   "tag": "crashes"
+  },
+  {
+   "title_zh": "drop 之后，拖拽状态只清了一半",
+   "title_en": "After a drop, half the drag state survives",
+   "body_zh": "一份一年前的报告说，拖放完 Hyprland 会多发一次 leave，cosmic-files 直接冻住，Nautilus 忍了，维护者当回复现不了；去年 11 月又有一个人用 0.57.0 复现出「目标不收、源不结束、光标卡住」的变体。代码里第二次 leave 有来源：`dropDrag()` 自己发完 drop 和 leave 之后，用三个 false 调 `cleanupDndState`（DataDevice.cpp:767），`focusedDevice` 与 `currentSource` 都留着，`dndActive()` 仍为真；之后任何一次焦点切换触发的 `updateDrag()` 都会对同一个客户端再发一次 leave（:671-672），拖拽期的鼠标监听也还在往那个表面送 motion。这是读代码得到的解释，不是维护者结论。",
+   "body_en": "An old report says a second leave arrives after a drop, freezing cosmic-files while Nautilus tolerates it, and that the maintainer who answered could not reproduce it; last November someone else reproduced a different failure on 0.57.0 where the target never receives and the source never finishes. The code names a source for that second leave: `dropDrag()` sends drop and leave itself, then calls `cleanupDndState(false, false, false)` (DataDevice.cpp:767), so `focusedDevice` and `currentSource` survive and `dndActive()` stays true; a later focus change through `updateDrag()` sends another leave to the same client (:671-672), and the drag-time mouse listener keeps feeding motion to that surface. This is an explanation from reading the code, not a maintainer verdict.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/12494",
+   "tag": "protocols"
+  },
+  {
+   "title_zh": "两块并排的 master，今天就配得出来",
+   "title_en": "Two side-by-side masters are configurable today",
+   "body_zh": "PascalKont 的请求挂着一年：宽屏上 master 只能上下叠，单个 master 浪费屏幕，9 个赞也没人接。但布局代码里早就分了两套切法——`left/right/center` 时多个 master 沿 y 切（`nextY += HEIGHT`，MasterAlgorithm.cpp:1181），所以永远上下；`top/bottom` 时沿 x 切（:1115-1144），两个 master 就是左右各半。配 `master:orientation = top` 再加上一个 master（`layoutmsg addmaster`，两窗口时需 `master:allow_small_split = 1`），宽屏上就是两块并排的主窗口。这条最有用的地方不是「有新特性」，而是提醒：一个开了一年、带赞数的请求，可能只是被默认方向挡住了视线。",
+   "body_en": "PascalKont's request has been sitting for a year: on a wide screen masters can only stack, one master wastes the screen, and nine upvotes brought no taker. The layout code already splits two ways — with `left/right/center` multiple masters are cut along y (`nextY += HEIGHT`, MasterAlgorithm.cpp:1181), so they always stack; with `top/bottom` they are cut along x (:1115-1144), so two masters take half the width each. Set `master:orientation = top` and add a master (`layoutmsg addmaster`, with `master:allow_small_split = 1` in the two-window case) and a wide screen gets two side-by-side master windows. The useful part is not that a feature exists but the reminder that a year-old, upvoted request can be hidden by nothing more than the default orientation.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/11984",
+   "tag": "layouts"
+  }
+ ]
+}
