@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 013 期</span><span class="en">ED. 013</span>
+      <span class="zh">第 014 期</span><span class="en">ED. 014</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link">
@@ -65,6 +65,63 @@
   <p class="lede"><span class="bi zh">每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。</span><span class="bi en">One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.</span></p>
 </section>
 
+<section class="edition-full" id="ed-2026-12-22">
+  <header class="edition-full-head">
+    <div class="mono">ED. 014 <span class="dot">·</span> 2026-12-22</div>
+    <h2 class="serif"><span class="bi zh">一个没检查的 optional，和三条回来敲门的老账</span><span class="bi en">One unchecked optional, and three old threads knocking again</span></h2>
+    <p><span class="bi zh">今天 7 条：6 条讨论、1 条论坛提问，配置库没有新仓库。最硬的一条是触屏：12 月 19 日那次「顺手读 workspace rule 的 gaps_out」把 `Touch.cpp:62` 变成了对空 optional 的直接解引用，工作区没有匹配规则时手指一按就 SIGABRT，而 0.57.2 里同一文件还是老的 `*PGAPSOUT`，所以这坑只属于发行版之后、断言开着的 git 构建。余下是三条被翻回来的旧账：直扫退出时闪的那一帧（维护者 12 月 21 日标了答案说修好，但 main 自 12 月 15 日之后没有提交）、gamescope 里对不上的 VRR（作者 2025 年自己关掉了 gamescope 侧的 issue，2026 年 11 月又怀疑是 Hyprland #15991 的回归）、XWayland 拖放不结束拖拽态（同族三份报告横跨 18 个月，都没有答复）。另外两条是同一位作者一小时内发的渲染器请求，带着 Claude 起草的补丁和现成插件：一条要「永远盖不住的控件」，一条要「什么都不许进的边框」。最后一条论坛提问，我把 `auto-right` 的真实语义查了一遍——它相对当前最右边缘算，语法里没有「相对某块屏」。</span><span class="bi en">Seven entries today: six discussions and one forum question, with no new repositories for the config gallery. The solid one is the touchscreen: a commit on 19 December that started reading the workspace rule&#39;s `gaps_out` turned `Touch.cpp:62` into a dereference of an empty optional, so on a workspace with no matching rule the first finger-down aborts the compositor; v0.57.2 still carries the old `*PGAPSOUT`, which confines the bug to git builds made after the release, with assertions enabled. The rest are three old threads coming back: the one-frame flash when leaving direct scanout (a maintainer marked an answer claiming a fix on 21 December, yet main has taken no commit since 15 December), the VRR mismatch inside gamescope (its author closed the gamescope-side issue himself in 2025 and now, in November 2026, suspects a regression from Hyprland #15991), and XWayland drops that never end the drag state (three reports in that family across 18 months, none answered). Two more are renderer requests filed an hour apart by the same author, shipped with a Claude-drafted patch and working plugins: one for widgets nothing may cover, one for a margin nothing may enter. The last is a forum question where I went and checked what `auto-right` actually means — it is measured against the current rightmost edge, and the syntax has no &#39;relative to that output&#39; form.</span></p>
+  </header>
+  <div class="edition-body">
+    <article class="edition-item">
+      <span class="mono">01</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17297" target="_blank" rel="noopener"><span class="bi zh">第 62 行：一个没判断就解引用的 optional</span><span class="bi en">Line 62: an optional dereferenced without a check</span></a></h3>
+        <p><span class="bi zh">报告给的条件很窄却很常见：当前工作区没有匹配的 workspace rule，触摸按下立刻 SIGABRT，栈落在 `src/input/Touch.cpp:62`。我把每一环都核了：`getWorkspaceRuleFor()` 返回 `std::optional&lt;CWorkspaceRule&gt;`（WorkspaceRuleManager.hpp:26），没有规则时是 `std::nullopt`，而代码直接 `-&gt;m_gapsOut`，带 `_GLIBCXX_ASSERTIONS` 的构建就撞上 libstdc++ 的 `this-&gt;_M_is_engaged()`。这句是 PR #17267 带进来的（12-19 12:25Z 合并，merge `f022d39`），main 现在（`0f0b37e`）第 62 行仍是原样；v0.57.2 的同一文件（那时在 `src/managers/input/Touch.cpp`）第 23–24 行还是 `auto gapsOut = *PGAPSOUT;` 加一句 TODO。所以发行版用户没事，出事的是 12 月 19 日之后的 git 构建。</span><span class="bi en">The report&#39;s condition is narrow but ordinary: no matching workspace rule on the active workspace, and the first touch aborts the compositor with the stack at `src/input/Touch.cpp:62`. I followed every link: `getWorkspaceRuleFor()` returns `std::optional&lt;CWorkspaceRule&gt;` (WorkspaceRuleManager.hpp:26) and yields `std::nullopt` when nothing matches, while the caller goes straight to `-&gt;m_gapsOut`, so a build with `_GLIBCXX_ASSERTIONS` trips libstdc++&#39;s `this-&gt;_M_is_engaged()`. The line arrived with PR #17267 (merged 12-19 12:25Z, merge `f022d39`) and is still unguarded on main today (`0f0b37e`); v0.57.2&#39;s copy of the file, then at `src/managers/input/Touch.cpp`, still reads `auto gapsOut = *PGAPSOUT;` at lines 23-24 next to a TODO. Release users are therefore safe; the exposure is git builds after 19 December.</span></p>
+        <span class="tag">#crashes</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">02</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/13243" target="_blank" rel="noopener"><span class="bi zh">闪一帧的账：答案说修了，树里没有</span><span class="bi en">The one-frame flash: an answer says fixed, the tree says nothing</span></a></h3>
+        <p><span class="bi zh">njdom24 二月就怀疑是自己在 #12133（Allow DS for surfaces with inert subsurfaces）里改坏的：驱动修好之后，游戏里任何子表面出现都闪一帧，Sway 不闪。九条评论加的是场景不是答案——Sunshine 的 `kmsgrab`、关掉硬件光标后开菜单、`PROTON_ENABLE_WAYLAND=1` 配 `direct_scanout = 0` 都会闪，0.54 到 0.56.1 都有人中。12 月 21 日 fxzzi 答复「我修好了，还有你提到的 modeset」并被标为答案，但答复里没有提交号；我核了 main，`src/output/Monitor.cpp` 从 12 月 15 日起没有任何提交，fxzzi 自己在 main 上最后一次提交也是 12-15。所以这条目前只能记成「已有答复」，不能记成修复。</span><span class="bi en">njdom24 suspected in February that he had broken this himself inside #12133 (allowing direct scanout for surfaces with inert subsurfaces): once the driver that hid the problem was fixed, any subsurface appearing in a game flashed a frame, while Sway stayed clean. The nine comments add scenarios rather than answers — Sunshine&#39;s `kmsgrab`, menus after disabling hardware cursors, and a native path with `PROTON_ENABLE_WAYLAND=1` plus `direct_scanout = 0` all flash, and 0.54 through 0.56.1 are all represented. On 21 December fxzzi answered &#39;I fixed this, and the modeset you mentioned&#39; and the reply was marked the answer, but it names no commit; checking main, `src/output/Monitor.cpp` has had no commit since 15 December, and fxzzi&#39;s own newest commit there is also from 12-15. The honest status is answered, not fixed.</span></p>
+        <span class="tag">#direct-scanout</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">03</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/11406" target="_blank" rel="noopener"><span class="bi zh">VRR 在 gamescope 里对不上：两个候选，两个都没结论</span><span class="bi en">VRR inside gamescope: two candidates, neither settled</span></a></h3>
+        <p><span class="bi zh">180Hz 屏上 OSD 在 62/127/180 之间跳，连 60 帧锁帧的游戏也跳；同一个游戏在 gamescope 外正常，嵌进去才跳，`--backend sdl` 又完全不跳。作者 2025 年把矛头指向 gamescope Wayland 后端的上屏时序，去上游开了 #1957，四天后自己以 completed 关掉，附的是私有补丁，没有进任何仓库。2026-11-25 他说问题又出现了，怀疑是 #15991「output: add async commit scheduling for page flips」（2026-08-30 合并）的回归。所以现在一边是 Hyprland 的异步提交时序，一边是 gamescope 的 vblank 时序，谁都没有被证实。</span><span class="bi en">On a 180 Hz panel the OSD bounces between 62, 127 and 180, even in a game capped at 60; the same game outside gamescope is fine and only misbehaves nested inside, while `--backend sdl` does not drift at all. In 2025 the author blamed gamescope&#39;s Wayland-backend presentation timing, filed #1957 upstream, and closed it himself as completed four days later, attaching a private patch that never landed anywhere. On 2026-11-25 he reported it back, suspecting a regression from #15991, &#39;output: add async commit scheduling for page flips&#39;, merged 2026-08-30. The thread now holds two unsettled candidates: Hyprland&#39;s asynchronous commit scheduling and gamescope&#39;s vblank timing.</span></p>
+        <span class="tag">#vrr</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">04</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/15484" target="_blank" rel="noopener"><span class="bi zh">拖放收下了文件，却没人告诉浏览器「结束了」</span><span class="bi en">The drop lands, but nobody tells the browser it is over</span></a></h3>
+        <p><span class="bi zh">从 Firefox 或 Chromium 拖图进 XWayland 的 GIMP：图收到了，源还停在拖拽态，Chromium 直接卡死。七月报一次，十二月 VS Code 拖到 Bambu Studio 再确认一次；同族还有 #11179 与 #14838，两条都无人答复。main 的 XWM 确实会转 `XdndFinished` 给 Wayland 源（XWM.cpp:519-525），且只认第一个 pending offer，列表空时记 trace 就返回——所以缺的是这条转发的最后一步，可以带着 WAYLAND_DEBUG 去查是谁没发。</span><span class="bi en">Drag an image from Firefox or Chromium into GIMP on XWayland: the image arrives, the source stays in drag mode and Chromium wedges. Filed once in July, confirmed again in December with VS Code onto Bambu Studio; relatives #11179 and #14838 sit unanswered. Main&#39;s XWM does relay `XdndFinished` to the Wayland source (XWM.cpp:519-525) and only honours the first pending offer, returning after a trace line when the list is empty, so what goes missing is the last hop of that relay — someone with a WAYLAND_DEBUG log can pin down which side fails to send it.</span></p>
+        <span class="tag">#xwayland</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">05</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17298" target="_blank" rel="noopener"><span class="bi zh">两条渲染器请求，一小时，一份 AI 起草的补丁</span><span class="bi en">Two renderer requests, one hour, one AI-drafted patch</span></a></h3>
+        <p><span class="bi zh">一条要「任何东西都盖不住的控件」，一条要「屏幕边缘一圈什么都不许进的地带，用来吃掉 overscan」——后者还点名 vaxerski 自己 2025-08-17 开、至今 open 的 #11464 会把画面缩小。两条都附了 23 文件 +320 的 POC 补丁，以及一个能 `hyprpm add` 的双插件仓库（`hyprpm.toml` 加两个目录，各一份 `Makefile` 和 `main.cpp`）。作者明说代码是 Claude 起草、虚拟机里由人和脚本测过、自己维护不了。和 12-11 那轮 AI 草稿被 strike 相比，这是相反的打法：不藏，附上能跑的东西，请人验收功能。</span><span class="bi en">One asks for widgets nothing may cover, the other for a strip at the screen edge that nothing may enter, to absorb overscan — and the second names #11464, vaxerski&#39;s own PR open since 2025-08-17, as the approach that shrinks the image. Both arrive with a 23-file, +320 proof-of-concept patch and a two-plugin repository that installs through `hyprpm add` (`hyprpm.toml` plus two directories, each with a `Makefile` and `main.cpp`). The author states plainly that Claude drafted the code, that a human plus scripts tested it in a VM, and that he cannot maintain it alone. Compared with the AI-draft strikes of 11 December this is the opposite play: disclose, attach something runnable, and ask for the functionality to be judged.</span></p>
+        <span class="tag">#renderer</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">06</span>
+      <div>
+        <h3><a href="https://forum.hypr.land/t/define-monitor-auto-placement-order/2202" target="_blank" rel="noopener"><span class="bi zh">auto-right 没有「相对某块屏」这回事</span><span class="bi en">There is no &#39;auto-right of that output&#39;</span></a></h3>
+        <p><span class="bi zh">一位笔记本加两台外接屏的用户想知道能不能指定摆放顺序或基准屏，因为他写的 `auto`、`auto-right`、`auto-right` 偶尔会乱。查下来语法里只有绝对坐标、`auto` 和八个方向（Parser.cpp:153-178），第一条规则还会被强制成 `DIR_AUTO_RIGHT`；摆放在布局时算，测试写明显式坐标先摆、`auto-right` 贴当前最右边缘、`auto-left` 贴最左边缘。所以链式关系只在三块屏都在并按序进布局时成立，少一块后面就整体左移——这就是「偶尔乱」。要固定，就把基准屏写死坐标。</span><span class="bi en">A user with a laptop and two external screens wants to state the placement order or the reference screen, because his `auto`, `auto-right`, `auto-right` chain occasionally shuffles. The syntax offers only absolute coordinates, `auto`, and eight directions (Parser.cpp:153-178), with the first rule forced to `DIR_AUTO_RIGHT`; placement is computed during layout, and the tests state that explicit coordinates go first, `auto-right` hugs the current rightmost edge and `auto-left` the leftmost. The chain therefore holds only while all three outputs are present and enter the layout in order; with one missing, everything after it shifts — that is the shuffle. Pin the reference output with a coordinate if the order matters.</span></p>
+        <span class="tag">#monitors</span>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="edition-full" id="ed-2026-12-21">
   <header class="edition-full-head">
     <div class="mono">ED. 013 <span class="dot">·</span> 2026-12-21</div>

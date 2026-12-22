@@ -15,3 +15,4 @@ One line per edition. Factual counts only; corrections are noted in the edition 
 2026-12-19 · 10 new items · 0 new configs · 6 highlights · source failures: none (second collect pass picked up a Feb thread bumped overnight; its quoted commit SHA does not resolve)
 2026-12-20 · 6 new items · 0 new configs · 5 highlights · source failures: none
 2026-12-21 · 6 new items · 0 new configs · 5 highlights · source failures: none
+2026-12-22 · 7 new items · 0 new configs · 6 highlights · source failures: none (skipped #17173 for an empty body and #17295 as a two-line request with no replies)
