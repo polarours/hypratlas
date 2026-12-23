@@ -1,0 +1,156 @@
+[
+ {
+  "id": "news-update57",
+  "kind": "release",
+  "title": "Hyprland 0.57 is finally here!",
+  "url": "https://hypr.land/news/update57",
+  "source": "hypr.land/news",
+  "published": "2026-10-28",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-update56",
+  "kind": "release",
+  "title": "Hyprland 0.56 has arrived!",
+  "url": "https://hypr.land/news/update56",
+  "source": "hypr.land/news",
+  "published": "2026-07-20",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-ricingComp5",
+  "kind": "news",
+  "title": "5th Ricing Competition starts now!",
+  "url": "https://hypr.land/news/ricingComp5",
+  "source": "hypr.land/news",
+  "published": "2026-05-18",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "news-update55",
+  "kind": "release",
+  "title": "Hyprland 0.55 is here and you don't want to miss it!",
+  "url": "https://hypr.land/news/update55",
+  "source": "hypr.land/news",
+  "published": "2026-05-09",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-26_lua",
+  "kind": "news",
+  "title": "Lua-ification of Hyprland configs",
+  "url": "https://hypr.land/news/26_lua",
+  "source": "hypr.land/news",
+  "published": "2026-04-26",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "news-update54",
+  "kind": "release",
+  "title": "Hyprland 0.54 is upon us!",
+  "url": "https://hypr.land/news/update54",
+  "source": "hypr.land/news",
+  "published": "2026-02-27",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-update53",
+  "kind": "release",
+  "title": "Hyprland 0.53 dropped!",
+  "url": "https://hypr.land/news/update53",
+  "source": "hypr.land/news",
+  "published": "2025-12-29",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-update52",
+  "kind": "release",
+  "title": "Hyprland 0.52 out now!",
+  "url": "https://hypr.land/news/update52",
+  "source": "hypr.land/news",
+  "published": "2025-11-07",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-update51",
+  "kind": "release",
+  "title": "Hyprland 0.51 dropped!",
+  "url": "https://hypr.land/news/update51",
+  "source": "hypr.land/news",
+  "published": "2025-09-10",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-hyprperks",
+  "kind": "news",
+  "title": "Hyprperks have been launched!",
+  "url": "https://hypr.land/news/hyprperks",
+  "source": "hypr.land/news",
+  "published": "2025-07-28",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "news-update50",
+  "kind": "release",
+  "title": "Hyprland 0.50.0 released!",
+  "url": "https://hypr.land/news/update50",
+  "source": "hypr.land/news",
+  "published": "2025-07-16",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-update49",
+  "kind": "release",
+  "title": "Hyprland 0.49.0 dropped!",
+  "url": "https://hypr.land/news/update49",
+  "source": "hypr.land/news",
+  "published": "2025-05-08",
+  "tags": [
+   "release"
+  ]
+ },
+ {
+  "id": "news-issueChanges",
+  "kind": "news",
+  "title": "Changes to the Hyprland issue tracker",
+  "url": "https://hypr.land/news/issueChanges",
+  "source": "hypr.land/news",
+  "published": "2025-04-05",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "news-update48",
+  "kind": "release",
+  "title": "Hyprland 0.48.0 is now available!",
+  "url": "https://hypr.land/news/update48",
+  "source": "hypr.land/news",
+  "published": "2025-03-23",
+  "tags": [
+   "release"
+  ]
+ }
+]
