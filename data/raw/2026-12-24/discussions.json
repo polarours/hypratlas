@@ -1,0 +1,467 @@
+[
+ {
+  "id": "gh-discussion-17297",
+  "kind": "discussion",
+  "number": 17297,
+  "title": "[Crash] SIGABRT on touch down when active workspace has no workspace rule (regression from #17267 / f022d39)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17297",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-21T15:19:21Z",
+  "updated_at": "2026-12-23T22:24:54Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "window-rules",
+   "workspaces",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-13784",
+  "kind": "discussion",
+  "number": 13784,
+  "title": "Cannot change laptop screen brightness when HDR is enabled",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13784",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-03-19T17:07:42Z",
+  "updated_at": "2026-12-23T20:32:03Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "monitors",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-16765",
+  "kind": "discussion",
+  "number": 16765,
+  "title": "When the capslock is on from my laptop's built in keyboard it overrides the bluetooth keyboard's capslock turn off call when i change window.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16765",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-31T12:25:01Z",
+  "updated_at": "2026-12-23T16:01:46Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 9,
+  "tags": [
+   "keybinds",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17311",
+  "kind": "discussion",
+  "number": 17311,
+  "title": "ICC profile darkens dark tones on sRGB output",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17311",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-23T10:46:34Z",
+  "updated_at": "2026-12-23T14:47:56Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17313",
+  "kind": "discussion",
+  "number": 17313,
+  "title": "when foot is full screen and IME is Zhuyin candidate window won't show.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17313",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-23T14:23:58Z",
+  "updated_at": "2026-12-23T14:23:58Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17310",
+  "kind": "discussion",
+  "number": 17310,
+  "title": "Swap workspace IDs dispatcher",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17310",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-23T08:31:32Z",
+  "updated_at": "2026-12-23T08:43:09Z",
+  "category": "Feature requests - Config",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-16751",
+  "kind": "discussion",
+  "number": 16751,
+  "title": "0.57.0: internal panel freezes on hybrid Intel + NVIDIA laptop (NVIDIA renders, eDP on i915), \"Cannot commit when a page-flip is awaiting\"",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16751",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-30T23:32:24Z",
+  "updated_at": "2026-12-23T08:26:22Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "nvidia",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17309",
+  "kind": "discussion",
+  "number": 17309,
+  "title": "Cursor disappearing after DPMS restarting the monitor",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17309",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-23T07:53:20Z",
+  "updated_at": "2026-12-23T07:53:20Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17130",
+  "kind": "discussion",
+  "number": 17130,
+  "title": "Keyboard stops working for some apps when switching workspaces",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17130",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-29T21:10:07Z",
+  "updated_at": "2026-12-23T04:20:21Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "keybinds",
+   "workspaces"
+  ]
+ },
+ {
+  "id": "gh-discussion-17307",
+  "kind": "discussion",
+  "number": 17307,
+  "title": "Restarting systemd-logind leaves the running Hyprland unreachable",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17307",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-23T00:29:27Z",
+  "updated_at": "2026-12-23T00:29:42Z",
+  "category": "Bugs - Other",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17302",
+  "kind": "discussion",
+  "number": 17302,
+  "title": "The purpose of Pseudo windows is not documented",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17302",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-22T10:01:15Z",
+  "updated_at": "2026-12-22T19:42:44Z",
+  "category": "General",
+  "answered": false,
+  "comments": 1,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17303",
+  "kind": "discussion",
+  "number": 17303,
+  "title": "sync/desync isn't aken into account for some grandparent/parent/child commit/update scenarios",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17303",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-22T14:44:02Z",
+  "updated_at": "2026-12-22T14:44:02Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-11472",
+  "kind": "discussion",
+  "number": 11472,
+  "title": "Reserved space in fullscreen",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11472",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-08-18T13:37:54Z",
+  "updated_at": "2026-12-22T13:28:53Z",
+  "category": "Feature requests - Other",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17298",
+  "kind": "discussion",
+  "number": 17298,
+  "title": "Hyprontop : widgets that are not covered by anything (pointer, menu, window, etc.)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17298",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-21T15:46:00Z",
+  "updated_at": "2026-12-22T13:20:12Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 1,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-15484",
+  "kind": "discussion",
+  "number": 15484,
+  "title": "Drag and Drop from browser to XWayland is buggy",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15484",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-07-19T12:41:48Z",
+  "updated_at": "2026-12-21T22:20:53Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "xwayland"
+  ]
+ },
+ {
+  "id": "gh-discussion-17299",
+  "kind": "discussion",
+  "number": 17299,
+  "title": "Hyprunderscan: a adjustable frame around the screen, where nothing go (pointer, menu, window, etc.)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17299",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-21T16:28:13Z",
+  "updated_at": "2026-12-21T16:28:13Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17173",
+  "kind": "discussion",
+  "number": 17173,
+  "title": "2026 Hyprland year in numbers and charts",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17173",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-06T16:18:44Z",
+  "updated_at": "2026-12-21T15:52:50Z",
+  "category": "Show and tell",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17227",
+  "kind": "discussion",
+  "number": 17227,
+  "title": "Widgets that are not covered by anything (pointer, menu, window, etc.) + Hardware-agnostic and finely adjustable Underscan",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17227",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T15:47:05Z",
+  "updated_at": "2026-12-21T15:51:53Z",
+  "category": "Feature requests - Renderer",
+  "answered": false,
+  "comments": 4,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17295",
+  "kind": "discussion",
+  "number": 17295,
+  "title": "focusing a floating window prevents scrolling",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17295",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-21T12:35:27Z",
+  "updated_at": "2026-12-21T12:35:27Z",
+  "category": "Feature requests - Window management",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-11406",
+  "kind": "discussion",
+  "number": 11406,
+  "title": "VRR doesn't match refresh rate with gamescope",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11406",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-08-10T22:05:39Z",
+  "updated_at": "2026-12-21T00:53:04Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 8,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-13243",
+  "kind": "discussion",
+  "number": 13243,
+  "title": "Screen flickers/artifacts when leaving direct scanout in games",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13243",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-02-11T04:05:11Z",
+  "updated_at": "2026-12-22T23:07:33Z",
+  "category": "Bugs - DRM",
+  "answered": true,
+  "comments": 9,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17293",
+  "kind": "discussion",
+  "number": 17293,
+  "title": "Crash with chromium based browser (twice in day)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17293",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-20T20:32:19Z",
+  "updated_at": "2026-12-20T20:48:06Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17292",
+  "kind": "discussion",
+  "number": 17292,
+  "title": "Touch input is dropped while another window holds a pointer lock (e.g. fullscreen game on a different monitor)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17292",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-20T20:20:36Z",
+  "updated_at": "2026-12-20T20:20:53Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors",
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-17291",
+  "kind": "discussion",
+  "number": 17291,
+  "title": "Hardware cursor doesn't update while direct scanout is active (game shows the desktop cursor)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17291",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-20T17:09:39Z",
+  "updated_at": "2026-12-20T17:09:39Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17283",
+  "kind": "discussion",
+  "number": 17283,
+  "title": "`follow_min_visible` no longer has any effect after updating to 0.57.0",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17283",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-19T12:52:41Z",
+  "updated_at": "2026-12-20T17:05:54Z",
+  "category": "Bugs - Layout",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17274",
+  "kind": "discussion",
+  "number": 17274,
+  "title": "Allowing proper copy and paste from VMWare and probably other X11 apps (and solution)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17274",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-18T14:25:36Z",
+  "updated_at": "2026-12-20T17:05:47Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "xwayland"
+  ]
+ },
+ {
+  "id": "gh-discussion-17276",
+  "kind": "discussion",
+  "number": 17276,
+  "title": "subsurfaces are by default desynchronized causing FIFO stalls on nvidia",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17276",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-18T16:33:59Z",
+  "updated_at": "2026-12-20T12:36:56Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "nvidia"
+  ]
+ },
+ {
+  "id": "gh-discussion-12494",
+  "kind": "discussion",
+  "number": 12494,
+  "title": "cosmic-files freezes after drag-and-drop due to duplicate `leave` events",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12494",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-11-28T11:33:32Z",
+  "updated_at": "2026-12-20T09:20:04Z",
+  "category": "Feature requests - Protocols / Integrations",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-11984",
+  "kind": "discussion",
+  "number": 11984,
+  "title": "Add option for vertical split master layout",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11984",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-10-09T16:47:48Z",
+  "updated_at": "2026-12-19T18:13:49Z",
+  "category": "Feature requests - Layouts",
+  "answered": false,
+  "comments": 3,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-14723",
+  "kind": "discussion",
+  "number": 14723,
+  "title": "Inverted scrolling gesture direction",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14723",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-05-20T23:40:19Z",
+  "updated_at": "2026-12-19T17:08:49Z",
+  "category": "Feature requests - Config",
+  "answered": false,
+  "comments": 5,
+  "tags": [
+   "input"
+  ]
+ }
+]

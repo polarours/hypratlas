@@ -22,7 +22,7 @@
   "kind_zh": "公告",
   "kind_en": "Announcement",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "release-v0.55.3",
@@ -47,7 +47,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "release-v0.56.0",
@@ -72,7 +72,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "release-v0.57.0",
@@ -98,7 +98,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "release-v0.57.2",
@@ -124,7 +124,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-issue-8424",
@@ -151,7 +151,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-issue-10515",
@@ -179,7 +179,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-issue-16883",
@@ -207,7 +207,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-issue-17066",
@@ -235,7 +235,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-issue-16783",
@@ -263,7 +263,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-issue-17126",
@@ -291,7 +291,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17199",
@@ -319,7 +319,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17183",
@@ -346,7 +346,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17171",
@@ -373,7 +373,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17185",
@@ -400,7 +400,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17175",
@@ -427,7 +427,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17035",
@@ -454,7 +454,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17200",
@@ -484,7 +484,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-15590",
@@ -514,7 +514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-1583",
@@ -544,7 +544,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2163",
@@ -574,7 +574,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2089",
@@ -602,7 +602,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2157",
@@ -629,7 +629,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2164",
@@ -657,7 +657,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2156",
@@ -685,7 +685,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2152",
@@ -712,7 +712,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2161",
@@ -740,7 +740,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "wiki-b414d710",
@@ -767,7 +767,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "wiki-c749e445",
@@ -794,7 +794,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "wiki-bd104c02",
@@ -821,7 +821,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "first_seen": "2026-12-10",
@@ -850,7 +850,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -879,7 +879,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -908,7 +908,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -939,7 +939,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -968,7 +968,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -996,7 +996,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -1024,7 +1024,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -1053,7 +1053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -1081,7 +1081,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -1109,7 +1109,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "first_seen": "2026-12-10",
@@ -1136,7 +1136,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "first_seen": "2026-12-10",
@@ -1164,7 +1164,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "first_seen": "2026-12-10",
@@ -1191,7 +1191,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 14
+  "ago": 15
  },
  {
   "first_seen": "2026-12-10",
@@ -1219,7 +1219,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-08",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -1250,7 +1250,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-10",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17213",
@@ -1281,7 +1281,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17016",
@@ -1310,7 +1310,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17215",
@@ -1341,7 +1341,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17216",
@@ -1369,7 +1369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-16586",
@@ -1399,7 +1399,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17212",
@@ -1430,7 +1430,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17211",
@@ -1460,7 +1460,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-16765",
@@ -1487,7 +1487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-12789",
@@ -1514,7 +1514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "forum-2199",
@@ -1543,7 +1543,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "wiki-fc8390bf",
@@ -1570,7 +1570,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "wiki-24888582",
@@ -1597,7 +1597,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "wiki-8e5b9d90",
@@ -1626,7 +1626,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-16801",
@@ -1656,7 +1656,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-16780",
@@ -1684,7 +1684,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17217",
@@ -1712,7 +1712,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-issue-12485",
@@ -1746,7 +1746,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-12591",
@@ -1777,7 +1777,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17209",
@@ -1805,7 +1805,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17201",
@@ -1835,7 +1835,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17210",
@@ -1862,7 +1862,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17207",
@@ -1890,7 +1890,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-16593",
@@ -1919,7 +1919,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-13150",
@@ -1948,7 +1948,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17230",
@@ -1978,7 +1978,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-14964",
@@ -2001,7 +2001,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17227",
@@ -2030,7 +2030,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-10092",
@@ -2053,7 +2053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-15220",
@@ -2076,7 +2076,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17226",
@@ -2100,7 +2100,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17225",
@@ -2128,7 +2128,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17224",
@@ -2156,7 +2156,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-12474",
@@ -2180,7 +2180,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17242",
@@ -2208,7 +2208,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-11883",
@@ -2238,7 +2238,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-13838",
@@ -2267,7 +2267,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17235",
@@ -2296,7 +2296,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17002",
@@ -2329,7 +2329,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-16858",
@@ -2362,7 +2362,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17237",
@@ -2393,7 +2393,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17222",
@@ -2426,7 +2426,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17233",
@@ -2457,7 +2457,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-14116",
@@ -2487,7 +2487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "wiki-54c7cd39",
@@ -2516,7 +2516,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-13",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17256",
@@ -2549,7 +2549,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17255",
@@ -2578,7 +2578,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-15883",
@@ -2608,7 +2608,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17246",
@@ -2640,7 +2640,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17244",
@@ -2672,7 +2672,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-16607",
@@ -2703,7 +2703,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-13336",
@@ -2735,7 +2735,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17234",
@@ -2765,7 +2765,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-11744",
@@ -2797,7 +2797,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17263",
@@ -2828,7 +2828,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-16720",
@@ -2861,7 +2861,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17258",
@@ -2893,7 +2893,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-14723",
@@ -2925,7 +2925,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "forum-2177",
@@ -2957,7 +2957,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-16",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17272",
@@ -2989,7 +2989,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17270",
@@ -3020,7 +3020,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17271",
@@ -3048,7 +3048,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17265",
@@ -3078,7 +3078,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-16211",
@@ -3111,7 +3111,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17266",
@@ -3144,7 +3144,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "wiki-e0f3892f",
@@ -3175,7 +3175,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "wiki-cdf111e0",
@@ -3206,7 +3206,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "forum-2201",
@@ -3235,7 +3235,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17276",
@@ -3266,7 +3266,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17277",
@@ -3298,7 +3298,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17278",
@@ -3331,7 +3331,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17275",
@@ -3361,7 +3361,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17274",
@@ -3394,7 +3394,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17078",
@@ -3425,7 +3425,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-issue-16623",
@@ -3460,7 +3460,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-16942",
@@ -3493,7 +3493,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "wiki-27783e78",
@@ -3522,7 +3522,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-18",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-13428",
@@ -3557,7 +3557,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-issue-16466",
@@ -3594,7 +3594,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-19",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-16360",
@@ -3630,7 +3630,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17283",
@@ -3662,7 +3662,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-20",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17280",
@@ -3693,7 +3693,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-20",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17281",
@@ -3726,7 +3726,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "wiki-bb9e9355",
@@ -3758,7 +3758,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-19",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17291",
@@ -3794,7 +3794,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17292",
@@ -3828,7 +3828,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17293",
@@ -3867,7 +3867,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-12494",
@@ -3900,7 +3900,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-11984",
@@ -3936,7 +3936,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-9064",
@@ -3974,7 +3974,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17297",
@@ -4007,7 +4007,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-13243",
@@ -4040,7 +4040,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-11406",
@@ -4074,7 +4074,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-15484",
@@ -4107,7 +4107,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17298",
@@ -4138,7 +4138,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17299",
@@ -4169,7 +4169,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "forum-2202",
@@ -4200,7 +4200,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-issue-17306",
@@ -4234,7 +4234,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-23",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17302",
@@ -4266,7 +4266,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17303",
@@ -4298,7 +4298,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-issue-11462",
@@ -4336,7 +4336,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-11472",
@@ -4369,7 +4369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "forum-2158",
@@ -4402,7 +4402,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "wiki-ed87e1df",
@@ -4433,7 +4433,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-22",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17295",
@@ -4465,6 +4465,313 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 0
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-13784",
+  "kind": "discussion",
+  "number": 13784,
+  "title": "Cannot change laptop screen brightness when HDR is enabled",
+  "title_zh": "开了 HDR，亮度键就哑了：eDP 的 PWM 背光被绕开",
+  "summary_zh": "alkalyss 三月在 Yoga Pro 7 14ASP9（0.54.2）上报：内屏设 `cm = \"hdr\"` 后 HDR 正常，但 `brightnessctl s 10%-` 之类完全没反应，换别的 `cm` 值立刻恢复。ssareta 当天的判断是「这是 HDR 的天性」：HDR 内容自带亮度信息，笔记本屏在 HDR 模式下通常不接受背光调节；能调的是 Hyprland 自己给 SDR 内容做的色调映射，`monitorv2{}` 里的 `sdr_max_luminance`（他给的例子是 200）和 `sdrbrightness`。八月的 nulluserid 换了一台完全不同的机器补了第二个数据点——Omarchy 4.0.0、0.56.2、Intel i915、三星 2880x1800 eDP、EDID 报 617 尼特 10bpc——症状一致：`cm = \"hdr\"` 下写 `/sys/class/backlight/intel_backlight/brightness` 数值变了但屏幕不变，`cm = \"srgb\"` 下一切正常，所以这更像 eDP-HDR 的固有行为而不是某台机器的驱动毛病。他自己已经把亮度键改成调节 SDR 亮度上限，并指出 ≥0.55 的 Lua 配置下 `hyprctl keyword monitor` 会被拒，但 `hyprctl eval 'hl.monitor({…})'` 运行时改得动。12-23 的 DanielWeiner 又给了一条更省事的：把 `hyprctl hyprsunset gamma` 接到亮度键上。我核了文档：显示器页现在把 `sdr_max_luminance`（默认 80）与 `sdrbrightness`（默认 1.0）都列在字段表里，hyprsunset 页则明确写「gamma 用来调节感知亮度，适用于不支持软件控制的显示器」，示例绑定正是 `hyprctl hyprsunset gamma +10 / -10`，并警告用 gamma 会牺牲色彩准确度。所以这不是「没文档」，是文档分在两个页面上、而用户遇到问题时只找得到其中一个。",
+  "summary_en": "alkalyss reported this in March on a Yoga Pro 7 14ASP9 running 0.54.2: with `cm = \"hdr\"` on the internal panel, HDR works but `brightnessctl s 10%-` and every other method does nothing, while any other `cm` value restores control. ssareta's reading the next day is that this is HDR behaving as HDR: the content carries its own brightness information, laptop panels generally refuse backlight changes in that mode, and what a user can still adjust is the tonemapping Hyprland applies to SDR content — `sdr_max_luminance` (his example uses 200) and `sdrbrightness` inside `monitorv2{}`. In August, nulluserid added a second data point from unrelated hardware — Omarchy 4.0.0, 0.56.2, Intel i915, a Samsung 2880x1800 eDP panel whose EDID advertises 617 nits at 10bpc — with the same symptoms: under `cm = \"hdr\"`, writing `/sys/class/backlight/intel_backlight/brightness` changes the number without changing the picture, and `cm = \"srgb\"` behaves normally, which points at eDP-HDR itself rather than one machine's driver quirk. He had already rebound his brightness keys to step the SDR luminance ceiling, and noted that on 0.55 and later the Lua parser rejects `hyprctl keyword monitor` while `hyprctl eval 'hl.monitor({…})'` still changes it at runtime. On 23 December DanielWeiner added a cheaper route: wire the keys to `hyprctl hyprsunset gamma`. I checked both pages: the monitor docs now list `sdr_max_luminance` (default 80) and `sdrbrightness` (default 1.0) in the field table, and the hyprsunset page states outright that its gamma filter adjusts perceived brightness for displays that do not support software control, with example binds using `hyprctl hyprsunset gamma +10 / -10` and a warning that gamma costs colour accuracy. So this is not a missing-documentation problem; it is one problem documented across two pages that a worried user finds only one of.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13784",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "hdr",
+   "color-management",
+   "brightness"
+  ],
+  "status": "workaround",
+  "affected_version": "0.54.2+",
+  "workaround_zh": "两条都在文档里：一是把亮度键改成步进 SDR 色调映射上限（`hl.monitor({ output = …, cm = \"hdr\", sdr_max_luminance = N })`，Lua 配置下用 `hyprctl eval` 做运行时调整），二是把键绑到 `hyprctl hyprsunset gamma ±10`——hyprsunset 页面明确说这适用于不支持软件控制的显示器，代价是色彩准确度。",
+  "workaround_en": "Both routes are documented upstream. Either rebind the brightness keys to step the SDR tonemapping ceiling (`hl.monitor({ output = …, cm = \"hdr\", sdr_max_luminance = N })`, applied at runtime through `hyprctl eval` under the Lua parser), or bind them to `hyprctl hyprsunset gamma ±10`; the hyprsunset page says that filter is meant for displays without software brightness control, at the cost of colour accuracy.",
+  "updated_at": "2026-12-23T20:32:03Z",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "meta": {
+   "author": "alkalyss",
+   "discussion": 13784,
+   "comments": 3,
+   "upvotes": 1,
+   "second_instance": "nulluserid, Intel i915, 0.56.2"
+  },
+  "status_zh": "有绕行方案",
+  "status_en": "Workaround",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-17311",
+  "kind": "discussion",
+  "number": 17311,
+  "title": "ICC profile darkens dark tones on sRGB output",
+  "title_zh": "同一张 ICC，Krita 的 sRGB 配置把暗部压得更黑",
+  "summary_zh": "lizy1793 12-23 上午在 0.57.2 上报：显示器设 srgb 模式，用 Krita 自带 `sRGB-elle-V2-srgbtrc.icc` 作为显示器 ICC，画面比只设 `cm = \"srgb\"` 更暗；不带这个 ICC 时，Hyprland 的观感和 kwin/plasma 带上它时一致，而且 grim 截图看不出来（他是从 framebuffer 抓的图）。量化给得很干脆：带 ICC 时灰阶 32 变 23、64 变 63，不带时 32 对 32、64 对 64，问题只出在暗端。他当日自己把线索挂到 ICC 支持那个 PR（#12711，vaxerski 在 2026-03-04 合入）里「亮部没问题、暗部差得离谱」和「可能是浮点精度」两段讨论。fxzzi 14:47 的回复是「ICC 平时本来就不太能用」：建议拿 -git 配 #17290 试，并反问「显示器 OSD 已经设 srgb，同时又加载一个 sRGB ICC，这是它该被使用的方式吗」。这两句我都核了：全局默认 `render:cm_sdr_eotf` 是 `default`，而 `default` 在 `chooseTF()` 里落到 SRGB 传输函数（`Monitor.cpp:475` 一带）；`TransferFunction.cpp` 里那句 `if (useICC) return TF_SRGB;` 在 0.56.2 和 0.57.2 都没有调用方传 `true`，两个调用点都是裸调 `fromConfig()`，所以它现在是一段死代码——ICC 既不强制也不忽略传输函数，默认值就是 srgb。#17290（fxzzi 本人，仍 open）把默认改成 gamma22、顺手删掉这个 `useICC` 参数和 `TF_AUTO` 的一层间接；PR 正文的理由是 v1-srgb 客户端（Minecraft、CS2 这类）会绑到 srgb TRC、导致黑位抬高和发白，而 kwin 与 sway 都用 gamma22。同一串讨论里还有反方向的实测：wilecoyote2015 在 2026-03-02 验证 ICC 时，暗部斑块偏差 dE>4，必须把 `cm_sdr_eotf` 钉成 srgb 才能接受。也就是说两份报告把默认值往两个方向拽，共识只有一条：当前默认对加载了 ICC 的屏幕是错的。",
+  "summary_en": "On the morning of 23 December lizy1793 reported on 0.57.2: the monitor runs in srgb OSD mode, and loading Krita's `sRGB-elle-V2-srgbtrc.icc` as the display ICC makes the picture darker than `cm = \"srgb\"` alone, while without that ICC Hyprland looks the same as kwin/plasma does with it. The difference does not appear in a grim screenshot — the evidence was grabbed from the framebuffer — and it is quantified: with the ICC, grey 32 lands at 23 and 64 at 63; without it, 32 stays 32 and 64 stays 64. Only the dark end moves. The reporter pointed at the ICC support PR (#12711, merged by vaxerski on 2026-03-04), specifically the thread's remarks that brighter colours are fine while dark ones are far off, and a suggestion that float precision may be involved. fxzzi replied at 14:47 that ICC profiles simply do not work well by default, suggested trying -git with #17290, and asked whether setting the monitor OSD to srgb while loading an sRGB ICC at the same time is even the intended combination. I verified both halves: the global default of `render:cm_sdr_eotf` is `default`, and `default` resolves to the SRGB transfer function inside `chooseTF()` (`Monitor.cpp`, around line 475); and the `if (useICC) return TF_SRGB;` line in `TransferFunction.cpp` has no caller passing `true` in either 0.56.2 or 0.57.2 — both call sites call `fromConfig()` bare — so it is dead code and an ICC profile neither forces nor overrides the transfer function. #17290 (fxzzi's own, still open) flips the default to gamma22 and deletes that `useICC` parameter along with one layer of `TF_AUTO` indirection; its rationale is that v1-srgb clients such as Minecraft and CS2 bind to the srgb TRC and end up with raised blacks and a washed-out look, while kwin and sway both use gamma22. The same thread carries measurement pointing the other way: when wilecoyote2015 verified an ICC profile on 2026-03-02, dark patches deviated by dE above 4 until he pinned `cm_sdr_eotf` to srgb. Two reports therefore pull the default in opposite directions, and the only shared conclusion is that the present default is wrong on a display that has an ICC profile loaded.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17311",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "color-management",
+   "icc",
+   "encoding"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "updated_at": "2026-12-23T14:47:56Z",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "meta": {
+   "author": "lizy1793",
+   "discussion": 17311,
+   "comments": 2,
+   "upvotes": 1,
+   "candidate_fix": "https://github.com/hyprwm/Hyprland/pull/17290"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-17313",
+  "kind": "discussion",
+  "number": 17313,
+  "title": "when foot is full screen and IME is Zhuyin candidate window won't show.",
+  "title_zh": "全屏终端里候选窗不画的第三份报告：solitary 快路径根本不过 renderIME",
+  "summary_zh": "keepprogress 12-23 14:23 在 0.57.2 报：foot 全屏、fcitx5 注音输入，按方向键选字时候选窗什么都不显示；把 `decoration.fullscreen_opacity` 设成 0.999、或者不处于全屏，一切正常。他明确引用了 #16358 与 #16661「被格式机器人以格式问题关掉」。这两份前作都比今天这条更完整，而且是不同人写的：#16358（DANTHK，2026-09-24 机器人关、strike 1/3）做了状态隔离——平铺、`fullscreenstate 0 2`（客户端全屏但内部仍平铺）、真正全屏三种情况对比，只有内部全屏这一格看不到候选窗，并给出 `hyprctl monitors -j` 的 solitary 字段证据：全屏 foot 时 `solitary` 有值而 `solitaryBlockedBy` 为空，随便挂一个 overlay 层表面就变成 `['OVERLAYS']`、候选窗回来；还解释了为什么 Firefox 不受影响（`['OPAQUE', 'SURFACES']` 两条理由一起挡住快路径）而 foot / alacritty / kitty / thunar 这些「最小客户端」中招。#16661（Seryta，2026-10-25 机器人关）复述了这条，并补上 fullscreen_opacity=0.999 会让窗口不满足 `opaque()`、`solitaryBlockedBy` 变成 `['OPAQUE']` 的实测。我在 main 上核了 2026-12-24 的代码：`renderMonitor()` 的 solitary 分支是 `renderWindow(…, RENDER_PASS_MAIN /* solitary = no popups */)`，根本不调用 `renderIME()`（`Renderer.cpp:2273-2275` 对 `:1185-1220`）；`CMonitor::isSolitaryBlocked()`（`Monitor.cpp:1667` 起）的理由集合里只有 TRANSFORM、WORKSPACE、WINDOWED、SPECIAL、NOTIFICATION、ALPHA、OFFSET、CANDIDATE、OPAQUE、OVERLAYS、FADEOUT、FLOAT、WORKSPACES、SURFACES，没有任何一条和 input-method popup 有关，`opaque()` 检查在 :1739。三个人、三份报告、两次被机器人关：这个洞在代码里仍然原样敞着。",
+  "summary_en": "At 14:23 on 23 December, keepprogress reported on 0.57.2 that with foot fullscreen and fcitx5 Zhuyin input, the candidate window does not appear when the arrow keys are used to pick a character, while setting `decoration.fullscreen_opacity` to 0.999 or leaving fullscreen makes it work again. He cites #16358 and #16661 as having been closed by the format robot. Both predecessors are fuller than today's report, and they come from different people. #16358 (DANTHK, bot-closed 2026-09-24 with strike 1/3) isolated the states — tiled, `fullscreenstate 0 2` where the client is fullscreen but the tiling is not, and true fullscreen — and found the candidate window missing in exactly the last case, backing it with the solitary fields from `hyprctl monitors -j`: fullscreen foot shows a `solitary` value with `solitaryBlockedBy` null, and adding any overlay layer surface turns that into `['OVERLAYS']` with the popup back. It also explains why Firefox escapes while minimal clients such as foot, alacritty, kitty and thunar do not: Firefox reports `['OPAQUE', 'SURFACES']`, blocking the fast path twice over. #16661 (Seryta, bot-closed 2026-10-25) restates the case and adds the measured detail that `fullscreen_opacity = 0.999` makes the window fail `opaque()` and turns `solitaryBlockedBy` into `['OPAQUE']`. I checked main as of 24 December: the solitary branch of `renderMonitor()` is `renderWindow(…, RENDER_PASS_MAIN /* solitary = no popups */)` and never calls `renderIME()` (`Renderer.cpp:2273-2275` against `:1185-1220`), while `CMonitor::isSolitaryBlocked()` (from `Monitor.cpp:1667`) lists TRANSFORM, WORKSPACE, WINDOWED, SPECIAL, NOTIFICATION, ALPHA, OFFSET, CANDIDATE, OPAQUE, OVERLAYS, FADEOUT, FLOAT, WORKSPACES and SURFACES as reasons, none of them an input-method popup, with the `opaque()` check at :1739. Three reporters, three reports, two robot closures — and the hole is still open in the code.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17313",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "ime",
+   "fullscreen",
+   "rendering"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "updated_at": "2026-12-23T14:23:58Z",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "meta": {
+   "author": "keepprogress",
+   "discussion": 17313,
+   "comments": 0,
+   "upvotes": 1,
+   "earlier_reports": [
+    "#16358 (DANTHK)",
+    "#16661 (Seryta)",
+    "#16010"
+   ]
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-17310",
+  "kind": "discussion",
+  "number": 17310,
+  "title": "Swap workspace IDs dispatcher",
+  "title_zh": "换工作区编号要过中转站：change_id 会直接拒绝已被占用的号",
+  "summary_zh": "cringeybabey 12-23 08:31 提了个配置向的请求：`dsp.workspace.change_id` 不允许把工作区改成已被占用的编号，他希望这种情况下不是什么都不做，而是两个工作区交换编号；建议的新派发是 `hl.dsp.workspace.change_or_swap_id(workspace, id)`。他也把现在唯一可行的写法贴了出来——先把当前工作区丢到一个占位号 89，把目标工作区改成当前号，再把占位号改成目标号，三步走完才算交换。wabarTM 08:43 一句回绝：「在代码里这会是完全一样的实现」，并顺手嘲了一句「不直观」正是学校里最先教的东西。代码印证他这句不是敷衍：`Actions::changeWorkspaceID`（`src/actions/Actions.cpp`，约 1146-1159 行）在 `id <= 0 || id > UINT32_MAX || query().numbered(id).run()` 成立时直接返回 `ID is taken`（WARNING / INVALID_STATE），也就是说「目标号被占用就拒绝」是硬编码的守卫；Lua 侧的 `dsp_workspaceChangeID` 还额外挡掉不存在的工作区和带名字的 managed 工作区。要把交换做成原生派发，绕不开的仍然是一个空闲中转号——和用户自己那段 Lua 里的 89 是同一件事，这也是为什么维护者认为收益有限：省下的是三行 Lua，不是一次查找。",
+  "summary_en": "cringeybabey filed a config-side request on the morning of 23 December: `dsp.workspace.change_id` refuses to rename a workspace to an ID that is already taken, and he would rather the two workspaces swap IDs than have the dispatch silently do nothing. His proposed dispatcher is `hl.dsp.workspace.change_or_swap_id(workspace, id)`, and he also posted the only workaround that exists today — park the current workspace on a placeholder number 89, move the target workspace to the freed number, then move the placeholder to the target's old number. wabarTM answered at 08:43 that a native dispatcher would be literally the same implementation in code, adding that \"unintuitive\" is one of the first things taught in school. The code backs that dismissal: `Actions::changeWorkspaceID` (`src/actions/Actions.cpp`, roughly lines 1146-1159) returns `ID is taken` with WARNING / INVALID_STATE as soon as `id <= 0 || id > UINT32_MAX || query().numbered(id).run()` holds, so refusing an occupied number is a hard-coded guard, and the Lua binding additionally rejects nonexistent workspaces and workspaces with a managed (named) ID. Any native swap still has to transit through a free number — the same 89 the user's Lua parks on — which is why the maintainer sees the gain as three lines of Lua saved rather than a lookup removed.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17310",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "workspaces",
+   "dispatchers",
+   "lua"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "updated_at": "2026-12-23T08:43:09Z",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "meta": {
+   "author": "cringeybabey",
+   "discussion": 17310,
+   "comments": 1,
+   "upvotes": 1
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-16751",
+  "kind": "discussion",
+  "number": 16751,
+  "title": "0.57.0: internal panel freezes on hybrid Intel + NVIDIA laptop (NVIDIA renders, eDP on i915), \"Cannot commit when a page-flip is awaiting\"",
+  "title_zh": "0.57.0 混合显卡首帧之后冻屏：commit 撞上未完成的 page-flip 被丢掉",
+  "summary_zh": "JersyJ 10-30 报的是回归：同一台 ASUS Zephyrus M GU502GU、同一份配置，0.56.2 正常，0.57.0 登录后只画了几帧就冻住。硬件是 NVIDIA GTX 1660 Ti（nvidia-open 615.78.08）当主渲染、内屏 eDP-1 挂在 Intel UHD 630 上，`AQ_DRM_DEVICES=/dev/dri/card1:/dev/dri/card2`，没有外接显示器。冻住不是崩溃：日志里 libinput 事件一直记到强制断电为止，内核 i915 与 NVIDIA 都没有报错，说明事件循环还转，只是没有新东西上屏。两版日志的差别写得很细：跨 GPU blit 在两边都会因为 eDP 直连导入失败（`EGL_BAD_MATCH: createImageFromDmaBufs failed`）退回中间缓冲，0.56.2 只退一次就继续出帧；0.57.0 在第一次 blit 之后立刻出现两行 `drm: Cannot commit when a page-flip is awaiting`，接着 blit 流程又重复两遍，之后再没有任何渲染或提交活动。他还注意到一个可能是根因的细节：GBM 虽然打印了「forcing linear」，实际给多 GPU swapchain 分配的缓冲却带 `BLOCK_LINEAR_2D` 修饰符，两版都一样，而这可能正是 i915 直接导入失败的原因。另外首次登录时 `hyprland-donate-screen` 在 hyprtoolkit 里断言失败（`COpenGLRenderer::getRBO`），画面同样冻住。当天帖子被格式机器人秒关（strike 1/3），之后就是 12-23 08:26 tsunderick 一句「我碰到了一模一样的问题」。我在 aquamarine main 里核到了这条错误的出处：`src/backend/drm/DRM.cpp:2793`，条件是这一路 CRTC 还有未完成的 flip（`sched.frameInFlight()`）时又来了一次带 buffer 的提交，函数直接 `return false`。拒绝之后日志里就再没有下一次提交——这正是「画面停在一帧上」的样子：不是花了，是没人再交。",
+  "summary_en": "JersyJ reported a regression on 30 October: identical machine and config, 0.56.2 fine, 0.57.0 freezing after a few frames at login. The machine is an ASUS Zephyrus M GU502GU where the NVIDIA GTX 1660 Ti (nvidia-open 615.78.08) does the rendering and the internal eDP-1 panel hangs off an Intel UHD 630, with `AQ_DRM_DEVICES=/dev/dri/card1:/dev/dri/card2` and no external outputs. The freeze is not a crash — libinput events keep being logged until the forced power-off, and neither i915 nor NVIDIA logs an error. The log comparison is detailed: the cross-GPU blit fails to import the NVIDIA buffer directly on both versions (`EGL_BAD_MATCH: createImageFromDmaBufs failed`) and falls back to an intermediate buffer; 0.56.2 does that once and keeps presenting, while 0.57.0 logs two lines of `drm: Cannot commit when a page-flip is awaiting` immediately after the first blit, repeats the blit setup twice more, and then stops logging any rendering or commit activity at all. He also flags a possible root cause: despite \"forcing linear\", the buffer GBM allocates for the multi-GPU swapchain carries a `BLOCK_LINEAR_2D` modifier on both versions, which may be why the direct import on i915 fails. On the first login `hyprland-donate-screen` additionally aborted inside hyprtoolkit (`COpenGLRenderer::getRBO`), with the same frozen result. The post was closed by the format robot within a minute (strike 1/3); the only later traffic is tsunderick writing \"I got into this exact same issue\" on 23 December. I traced the error string in aquamarine main to `src/backend/drm/DRM.cpp:2793`, where the commit function returns false when a buffer commit arrives while that CRTC still has a frame in flight. Nothing is submitted after the refusal, which is exactly what a picture stopped on one frame looks like: not corrupted, simply nobody committing again.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16751",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "nvidia",
+   "multigpu",
+   "drm"
+  ],
+  "status": "open",
+  "affected_version": "0.57.0",
+  "updated_at": "2026-12-23T08:26:22Z",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "meta": {
+   "author": "JersyJ",
+   "discussion": 16751,
+   "comments": 4,
+   "upvotes": 1,
+   "closed_by": "format bot (strike 1)",
+   "second_instance": "tsunderick, 2026-12-23"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-17309",
+  "kind": "discussion",
+  "number": 17309,
+  "title": "Cursor disappearing after DPMS restarting the monitor",
+  "title_zh": "DPMS 关再开，硬件光标消失：只有换一次形状才回来",
+  "summary_zh": "Stevey233 12-23 07:53 报：用硬件光标，DPMS 关三秒再开，鼠标指针不见了；晃鼠标没用，移到会改变光标形状的区域才恢复。他抓到的现象是光标平面的 FB_ID 与 CRTC_ID 都变成 0，改一下 `cursor:zoom_factor` 也能把光标弄回来；他猜是 `releaseFBReferences()` 清掉了鼠标缓冲，而 `commitDPMSState()` 没把它设回去。代码部分半对半错：`commitDPMSState` 这个函数在 aquamarine 里根本不存在（全文搜不到），但 `releaseFBReferences` 是真的——`src/backend/drm/DRM.cpp:1987` 起，它把 primary 与 cursor 两个平面的 front/back/last 全清空，连 `pendingCursor` 一起丢掉；关屏那次提交走到 :2435 一带，`!output->enabledState` 就直接 `releaseFBReferences(&retired)` 然后返回。而重新开屏之后，光标平面只有在提交里带上 `AQ_OUTPUT_STATE_CURSOR_SHAPE` 时才会拿到新缓冲（:2376-2398），否则 back 一直是空的。这正好解释了他看到的两件事：普通鼠标移动不带形状变更，所以没反应；换光标形状或改 zoom_factor 会重新走 CURSOR_SHAPE 提交，于是光标回来了。也就是说这是「关屏时清干净、开屏时只恢复主平面」的不对称，而不是驱动或光标主题的问题。",
+  "summary_en": "On 23 December at 07:53, Stevey233 reported that with the hardware cursor in use, turning DPMS off and back on leaves the pointer invisible; wiggling it does nothing, while moving into an area that changes the cursor shape brings it back. What he observed is a cursor plane whose FB_ID and CRTC_ID both read 0, and changing `cursor:zoom_factor` also restores it. His diagnosis was that `releaseFBReferences()` clears the mouse buffer and `commitDPMSState()` never puts it back. Half of that holds. There is no function named `commitDPMSState` anywhere in aquamarine, but `releaseFBReferences` is real: from `src/backend/drm/DRM.cpp:1987` it empties the front, back and last buffers of both the primary and the cursor plane and drops `pendingCursor` along with them, and the disable commit reaches the block around :2435 where `!output->enabledState` calls `releaseFBReferences(&retired)` and returns. On re-enable, the cursor plane only receives a new buffer when the commit carries `AQ_OUTPUT_STATE_CURSOR_SHAPE` (:2376-2398); otherwise its back buffer stays empty. That accounts for both behaviours he saw — ordinary pointer motion carries no shape change and so does nothing, while a shape change or a zoom-factor change re-enters the CURSOR_SHAPE commit and the cursor returns. The asymmetry is the bug: everything is cleared at power-off, and only the primary plane is restored at power-on.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17309",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "cursor",
+   "dpms",
+   "drm"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "updated_at": "2026-12-23T07:53:20Z",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "meta": {
+   "author": "Stevey233",
+   "discussion": 17309,
+   "comments": 0,
+   "upvotes": 1
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-17307",
+  "kind": "discussion",
+  "number": 17307,
+  "title": "Restarting systemd-logind leaves the running Hyprland unreachable",
+  "title_zh": "重启 logind 之后：Hyprland 还活着，但画面和键盘都回不来",
+  "summary_zh": "romcabrera 12-23 00:29 在 0.57.2（commit `11cbc6c`）、aquamarine 0.16.0、seatd 0.9.3、systemd 262.2-1 上复现：为应用一个 `logind.conf` drop-in 而 `systemctl restart systemd-logind`，seat 掉了——同一个 Hyprland 进程和它的客户端都还在，`hyprctl` 还能答话，但扫描输出变成内核文字控制台，键盘再也进不了合成器，`loginctl activate` 也不把画面带回来。新 logind 把原会话重新记了一遍（`New session '1' … type 'wayland'`），杀掉旧进程让 watchdog 拉起新实例，新实例在 backend 创建阶段 abort：等 5 秒会话激活超时、`DRM Backend failed`、`CBackend::create() failed`、signal 6。缺口定位写得很实：seatd 0.9.3 的 libseat 只在 `logind_open_seat` 里调一次 `TakeControl`，既不监听 `org.freedesktop.login1` 的 `NameOwnerChanged`，也不会在 logind 退出后重新接管，controller fd 一关，DRM master 就被内核收走。我在 aquamarine 里核到了那 5 秒：`CDRMBackend::attempt` 以 250ms 一步轮询等待 `session->active`，满 5000ms 就打印 `Session could not be activated in time` 并返回空后端，Hyprland 把这次失败当致命错误——所以「重启一下系统服务」在这里等于杀掉整个会话。他又把同样的内容当天贴进上游 systemd#17308；我去看了那条 2020-10-10 开的 issue（标题还是 gnome-shell，至今 open），2025-09-28 有维护者性质的确认：Hyprland、Labwc、Wayfire、Sway、Weston 全部受影响，但会话并没有被终止，只是 tty 被推到前台、会话类型从 wayland 降级成 tty，合成器带着所有客户端在后台「正常」运行却完全不可达——和这条报告的每个细节都吻合。帖子里也写明了「Filed by Grok 4.7 via Grok Build」，披露是齐全的。这条当天同样被格式机器人连 strike 关掉。",
+  "summary_en": "romcabrera reproduced this at 00:29 on 23 December on 0.57.2 (commit `11cbc6c`), aquamarine 0.16.0, seatd 0.9.3 and systemd 262.2-1: restarting `systemd-logind` to apply a `logind.conf` drop-in drops the seat. The Hyprland process and its clients keep running and `hyprctl` still answers, but scanout becomes the kernel text console, the keyboard never reaches the compositor again, and `loginctl activate` does not bring the picture back. The replacement logind re-registered the session (`New session '1' … type 'wayland'`), and killing the old process so the watchdog could relaunch produced an abort during backend creation: five seconds waiting for the session to become active, `DRM Backend failed`, `CBackend::create() failed`, signal 6. The gap analysis is concrete: seatd 0.9.3's libseat calls `TakeControl` once, from `logind_open_seat`, does not watch `NameOwnerChanged` for `org.freedesktop.login1`, and never re-takes control after logind exits, so once the controller fd closes the kernel takes DRM master away. I confirmed the five seconds in aquamarine: `CDRMBackend::attempt` polls `session->active` in 250ms steps, and at 5000ms logs `Session could not be activated in time` and returns no backend — which Hyprland treats as fatal, making \"restart a system service\" equivalent to killing the session. The same account went into upstream systemd#17308 that day; that issue has been open since 2020-10-10 under a gnome-shell title, and a 2025-09-28 comment confirms the shape: Hyprland, Labwc, Wayfire, Sway and Weston are all affected, the session is not terminated, the tty is simply put in the foreground and the session type downgrades from wayland to tty, leaving the compositor and its clients running normally in the background but unreachable. Every detail of today's report matches. The post also declares \"Filed by Grok 4.7 via Grok Build\". It too was closed by the format robot with a strike that day.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17307",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "session",
+   "drm",
+   "logind"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2",
+  "updated_at": "2026-12-23T00:29:27Z",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "meta": {
+   "author": "romcabrera",
+   "discussion": 17307,
+   "comments": 2,
+   "upvotes": 1,
+   "closed_by": "format bot (strike 1)",
+   "upstream": "systemd/systemd#17308",
+   "ai_disclosure": "Filed by Grok 4.7 via Grok Build"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "wiki-b557374b",
+  "kind": "wiki",
+  "title": "configuring/core: document XDG_CONFIG_DIRS and HYPRLAND_CONFIG (#1740)",
+  "title_zh": "配置能放 /etc/xdg：但必须在启动 Hyprland 之前设好，hl.env() 不算",
+  "summary_zh": "hyprland-wiki 提交 `b557374b`（PR #1740，作者 fazzi，2026-12-23 21:09Z）只动一页 `content/configuring/core/_index.md`，加 8 行：现在写明配置也可以放在任意 `$XDG_CONFIG_DIRS` 里，最常见的是 `/etc/xdg/hypr/hyprland.lua`，用途是给一台机器上的多个用户共用一份配置，任何用户都能用自己 `$XDG_CONFIG_HOME` 下的配置覆盖它；另外也可以用 `HYPRLAND_CONFIG` 环境变量。真正的重点是最后那句警告：这些环境变量必须在启动 Hyprland **之前**设好，通过 `hl.env()` 设置不会生效——`hl.env()` 是配置加载时才被求值的，而找配置文件发生在它之前。对一个机房或实验室要统一默认配置的人来说，这段新增把「能放系统级目录」这件事说清楚了；对已经习惯用 `hl.env()` 干一切的人来说，这句警告省掉的是一整轮「我明明设了变量却不生效」的排查。",
+  "summary_en": "The hyprland-wiki commit `b557374b` (PR #1740, author fazzi, 2026-12-23 21:09Z) touches one page, `content/configuring/core/_index.md`, adding eight lines. A Hyprland configuration may now also live in any of `$XDG_CONFIG_DIRS`, most commonly `/etc/xdg/hypr/hyprland.lua`, which is useful when one configuration has to serve several users on a machine; any user can override it by writing their own config under `$XDG_CONFIG_HOME`. The `HYPRLAND_CONFIG` environment variable is documented as an alternative. The important part is the closing warning: these variables must be set before Hyprland starts, so setting them through `hl.env()` does not work — `hl.env()` is evaluated when the config is loaded, and locating the config happens before that. For anyone standardising a default configuration across a lab or a kiosk fleet, the paragraph makes system-wide placement an official answer; for anyone who reaches for `hl.env()` reflexively, the warning saves an entire round of \"I set the variable and nothing happened\".",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/b557374bff4633fb168f961483529440020d1de3",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "config",
+   "env"
+  ],
+  "status": "fixed",
+  "affected_version": "master",
+  "published": "2026-12-23",
+  "meta": {
+   "author": "fazzi",
+   "files": 1,
+   "wiki_pr": "https://github.com/hyprwm/hyprland-wiki/pull/1740"
+  },
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "status_zh": "已修复",
+  "status_en": "Fixed",
+  "kind_zh": "文档变更",
+  "kind_en": "Wiki change",
+  "date": "2026-12-23",
+  "ago": 1
+ },
+ {
+  "id": "wiki-41bd8bf0",
+  "kind": "wiki",
+  "title": "Configuring/Binds/Mouse: fix missing '=' in hl.config example (#1743)",
+  "title_zh": "鼠标绑定示例少了一个等号：照抄那段 hl.config 根本解析不了",
+  "summary_zh": "hyprland-wiki 提交 `41bd8bf0`（PR #1743，作者 Shults Bogdan / K1joL，2026-12-23 15:34Z）改一行，位置是 `content/configuring/core/binds/devices/mouse.md` 的拖拽阈值示例：`hl.config({ binds { … } })` 改成 `hl.config({ binds = { … } })`。少的就是那个等号——在 Lua 里 `binds { … }` 是把 `binds` 当函数调用、拿表作参数，整段配置在解析阶段就报错，照抄的人拿不到 `drag_threshold = 10` 的效果，只会得到一个启动失败。这种一字之差的文档 bug 比缺文档更贵：它不告诉用户「这个功能不存在」，而是让用户相信自己配置错了，于是去查十个别的东西。",
+  "summary_en": "The hyprland-wiki commit `41bd8bf0` (PR #1743, author Shults Bogdan / K1joL, 2026-12-23 15:34Z) changes one line in the drag-threshold example on `content/configuring/core/binds/devices/mouse.md`: `hl.config({ binds { … } })` becomes `hl.config({ binds = { … } })`. The missing character is the equals sign. In Lua, `binds { … }` calls `binds` as a function with a table argument, so the whole config fails at parse time; anyone copying the snippet does not get a threshold of 10 pixels, they get a session that will not start. A one-character documentation bug like this costs more than a missing page: it does not tell the reader the feature is absent, it convinces them their own configuration is wrong, and they go audit ten unrelated things.",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/41bd8bf0bce090ff8ce5d3a11c480896ddc0608d",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "tags": [
+   "documentation",
+   "binds",
+   "mouse"
+  ],
+  "status": "fixed",
+  "affected_version": "master",
+  "published": "2026-12-23",
+  "meta": {
+   "author": "Shults Bogdan",
+   "files": 1,
+   "wiki_pr": "https://github.com/hyprwm/hyprland-wiki/pull/1743"
+  },
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "status_zh": "已修复",
+  "status_en": "Fixed",
+  "kind_zh": "文档变更",
+  "kind_en": "Wiki change",
+  "date": "2026-12-23",
+  "ago": 1
  }
 ]

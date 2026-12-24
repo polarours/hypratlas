@@ -1,6 +1,6 @@
 {
- "date": "2026-12-23",
- "generated_at": "2026-12-23T00:12:22Z",
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24T00:01:18Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -12,137 +12,143 @@
  "dropped_older_than_window": 101,
  "items": [
   {
-   "id": "gh-issue-17306",
-   "kind": "issue",
-   "number": 17306,
-   "title": "Move IPC (s1/s2) to hyprwire",
-   "url": "https://github.com/hyprwm/Hyprland/issues/17306",
-   "source": "hyprwm/Hyprland",
-   "created_at": "2026-12-22T21:21:46Z",
-   "updated_at": "2026-12-22T21:21:46Z",
-   "comments": 0,
-   "reactions": 0,
-   "labels": [
-    "0: low prio",
-    "type: ipc/plugins"
-   ],
+   "id": "gh-discussion-13784",
+   "kind": "discussion",
+   "number": 13784,
+   "title": "Cannot change laptop screen brightness when HDR is enabled",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/13784",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-03-19T17:07:42Z",
+   "updated_at": "2026-12-23T20:32:03Z",
+   "category": "Bugs - Renderer",
+   "answered": false,
+   "comments": 3,
    "tags": [
-    "plugins"
+    "monitors",
+    "performance"
    ],
-   "raw": {
-    "body": "### Discussion link\nN/A\n\n## Description\n\nboth sockets could use hyprwire for explicit typing, separation, and better semantics. This could also be used to make fundamental improvements to the entire thing by starting over."
-   },
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17302",
+   "id": "gh-discussion-17311",
    "kind": "discussion",
-   "number": 17302,
-   "title": "The purpose of Pseudo windows is not documented",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17302",
+   "number": 17311,
+   "title": "ICC profile darkens dark tones on sRGB output",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17311",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-22T10:01:15Z",
-   "updated_at": "2026-12-22T19:42:44Z",
-   "category": "General",
+   "created_at": "2026-12-23T10:46:34Z",
+   "updated_at": "2026-12-23T14:47:56Z",
+   "category": "Bugs - Renderer",
    "answered": false,
-   "comments": 1,
+   "comments": 2,
    "tags": [],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17303",
+   "id": "gh-discussion-17313",
    "kind": "discussion",
-   "number": 17303,
-   "title": "sync/desync isn't aken into account for some grandparent/parent/child commit/update scenarios",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17303",
+   "number": 17313,
+   "title": "when foot is full screen and IME is Zhuyin candidate window won't show.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17313",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-22T14:44:02Z",
-   "updated_at": "2026-12-22T14:44:02Z",
+   "created_at": "2026-12-23T14:23:58Z",
+   "updated_at": "2026-12-23T14:23:58Z",
    "category": "Bugs - Renderer",
    "answered": false,
    "comments": 0,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-issue-11462",
-   "kind": "issue",
-   "number": 11462,
-   "title": "Add overscan support",
-   "url": "https://github.com/hyprwm/Hyprland/issues/11462",
-   "source": "hyprwm/Hyprland",
-   "created_at": "2025-08-17T15:04:42Z",
-   "updated_at": "2026-12-22T13:34:32Z",
-   "comments": 2,
-   "reactions": 5,
-   "labels": [
-    "0: low prio",
-    "type: renderer"
-   ],
-   "tags": [],
-   "raw": {
-    "body": "### Discussion link\nhttps://github.com/hyprwm/Hyprland/discussions/10092\n\n## Description\n\nSome garbage-ass TVs crop the input image. We could add overscan via 2 ways:\n- hard: actually render at a smaller resolution\n- easy: squish the rendered image to fit\n\nIMO easy is enough (nobody will game on that shit, it's just to see things), and hard would require a bunch of renderer hacks probably... "
-   },
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-11472",
-   "kind": "discussion",
-   "number": 11472,
-   "title": "Reserved space in fullscreen",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/11472",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2025-08-18T13:37:54Z",
-   "updated_at": "2026-12-22T13:28:53Z",
-   "category": "Feature requests - Other",
-   "answered": false,
-   "comments": 4,
    "tags": [
     "monitors"
    ],
    "needs_summary": true
   },
   {
-   "id": "forum-2158",
-   "kind": "forum",
-   "title": "Kitty maximize on open",
-   "url": "https://forum.hypr.land/t/kitty-maximize-on-open/2158",
-   "source": "forum.hypr.land",
-   "created_at": "2026-09-30T08:15:16.699Z",
-   "updated_at": "2026-12-22T13:19:33.132Z",
-   "replies": 4,
-   "views": 168,
+   "id": "gh-discussion-17310",
+   "kind": "discussion",
+   "number": 17310,
+   "title": "Swap workspace IDs dispatcher",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17310",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-23T08:31:32Z",
+   "updated_at": "2026-12-23T08:43:09Z",
+   "category": "Feature requests - Config",
+   "answered": false,
+   "comments": 1,
    "tags": [
-    {
-     "id": 1,
-     "name": "question",
-     "slug": "question"
-    },
-    {
-     "id": 4,
-     "name": "help",
-     "slug": "help"
-    },
-    {
-     "id": 28,
-     "name": "config",
-     "slug": "config"
-    }
+    "workspaces"
    ],
-   "raw": {
-    "excerpt": null,
-    "category_id": 11
-   },
    "needs_summary": true
   },
   {
-   "id": "wiki-ed87e1df",
+   "id": "gh-discussion-16751",
+   "kind": "discussion",
+   "number": 16751,
+   "title": "0.57.0: internal panel freezes on hybrid Intel + NVIDIA laptop (NVIDIA renders, eDP on i915), \"Cannot commit when a page-flip is awaiting\"",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16751",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-10-30T23:32:24Z",
+   "updated_at": "2026-12-23T08:26:22Z",
+   "category": "Bugs - DRM",
+   "answered": false,
+   "comments": 4,
+   "tags": [
+    "nvidia",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17309",
+   "kind": "discussion",
+   "number": 17309,
+   "title": "Cursor disappearing after DPMS restarting the monitor",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17309",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-23T07:53:20Z",
+   "updated_at": "2026-12-23T07:53:20Z",
+   "category": "Bugs - DRM",
+   "answered": false,
+   "comments": 0,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17307",
+   "kind": "discussion",
+   "number": 17307,
+   "title": "Restarting systemd-logind leaves the running Hyprland unreachable",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17307",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-23T00:29:27Z",
+   "updated_at": "2026-12-23T00:29:42Z",
+   "category": "Bugs - Other",
+   "answered": false,
+   "comments": 2,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-b557374b",
    "kind": "wiki",
-   "title": "Useful Utilities/Clipboard Managers: update cursor-clip commands (#1741)",
-   "url": "https://github.com/hyprwm/hyprland-wiki/commit/ed87e1dfd36e962c3815e22bb39935c1e2828c20",
+   "title": "configuring/core: document XDG_CONFIG_DIRS and HYPRLAND_CONFIG (#1740)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/b557374bff4633fb168f961483529440020d1de3",
    "source": "hyprwm/hyprland-wiki/commits",
-   "published": "2026-12-22",
-   "author": "Zenvidu",
+   "published": "2026-12-23",
+   "author": "fazzi",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-41bd8bf0",
+   "kind": "wiki",
+   "title": "Configuring/Binds/Mouse: fix missing '=' in hl.config example (#1743)",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/41bd8bf0bce090ff8ce5d3a11c480896ddc0608d",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-23",
+   "author": "Shults Bogdan",
    "tags": [
     "hyprland"
    ],
@@ -158,21 +164,6 @@
    "created_at": "2026-12-06T16:18:44Z",
    "updated_at": "2026-12-21T15:52:50Z",
    "category": "Show and tell",
-   "answered": false,
-   "comments": 0,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17295",
-   "kind": "discussion",
-   "number": 17295,
-   "title": "focusing a floating window prevents scrolling",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17295",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-21T12:35:27Z",
-   "updated_at": "2026-12-21T12:35:27Z",
-   "category": "Feature requests - Window management",
    "answered": false,
    "comments": 0,
    "tags": [],
