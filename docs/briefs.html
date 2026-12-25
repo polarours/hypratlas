@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 016 期</span><span class="en">ED. 016</span>
+      <span class="zh">第 017 期</span><span class="en">ED. 017</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link">
@@ -65,6 +65,47 @@
   <p class="lede"><span class="bi zh">每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。</span><span class="bi en">One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.</span></p>
 </section>
 
+<section class="edition-full" id="ed-2026-12-25">
+  <header class="edition-full-head">
+    <div class="mono">ED. 017 <span class="dot">·</span> 2026-12-25</div>
+    <h2 class="serif"><span class="bi zh">留下的东西没人收：堆着的 manager、打转的 reload、和走错参考点的窗口</span><span class="bi en">Nobody collects what was left behind: a pile of managers, a reload that chases itself, and a window measured at the wrong point</span></h2>
+    <p><span class="bi zh">今天 3 条，全是 discussions；配置库没有新仓库（采集到 16 个、10 个已入库），已收录的 14 条 issue 全部仍在 open 列表，不需要改状态。三件事互不相干，形状却一致——都是「留下的东西没人收」：客户端反复建删 `wp_color_manager_v1`，对象在 `m_managers` 里堆着，等到断开才一次清掉，而每一次清都扫一遍整张表；被条件包住的 `hl.plugin.load()` 让 reload 装卸插件来回打转，栈一路涨到 lua 里崩掉；拖窗口跨屏「要过半」更不是策略，判屏点取的是窗口中心。前两条都是四小时、零回复的新报告；第三条 12-24 已由 PR #17320 修进 main，但最新 tag 还是 v0.57.2，所以今天的 0.57.2 用户仍得手动把窗口推过半。今天没有跳过任何候选。</span><span class="bi en">Three entries today, all discussions, with no new repositories for the config gallery (sixteen seen, ten already indexed) and no status changes needed — all fourteen indexed issues are still open. The three are unrelated but share a shape: nobody collects what was left behind. A client that repeatedly creates and destroys `wp_color_manager_v1` leaves wrappers piled up in `m_managers` until it disconnects, and every drop scans the whole vector; a conditional `hl.plugin.load()` makes reload load and unload the plugin in alternating passes until the Lua stack gives out; and dragging a window across monitors does not require half the window by policy, it requires it because the monitor lookup uses the window&#39;s centre. The first two are four hours old with no replies; the third was fixed in main by PR #17320 on 24 December, but the newest tag is still v0.57.2, so today&#39;s 0.57.2 users still nudge windows across by hand. No candidate was skipped.</span></p>
+  </header>
+  <div class="edition-body">
+    <article class="edition-item">
+      <span class="mono">01</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/16835" target="_blank" rel="noopener"><span class="bi zh">跨屏拖窗口：判的是窗口中心，不是鼠标</span><span class="bi en">Crossing monitors, the judge was the window&#39;s centre rather than the pointer</span></a></h3>
+        <p><span class="bi zh">11-03 开的这条帖 12-24 有了结论：vaxerski 贴了 PR #17320，当天 22:31Z 合入 main。旧代码在 `src/layout/supplementary/DragController.cpp` 的 `CDragStateController::mouseMove()` 里，0.57.2 的 :482-484 拿 `DRAGGINGTARGET-&gt;position().middle()` 当判屏点，再用 `monitorState()-&gt;query().vec(...)` 查它在哪块显示器——窗口中心不过界，查到的永远是旧屏，所以「推过半才换屏」不是阈值，是取错了参考点。PR 把拖动（`m_dragMode == MBIND_MOVE`）改成用鼠标位置，缩放仍用中心（main :502-505），并加了双 headless 输出的 hyprtester 用例。要注意可用性：最新 tag 仍是 v0.57.2（2026-11-09），合入提交比它领先 573 个，所以这是 main 上的修，不是版本里的修。</span><span class="bi en">The thread opened on 3 November reached an answer on 24 December: vaxerski linked PR #17320 and it merged into main at 22:31Z that day. In the old code, `CDragStateController::mouseMove()` in `src/layout/supplementary/DragController.cpp` takes `DRAGGINGTARGET-&gt;position().middle()` as the reference at :482-484 in v0.57.2 and asks `monitorState()-&gt;query().vec(...)` which monitor that point sits on. Until the window&#39;s centre crosses the border the answer is always the old display, so needing to push the window halfway is not a threshold — it is the wrong reference point. The PR uses the mouse position while dragging (`m_dragMode == MBIND_MOVE`), keeps the centre for resizing (main :502-505), and adds a hyprtester case across two headless outputs. Availability is the caveat: the newest tag is still v0.57.2 (2026-11-09) and the merged commit sits 573 commits past it, so this is fixed in main, not in a release.</span></p>
+        <span class="tag">#monitors</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">02</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17324" target="_blank" rel="noopener"><span class="bi zh">堆起来的 manager，断开时被扫了 n 遍</span><span class="bi en">A pile of managers, scanned n times when the client goes away</span></a></h3>
+        <p><span class="bi zh">Sky-pluh 12-24 22:23 报的问题不像性能问题——程序一关整个桌面冻住，只剩音频。他写了五十行的 C 程序把它变成数字：同一客户端里 bind 再 destroy `wp_color_manager_v1` 一千到八千次，然后断开，合成器忙碌 0.45 / 1.43 / 5.25 / 20.33 ms；八倍对象、四十五倍时间。我核了代码，路径要修一处细节：`ColorManagement.cpp:71` 里这个对象的 destroy 请求只打一行 TRACE（日志自己写着 `generated default`），对象不收；真正回收在同文件 :231 的 `setOnDestroy` → `destroyResource(this)`，而 `destroyResource(CColorManager*)` 在 :916 用 `std::erase_if` 扫整个 `m_managers`。所以是「客户端活着时一直堆，退出时一次清、每清一个扫一遍表」。main 同形（:71 与 :957），没有护栏；`isClientCMAware()` 也在扫这张表。计时是他自报的，我没在真合成器上复跑。</span><span class="bi en">What Sky-pluh reported at 22:23 on 24 December does not read like a performance bug — closing a program freezes the desktop while the audio keeps going. He turned it into numbers with a fifty-line C program: bind and destroy `wp_color_manager_v1` between one and eight thousand times in one client, then disconnect, and the compositor stays busy for 0.45, 1.43, 5.25 and 20.33 ms — eight times the objects, forty-five times the time. The code confirms the shape, with one correction to his path: the destroy request at `ColorManagement.cpp:71` only writes a TRACE line (the message says `generated default`) and keeps the wrapper; reclamation happens at :231 in `setOnDestroy` through `destroyResource(this)`, and `destroyResource(CColorManager*)` at :916 runs `std::erase_if` over the whole `m_managers` vector. So the pile grows while the client lives, and the exit sweep pays one full scan per object. Main matches (:71 and :957) with no guard, and `isClientCMAware()` walks the same vector. The timings are the reporter&#39;s own; I did not re-run them on a compositor.</span></p>
+        <span class="tag">#performance</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">03</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17322" target="_blank" rel="noopener"><span class="bi zh">reload 里再调 reload，插件装卸自己打转</span><span class="bi en">reload calling reload while plugin load and unload chase each other</span></a></h3>
+        <p><span class="bi zh">JustRisu 12-24 17:59 给出了一条能崩会话的配置：`CConfigManager::handlePluginLoads()`（main `src/config/lua/ConfigManager.cpp:1127-1138`）在 `updateConfigPlugins()` 报 changed 时直接 `reload()`，没有深度限制，而 `reload()` 走完又进 `postConfigReload()` → `handlePluginLoads()`。死循环的燃料来自 `updateConfigPlugins()`（`PluginSystem.cpp:228-269`）的比较规则：本次配置声明的插件表和上一次不一致就动一次，装也 changed、卸也 changed。`hl.plugin.load()` 被 `hl.get_loaded_plugins()` 包成「没装才装」时，装/卸交替，每轮加一层栈，最后在 lua 的 pcall 里爆掉（回溯里 `#59 guardedPCall`、`#61 handlePluginLoads`）。我核了 main 的同一段，与 0.57.2 一字不差。帖子 18:00 被格式机器人 strike 1/3 关掉，缺的是模板里的确认勾选，不是维护者的判断。</span><span class="bi en">At 17:59 on 24 December, JustRisu posted a config that crashes the session: `CConfigManager::handlePluginLoads()` (main `src/config/lua/ConfigManager.cpp:1127-1138`) calls `reload()` whenever `updateConfigPlugins()` reports a change, with no depth limit, and `reload()` finishes by entering `postConfigReload()`, which calls `handlePluginLoads()` again. The fuel comes from the comparison rule inside `updateConfigPlugins()` (`PluginSystem.cpp:228-269`): if the plugin list declared by this parse differs from the previous one something moves, and a load counts as a change exactly as much as an unload. Guard `hl.plugin.load()` with `hl.get_loaded_plugins()` and the two alternate, one stack frame per round, until the Lua pcall gives out (the stack shows `#59 guardedPCall` and `#61 handlePluginLoads`). The same block on main is identical to 0.57.2. The format robot closed the post at 18:00 with strike 1/3 for a missing acknowledgement checkbox — not a maintainer verdict.</span></p>
+        <span class="tag">#plugins</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">04</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17322" target="_blank" rel="noopener"><span class="bi zh">给写配置的人：别用 get_loaded_plugins 包 plugin.load</span><span class="bi en">For config authors: do not guard plugin.load with get_loaded_plugins</span></a></h3>
+        <p><span class="bi zh">这条报告最直接的用处不在代码侧，而在配置侧。`hl.plugin.load()` 是声明式的：配置里出现就装上，不出现就在下一次 reload 被卸掉。把它包在 `if not loaded then` 里，就等于让「声明」随状态变化——已装时那句不执行，声明表看起来空了，插件被卸；卸掉之后条件又成立，再装。于是同一份配置在两次 reload 之间给出两个相反的声明，而这是当前实现唯一需要的燃料。结论很硬：在 0.57.2 与今天的 main 上，条件式 load 都会把 reload 变成死循环，正确的写法是让 load 的调用在每次 reload 时保持一致（无条件写，或者用不随运行时状态变化的条件）。真要从代码侧修，需要的是 `handlePluginLoads()` 的深度护栏加一条配置错误提示——那是报告里写的期望行为，不是已经实现的东西，别当成现成开关。</span><span class="bi en">The most useful part of this report is on the config side, not the code side. `hl.plugin.load()` is declarative: present in the config means loaded, absent on the next reload means unloaded. Wrapping it in `if not loaded then` makes the declaration depend on runtime state — when the plugin is loaded the call does not run, so the declared list looks empty and the plugin is unloaded; once unloaded the condition holds again and it comes back. The same config thereby declares two opposite things on consecutive reloads, and that is all the current implementation needs to keep going. The conclusion is blunt: on 0.57.2 and on today&#39;s main, a conditional load turns reload into an infinite loop, and the safe form keeps the call identical on every reload — unconditional, or gated on something that does not change with runtime state. A code-side fix still needs a depth guard in `handlePluginLoads()` plus a config error in the overlay; that is what the report asks for, not something that exists today.</span></p>
+        <span class="tag">#lua-migration</span>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="edition-full" id="ed-2026-12-24">
   <header class="edition-full-head">
     <div class="mono">ED. 016 <span class="dot">·</span> 2026-12-24</div>

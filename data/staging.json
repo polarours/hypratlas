@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "generated_at": "2026-12-24T00:01:18Z",
+ "date": "2026-12-25",
+ "generated_at": "2026-12-25T00:01:41Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,164 +9,59 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 101,
+ "dropped_older_than_window": 102,
  "items": [
   {
-   "id": "gh-discussion-13784",
+   "id": "gh-discussion-17324",
    "kind": "discussion",
-   "number": 13784,
-   "title": "Cannot change laptop screen brightness when HDR is enabled",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/13784",
+   "number": 17324,
+   "title": "Hyprland freeze/stutter due to wp_color_manager_v1 cleanup",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17324",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-03-19T17:07:42Z",
-   "updated_at": "2026-12-23T20:32:03Z",
-   "category": "Bugs - Renderer",
+   "created_at": "2026-12-24T22:23:19Z",
+   "updated_at": "2026-12-24T22:23:19Z",
+   "category": "Bugs - Performance",
    "answered": false,
-   "comments": 3,
+   "comments": 0,
    "tags": [
-    "monitors",
     "performance"
    ],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17311",
+   "id": "gh-discussion-17322",
    "kind": "discussion",
-   "number": 17311,
-   "title": "ICC profile darkens dark tones on sRGB output",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17311",
+   "number": 17322,
+   "title": "SIGSEGV (stack overflow) via infinite reload() recursion in CConfigManager::handlePluginLoads() when hl.plugin.load() is called conditionally",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17322",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-23T10:46:34Z",
-   "updated_at": "2026-12-23T14:47:56Z",
-   "category": "Bugs - Renderer",
+   "created_at": "2026-12-24T17:59:51Z",
+   "updated_at": "2026-12-24T18:00:10Z",
+   "category": "Bugs - Crashes",
    "answered": false,
    "comments": 2,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17313",
-   "kind": "discussion",
-   "number": 17313,
-   "title": "when foot is full screen and IME is Zhuyin candidate window won't show.",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17313",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-23T14:23:58Z",
-   "updated_at": "2026-12-23T14:23:58Z",
-   "category": "Bugs - Renderer",
-   "answered": false,
-   "comments": 0,
    "tags": [
-    "monitors"
+    "lua-migration",
+    "plugins"
    ],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17310",
+   "id": "gh-discussion-16835",
    "kind": "discussion",
-   "number": 17310,
-   "title": "Swap workspace IDs dispatcher",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17310",
+   "number": 16835,
+   "title": "When moving window across monitors with mouse, It will not be placed in the new monitor unless half the window is across the border.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16835",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-23T08:31:32Z",
-   "updated_at": "2026-12-23T08:43:09Z",
-   "category": "Feature requests - Config",
+   "created_at": "2026-11-03T20:36:13Z",
+   "updated_at": "2026-12-24T13:51:30Z",
+   "category": "Bugs - Window management",
    "answered": false,
    "comments": 1,
    "tags": [
-    "workspaces"
+    "monitors",
+    "input"
    ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-16751",
-   "kind": "discussion",
-   "number": 16751,
-   "title": "0.57.0: internal panel freezes on hybrid Intel + NVIDIA laptop (NVIDIA renders, eDP on i915), \"Cannot commit when a page-flip is awaiting\"",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/16751",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-10-30T23:32:24Z",
-   "updated_at": "2026-12-23T08:26:22Z",
-   "category": "Bugs - DRM",
-   "answered": false,
-   "comments": 4,
-   "tags": [
-    "nvidia",
-    "performance"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17309",
-   "kind": "discussion",
-   "number": 17309,
-   "title": "Cursor disappearing after DPMS restarting the monitor",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17309",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-23T07:53:20Z",
-   "updated_at": "2026-12-23T07:53:20Z",
-   "category": "Bugs - DRM",
-   "answered": false,
-   "comments": 0,
-   "tags": [
-    "monitors"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17307",
-   "kind": "discussion",
-   "number": 17307,
-   "title": "Restarting systemd-logind leaves the running Hyprland unreachable",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17307",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-23T00:29:27Z",
-   "updated_at": "2026-12-23T00:29:42Z",
-   "category": "Bugs - Other",
-   "answered": false,
-   "comments": 2,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "wiki-b557374b",
-   "kind": "wiki",
-   "title": "configuring/core: document XDG_CONFIG_DIRS and HYPRLAND_CONFIG (#1740)",
-   "url": "https://github.com/hyprwm/hyprland-wiki/commit/b557374bff4633fb168f961483529440020d1de3",
-   "source": "hyprwm/hyprland-wiki/commits",
-   "published": "2026-12-23",
-   "author": "fazzi",
-   "tags": [
-    "hyprland"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "wiki-41bd8bf0",
-   "kind": "wiki",
-   "title": "Configuring/Binds/Mouse: fix missing '=' in hl.config example (#1743)",
-   "url": "https://github.com/hyprwm/hyprland-wiki/commit/41bd8bf0bce090ff8ce5d3a11c480896ddc0608d",
-   "source": "hyprwm/hyprland-wiki/commits",
-   "published": "2026-12-23",
-   "author": "Shults Bogdan",
-   "tags": [
-    "hyprland"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17173",
-   "kind": "discussion",
-   "number": 17173,
-   "title": "2026 Hyprland year in numbers and charts",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17173",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-06T16:18:44Z",
-   "updated_at": "2026-12-21T15:52:50Z",
-   "category": "Show and tell",
-   "answered": false,
-   "comments": 0,
-   "tags": [],
    "needs_summary": true
   }
  ],

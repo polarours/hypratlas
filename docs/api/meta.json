@@ -1,15 +1,16 @@
 {
  "site": "HyprAtlas",
- "generated_at": "2026-12-24T08:18:14.466469+08:00",
+ "generated_at": "2026-12-25T08:11:58.447095+08:00",
  "counts": {
-  "entries": 158,
-  "threads": 135,
+  "entries": 161,
+  "threads": 138,
   "configs": 10,
-  "editions": 16,
+  "editions": 17,
   "lua": 6,
   "legacy": 4
  },
  "editions": [
+  "2026-12-25",
   "2026-12-24",
   "2026-12-23",
   "2026-12-22",

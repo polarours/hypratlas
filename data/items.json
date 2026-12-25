@@ -3825,5 +3825,88 @@
     },
     "first_seen": "2026-12-24",
     "last_checked": "2026-12-24"
+  },
+  {
+    "id": "gh-discussion-16835",
+    "kind": "discussion",
+    "number": 16835,
+    "title": "When moving window across monitors with mouse, It will not be placed in the new monitor unless half the window is across the border.",
+    "title_zh": "拖窗口跨屏要过半：判屏看的是窗口中心点，不是鼠标",
+    "summary_zh": "这条 11-03 开的帖在 12-24 13:51 被 vaxerski 用一句 PR 链接推进并关掉：PR #17320「drag: follow the cursor when picking a moved window's monitor」当天 22:31Z 合入 main。报告人的环境是 dwindle 布局、`binds.drag_center_window = false`，用 `hl.dsp.window.drag()` 配合鼠标拖窗口；同一块屏内窗口跟着鼠标走，跨屏却要窗口过半才换。原因在 `src/layout/supplementary/DragController.cpp` 的 `CDragStateController::mouseMove()`：0.57.2 在 :482-484 拿 `DRAGGINGTARGET->position().middle()` 当判屏点，再用 `State::monitorState()->query().vec(...)` 查这个点落在哪块显示器——窗口中心翻过边界之前，查到的永远是旧屏，于是表现成「必须推过半」。PR 改的就是这几行：拖动（`m_dragMode == MBIND_MOVE`）时判屏点换成鼠标位置，缩放仍用窗口中心（main :502-505），并补了一个双 headless 输出的 hyprtester 用例 `dragAcrossMonitorsFollowsCursor`，用 `/dispatch hl.dsp.cursor.move(...)` 配合插件点击驱动拖动。范围要说清：最新 tag 还是 v0.57.2（2026-11-09），合入的 `db4fc6a` 比它领先 573 个提交，所以 0.57.2 用户仍要照旧把窗口推过半，或者等下一个版本。帖子没有 `answered` 标志，但维护者给的链接已经在当天合入，按源里的结论记 `fixed`。",
+    "summary_en": "Opened on 3 November, this thread was moved forward and closed on 24 December at 13:51 by vaxerski with a single link: PR #17320, \"drag: follow the cursor when picking a moved window's monitor\", merged into main the same day at 22:31Z. The reporter runs dwindle with `binds.drag_center_window = false` and drags windows by mouse through `hl.dsp.window.drag()`; inside one monitor the window follows the pointer, but crossing monitors demands more than half the window before the switch happens. The cause is in `CDragStateController::mouseMove()` in `src/layout/supplementary/DragController.cpp`: v0.57.2 takes `DRAGGINGTARGET->position().middle()` as the reference point at :482-484 and asks `State::monitorState()->query().vec(...)` which display that point lands on, so until the window's centre crosses the border the query keeps returning the old monitor — which reads as needing to push it halfway. The PR changes exactly those lines: while dragging (`m_dragMode == MBIND_MOVE`) the reference becomes the mouse position, resizing keeps using the centre (main :502-505), and a hyprtester case `dragAcrossMonitorsFollowsCursor` drives a drag across two headless outputs with `/dispatch hl.dsp.cursor.move(...)` and plugin clicks. The scope matters: the newest tag is still v0.57.2 (2026-11-09) and the merged `db4fc6a` sits 573 commits ahead of it, so anyone on 0.57.2 still pushes the window across by hand or waits for the next release. The thread carries no `answered` flag, but the maintainer's link had already merged, so the entry is `fixed`.",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/16835",
+    "source": "hyprwm/Hyprland/discussions",
+    "tags": [
+      "monitors",
+      "window-management",
+      "drag"
+    ],
+    "status": "fixed",
+    "affected_version": "main (post-0.57.2)",
+    "updated_at": "2026-12-24T13:51:30Z",
+    "first_seen": "2026-12-25",
+    "last_checked": "2026-12-25",
+    "meta": {
+      "author": "AmerusTheMan",
+      "discussion": 16835,
+      "comments": 1,
+      "upvotes": 6,
+      "fixed_by": "https://github.com/hyprwm/Hyprland/pull/17320",
+      "merge_commit": "db4fc6a7f60919b31078c95eb262dc80be284bc1"
+    }
+  },
+  {
+    "id": "gh-discussion-17324",
+    "kind": "discussion",
+    "number": 17324,
+    "title": "Hyprland freeze/stutter due to wp_color_manager_v1 cleanup",
+    "title_zh": "反复建删 wp_color_manager_v1，会把合成器的退出清理变成 O(n²)",
+    "summary_zh": "12-24 22:23，Sky-pluh 在 0.57.2 上报了一个少见的性能问题：他自己写的程序一关，整个桌面冻住一阵——音频还在放，键鼠和画面全停，只能等很久或者断电。他写了一个五十行的 C 程序来量：在同一个客户端里反复 bind 和 destroy `wp_color_manager_v1`，然后断开连接，测合成器忙碌多久；1000、2000、4000、8000 个对象分别是 0.45、1.43、5.25、20.33 ms——八倍对象换来四十五倍时间，明显超线性。我按他指的位置核了代码，方向是对的，具体路径要补一句：v0.57.2 `src/protocols/ColorManagement.cpp:71` 里这个 manager 的 destroy 请求交给生成代码的默认处理，只打一行 TRACE 日志（日志文本自己就写着 `generated default`），对象本身不收；对象真正被丢掉是在同文件 :231 的 `setOnDestroy(... destroyResource(this))`，而 `destroyResource(CColorManager*)` 在 :916 用 `std::erase_if` 扫整个 `m_managers` 向量。于是客户端活着期间每一对建/删都在 `m_managers` 里留下一个包装对象，等它断开时 wayland 一次性销毁这些 resource，每次销毁触发一次全表扫描，总代价是 n 个对象 × n 次扫描。main 上同一处一模一样（:71 的日志、:957 的 erase_if），没有护栏；顺带 `isClientCMAware()` 也是线性扫这个向量，堆越大每次调用越慢。报告人明确写了「代码位置是 AI 找到的，报告是自己写的」，那组计时是自报数据，我没条件在真合成器上复跑，所以这条的可复现性来自他附的测试程序，不是我实测。status 记 `open`：四小时、零回复、也无人复现。",
+    "summary_en": "At 22:23 on 24 December, Sky-pluh reported an unusual performance problem on 0.57.2: closing a program of his own freezes the whole desktop for a while — audio keeps playing, the pointer and the picture stop dead, and the only ways out are waiting a long time or cutting the power. He wrote a fifty-line C program to measure it: bind and destroy `wp_color_manager_v1` repeatedly inside one client, then disconnect, and time how long the compositor stays busy. For 1000, 2000, 4000 and 8000 objects the numbers are 0.45, 1.43, 5.25 and 20.33 ms — eight times the objects for forty-five times the time, clearly superlinear. Checking the code where he points, the shape holds, though the exact path needs one correction: in v0.57.2, the destroy request for this manager at `src/protocols/ColorManagement.cpp:71` is answered by the generated default, which only writes one TRACE line (the message itself says `generated default`) and does not release the wrapper; the wrapper is finally dropped by `setOnDestroy(... destroyResource(this))` at :231, and `destroyResource(CColorManager*)` at :916 runs an `std::erase_if` across the whole `m_managers` vector. So every bind/destroy pair a live client performs leaves a wrapper in `m_managers`, and when the client goes away wayland tears down those resources one by one, each teardown scanning the full vector — n objects, n scans. Main is identical in both places (:71 and :957) with no guard, and `isClientCMAware()` also walks that vector linearly, so the larger the pile the slower every call. The reporter states plainly that the code location was found by an AI and the report written by himself; the timings are his own measurements, which I cannot reproduce without running a compositor, so reproducibility rests on the test program he attached rather than on my own run. Filed as `open`: four hours old, no replies, nobody has reproduced it.",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17324",
+    "source": "hyprwm/Hyprland/discussions",
+    "tags": [
+      "performance",
+      "protocols",
+      "color-management"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2, main",
+    "first_seen": "2026-12-25",
+    "last_checked": "2026-12-25",
+    "meta": {
+      "author": "Sky-pluh",
+      "discussion": 17324,
+      "comments": 0,
+      "upvotes": 1,
+      "ai_disclosure": "code location found by AI, report written by the reporter"
+    }
+  },
+  {
+    "id": "gh-discussion-17322",
+    "kind": "discussion",
+    "number": 17322,
+    "title": "SIGSEGV (stack overflow) via infinite reload() recursion in CConfigManager::handlePluginLoads() when hl.plugin.load() is called conditionally",
+    "title_zh": "条件式 hl.plugin.load() 会让 reload 自己套自己，栈溢出崩掉合成器",
+    "summary_zh": "12-24 17:59，JustRisu 报：0.57.2（`11cbc6c`）与 main（`ce64f81`）都能被一段十几行的 Lua 打到 SIGSEGV，栈里是 `liblua` 一路递归。路径是 `CConfigManager::handlePluginLoads()`（main `src/config/lua/ConfigManager.cpp:1127-1138`，0.57.2 :1093）：`Plugins::system()->updateConfigPlugins(...)` 只要报 `pluginsChanged` 就直接 `reload()`，没有深度计数或次数上限；而 `reload()` 走到 `postConfigReload()` 又调 `handlePluginLoads()`，闭环成立。真正让它无限打转的是 `updateConfigPlugins()`（`src/plugins/PluginSystem.cpp:228-269`）：它把本次配置里声明的插件列表和上一次比较，表里没有的卸载、表里有而没装的装，任一都置 changed。于是当 `hl.plugin.load()` 被 `hl.get_loaded_plugins()` 包成「没装才装」时，装与卸交替发生：第一次 reload 装上插件 → changed；第二次配置里那句 load 不再执行（已装）→ 声明表变空 → 卸载 → changed；第三次又装回 → 无限往返，每一轮多一层 C++ 栈，直到 lua 的 pcall 爆掉。作者附了最小复现、缩写的栈帧（`#59 guardedPCall`、`#61 handlePluginLoads`）和期望行为：把 reload 递归限到一到两层，报配置错误而不是崩会话。我核了 main 的同一段，逻辑与 0.57.2 一字不差，没有护栏。它当天 18:00 就被格式机器人以 strike 1/3 自动关掉，机器人只说「Discussion format is NOT optional!」——正文里确实没有其他帖都有的那段「I acknowledge that」勾选，所以这多半是机器判格式，不是维护者驳回。给配置作者的实用结论：当前代码下，用 `hl.get_loaded_plugins()` 包住 `hl.plugin.load()` 等于在配置里埋了一个死循环；要按需装插件，就得让 load 的调用在每次 reload 时保持一致，或者干脆无条件写。",
+    "summary_en": "At 17:59 on 24 December, JustRisu reported that a dozen lines of Lua can drive the compositor into SIGSEGV on both 0.57.2 (`11cbc6c`) and main (`ce64f81`), with `liblua` frames all the way down the stack. The path runs through `CConfigManager::handlePluginLoads()` (main `src/config/lua/ConfigManager.cpp:1127-1138`, v0.57.2 :1093): as soon as `Plugins::system()->updateConfigPlugins(...)` reports `pluginsChanged` it calls `reload()` with no depth counter and no iteration cap, and `reload()` reaches `postConfigReload()`, which calls `handlePluginLoads()` again — the loop is closed. What makes it spin forever is the comparison inside `updateConfigPlugins()` (`src/plugins/PluginSystem.cpp:228-269`): it diffs the plugin list declared by this parse against the previous one, unloading anything no longer listed and loading anything listed but not yet loaded, setting changed either way. So when `hl.plugin.load()` is guarded by `hl.get_loaded_plugins()` to run only when the plugin is absent, load and unload alternate: the first reload loads it and reports changed; the second parse sees it already loaded, skips the call, declares an empty list, and unloads it, reporting changed again; the third loads it back, and the cycle repeats, adding one C++ frame per round until the Lua pcall overflows. The reporter attaches a minimal reproducer, an abbreviated stack (`#59 guardedPCall`, `#61 handlePluginLoads`) and the behaviour he expects: cap the recursion at one or two levels and show a config error instead of crashing the session. Checking the same block on main, the logic is identical to 0.57.2 and no guard has been added. The post was auto-closed by the format robot at 18:00 with strike 1/3 and the line \"Discussion format is NOT optional!\"; the body genuinely lacks the acknowledgement checkboxes every other template carries, so this looks like a format-bot judgement rather than a maintainer rejection. The practical rule for config authors: under today's code, wrapping `hl.plugin.load()` in a `hl.get_loaded_plugins()` test plants an infinite loop in the config; if the load has to be conditional, the call must be stable across reloads or written unconditionally.",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17322",
+    "source": "hyprwm/Hyprland/discussions",
+    "tags": [
+      "lua-migration",
+      "plugins",
+      "crashes"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2, main",
+    "first_seen": "2026-12-25",
+    "last_checked": "2026-12-25",
+    "meta": {
+      "author": "JustRisu",
+      "discussion": 17322,
+      "comments": 2,
+      "upvotes": 1,
+      "closed_by": "format bot (strike 1)"
+    }
   }
 ]

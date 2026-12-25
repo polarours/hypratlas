@@ -1,0 +1,146 @@
+[
+ {
+  "id": "wiki-b557374b",
+  "kind": "wiki",
+  "title": "configuring/core: document XDG_CONFIG_DIRS and HYPRLAND_CONFIG (#1740)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/b557374bff4633fb168f961483529440020d1de3",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-23",
+  "author": "fazzi",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-41bd8bf0",
+  "kind": "wiki",
+  "title": "Configuring/Binds/Mouse: fix missing '=' in hl.config example (#1743)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/41bd8bf0bce090ff8ce5d3a11c480896ddc0608d",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-23",
+  "author": "Shults Bogdan",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-ed87e1df",
+  "kind": "wiki",
+  "title": "Useful Utilities/Clipboard Managers: update cursor-clip commands (#1741)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/ed87e1dfd36e962c3815e22bb39935c1e2828c20",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-22",
+  "author": "Zenvidu",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-bb9e9355",
+  "kind": "wiki",
+  "title": "config-options: remove experimental.wp_cm_1_2 (#1742)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/bb9e935510ddeb983ae5b64eb3756d3eb94eea76",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-19",
+  "author": "fazzi",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-27783e78",
+  "kind": "wiki",
+  "title": "docs(core): fix typos in Lua error behavior section (#1739)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/27783e787872cdfd22bec19c2ce0d405ad3728a7",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-18",
+  "author": "HARISH V",
+  "tags": [
+   "lua-migration"
+  ]
+ },
+ {
+  "id": "wiki-e0f3892f",
+  "kind": "wiki",
+  "title": "rules/window-rules: document shortcuts_inhibit (#1702)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/e0f3892f2265e892204f9ec2d89dd9580e4949d9",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-16",
+  "author": "Dregu",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-cdf111e0",
+  "kind": "wiki",
+  "title": "hyprlauncher: add missing configuration fields (#1736)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/cdf111e01d7f8d4b582e6c70012f7abbc7ec4db4",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-16",
+  "author": "davc0n",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-54c7cd39",
+  "kind": "wiki",
+  "title": "Nix/configuring-hyprland-with-hjem: add missing semicolon (#1735)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/54c7cd394a1069c48ca8ae1e0e6c24af1c059937",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-13",
+  "author": "Akiko",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-fc8390bf",
+  "kind": "wiki",
+  "title": "getting-started/installation: add libcanberra to Arch build deps (#1733)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/fc8390bf7e89e3aa40a44acff63d276bde426ff6",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-10",
+  "author": "deadly",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-29cb33fd",
+  "kind": "wiki",
+  "title": "configuring,ecosystem,nix,...: remove commented out uwsm, random todo's and outdated info (#1728)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/29cb33fdd658930088850377a14ddf7f977fd857",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-09",
+  "author": "Wabar",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-748caad2",
+  "kind": "wiki",
+  "title": "getting-started/installation: fix build order (#1731)",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/748caad291294004333c2457f52d8795762a12b0",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-09",
+  "author": "nnra",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-5a32de67",
+  "kind": "wiki",
+  "title": "Nix/Cachix: drop trusted-{substituters,users}, as they are useless",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/5a32de6750b7dfaa6fad96a2b5c0acb999d30e14",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2026-12-09",
+  "author": "Mihai Fufezan",
+  "tags": [
+   "hyprland"
+  ]
+ }
+]
