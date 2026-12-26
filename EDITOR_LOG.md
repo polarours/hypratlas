@@ -19,3 +19,4 @@ One line per edition. Factual counts only; corrections are noted in the edition 
 2026-12-23 · 8 new items · 0 new configs · 6 highlights · source failures: none (skipped #17173: the body is an image with no text)
 2026-12-24 · 9 new items · 0 new configs · 6 highlights · source failures: none (skipped #17173 again: body is a single dash, no replies)
 2026-12-25 · 3 new items · 0 new configs · 4 highlights · source failures: none
+2026-12-26 · 3 new items · 0 new configs · 3 highlights · source failures: none

@@ -22,7 +22,7 @@
   "kind_zh": "公告",
   "kind_en": "Announcement",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "release-v0.55.3",
@@ -47,7 +47,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "release-v0.56.0",
@@ -72,7 +72,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "release-v0.57.0",
@@ -98,7 +98,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "release-v0.57.2",
@@ -124,7 +124,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-issue-8424",
@@ -151,7 +151,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-issue-10515",
@@ -179,7 +179,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-issue-16883",
@@ -207,7 +207,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-issue-17066",
@@ -235,7 +235,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-issue-16783",
@@ -263,7 +263,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-issue-17126",
@@ -291,7 +291,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17199",
@@ -319,7 +319,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17183",
@@ -346,7 +346,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17171",
@@ -373,7 +373,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17185",
@@ -400,7 +400,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17175",
@@ -427,7 +427,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17035",
@@ -454,7 +454,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17200",
@@ -484,7 +484,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-15590",
@@ -514,7 +514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-1583",
@@ -544,7 +544,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-2163",
@@ -574,7 +574,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-2089",
@@ -602,7 +602,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-2157",
@@ -629,7 +629,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-2164",
@@ -657,7 +657,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-2156",
@@ -685,7 +685,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-2152",
@@ -712,7 +712,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "forum-2161",
@@ -740,7 +740,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "wiki-b414d710",
@@ -767,7 +767,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "wiki-c749e445",
@@ -794,7 +794,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "wiki-bd104c02",
@@ -821,7 +821,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "first_seen": "2026-12-10",
@@ -850,7 +850,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -879,7 +879,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -908,7 +908,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -939,7 +939,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -968,7 +968,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -996,7 +996,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -1024,7 +1024,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -1053,7 +1053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -1081,7 +1081,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -1109,7 +1109,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "first_seen": "2026-12-10",
@@ -1136,7 +1136,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "first_seen": "2026-12-10",
@@ -1164,7 +1164,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "first_seen": "2026-12-10",
@@ -1191,7 +1191,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 16
+  "ago": 17
  },
  {
   "first_seen": "2026-12-10",
@@ -1219,7 +1219,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-08",
-  "ago": 17
+  "ago": 18
  },
  {
   "first_seen": "2026-12-10",
@@ -1250,7 +1250,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-10",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-17213",
@@ -1281,7 +1281,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17016",
@@ -1310,7 +1310,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17215",
@@ -1341,7 +1341,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17216",
@@ -1369,7 +1369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-16586",
@@ -1399,7 +1399,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17212",
@@ -1430,7 +1430,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17211",
@@ -1460,7 +1460,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-16765",
@@ -1487,7 +1487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-12789",
@@ -1514,7 +1514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "forum-2199",
@@ -1543,7 +1543,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "wiki-fc8390bf",
@@ -1570,7 +1570,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "wiki-24888582",
@@ -1597,7 +1597,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "wiki-8e5b9d90",
@@ -1626,7 +1626,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-16801",
@@ -1656,7 +1656,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-16780",
@@ -1684,7 +1684,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17217",
@@ -1712,7 +1712,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-issue-12485",
@@ -1746,7 +1746,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-12591",
@@ -1777,7 +1777,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17209",
@@ -1805,7 +1805,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17201",
@@ -1835,7 +1835,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17210",
@@ -1862,7 +1862,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17207",
@@ -1890,7 +1890,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-16593",
@@ -1919,7 +1919,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-13150",
@@ -1948,7 +1948,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17230",
@@ -1978,7 +1978,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-14964",
@@ -2001,7 +2001,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17227",
@@ -2030,7 +2030,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-10092",
@@ -2053,7 +2053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-15220",
@@ -2076,7 +2076,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17226",
@@ -2100,7 +2100,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17225",
@@ -2128,7 +2128,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17224",
@@ -2156,7 +2156,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-12474",
@@ -2180,7 +2180,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17242",
@@ -2208,7 +2208,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-11883",
@@ -2238,7 +2238,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-13838",
@@ -2267,7 +2267,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17235",
@@ -2296,7 +2296,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17002",
@@ -2329,7 +2329,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-16858",
@@ -2362,7 +2362,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17237",
@@ -2393,7 +2393,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17222",
@@ -2426,7 +2426,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17233",
@@ -2457,7 +2457,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-14116",
@@ -2487,7 +2487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "wiki-54c7cd39",
@@ -2516,7 +2516,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-13",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17256",
@@ -2549,7 +2549,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17255",
@@ -2578,7 +2578,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-issue-15883",
@@ -2608,7 +2608,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17246",
@@ -2640,7 +2640,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17244",
@@ -2672,7 +2672,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-16607",
@@ -2703,7 +2703,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-13336",
@@ -2735,7 +2735,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17234",
@@ -2765,7 +2765,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-11744",
@@ -2797,7 +2797,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17263",
@@ -2828,7 +2828,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-16720",
@@ -2861,7 +2861,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17258",
@@ -2893,7 +2893,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-14723",
@@ -2925,7 +2925,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "forum-2177",
@@ -2957,7 +2957,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-16",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17272",
@@ -2989,7 +2989,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17270",
@@ -3020,7 +3020,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17271",
@@ -3048,7 +3048,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17265",
@@ -3078,7 +3078,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-16211",
@@ -3111,7 +3111,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17266",
@@ -3144,7 +3144,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "wiki-e0f3892f",
@@ -3175,7 +3175,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "wiki-cdf111e0",
@@ -3206,7 +3206,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "forum-2201",
@@ -3235,7 +3235,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17276",
@@ -3266,7 +3266,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17277",
@@ -3298,7 +3298,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17278",
@@ -3331,7 +3331,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17275",
@@ -3361,7 +3361,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17274",
@@ -3394,7 +3394,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17078",
@@ -3425,7 +3425,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-issue-16623",
@@ -3460,7 +3460,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-16942",
@@ -3493,7 +3493,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "wiki-27783e78",
@@ -3522,7 +3522,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-18",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-13428",
@@ -3557,7 +3557,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-issue-16466",
@@ -3594,7 +3594,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-19",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-16360",
@@ -3630,7 +3630,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17283",
@@ -3662,7 +3662,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-20",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17280",
@@ -3693,7 +3693,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-20",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17281",
@@ -3726,7 +3726,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "wiki-bb9e9355",
@@ -3758,7 +3758,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-19",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17291",
@@ -3794,7 +3794,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17292",
@@ -3828,7 +3828,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17293",
@@ -3867,7 +3867,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-12494",
@@ -3900,7 +3900,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-11984",
@@ -3936,7 +3936,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-issue-9064",
@@ -3974,7 +3974,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17297",
@@ -4007,7 +4007,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-13243",
@@ -4040,7 +4040,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-11406",
@@ -4074,7 +4074,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-15484",
@@ -4107,7 +4107,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17298",
@@ -4138,7 +4138,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17299",
@@ -4169,7 +4169,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "forum-2202",
@@ -4200,7 +4200,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-issue-17306",
@@ -4234,7 +4234,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17302",
@@ -4266,7 +4266,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17303",
@@ -4298,7 +4298,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-issue-11462",
@@ -4336,7 +4336,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-11472",
@@ -4369,7 +4369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "forum-2158",
@@ -4402,7 +4402,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "wiki-ed87e1df",
@@ -4433,7 +4433,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-22",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17295",
@@ -4465,7 +4465,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-13784",
@@ -4501,7 +4501,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17311",
@@ -4535,7 +4535,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17313",
@@ -4573,7 +4573,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17310",
@@ -4606,7 +4606,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-16751",
@@ -4641,7 +4641,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17309",
@@ -4674,7 +4674,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-17307",
@@ -4710,7 +4710,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "wiki-b557374b",
@@ -4741,7 +4741,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "wiki-41bd8bf0",
@@ -4772,7 +4772,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-23",
-  "ago": 2
+  "ago": 3
  },
  {
   "id": "gh-discussion-16835",
@@ -4807,7 +4807,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-24",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17324",
@@ -4840,7 +4840,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-25",
-  "ago": 0
+  "ago": 1
  },
  {
   "id": "gh-discussion-17322",
@@ -4873,6 +4873,117 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-25",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-17329",
+  "kind": "discussion",
+  "number": 17329,
+  "title": "Resizing a floating window by its border takes focus from a stay_focused window",
+  "title_zh": "拖浮窗边框缩放，会把键盘焦点从 stay_focused 的窗口抢走",
+  "summary_zh": "12-25 20:12（HKT 12-26 04:12），DrLk 在 0.57.2 上报：给游戏窗口加了 `stay_focused = true`，然后拖边缩放叠在它上面的 Firefox PiP 浮窗，键盘焦点就跑到 PiP 上，游戏再也收不到按键。他的配置是 `general.resize_on_border = true`、`input.follow_mouse = 2`，PiP 上 `float` 加 `pin`。wiki 对这条规则的原话是「Forces focus on the window as long as it's visible」（`content/configuring/core/rules/window-rules.md`），他就是照这句判断这是 bug 的。 我核了代码，0.57.2 与 main 都能对上，而且这不是配置写错——是两段代码各自绕开了这条规则。 其一，规则本身几乎没有读者。`stay_focused` 从 window rule 解析进 `m_ruleApplicator->stayFocused()`（`src/desktop/rule/windowRule/WindowRuleApplicator.cpp` 的 `WINDOW_RULE_EFFECT_STAY_FOCUSED` 分支），但全仓唯一读它的地方是 `CViewQuery::forceFocusWindow()`（`src/desktop/state/ViewQuery.cpp`），按「mapped、接受输入、在可见工作区上有 `stayFocused()`」逐窗筛出那一只窗口。这个选择器真正影响焦点的路径只有鼠标 hover 一处：`src/input/InputManager.cpp` 先取 `forcedFocus = m_forcedFocus.lock()`，空了才 `query().forceFocus().runWindow()`，而后面挂着的条件是 `if (forcedFocus && !foundSurface)` —— 只要光标下面压着任何 surface，强制焦点就整个不生效。PiP 正压在光标下面，`foundSurface` 非空，规则这一轮等于没参与。 其二，拖边缩放根本不问规则。`processMouseDownNormal` 里那段「点边框触发缩放」（`BORDER_GRAB_AREA = general:border_size + general:extend_border_grab_area`）一命中 grab 区就 `Layout::mgr()->beginDragTarget(w->layoutTarget(), MBIND_RESIZE)` 随后 `return`，把后面的普通点击与焦点处理整段跳过；而 `CDragStateController::dragBegin()`（`src/layout/supplementary/DragController.cpp`）无条件地 `Desktop::focusState()->rawWindowFocus(DRAGGINGTARGET->window(), FOCUS_REASON_DESKTOP_STATE_CHANGE)` 再 `windowState()->raise(...)`。rawWindowFocus 就是绕过规则的那条入口，DragController 里一次 stay_focused 的检查也没有，0.57.2 与 main 这一块一字不差。 所以症状不是偶发：规则只在不压任何 surface 的空地上才起作用，一旦缩放走的是 dragBegin，焦点必然被改写。帖子里只有一票点赞、零回复，我先记 `open`，没把报告人的自述当已确认的缺陷登记。",
+  "summary_en": "At 20:12Z on 25 December, DrLk reported on 0.57.2 that a game window with `stay_focused = true` loses the keyboard to a Firefox PiP window the moment he drags that PiP's border to resize it. His setup is `general.resize_on_border = true`, `input.follow_mouse = 2`, and `float` plus `pin` on the PiP. The wiki's own wording for this rule is 「Forces focus on the window as long as it's visible」 (`content/configuring/core/rules/window-rules.md`), which is exactly the sentence he argues against. The code backs him up on both 0.57.2 and main, and the cause is not a mistyped config — two separate code paths each sidestep the rule. First, the rule barely has readers. `stay_focused` is parsed from the window rule into `m_ruleApplicator->stayFocused()` (the `WINDOW_RULE_EFFECT_STAY_FOCUSED` branch in `src/desktop/rule/windowRule/WindowRuleApplicator.cpp`), yet the only consumer in the repository is `CViewQuery::forceFocusWindow()` (`src/desktop/state/ViewQuery.cpp`), which scans for one window that is mapped, accepts input, sits on a visible workspace and carries `stayFocused()`. That selector reaches focus in just one place: the hover path in `src/input/InputManager.cpp`, which takes `m_forcedFocus.lock()` first and only falls back to `query().forceFocus().runWindow()`, under the condition `if (forcedFocus && !foundSurface)`. Whenever the pointer rests over any surface at all, the forced window loses and nothing is enforced. The PiP is under the pointer, `foundSurface` is set, and the rule sits the round out. Second, border resizing never consults the rule. The click-on-border branch of `processMouseDownNormal` (grab area is `general:border_size` plus `general:extend_border_grab_area`) calls `Layout::mgr()->beginDragTarget(w->layoutTarget(), MBIND_RESIZE)` and returns, skipping the ordinary click and focus handling behind it. `CDragStateController::dragBegin()` in `src/layout/supplementary/DragController.cpp` then calls `Desktop::focusState()->rawWindowFocus(DRAGGINGTARGET->window(), FOCUS_REASON_DESKTOP_STATE_CHANGE)` and raises the window, unconditionally. rawWindowFocus is the entry point that bypasses rules, and DragController contains no stay_focused check anywhere — identical in 0.57.2 and on main. The symptom is therefore structural rather than intermittent: the rule only counts when no surface sits under the cursor, while a resize drag goes through dragBegin, which rewrites focus regardless. The thread has one upvote and no replies; filed as `open`, and his account is labelled as his account rather than as a maintainer-confirmed defect.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17329",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "focus",
+   "window-rules",
+   "drag",
+   "floating"
+  ],
+  "status": "open",
+  "affected_version": "0.57.2, main",
+  "first_seen": "2026-12-26",
+  "last_checked": "2026-12-26",
+  "meta": {
+   "author": "DrLk",
+   "discussion": 17329,
+   "comments": 0,
+   "upvotes": 1
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-26",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-17327",
+  "kind": "discussion",
+  "number": 17327,
+  "title": "Request to add option one finger only tap and drag (libinput 1.33)",
+  "title_zh": "要一个「只允一指拖拽」的开关：libinput 1.33 已给出接口，Hyprland 还没接",
+  "summary_zh": "12-25 13:36，Mhdfirmus 在 Feature requests - Config 里报了一件很具体的事：开着 tap-to-click 与 tap-and-drag 的触控板上，两指轻点弹出右键菜单之后，光标保持着手形（链接态），接着的一次点击就会把菜单下面的链接或新标签打开——他把 tap-and-drag 关掉就不误点了，但那样一指拖拽也没了。他要的是一条能分开的开关：一指继续拖拽，两指轻点只当一次干净右击。他引的三份材料都不是自说自话：libinput 的 work item 1380（`libinput_device_config_tap_set_multi_finger_drag_enabled`），以及 Peter Hutterer 12 月那篇讲多指拖拽新限制的博客。\n\n我核了这条链条的三段。第一段，接口确实已经存在：libinput 1.33.0 于 2026-12-15 发布（1.33.1 在 12-17），tag 1.33.1 的 `src/libinput.h` 里既有 `libinput_device_config_tap_set_multi_finger_drag_enabled()` / `get_multi_finger_drag_enabled()`，也有配套的枚举 `libinput_config_multi_finger_drag_state`，取值就是一指、一加二指、一加二加三指三档；1.33.0 的发布公告原文也写着这个选项是为了「保留一指 tap-and-drag，同时让两三指轻点只是点击、永不变成拖拽」。第二段，这件事在上游已经落地而不是被搁置：work item 1380 在 2026-11-29 由 satrmb（libinput 维护者）关闭，也就是实现进了仓库。第三段是 Hyprland 这一侧：`src/input/DeviceConfig.cpp` 里调用了 `tap_set_enabled`、`tap_set_drag_enabled`、`tap_set_drag_lock_enabled`、`tap_set_button_map` 与 `3fg_drag_set_enabled`，但整个仓库搜 `multi_finger_drag` 是零命中——这条 API 一次都没被调用过，配置里也没有对应选项。\n\n所以这条请求的落点不是「等 libinput」，而是「上游两周前就给了，合成器这边没接」。对用触控板点菜单的人来说，差别是可感的：现在要么忍误触，要么把一指拖拽一起牺牲。该帖零回复、一票点赞，记 `open`。临时办法只能退一步：把 tap-and-drag 整个关掉（`input:touchpad:tap-and-drag false`），误触消失，但一指拖拽也没了——源里写的就是这个取舍，不是修复。",
+  "summary_en": "Mhdfirmus filed a very specific request in Feature requests - Config at 13:36Z on 25 December. On a touchpad with tap-to-click and tap-and-drag enabled, a two-finger tap opens the context menu and leaves the cursor in its link (hand) state, so the next click lands on whatever entry sits under it and opens that link or a new tab. Turning tap-and-drag off stops the misclicks, but it also takes one-finger drag away. What he wants is the two behaviours split: one finger keeps dragging, a two-finger tap stays a plain right click. None of the three things he cites are his own invention — libinput work item 1380 for `libinput_device_config_tap_set_multi_finger_drag_enabled`, and Peter Hutterer's December post on the new limits for multi-finger dragging.\n\nI checked all three links in that chain. The interface exists: libinput 1.33.0 shipped on 15 December 2026 (1.33.1 followed on the 17th), and `src/libinput.h` at tag 1.33.1 declares both `libinput_device_config_tap_set_multi_finger_drag_enabled()` and the getter, plus the enum `libinput_config_multi_finger_drag_state` whose values are one finger only, one plus two, and one plus two plus three. The 1.33.0 announcement describes the option in the same terms — keep single-finger tap-and-drag while making two- and three-finger taps clicks that never turn into drags. Upstream has already acted on it: work item 1380 was closed on 29 November 2026 by satrmb, a libinput maintainer, which means the implementation landed rather than the idea being refused. On the Hyprland side, `src/input/DeviceConfig.cpp` calls `tap_set_enabled`, `tap_set_drag_enabled`, `tap_set_drag_lock_enabled`, `tap_set_button_map` and `3fg_drag_set_enabled`; searching the repository for `multi_finger_drag` returns nothing, so that one API is never invoked and no config option maps to it.\n\nWhich reframes the request: it is not a case of waiting for libinput to catch up, because libinput provided the knob two weeks ago and the compositor has not wired it. That difference is tangible for anyone who opens menus with a touchpad — today the choice is between tolerating accidental activations and giving up one-finger dragging. The thread has one upvote and no replies, filed as `open`. The only stopgap is a downgrade rather than a fix: disable tap-and-drag wholesale (`input:touchpad:tap-and-drag false`), which removes the misclick and the one-finger drag together, exactly as the linked issue states the trade-off.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17327",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "input",
+   "touchpad",
+   "config",
+   "libinput"
+  ],
+  "status": "open",
+  "affected_version": "main (libinput 1.33 API not bound)",
+  "first_seen": "2026-12-26",
+  "last_checked": "2026-12-26",
+  "workaround_zh": "只能退一步：把 tap-and-drag 整个关掉（`input:touchpad:tap-and-drag false`），两指轻点不再变成拖拽，误触消失，代价是一指拖拽同时失去。这是源里写明的取舍，不是修复。",
+  "workaround_en": "Only a downgrade: disable tap-and-drag entirely (`input:touchpad:tap-and-drag false`). Two-finger taps stop becoming drags and the misclick goes away, at the cost of losing one-finger drag as well. The linked issue states this trade-off; it is not a fix.",
+  "meta": {
+   "author": "Mhdfirmus",
+   "discussion": 17327,
+   "comments": 0,
+   "upvotes": 1,
+   "external": {
+    "libinput_issue": 1380,
+    "libinput_release": "1.33.0 (2026-12-15)",
+    "issue_state": "closed 2026-11-29 by satrmb"
+   }
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-26",
+  "ago": 0
+ },
+ {
+  "id": "gh-discussion-12974",
+  "kind": "discussion",
+  "number": 12974,
+  "title": "hypr-alttab: A visual Alt-Tab switcher with window previews",
+  "title_zh": "一年前的对话式 Alt-Tab 工具，今天被一句「Lua 版还能用吗」翻了出来",
+  "summary_zh": "12-25 18:28，wernicke23 在一条 2026-01-13 的 Show and tell 底下问了一句：「Does this work in lua for newer versions?」——这条帖近一年没人动过，问句到现在也没有人接。帖子本身是 rakibul-kanak 介绍他做的 hypr-alttab：带窗口缩略图的 Alt-Tab 切换器，Windows 式按住 Alt 循环、按工作区分组、组内按最近使用（MRU）排序，缩略图靠一套「聪明取图」做成近似实时预览；安装是 `make get` 之后跑 `./install.sh` 选 hypr-alttab。他一开始就在正文里交代清楚：代码是从自己另一个项目 hypr-dock 改出来的，属于「vibe-coded」，不打算长期严格维护，能用就行。\n\n我去核了这个仓库的状态，因为这类工具的可用性几乎等于它的维护状态。discussion 里给的地址 `kanak-buet19/hypr-dock` 现在跳到 `rakibul-kanak/hypr-dock`（GPL-3.0），9 个 star、0 个 fork、0 个 open issue，仓库建于 2026-01-12，最后一次 push 是 2026-01-13——也就是发帖当天，之后 11 个月没有一次提交。评论区一共 4 条：1 月 27 日与 4 月 22 日两条是「awesome / 我试试」；4 月 26 日 bora89 问能不能关掉滑入动画，没人答；今天这条 Lua 的疑问，同样没人答。\n\n为什么值得记一笔：0.57 之后配置往 Lua 走（仓库里有 `example/hyprland.lua`），所有当年按 conf 写的辅助工具都面临同一个迁移问题，而这类「作者明说不维护」的小工具最容易被留在原地。按现有证据，诚实的回答只能是「大概率不能，而且没有人接」——但这只是我按仓库最后一次提交和零回复推的，帖子里并没有人给出官方答案，所以状态我记 `open`，不当成 `answered`。",
+  "summary_en": "At 18:28Z on 25 December, wernicke23 asked one question under a Show and tell post from 13 January: “Does this work in lua for newer versions?” The thread had been dormant for almost a year, and the question is still unanswered. The original post is rakibul-kanak presenting hypr-alttab, an Alt-Tab switcher with window thumbnails: hold-Alt cycling in the Windows style, grouping by workspace, ordering by most-recently-used inside each group, and near-live previews built from a deliberately cheap screenshot strategy. Installation is `make get` followed by `./install.sh` with hypr-alttab selected. He says up front what it is — code adapted from his own hypr-dock project, “vibe-coded”, no intention of keeping it strictly maintained, good enough for his own use.\n\nI checked the repository, because for a tool like this availability is maintenance state. The address given in the discussion, `kanak-buet19/hypr-dock`, now redirects to `rakibul-kanak/hypr-dock` (GPL-3.0): nine stars, no forks, no open issues, created on 12 January 2026, and its last push is 13 January 2026 — the day the post went up, with eleven months of silence behind it. The thread holds four comments: praise on 27 January and 22 April; a question from bora89 on 26 April about turning off the slide animation, never answered; and today's Lua question, likewise unanswered.\n\nWhy it earns a line: since 0.57 the configuration has been moving to Lua (the repository carries `example/hyprland.lua`), so every helper written for the conf era faces the same migration question, and small tools whose author openly disclaims maintenance are the ones most likely to be left behind. On the evidence available the honest answer is that it probably does not work and nobody is answering — but that is my reading of a final commit date and an empty reply box, not an answer anyone in the thread gave, so the entry stays `open` rather than `answered`.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12974",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "ecosystem",
+   "lua-migration",
+   "window-management"
+  ],
+  "status": "open",
+  "affected_version": "0.57+ (Lua config)",
+  "first_seen": "2026-12-26",
+  "last_checked": "2026-12-26",
+  "meta": {
+   "author": "rakibul-kanak",
+   "discussion": 12974,
+   "comments": 4,
+   "upvotes": 7,
+   "thread_created": "2026-01-13",
+   "last_reply": "wernicke23 2026-12-25",
+   "repo": "rakibul-kanak/hypr-dock",
+   "repo_pushed_at": "2026-01-13",
+   "repo_stars": 9,
+   "license": "GPL-3.0"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-26",
   "ago": 0
  }
 ]

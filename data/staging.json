@@ -1,6 +1,6 @@
 {
- "date": "2026-12-25",
- "generated_at": "2026-12-25T00:01:41Z",
+ "date": "2026-12-26",
+ "generated_at": "2026-12-26T00:01:22Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -12,54 +12,48 @@
  "dropped_older_than_window": 102,
  "items": [
   {
-   "id": "gh-discussion-17324",
+   "id": "gh-discussion-17329",
    "kind": "discussion",
-   "number": 17324,
-   "title": "Hyprland freeze/stutter due to wp_color_manager_v1 cleanup",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17324",
+   "number": 17329,
+   "title": "Resizing a floating window by its border takes focus from a stay_focused window",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17329",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-24T22:23:19Z",
-   "updated_at": "2026-12-24T22:23:19Z",
-   "category": "Bugs - Performance",
+   "created_at": "2026-12-25T20:12:37Z",
+   "updated_at": "2026-12-25T20:12:37Z",
+   "category": "Bugs - Window management",
+   "answered": false,
+   "comments": 0,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-12974",
+   "kind": "discussion",
+   "number": 12974,
+   "title": "hypr-alttab: A visual Alt-Tab switcher with window previews",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/12974",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-01-13T08:53:42Z",
+   "updated_at": "2026-12-25T18:28:28Z",
+   "category": "Show and tell",
+   "answered": false,
+   "comments": 4,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17327",
+   "kind": "discussion",
+   "number": 17327,
+   "title": "Request to add option one finger only tap and drag (libinput 1.33)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17327",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-25T13:36:29Z",
+   "updated_at": "2026-12-25T13:36:29Z",
+   "category": "Feature requests - Config",
    "answered": false,
    "comments": 0,
    "tags": [
-    "performance"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17322",
-   "kind": "discussion",
-   "number": 17322,
-   "title": "SIGSEGV (stack overflow) via infinite reload() recursion in CConfigManager::handlePluginLoads() when hl.plugin.load() is called conditionally",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17322",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-24T17:59:51Z",
-   "updated_at": "2026-12-24T18:00:10Z",
-   "category": "Bugs - Crashes",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "lua-migration",
-    "plugins"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-16835",
-   "kind": "discussion",
-   "number": 16835,
-   "title": "When moving window across monitors with mouse, It will not be placed in the new monitor unless half the window is across the border.",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/16835",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-11-03T20:36:13Z",
-   "updated_at": "2026-12-24T13:51:30Z",
-   "category": "Bugs - Window management",
-   "answered": false,
-   "comments": 1,
-   "tags": [
-    "monitors",
     "input"
    ],
    "needs_summary": true

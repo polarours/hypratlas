@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 017 期</span><span class="en">ED. 017</span>
+      <span class="zh">第 018 期</span><span class="en">ED. 018</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link">
@@ -65,6 +65,39 @@
   <p class="lede"><span class="bi zh">每天一版，记录当天新增或状态变化的重要信号。历史版本不删除，修正会写进新的说明里。</span><span class="bi en">One edition per day, recording the signals that were new or changed status. Nothing is deleted; corrections are noted in a later edition.</span></p>
 </section>
 
+<section class="edition-full" id="ed-2026-12-26">
+  <header class="edition-full-head">
+    <div class="mono">ED. 018 <span class="dot">·</span> 2026-12-26</div>
+    <h2 class="serif"><span class="bi zh">规则都写着，只是没人执行：一条窗口规则、一个 libinput 接口、一个没人接的工具</span><span class="bi en">The rules are on the books, unenforced: a window rule, a libinput knob, and a tool with nobody answering</span></h2>
+    <p><span class="bi zh">今天只有 3 条，全是 discussions；配置库没有新仓库（采集到 16 个、10 个已入库），已收录的 14 条 issue 全部仍在 open 列表，没有状态要改。安静的一天，但三条撞在同一个形状上——东西是有的，却没有一条路真正去用它：`stay_focused` 在代码里被解析、被 hyprctl 读写，但全仓只有一处读它，而那一处还要求光标下面没有 surface；libinput 1.33 两周前就把「只允许一指拖拽」的接口放了出来，Hyprland 的 `DeviceConfig.cpp` 一次也没调用；一个带窗口预览的 Alt-Tab 工具在 Show and tell 里挂了快一年，今天有人问它在 Lua 配置下还能不能用，没有人答。今天没有跳过任何候选。</span><span class="bi en">Three entries today, all discussions, with no new repositories for the config gallery (sixteen seen, ten already indexed) and no status changes — all fourteen indexed issues remain open. A quiet day whose three items still share one shape: the thing exists, and no path actually uses it. `stay_focused` is parsed and readable through hyprctl, yet exactly one place in the repository consumes it and that place requires no surface under the cursor; libinput 1.33 exposed the one-finger-only drag knob two weeks ago and Hyprland&#39;s `DeviceConfig.cpp` has never called it; and an Alt-Tab tool with window previews has sat in Show and tell for nearly a year until someone asked today whether it still works under Lua config, to no reply. No candidate was skipped.</span></p>
+  </header>
+  <div class="edition-body">
+    <article class="edition-item">
+      <span class="mono">01</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17329" target="_blank" rel="noopener"><span class="bi zh">一条写进 wiki 的规则，只在空地上生效</span><span class="bi en">A rule written into the wiki that only applies over empty space</span></a></h3>
+        <p><span class="bi zh">DrLk 12-25 报的是一条很实在的日常痛点：游戏窗口设了 `stay_focused = true`，拖边缩放叠在上面的 Firefox PiP，键盘焦点就跑到 PiP，游戏再也收不到按键。wiki 的原话确实是「Forces focus on the window as long as it&#39;s visible」，所以他的期望不算误读。我核了 0.57.2 与 main，两段代码各绕一次：规则唯一读者是 `CViewQuery::forceFocusWindow()`（`src/desktop/state/ViewQuery.cpp`），而它影响焦点的唯一路径在 `src/input/InputManager.cpp` 的 hover 处理里，挂的条件是 `if (forcedFocus &amp;&amp; !foundSurface)` —— 光标下面压着任何 surface，强制焦点整段不生效；另一边，点边框缩放走 `beginDragTarget` 之后直接 `return`，`CDragStateController::dragBegin()` 无条件 `rawWindowFocus()` 再 raise，DragController 里没有任何 stay_focused 判断。结论不是「配置写错了」，而是规则只覆盖了不压窗口的空地：这对全屏游戏开叠窗的人是最常见的场景。零回复、一票点赞，记 `open`。</span><span class="bi en">DrLk&#39;s report on 25 December describes a very ordinary annoyance: a game window carries `stay_focused = true`, and dragging the border of a Firefox PiP layered over it hands the keyboard to the PiP, after which the game sees no keys. The wiki really does say “Forces focus on the window as long as it&#39;s visible”, so his expectation is not a misreading. Checking 0.57.2 and main, two paths each avoid the rule once. Its only consumer anywhere is `CViewQuery::forceFocusWindow()` (`src/desktop/state/ViewQuery.cpp`), and the only place that result moves focus is the hover handler in `src/input/InputManager.cpp`, under `if (forcedFocus &amp;&amp; !foundSurface)` — with any surface under the pointer, the whole forced-focus branch stands down. On the other side, a border click calls `beginDragTarget` and returns, and `CDragStateController::dragBegin()` calls `rawWindowFocus()` and raises the window unconditionally; DragController holds no stay_focused test at all. So the answer is not that the config is wrong, but that the rule covers only ground where no window sits beneath the cursor — which is precisely the frame anyone streaming or gaming in a fullscreen window lives in. No replies, one upvote, filed as `open`.</span></p>
+        <span class="tag">#focus</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">02</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/17327" target="_blank" rel="noopener"><span class="bi zh">等 libinput 那句话已经过期：1.33.0 两周前就发了</span><span class="bi en">Waiting on libinput is out of date: 1.33.0 shipped two weeks ago</span></a></h3>
+        <p><span class="bi zh">Mhdfirmus 想要的开关很朴素：一指继续拖拽，两指轻点只当一次干净的右击，别再因为菜单弹出时右键还按着而顺手把菜单项点了。他把三份材料都摆了出来，而三段都经得起核：libinput 1.33.0 于 12-15 发布（1.33.1 在 12-17），tag 1.33.1 的 `src/libinput.h` 里 `libinput_device_config_tap_set_multi_finger_drag_enabled()` 与枚举 `libinput_config_multi_finger_drag_state`（一指 / 一加二 / 一加二加三）都在；work item 1380 在 11-29 由维护者 satrmb 关掉，说明实现是落了地而不是被否；而 Hyprland `src/input/DeviceConfig.cpp` 里调了 `tap_set_drag_enabled`、`tap_set_drag_lock_enabled`、`tap_set_button_map`、`3fg_drag_set_enabled`，全仓搜 `multi_finger_drag` 零命中。所以这条的答案不是「等上游」，是「上游给了、这边没接」，缺的只是一次 API 绑定加一个配置项。现状的代价是二选一：忍误触，或者把一指拖拽一起关掉。</span><span class="bi en">The knob Mhdfirmus asks for is unglamorous and precise: one finger keeps dragging, and a two-finger tap stays a clean right click instead of holding the right button long enough for the next movement to activate a menu entry. He lays out three sources and all three survive checking: libinput 1.33.0 was released on 15 December (1.33.1 on the 17th), tag 1.33.1&#39;s `src/libinput.h` carries `libinput_device_config_tap_set_multi_finger_drag_enabled()` together with the `libinput_config_multi_finger_drag_state` enum (one finger, one plus two, one plus two plus three), and work item 1380 was closed by maintainer satrmb on 29 November, meaning the implementation landed rather than being turned down. Against that, `src/input/DeviceConfig.cpp` in Hyprland calls `tap_set_drag_enabled`, `tap_set_drag_lock_enabled`, `tap_set_button_map` and `3fg_drag_set_enabled`, while a repository-wide search for `multi_finger_drag` returns nothing. So the answer is not “wait for upstream” but “upstream delivered it and the compositor never wired it” — the missing work is one API binding and one config key. Today the price is a choice between living with stray activations and switching one-finger drag off as well.</span></p>
+        <span class="tag">#input</span>
+      </div>
+    </article>
+    <article class="edition-item">
+      <span class="mono">03</span>
+      <div>
+        <h3><a href="https://github.com/hyprwm/Hyprland/discussions/12974" target="_blank" rel="noopener"><span class="bi zh">一年后回来的问题，和一句没人接的「还能用吗」</span><span class="bi en">A question resurfacing a year later, answered by nobody</span></a></h3>
+        <p><span class="bi zh">一条 2026-01-13 的 Show and tell 今天有了新回复：wernicke23 问 hypr-alttab 在改用 Lua 配置的新版本上还能不能用。工具本身是带缩略图的 Alt-Tab 切换器，按工作区分组、组内按最近使用排序、缩略图做成近似实时预览，作者 rakibul-kanak 在正文里就写明是从自己的 hypr-dock 改出来的「vibe-coded」代码、不打算长期维护。我查了仓库现状：地址已从 `kanak-buet19` 跳到 `rakibul-kanak/hypr-dock`（GPL-3.0），建于 01-12，最后一次 push 停在 01-13，也就是发帖当天，此后 11 个月没有提交；帖子里 4 条评论，4 月有人问能不能关掉滑入动画、今天有人问 Lua，都没人答。0.57 之后配置往 Lua 走（仓库里有 `example/hyprland.lua`），所有当年按 conf 写的辅助工具都要过这一关，而这类作者自己声明不维护的小工具，最可能就是被留在原地的那一批——所以我按仓库时间线给了「大概率不能」，但明确标成推断，状态仍是 `open` 而不是 `answered`。</span><span class="bi en">A Show and tell thread from 13 January 2026 got a fresh reply today: wernicke23 asks whether hypr-alttab still works on newer versions that configure through Lua. The tool is an Alt-Tab switcher with window thumbnails — grouped by workspace, ordered by recency inside each group, previews approximated rather than truly live — and its author, rakibul-kanak, states in the original post that it was adapted from his hypr-dock project, is “vibe-coded”, and will not be strictly maintained. The repository&#39;s current state: the address has moved from `kanak-buet19` to `rakibul-kanak/hypr-dock` (GPL-3.0), created on 12 January, last pushed on 13 January — the day the post went up — with eleven months of no commits since. Four comments sit under it: one in April asking whether the slide animation can be switched off, today&#39;s Lua question, and neither answered. Since 0.57 the configuration moves to Lua (`example/hyprland.lua` ships in the repository), so every helper written for the conf era has to cross that gap, and the small ones whose authors disclaim maintenance are the likeliest to be left behind. My reading of the commit history is that it very likely does not work, but that is an inference and it is labelled as one; the entry stays `open`, not `answered`.</span></p>
+        <span class="tag">#ecosystem</span>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="edition-full" id="ed-2026-12-25">
   <header class="edition-full-head">
     <div class="mono">ED. 017 <span class="dot">·</span> 2026-12-25</div>
