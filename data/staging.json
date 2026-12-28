@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26",
- "generated_at": "2026-12-26T00:01:22Z",
+ "date": "2026-12-28",
+ "generated_at": "2026-12-28T00:02:30Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,58 +9,189 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 102,
+ "dropped_older_than_window": 101,
  "items": [
   {
-   "id": "gh-discussion-17329",
+   "id": "gh-discussion-17346",
    "kind": "discussion",
-   "number": 17329,
-   "title": "Resizing a floating window by its border takes focus from a stay_focused window",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17329",
+   "number": 17346,
+   "title": "Release GPU buffers when an output is disabled",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17346",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-25T20:12:37Z",
-   "updated_at": "2026-12-25T20:12:37Z",
+   "created_at": "2026-12-27T21:47:16Z",
+   "updated_at": "2026-12-27T21:47:16Z",
+   "category": "Bugs - Performance",
+   "answered": false,
+   "comments": 0,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16860",
+   "kind": "discussion",
+   "number": 16860,
+   "title": "Control keys combination keybinding performs terrible",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16860",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-11-05T11:11:39Z",
+   "updated_at": "2026-12-27T20:52:53Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 1,
+   "tags": [
+    "keybinds"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16841",
+   "kind": "discussion",
+   "number": 16841,
+   "title": "The shadow in the bottom-left corner of the display flickers, and both sides of the mirrored display flickers.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16841",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-11-04T08:06:23Z",
+   "updated_at": "2026-12-27T17:58:18Z",
+   "category": "Bugs - DRM",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-12398",
+   "kind": "discussion",
+   "number": 12398,
+   "title": "togglefloating now produces oversized windows compared to older versions",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/12398",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-11-19T04:33:17Z",
+   "updated_at": "2026-12-27T11:49:11Z",
    "category": "Bugs - Window management",
    "answered": false,
-   "comments": 0,
+   "comments": 9,
    "tags": [],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-12974",
+   "id": "gh-discussion-17343",
    "kind": "discussion",
-   "number": 12974,
-   "title": "hypr-alttab: A visual Alt-Tab switcher with window previews",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/12974",
+   "number": 17343,
+   "title": "All windows disconnect when a config reload changes kb_layout (numlock on)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17343",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-01-13T08:53:42Z",
-   "updated_at": "2026-12-25T18:28:28Z",
-   "category": "Show and tell",
+   "created_at": "2026-12-27T07:56:00Z",
+   "updated_at": "2026-12-27T11:30:46Z",
+   "category": "Bugs - Crashes",
+   "answered": false,
+   "comments": 2,
+   "tags": [
+    "lua-migration",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-15804",
+   "kind": "discussion",
+   "number": 15804,
+   "title": "Compositor leaks ~68 file descriptors per virtual-keyboard creation; leaked keymap fds lack FD_CLOEXEC and break spawned children",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/15804",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-08-09T12:51:47Z",
+   "updated_at": "2026-12-26T23:32:02Z",
+   "category": "Bugs - Input",
+   "answered": false,
+   "comments": 11,
+   "tags": [
+    "keybinds",
+    "performance"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17332",
+   "kind": "discussion",
+   "number": 17332,
+   "title": "Groupbar titles appear to be re-rendered on every draw",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17332",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-26T10:15:48Z",
+   "updated_at": "2026-12-26T17:48:02Z",
+   "category": "Bugs - Performance",
+   "answered": false,
+   "comments": 1,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16286",
+   "kind": "discussion",
+   "number": 16286,
+   "title": "When switching a monitor from mirror to extend, it needs to be turned off and on again for the shell to recognize it",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16286",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-17T06:01:11Z",
+   "updated_at": "2026-12-26T14:54:12Z",
+   "category": "Bugs - Other",
    "answered": false,
    "comments": 4,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-11179",
+   "kind": "discussion",
+   "number": 11179,
+   "title": "Drag and drop uses clipboard instead",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/11179",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2025-07-23T00:25:30Z",
+   "updated_at": "2026-12-26T14:52:43Z",
+   "category": "Bugs - XWayland",
+   "answered": false,
+   "comments": 10,
    "tags": [],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17327",
+   "id": "gh-discussion-14924",
    "kind": "discussion",
-   "number": 17327,
-   "title": "Request to add option one finger only tap and drag (libinput 1.33)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17327",
+   "number": 14924,
+   "title": "SIGBUS in IKeyboard::updateKeymapFD when virtual-keyboard client sends invalid keymap fd",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/14924",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-25T13:36:29Z",
-   "updated_at": "2026-12-25T13:36:29Z",
-   "category": "Feature requests - Config",
+   "created_at": "2026-06-01T15:56:11Z",
+   "updated_at": "2026-12-26T14:41:47Z",
+   "category": "Bugs - Crashes",
    "answered": false,
-   "comments": 0,
+   "comments": 5,
    "tags": [
-    "input"
+    "keybinds"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-8ba6949e",
+   "kind": "wiki",
+   "title": "hypr-ecosystem: add ht-lua docs",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/8ba6949e005f8857e0544a0b77f715da042debde",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2026-12-26",
+   "author": "Vaxry",
+   "tags": [
+    "lua-migration"
    ],
    "needs_summary": true
   }
  ],
  "configs": [],
  "open_issue_numbers": [
+  17066,
   17306,
   11462,
   16466,
@@ -72,7 +203,6 @@
   12485,
   17126,
   17067,
-  17066,
   16925,
   10515,
   9969,

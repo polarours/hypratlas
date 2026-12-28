@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-28",
+  "edition": 19,
+  "headline_zh": "一条 15 个提交的补丁串认领了 17 个老报告，另外四条是代码里本来就缺的那一步",
+  "headline_en": "One fifteen-commit patch series claims seventeen old reports, and four other threads describe a step the code never takes",
+  "intro_zh": "今天 10 条：9 条 discussions、1 条 wiki 提交，配置库没有新仓库（采集到 16 个，已入库 10 个），已收录的 14 条 issue 全部仍在 open 列表，没有状态要改。跳过 1 条（#16841，报告人自己改过源码的自编译版本，AI 评论已被 strike，无法判断是上游问题还是他的 build）。\n\n今天的主线是 vaxerski 12-26 贴出的 PR #17338：15 个提交、18 个文件，「A few S tier fixes for recent bugs」，正文写明由 Claude 调查、他本人审过，Fixes 列表里挂着 17 个编号。帖子里被点名的四条（togglefloating 尺寸、镜像转扩展、XWayland 拖放、键盘 fd/SIGBUS）今天都值得单独读，因为它们各自带一句可核的代码事实。另外四条没有进这份 PR：关掉的输出不还显存、重载换布局时清空键盘 fd、groupbar 标题每帧重建、两个修饰键的组合绑定看松手顺序。\n\n补丁串本身的状态也要写清楚：`mergeable` 为 true，`mergeable_state` 是 blocked，erstarr 的 review 被 dismissed，15 个提交里没有一条动 `IKeyboard.cpp`——所以「Fixes #15804、#14924」这两条在合并前只能算声明。",
+  "intro_en": "Ten entries today: nine discussions and one wiki commit, no new repositories for the gallery (sixteen seen, ten indexed already), and no status changes — all fourteen indexed issues are still open. One candidate skipped: #16841, where the reporter runs a self-compiled build with local source edits and the replies have been struck under the AI-content policy, leaving no way to tell an upstream bug from his build.\n\nThe day's spine is PR #17338, posted by vaxerski on 26 December: fifteen commits across eighteen files, “A few S tier fixes for recent bugs”, investigated by Claude and reviewed by him, with seventeen issue numbers in the Fixes list. The four threads he answered — floating window size, mirror-to-extend, XWayland drag and drop, keyboard fd and SIGBUS — are each worth reading on their own, because each carries a code fact that can be checked. Four other entries are not in that PR at all: VRAM held by disabled outputs, keymap fds cleared mid-reload, groupbar titles rebuilt every frame, and modifier-combo binds that depend on release order.\n\nThe series' own state belongs in the record too: `mergeable` true, `mergeable_state` blocked, erstarr's review dismissed, and not one of the fifteen commits touches `IKeyboard.cpp` — so “Fixes #15804” and “Fixes #14924” remain claims until it merges.",
+  "highlights": [
+    {
+      "title_zh": "17 个编号，18 个文件：一条补丁串正在处理积压的老报告",
+      "title_en": "Seventeen issue numbers, eighteen files: one series moving the old backlog",
+      "body_zh": "12-26 14:40Z vaxerski 开的 PR #17338 一次挂了 17 个 Fixes，15 个提交分别去补：单键绑定的匹配、XWayland 拖放被抢、镜像屏的 modeChanged 监听、TextInput 对没有 resource 的 surface 发 enter/leave、滚动的 hover 焦点、浮窗保持在 work area 内、不覆盖记住的浮窗尺寸、EIS 键盘重置、锁屏 surface 的销毁路径。它还带测试：`tests/protocols/Output.cpp` 新增 57 行、`tests/keybinds/Bind.cpp` 新增 17 行、hyprtester 的 dwindle 用例改了 3 行。目前 open，`mergeable_state` 是 blocked，erstarr 的一条 review 已被 dismiss。对读者的意义是：这些报告里至少四条（#12398、#16286、#11179、#16184）过去一年都没有人接手，现在有了一份成形的改动，但要等它合并才谈得上修好。",
+      "body_en": "vaxerski opened PR #17338 at 14:40Z on 26 December with seventeen Fixes in one body, and fifteen commits that separately address: single-key bind matching, XWayland hijacking the drag offer, the missing mode listener on mirrored monitors, TextInput sending enter/leave to surfaces with no resource, scrolling hover focus, floating windows staying inside the work area, remembered floating size not being overwritten, EIS keyboard resets, and the session-lock surface destroy path. It ships tests as well — 57 new lines in `tests/protocols/Output.cpp`, 17 in `tests/keybinds/Bind.cpp`, three changed lines in the hyprtester dwindle case. It is open, `mergeable_state` blocked, with one dismissed erstarr review. The point for a reader: at least four of these reports (#12398, #16286, #11179, #16184) sat untouched for a year, and there is now a concrete change to look at — though not a fix until it merges.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/12398",
+      "tag": "floating"
+    },
+    {
+      "title_zh": "关掉的显示器不还显存，因为没人去缩那个 swapchain",
+      "title_en": "A disabled monitor keeps its VRAM because nothing shrinks its swapchain",
+      "body_zh": "#17346 是今天唯一真正新开的帖子（21:47Z，零回复）：接上两块屏再关掉一块，VRAM 停在两块屏的水位。这不是引用计数漏了，`releaseFBReferences`（Aquamarine `src/backend/drm/DRM.cpp:1987`）确实在禁用提交里把 primary 与 cursor plane 的 front/back/last 和 `pendingCursor` 都交去销毁（调用点在 :2435-2437）。问题在于它之后就没有下一步：每个输出在 connect 时建的 swapchain（:1695、:2275）在禁用路径里既没有 `reconfigure({length = 0})`，也没有 `swapchain.reset()`，缓冲池要等到输出被物理拔掉才释放。留着池子能换来重新点亮的瞬时响应，但代价是关掉的 4K 屏仍然占着几百 MB 到 1GB。报告问「有没有理由留着」，目前没人回答。",
+      "body_en": "#17346 is the only genuinely new thread today (21:47Z, zero replies): connect two monitors, then disable one, and VRAM stays at the two-monitor level. This is not a missing unref — `releaseFBReferences` (Aquamarine `src/backend/drm/DRM.cpp:1987`) really does hand the primary and cursor planes' front, back and last buffers plus `pendingCursor` to destruction inside the disable commit (called at :2435-2437). The problem is that nothing follows it: the swapchain each output creates on connect (:1695, :2275) is neither reconfigured to `{length = 0}` nor reset on the disable path, so its buffer pool lives until the connector is physically removed. Keeping the pool buys an instant re-enable, at the cost of a disabled 4K panel still holding hundreds of megabytes to a gigabyte. The report asks whether there is a reason to keep them; nobody has answered.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17346",
+      "tag": "vram"
+    },
+    {
+      "title_zh": "重载时 19 次 dup failed 之后所有窗口断线，毛病在 fd 的时序",
+      "title_en": "Nineteen dup failures and every client dropped: the bug is fd ordering",
+      "body_zh": "#17343 值得单独读，不是因为它新，而是因为它造成的后果最贵：改一次 `kb_layout`，kitty、Zen 和两条 waybar 全部断线，合成器本身还活着。我在 main 的 `src/devices/IKeyboard.cpp` 上核了顺序：第 83 行 `clearManuallyAllocd()` 先把 keymap fd 放掉，第 123-132 行的 numlock 块在这之后发出修饰键事件，而重建 fd 的 `updateKeymapFD()` 要等到第 144 行——中间那一段，任何需要 keymap 的路径拿到的都是已释放的句柄，于是 `dup` 失败、客户端被断。报告给出的补丁只是把这个调用挪前；帖里两条评论都被维护者发了 strike，所以「main 已确认」不是维护方结论，#17343 也不在 PR #17338 的 Fixes 列表里。",
+      "body_en": "#17343 earns a highlight not for being new but for the cost: one `kb_layout` edit disconnects kitty, Zen and two waybars while the compositor itself stays up. I checked the order in `src/devices/IKeyboard.cpp` on main: line 83 calls `clearManuallyAllocd()`, dropping the keymap fds; the numlock block at 123-132 emits a modifiers event after that; and the fd rebuild in `updateKeymapFD()` does not happen until line 144. In between, any path needing a keymap holds a released handle, `dup` fails, and clients get dropped. The patch in the report only moves that call earlier. Both comments carry maintainer strikes, so “confirmed on main” is not a maintainer verdict, and #17343 is not in PR #17338's Fixes list.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17343",
+      "tag": "keyboard"
+    },
+    {
+      "title_zh": "groupbar 的标题缓存是真的，只是每画一帧就被清掉",
+      "title_en": "The groupbar title cache is real, and it is wiped after every draw",
+      "body_zh": "#17332 里作者量到开标题 5.73ms、3.7 个晚帧、单核 36%，关标题 0.34ms、0 晚帧、4.5%。代码能解释这个差距：`CHyprGroupBarDecoration::draw` 先用 `textureFromTitle` 按标题串找缓存，只在 miss 时建 `CTitleTex`；而一个 `CTitleTex` 一次渲染四张贴图（active / inactive / locked-active / locked-inactive）。问题在函数末尾——只要 `render_titles` 开着，每次 draw 结束都调 `invalidateTextures()`，它就是 `m_titleTexs.titleTexs.clear()`（`src/render/decorations/CHyprGroupBarDecoration.cpp:276-291`）。缓存只在一次绘制内部有效，下一帧从零重建。这条没人认领，作者自己的实验补丁也没进 PR。",
+      "body_en": "In #17332 the author measures 5.73ms, 3.7 late frames and 36% of one core with titles on, against 0.34ms, zero late frames and 4.5% with them off. The code explains the gap: `CHyprGroupBarDecoration::draw` looks up a cached texture by title through `textureFromTitle` and only builds a `CTitleTex` on a miss; each `CTitleTex` renders four textures at once (active, inactive, locked-active, locked-inactive). The flaw is at the end of the function — with `render_titles` on, every draw finishes with `invalidateTextures()`, which is `m_titleTexs.titleTexs.clear()` (`src/render/decorations/CHyprGroupBarDecoration.cpp:276-291`). The cache only survives inside one pass; the next frame rebuilds from scratch. Nobody has claimed this one, and the author's own experimental patch is in no PR.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/17332",
+      "tag": "performance"
+    },
+    {
+      "title_zh": "修 hyprtoolkit 的 Lua 那一侧：wiki 一次补了 1691 行",
+      "title_en": "Documenting hyprtoolkit's Lua side: 1,691 lines in one wiki commit",
+      "body_zh": "Vaxry 12-26 15:28Z 直推 wiki 的 `8ba6949e`（没有走 PR），新增 1691 行，其中七页在 `content/hypr-ecosystem/dev/hyprtoolkit-lua/`：总览、backend、elements、layout、lifetime、types、windows。其余三处只加了几行入口：`hypr-ecosystem/_index.md` 一行、`dev/hyprtoolkit.md` 两行、`custom-decorations.md` 挪了三行。对写 Lua 配置的人，这份文档补的是「怎么真的搭一个窗口程序」——元素、布局、生命周期、窗口管理各一页，过去只能翻源码猜。",
+      "body_en": "Vaxry pushed `8ba6949e` straight to the wiki at 15:28Z on 26 December (no PR involved), adding 1,691 lines: seven pages under `content/hypr-ecosystem/dev/hyprtoolkit-lua/` covering the overview, backend, elements, layout, lifetime, types and windows. Outside that tree there are only a handful of lines — one in `hypr-ecosystem/_index.md`, two in `dev/hyprtoolkit.md`, three moved in `custom-decorations.md`. For anyone writing a Lua config, what these pages add is the path to actually building a windowed program: elements, layout, object lifetime and window handling each get a page, where previously it was source reading and guesswork.",
+      "url": "https://github.com/hyprwm/hyprland-wiki/commit/8ba6949e005f8857e0544a0b77f715da042debde",
+      "tag": "documentation"
+    },
+    {
+      "title_zh": "两个修饰键的组合绑定：现在看你先松开哪只手",
+      "title_en": "A two-modifier bind now depends on which hand you release first",
+      "body_zh": "#16860 的作者 11-05 报 0.57.1 里「要多按几次才切布局」，12-27 自己补了一份从代码推出来的解释：0.57 只在最后那个键抬起时判定，判定依据是「那个键按下时已按住的修饰键 + 这个键」。先按 Alt 再按 Shift，先松 Shift 就匹配、先松 Alt 就失败，反序亦然；打字时没人注意松手顺序，于是看起来像随机。他把引入点指到 keybind 重构 `d10194c`（#15568，2026-08-05），这个提交我核过、存在且就是那次重构。帖里给了绕过办法：不用 `hl.bind`，用 `hl.on('input.keyboard.key')` 自己维护按住集合。",
+      "body_en": "The author of #16860 reported in November that layout switching under 0.57.1 needed several attempts, then on 27 December supplied an explanation derived from the code: 0.57 evaluates the bind only when the last key is released, comparing the modifiers already held at that key's press time plus the key itself. Press Alt then Shift; releasing Shift first matches, releasing Alt first does not, and the reverse pairing fails the same way. Nobody tracks release order while typing, so it feels random. He points at keybind refactor `d10194c` (#15568, 5 August 2026); I checked that commit, it exists and is that refactor. The thread also gives a way around it: skip `hl.bind` and track the held set yourself through `hl.on('input.keyboard.key')`.",
+      "url": "https://github.com/hyprwm/Hyprland/discussions/16860",
+      "tag": "keybinds"
+    }
+  ]
+}

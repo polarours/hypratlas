@@ -1,0 +1,475 @@
+[
+ {
+  "id": "gh-discussion-17346",
+  "kind": "discussion",
+  "number": 17346,
+  "title": "Release GPU buffers when an output is disabled",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17346",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-27T21:47:16Z",
+  "updated_at": "2026-12-27T21:47:16Z",
+  "category": "Bugs - Performance",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-16860",
+  "kind": "discussion",
+  "number": 16860,
+  "title": "Control keys combination keybinding performs terrible",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16860",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-05T11:11:39Z",
+  "updated_at": "2026-12-27T20:52:53Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-16841",
+  "kind": "discussion",
+  "number": 16841,
+  "title": "The shadow in the bottom-left corner of the display flickers, and both sides of the mirrored display flickers.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16841",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-04T08:06:23Z",
+  "updated_at": "2026-12-27T17:58:18Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-12398",
+  "kind": "discussion",
+  "number": 12398,
+  "title": "togglefloating now produces oversized windows compared to older versions",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12398",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-11-19T04:33:17Z",
+  "updated_at": "2026-12-27T11:49:11Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 9,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17343",
+  "kind": "discussion",
+  "number": 17343,
+  "title": "All windows disconnect when a config reload changes kb_layout (numlock on)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17343",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-27T07:56:00Z",
+  "updated_at": "2026-12-27T11:30:46Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "lua-migration",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-15804",
+  "kind": "discussion",
+  "number": 15804,
+  "title": "Compositor leaks ~68 file descriptors per virtual-keyboard creation; leaked keymap fds lack FD_CLOEXEC and break spawned children",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15804",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-08-09T12:51:47Z",
+  "updated_at": "2026-12-26T23:32:02Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 11,
+  "tags": [
+   "keybinds",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17332",
+  "kind": "discussion",
+  "number": 17332,
+  "title": "Groupbar titles appear to be re-rendered on every draw",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17332",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-26T10:15:48Z",
+  "updated_at": "2026-12-26T17:48:02Z",
+  "category": "Bugs - Performance",
+  "answered": false,
+  "comments": 1,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-16286",
+  "kind": "discussion",
+  "number": 16286,
+  "title": "When switching a monitor from mirror to extend, it needs to be turned off and on again for the shell to recognize it",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16286",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-09-17T06:01:11Z",
+  "updated_at": "2026-12-26T14:54:12Z",
+  "category": "Bugs - Other",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-11179",
+  "kind": "discussion",
+  "number": 11179,
+  "title": "Drag and drop uses clipboard instead",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/11179",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2025-07-23T00:25:30Z",
+  "updated_at": "2026-12-26T14:52:43Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 10,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-13784",
+  "kind": "discussion",
+  "number": 13784,
+  "title": "Cannot change laptop screen brightness when HDR is enabled",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/13784",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-03-19T17:07:42Z",
+  "updated_at": "2026-12-26T14:48:29Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "monitors",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-14924",
+  "kind": "discussion",
+  "number": 14924,
+  "title": "SIGBUS in IKeyboard::updateKeymapFD when virtual-keyboard client sends invalid keymap fd",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14924",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-06-01T15:56:11Z",
+  "updated_at": "2026-12-26T14:41:47Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 5,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-15753",
+  "kind": "discussion",
+  "number": 15753,
+  "title": "lan-mouse causing hyprland crash since 0.56",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15753",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-08-05T03:16:53Z",
+  "updated_at": "2026-12-26T14:41:28Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "input",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-16184",
+  "kind": "discussion",
+  "number": 16184,
+  "title": "fd leak: /dev/shm descriptors from input-capture and virtual-keyboard paths are never closed (compositor eventually aborts)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16184",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-09-08T17:11:25Z",
+  "updated_at": "2026-12-26T14:41:26Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 5,
+  "tags": [
+   "keybinds",
+   "input",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17283",
+  "kind": "discussion",
+  "number": 17283,
+  "title": "`follow_min_visible` no longer has any effect after updating to 0.57.0",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17283",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-19T12:52:41Z",
+  "updated_at": "2026-12-26T14:41:22Z",
+  "category": "Bugs - Layout",
+  "answered": false,
+  "comments": 3,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-16276",
+  "kind": "discussion",
+  "number": 16276,
+  "title": "XWayland: compositor freezes when XWM blocks on synchronous xcb reply in CXWaylandSurface::recheckSupportedProps()",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16276",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-09-16T15:30:20Z",
+  "updated_at": "2026-12-26T14:41:17Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "xwayland",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-16645",
+  "kind": "discussion",
+  "number": 16645,
+  "title": "Chrome-based apps close suddenly; log shows a text-input leave error",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16645",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-24T03:37:32Z",
+  "updated_at": "2026-12-26T14:41:15Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "input"
+  ]
+ },
+ {
+  "id": "gh-discussion-12918",
+  "kind": "discussion",
+  "number": 12918,
+  "title": "if you turn a monitor into a mirror and then disable it, waybar doesn't reappear on that monitor reliably",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/12918",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-01-08T13:53:56Z",
+  "updated_at": "2026-12-26T14:41:10Z",
+  "category": "Bugs - IPC / Plugins",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-15484",
+  "kind": "discussion",
+  "number": 15484,
+  "title": "Drag and Drop from browser to XWayland is buggy",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/15484",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-07-19T12:41:48Z",
+  "updated_at": "2026-12-26T14:41:03Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 3,
+  "tags": [
+   "xwayland"
+  ]
+ },
+ {
+  "id": "gh-discussion-14838",
+  "kind": "discussion",
+  "number": 14838,
+  "title": "XWayland: Drag-and-drop pastes clipboard content instead of the dragged file",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/14838",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-05-27T17:09:11Z",
+  "updated_at": "2026-12-26T14:41:01Z",
+  "category": "Bugs - XWayland",
+  "answered": false,
+  "comments": 5,
+  "tags": [
+   "xwayland"
+  ]
+ },
+ {
+  "id": "gh-discussion-17035",
+  "kind": "discussion",
+  "number": 17035,
+  "title": "Keys being dropped while a key with no-modifier bind is held",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17035",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-11-18T14:45:23Z",
+  "updated_at": "2026-12-26T14:40:57Z",
+  "category": "Bugs - Input",
+  "answered": false,
+  "comments": 6,
+  "tags": [
+   "keybinds"
+  ]
+ },
+ {
+  "id": "gh-discussion-17297",
+  "kind": "discussion",
+  "number": 17297,
+  "title": "[Crash] SIGABRT on touch down when active workspace has no workspace rule (regression from #17267 / f022d39)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17297",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-21T15:19:21Z",
+  "updated_at": "2026-12-26T14:40:53Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 4,
+  "tags": [
+   "window-rules",
+   "workspaces",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17230",
+  "kind": "discussion",
+  "number": 17230,
+  "title": "Hyprland report: refused session lock kills the client",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17230",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-12T19:35:54Z",
+  "updated_at": "2026-12-26T14:40:47Z",
+  "category": "Bugs - Other",
+  "answered": false,
+  "comments": 3,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17335",
+  "kind": "discussion",
+  "number": 17335,
+  "title": "scrolling layout crashes on workspaces above 10 when enabling layout_aware",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17335",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-26T13:07:28Z",
+  "updated_at": "2026-12-26T13:30:16Z",
+  "category": "Bugs - Crashes",
+  "answered": true,
+  "comments": 2,
+  "tags": [
+   "workspaces",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17313",
+  "kind": "discussion",
+  "number": 17313,
+  "title": "when foot is full screen and IME is Zhuyin candidate window won't show.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17313",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-23T14:23:58Z",
+  "updated_at": "2026-12-26T12:54:06Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17334",
+  "kind": "discussion",
+  "number": 17334,
+  "title": "add Hyper_L/Hyper_R (MOD3) support to modifierFromXkb",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17334",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-26T11:13:26Z",
+  "updated_at": "2026-12-26T11:13:26Z",
+  "category": "Feature requests - Other",
+  "answered": false,
+  "comments": 0,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17309",
+  "kind": "discussion",
+  "number": 17309,
+  "title": "Cursor disappearing after DPMS restarting the monitor",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17309",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-23T07:53:20Z",
+  "updated_at": "2026-12-26T06:43:30Z",
+  "category": "Bugs - DRM",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors"
+  ]
+ },
+ {
+  "id": "gh-discussion-17329",
+  "kind": "discussion",
+  "number": 17329,
+  "title": "Resizing a floating window by its border takes focus from a stay_focused window",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17329",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-25T20:12:37Z",
+  "updated_at": "2026-12-26T06:42:02Z",
+  "category": "Bugs - Window management",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ },
+ {
+  "id": "gh-discussion-17324",
+  "kind": "discussion",
+  "number": 17324,
+  "title": "Hyprland freeze/stutter due to wp_color_manager_v1 cleanup",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17324",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-24T22:23:19Z",
+  "updated_at": "2026-12-26T05:33:01Z",
+  "category": "Bugs - Performance",
+  "answered": false,
+  "comments": 1,
+  "tags": [
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-16665",
+  "kind": "discussion",
+  "number": 16665,
+  "title": "\"dereference of a dangling weak pointer\" -> Hyprland's renderer crashes when I unplug my hdmi cable when mirroring. seems like it follows going from deep-sleep to waking through a DisplayPort to HDMI cable - traced down to an existing issue closed as AI",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16665",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-10-26T04:00:12Z",
+  "updated_at": "2026-12-26T02:36:21Z",
+  "category": "Bugs - Crashes",
+  "answered": false,
+  "comments": 2,
+  "tags": [
+   "monitors",
+   "performance"
+  ]
+ },
+ {
+  "id": "gh-discussion-17291",
+  "kind": "discussion",
+  "number": 17291,
+  "title": "Hardware cursor doesn't update while direct scanout is active (game shows the desktop cursor)",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17291",
+  "source": "hyprwm/Hyprland/discussions",
+  "created_at": "2026-12-20T17:09:39Z",
+  "updated_at": "2026-12-26T10:56:36Z",
+  "category": "Bugs - Renderer",
+  "answered": false,
+  "comments": 2,
+  "tags": []
+ }
+]
