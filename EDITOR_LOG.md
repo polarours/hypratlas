@@ -21,3 +21,4 @@ One line per edition. Factual counts only; corrections are noted in the edition 
 2026-12-25 · 3 new items · 0 new configs · 4 highlights · source failures: none
 2026-12-26 · 3 new items · 0 new configs · 3 highlights · source failures: none
 2026-12-28 · 10 new items · 0 new configs · 6 highlights · source failures: none (skipped #16841: self-modified build, AI-struck replies)
+2026-12-29 · 8 new items · 0 new configs · 6 highlights · source failures: none (proxy daemon down: collected direct; config tree checks stopped at budget; skipped withdrawn #17349/#17350)
