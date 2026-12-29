@@ -4298,5 +4298,227 @@
     },
     "first_seen": "2026-12-28",
     "last_checked": "2026-12-28"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-17355",
+    "number": 17355,
+    "title": "Dragging with mouse button held down across menus does not work in XWayland games that lock the cursor inside their window",
+    "title_zh": "指针被锁住的 XWayland 游戏里拖不动菜单：每次移动后那条零位移事件，XWayland 当成最后一条",
+    "summary_zh": "0.57.2：Zenless Zone Zero 这类把指针锁在窗口内的 XWayland 游戏，按住鼠标在菜单里拖动没有反应；同样的游戏在 KDE 和 GNOME 正常。报告人用 AI 助手追到的解释是，每次真实位移之后还会补发一条「位移为 0」的指针消息，而 XWayland 只保留最后一条，于是游戏一直读到 0；他在本机写了个小插件拦掉那条重复消息，拖拽就恢复了。代码里能对上部分事实：锁定约束生效时 `CPointerConstraintController::apply()` 只把指针 `warpTo(NATIVE->logicPositionHint())` 就返回（`src/managers/input/PointerConstraintController.cpp:190-192`），常规 motion 因此在 `InputManager.cpp:318` 被直接短路；同一文件的受约束路径在 `sendPointerMotion` 之后确实还会再发一条空相对位移 `sendRelativeMotion(time, {}, {})`（:227-228）。所以「约束下的指针事件不止一条」这条在 0.57.2 上成立，至于 XWayland 实际吃下的是哪一条、插件掐的是哪一条，帖子没有说清，也没有维护者回复。",
+    "summary_en": "On 0.57.2 an XWayland game that locks the pointer inside its window — Zenless Zone Zero in the report — ignores mouse-button drags across its own menus, while KDE and GNOME handle the same game. The reporter traced it with an AI assistant to a duplicate pointer message: after each real movement a second event reports a zero delta, and XWayland keeps only the last one, so the game sees no movement at all; a small plugin of his that drops that second message restored dragging locally. Part of this is visible in the source: while a locked constraint is active, `CPointerConstraintController::apply()` warps to `NATIVE->logicPositionHint()` and returns (`src/managers/input/PointerConstraintController.cpp:190-192`), so the ordinary motion send in `InputManager.cpp:318` never runs, and the confined branch of the same file follows its `sendPointerMotion` with an empty relative motion, `sendRelativeMotion(time, {}, {})` (:227-228). Pointer traffic under a constraint is therefore not a clean one-event-per-move stream, but the report never says which of those events XWayland actually consumes and nobody from upstream has answered.",
+    "tags": [
+      "xwayland",
+      "input",
+      "cursor"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2",
+    "updated_at": "2026-12-28T18:59:37Z",
+    "meta": {
+      "author": "qingluenyi",
+      "category": "Bugs - XWayland",
+      "comments": 0
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17355"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-17353",
+    "number": 17353,
+    "title": "Four-finger spread zooms the page before the browser window enters fullscreen",
+    "title_zh": "四指张开先缩放了页面才进全屏：手势绑定要等 0.1 的缩放量，客户端每次更新都收到",
+    "summary_zh": "0.57.2（`11cbc6c`）上，把四指张开绑到全屏之后，浏览器里的页面常常先缩放一下再进全屏，四指先停住再张开也一样。今天一条回复把顺序讲通了，我按他给的路径在 0.57.2 的源码里逐点核过：`CTrackpadGestures::gestureUpdate()` 在 `std::abs(e.scale - 1.F) < 0.1` 时不认手势，只打一行 TRACE 继续等（`src/managers/input/trackpad/TrackpadGestures.cpp:201-203`，注释写着 0.1 是拍脑袋选的数）；而 `CInputManager::onPinchUpdate()` 在跑完这套匹配之后，无条件把同一次更新转给 `PROTO::pointerGestures->pinchUpdate(...)`（`src/managers/input/InputManager.cpp:2359-2367`）。也就是说合成器的绑定要攒够 0.1 才触发，客户端从第一帧起就能收到捏合，浏览器先缩放属于这条路径的必然结果，不是配置写错。回复自己声明这是源码推演而不是在报告人的机器上复现，也没有维护者跟进；要修得在合成器侧做手势仲裁——命中绑定的捏合不再下发给客户端。",
+    "summary_en": "With a four-finger spread bound to fullscreen on 0.57.2 (`11cbc6c`), a browser page often zooms in first and only then does the window go fullscreen, even when all four fingers rest before spreading. A reply today explained the ordering, and the paths it cites hold in the 0.57.2 tree: `CTrackpadGestures::gestureUpdate()` declines to pick a binding while `std::abs(e.scale - 1.F) < 0.1` and just logs a TRACE line (`src/managers/input/trackpad/TrackpadGestures.cpp:201-203`, with a comment admitting 0.1 was picked by feel), while `CInputManager::onPinchUpdate()` runs that matcher and then forwards the very same update to `PROTO::pointerGestures->pinchUpdate(...)` unconditionally (`src/managers/input/InputManager.cpp:2359-2367`). A compositor binding therefore waits for a tenth of scale change before firing, but the focused client hears about the pinch from the first frame — the zoom is a consequence of that ordering, not a misconfiguration. The reply itself is a source trace, not a reproduction on the reporter's hardware, and no maintainer has answered; fixing it means compositor-side gesture arbitration that withholds a pinch already claimed by a binding.",
+    "tags": [
+      "input",
+      "fullscreen",
+      "protocols"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2",
+    "updated_at": "2026-12-28T17:10:01Z",
+    "meta": {
+      "author": "tigerlaibao",
+      "category": "Bugs - Input",
+      "comments": 1,
+      "trace_by": "Nrknhackall"
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17353"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-17354",
+    "number": 17354,
+    "title": "Hyprland crushing because of \"hasfullscreen\" flag beeing active after the window is gone using wl_surface.attach(NULL)",
+    "title_zh": "窗口自己藏起来之后 hasfullscreen 还挂着：下一次切焦点就落在这条没清掉的全屏记录上",
+    "summary_zh": "0.57.2：一个已经全屏的窗口用 `wl_surface.attach(NULL)` 把自己藏起来（不是关闭、也不是最小化），它仍然留在全屏记录里，`hyprctl activeworkspace` 照旧报 `hasfullscreen: 1`，而屏幕上只剩背景；随后切到另一个窗口，Hyprland 在 `CFocusState::fullWindowFocus` 里 SIGSEGV。报告人给了完整复现：默认配置加上一条 `float` 规则，XWayland 下的 GTK3（`GDK_BACKEND=x11`）或 SDL3 浮动窗口先最大化再全屏，然后调 `w.hide()`；Tkinter 走 XWayland 也崩，且只在 0.57.2、0.56.2 反而正常。代码侧我核了两件事：全屏记录只在 `CWindow::unmapWindow()` 里被清（`src/desktop/view/window/Window.cpp:1646` 的 `setFullscreenMode(..., FSMODE_NONE, FSMODE_NONE)`），而这种「隐藏但不 unmap」的路径压根走不到那里；`CFullscreenController::getFullscreenWindow()` 返回 `FSTARGET->window()` 时不做 `validMapped()` 检查（该文件里唯一的映射检查在另一个函数里，:428），拿到的句柄随后在 `CFocusState::fullWindowFocus()` → `onFullscreenWorkspaceFocusWindow()` 里被当正常窗口解引用（`pWindow->isFloating()`、`setFullscreenMode(FSWINDOW, FSMODE_NONE)`）。零回复。",
+    "summary_en": "On 0.57.2 a window that hides itself with `wl_surface.attach(NULL)` while fullscreen — not a close, not a minimize — stays in the fullscreen bookkeeping: `hyprctl activeworkspace` keeps reporting `hasfullscreen: 1` while the screen shows only the background, and the next focus switch lands in `CFocusState::fullWindowFocus` as a SIGSEGV. The reporter supplied a full repro: default config plus a `float` rule, an XWayland GTK3 (`GDK_BACKEND=x11`) or SDL3 floating window that maximizes, goes fullscreen and calls `w.hide()`; Tkinter over XWayland crashes too, on 0.57.2 only, with 0.56.2 surviving it. Two code facts check out: fullscreen state is cleared in `CWindow::unmapWindow()` (`src/desktop/view/window/Window.cpp:1646`, `setFullscreenMode(..., FSMODE_NONE, FSMODE_NONE)`), which a hide-without-unmap never reaches, and `CFullscreenController::getFullscreenWindow()` hands back `FSTARGET->window()` with no `validMapped()` test (the file's only mapped check sits in another function, :428), so the stale handle is dereferenced as a live window further down in `CFocusState::fullWindowFocus()` → `onFullscreenWorkspaceFocusWindow()` (`pWindow->isFloating()`, `setFullscreenMode(FSWINDOW, FSMODE_NONE)`). No replies.",
+    "tags": [
+      "crashes",
+      "focus",
+      "fullscreen",
+      "xwayland"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2, 0.56.2",
+    "updated_at": "2026-12-28T16:58:36Z",
+    "meta": {
+      "author": "TimaDub",
+      "category": "Bugs - Crashes",
+      "comments": 0
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17354"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-17155",
+    "number": 17155,
+    "title": "Ladybird alpha's viewport follows window properties",
+    "title_zh": "Ladybird 的画面跟着窗口规则走：把网页渲染进 subsurface 的浏览器，圆角和间隙会漏成白边",
+    "summary_zh": "0.57.2 上打开 Ladybird alpha，给它设了 `gaps_out` 和 `decoration.rounding` 之后，网页内容自己也留出一圈白边，看上去像窗口规则被套到了画面上；报告人已经把情况贴到 Ladybird 仓库，对方说可能是 Hyprland 的问题。今天唯一一条回复不客气但方向明确：Ladybird 用 subsurface 渲染自己，foot 的链接提示也是同一回事——合成器对 subsurface 套用边框、圆角和间隙，客户端自己的视图就跟着缩。这条帖子的价值不在结论而在定位：遇到「只有某浏览器/某程序出现白边、圆角不对」，先看它是不是把内容放在 subsurface 里，而不是先去改 decoration 配置。零维护者回复。",
+    "summary_en": "Ladybird alpha on 0.57.2 picks up the window's `gaps_out` and `decoration.rounding` as if the page were the window: a white margin appears around the rendered page, and the reporter had already asked Ladybird's own tracker, where he was told it may be Hyprland's fault. The thread's single reply is blunt but points somewhere useful — Ladybird draws itself into subsurfaces, and foot's link hints have the same artefact, because the compositor applies borders, rounding and gaps to the subsurface and the client view shrinks with them. That makes the post a diagnostic pointer rather than a bug report: when only one app shows a white margin or wrong corner radius, check whether it renders through subsurfaces before touching decoration settings. No maintainer reply.",
+    "tags": [
+      "renderer",
+      "decoration",
+      "protocols"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2",
+    "updated_at": "2026-12-28T14:27:11Z",
+    "meta": {
+      "author": "avataat",
+      "category": "Bugs - Renderer",
+      "comments": 1
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17155"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-14847",
+    "number": 14847,
+    "title": "Hyprland crash (SIGABRT) on AMD RX 7600 linked to aquamarine eglDupNativeFenceFDANDROID",
+    "title_zh": "DP 口或电视热插拔之后一次图形上下文复位，0.57.2 就按断言退出：AMD 上这条崩溃线又添一台 Navi 10",
+    "summary_zh": "这条 5 月的报告今天重新活过来：同一个 SIGABRT 在 0.57.2（`11cbc6c`）、aquamarine 0.16.0、内核 7.3.11 上八天里出现六次，机器是 Ryzen 7600X 的 Raphael 核显 + 直连 HDMI 电视的 Navi 10 独显（`/dev/dri/card1`）。崩溃前固定出现两件事：一次 `/dev/dri/card1` 的 connector 扫描，和 `eglDupNativeFenceFDANDROID` 返回 `EGL_BAD_PARAMETER (0x12300)`；`hyprctl systeminfo` 里 explicit sync 是 supported，所以不是「硬件不支持」。报告里堆了四台 AMD（Navi 33、Navi 22、Navi 10）的数据点，关掉硬件指针也只是把几分钟换成几秒。源码侧说得通：0.57.2 的 `CHyprOpenGLImpl::begin()` 一进门就查 `glGetGraphicsResetStatus()`，任何复位状态都直接 `RASSERT(false, \"Aborting, glGetGraphicsResetStatus returned {}. Cannot continue until proper GPU reset handling is implemented.\")`（`src/render/OpenGL.cpp:736-746`）；`CEGLSync::create()` 在 dup 失败时只打一行 `eglDupNativeFenceFDANDROID failed: 0x{:x}` 然后返回空（:2693-2701），`GLRenderer.cpp:192` 再补一句 `renderer: Explicit sync failed, waiting for GPU completion`。换句话说，驱动侧一次失败之后，合成器的既定行为就是退出——这正是仓库里那条一年前的 #12485（GPU 复位处理）一直开着的原因。",
+    "summary_en": "An AMD crash thread from May came back to life today with a fresh data point: the same SIGABRT appears six times in eight days on 0.57.2 (`11cbc6c`), aquamarine 0.16.0 and kernel 7.3.11, on a Ryzen 7600X whose unused Raphael iGPU sits beside a Navi 10 driving an HDMI TV on `/dev/dri/card1`. Two things always precede the abort — a connector scan on `card1` and `eglDupNativeFenceFDANDROID` returning `EGL_BAD_PARAMETER (0x12300)` — and `hyprctl systeminfo` reports explicit sync as supported, so this is not a missing feature. The thread now carries four AMD systems (Navi 33, Navi 22, Navi 10), and turning hardware cursors off only changes minutes into seconds. The source matches the log: `CHyprOpenGLImpl::begin()` checks `glGetGraphicsResetStatus()` on entry and aborts on any reset with `RASSERT(false, \"Aborting, glGetGraphicsResetStatus returned {}. Cannot continue until proper GPU reset handling is implemented.\")` (`src/render/OpenGL.cpp:736-746`), while `CEGLSync::create()` merely logs `eglDupNativeFenceFDANDROID failed: 0x{:x}` and returns nothing (`:2693-2701`), followed by `renderer: Explicit sync failed, waiting for GPU completion` at `GLRenderer.cpp:192`. After one driver-level failure the compositor's designed response is to quit, which is exactly why issue #12485 (proper GPU reset handling) has stayed open for a year.",
+    "tags": [
+      "crashes",
+      "renderer",
+      "monitors",
+      "cursor"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2",
+    "updated_at": "2026-12-28T05:48:48Z",
+    "meta": {
+      "author": "Luf3r",
+      "category": "Bugs - Crashes",
+      "comments": 6,
+      "gpus": [
+        "Navi 33 (RX 7600)",
+        "Navi 22 (RX 6700)",
+        "Navi 10 (RX 5600/5700 XT)"
+      ],
+      "related_issue": "#12485"
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/14847"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-17352",
+    "number": 17352,
+    "title": "0.57.2 hangs during config reload while reconfiguring HDMI-A-1 with active Hyprland headless outputs (aquamarine DRM connector scan stops mid-line)",
+    "title_zh": "两个 headless 输出还在的时候重载配置动了 HDMI：aquamarine 的 connector 扫描停在半行，整台桌面不再应答",
+    "summary_zh": "0.57.2（Omarchy 4.6.3，aquamarine 0.16.0-1.4，RX 9070 XT，一块 4K@2x 的 HDMI-A-1，另有两条 Hyprland headless 输出）：在重载配置、重新配置那块物理 HDMI 输出的时候，Hyprland 完全卡死——屏幕黑着、`hyprctl` 不再应答，只能杀进程。报告人给的条件很具体：HDMI 之前用 Hyprland 自己的方式被禁用过，headless 输出仍在活动，日志里 aquamarine 的 DRM connector 扫描（connectors 457/467/474/483）停在一行中间就没了下文，配置走的是 Lua，另外挂着 hyprbars 插件。这条帖子的处理方式要写清楚：两分钟后它被格式机器人自动关闭，并给了 Strike 1/3，原因是「Discussion format is NOT optional」，不是维护者判定无效——所以内容仍是未经核实的真实报告，别把它当成已被驳回。零人类回复。",
+    "summary_en": "On 0.57.2 (Omarchy 4.6.3, aquamarine 0.16.0-1.4, RX 9070 XT, one 4K@2x HDMI-A-1 plus two active Hyprland headless outputs) a config reload that reconfigures the physical HDMI output locked the compositor up completely: the panel stayed dark, `hyprctl` stopped answering, and the process had to be killed. The setup is specific — the HDMI had been disabled through Hyprland earlier, the headless outputs were still live, the Lua config provider was in use and hyprbars was loaded — and the log stops with an aquamarine DRM connector scan on connectors 457/467/474/483 cut off mid-line. How the thread ended matters: the format bot closed it two minutes later with Strike 1/3 because “Discussion format is NOT optional”, which is a template violation, not a maintainer ruling that the bug is invalid — the report itself remains unverified but real. No human replies.",
+    "tags": [
+      "monitors",
+      "config",
+      "crashes"
+    ],
+    "status": "open",
+    "affected_version": "0.57.2",
+    "updated_at": "2026-12-28T04:48:18Z",
+    "meta": {
+      "author": "aarontanx",
+      "category": "Bugs - DRM",
+      "comments": 2,
+      "closing_agent": "format bot (strike 1/3)"
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17352"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-13981",
+    "number": 13981,
+    "title": "xdg-session-management implementation",
+    "title_zh": "xdg-session-management 一年后终于有了可用答案：一个插件把 Firefox 的窗口放回各自工作区",
+    "summary_zh": "4 月开的帖，今天被一条长回复救活。`xdg-session-management-v1` 进 wayland-protocols 之后，会话恢复在 Wayland 上第一次有了标准路径，而 Hyprland 一直没实现——我查了 0.57.2 的树和 main 的代码搜索：`xdg_session_management` 零命中，协议目录里只有 `SessionLock`，也就是说一年过去仍然没有原生支持。今天 bvobart 把「能不能先用起来」答了：他让 OmO + Claude 写了一个 Hyprland 插件 `bvobart/hypr-xdg-session`（BSD-3-Clause，12-26 还在推），实现该协议，把 Firefox 的窗口在重启、崩溃、注销之后放回各自的工作区；他在 0.57.2 + Firefox 162 上用了几天，编号、具名、special 工作区都试过。两个限制他写得很清楚：工作区内部的窗口尺寸和顺序不恢复；Firefox 需要一个尚未发布的 GTK3 补丁（Fedora 有、Arch 没有），插件仓库里带了给 Arch 打补丁的绕法。他本人也声明代码是 AI 写的、自己没能力保证符合规范——所以这条按「有可用绕过」收录，不当成协议实现已完成的证据。",
+    "summary_en": "A thread from April that today got the first workable answer. After `xdg-session-management-v1` landed in wayland-protocols, session restore finally has a standard route on Wayland, and Hyprland has never implemented it: searching the 0.57.2 tree and main turns up no `xdg_session_management` at all, and the protocol directory holds only `SessionLock`. bvobart answered the practical half — he had OmO plus Claude write a Hyprland plugin, `bvobart/hypr-xdg-session` (BSD-3-Clause, still pushed on 26 December), that implements the protocol and puts Firefox windows back on their workspaces after a quit, a crash or a logout; he ran it for several days on 0.57.2 with Firefox 162 across numbered, named and special workspaces. He states both limits plainly: window size and order inside a workspace are not restored, and Firefox needs an unreleased GTK3 patch (present in Fedora, absent on Arch) for which the plugin repository ships a local build workaround. He also says the code was AI-written and that he cannot vouch for spec conformance, so this is indexed as a usable workaround, not as evidence that the protocol is implemented.",
+    "tags": [
+      "protocols",
+      "plugins",
+      "workspaces"
+    ],
+    "status": "workaround",
+    "affected_version": "main, 0.57.2",
+    "updated_at": "2026-12-28T02:55:06Z",
+    "workaround_zh": "hyprpm 装 `bvobart/hypr-xdg-session`（协议实现 + Firefox 专用 GTK3 补丁脚本）；代价是工作区内窗口尺寸与顺序不恢复，且只在 Firefox 上验证过。",
+    "workaround_en": "Install the `bvobart/hypr-xdg-session` plugin through hyprpm, which implements the protocol and ships a Firefox-only GTK3 patch script; window size and ordering inside a workspace stay unrestored, and only Firefox has been tested.",
+    "meta": {
+      "author": "QF0xB",
+      "category": "Feature requests - Protocols / Integrations",
+      "comments": 5,
+      "plugin": "bvobart/hypr-xdg-session",
+      "plugin_pushed": "2026-12-26"
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/13981"
+  },
+  {
+    "kind": "discussion",
+    "source": "hyprwm/Hyprland/discussions",
+    "first_seen": "2026-12-29",
+    "last_checked": "2026-12-29",
+    "id": "gh-discussion-17348",
+    "number": 17348,
+    "title": "`cursor:no_break_fs_vrr` should pace more than just cursors",
+    "title_zh": "VRR 只被光标保住了还不够：一条通知、一个 overlay 就把刷新率拽回上限",
+    "summary_zh": "`cursor:no_break_fs_vrr` 做的事是把光标移动从 VRR 的触发源里摘出去，但今天这条请求指出它只管光标：60fps 游戏跑到一半来一条 dunst 通知，或者任何 overlay 上屏，显示器仍旧跳回最高刷新率；在 OLED 上这表现为一阵明显的亮度/伽马抖动。对照对象给得具体——KWin 的 `renderloop.cpp` 把「谁决定渲染节奏」整个交给全屏窗口，并硬编码 30fps 下限，低于它就不锁。提议是改名为 `misc:vrr_follow_fullscreen` 和 `misc:vrr_min_rate`，让全屏/获焦窗口独占节奏；报告人还提到现在的 `no_break_fs_vrr` 在 NVIDIA + VRR 下会强制软件光标。零回复的功能请求，但把「为什么 VRR 在 Hyprland 上总被小东西打断」讲得比配置文档清楚。",
+    "summary_en": "`cursor:no_break_fs_vrr` keeps cursor motion from breaking VRR, and today's request points out that cursors are the only thing it covers: a 60 fps game drops back to maximum refresh the moment a dunst notification or any other overlay appears, which on OLED panels shows up as a visible brightness and gamma shift. The comparison offered is concrete — KWin's `renderloop.cpp` hands render pacing to the fullscreen window and hardcodes a 30 fps floor below which VRR is released — and the proposal is to rename the knobs to `misc:vrr_follow_fullscreen` and `misc:vrr_min_rate` so the focused or fullscreen window alone decides the rate. The reporter also notes that `no_break_fs_vrr` currently forces software cursors on NVIDIA while VRR is active. Unanswered feature request, but it explains why VRR keeps getting interrupted better than the config docs do.",
+    "tags": [
+      "renderer",
+      "performance",
+      "monitors"
+    ],
+    "status": "open",
+    "affected_version": "main",
+    "updated_at": "2026-12-28T02:19:14Z",
+    "meta": {
+      "author": "fxzzi",
+      "category": "Feature requests - Renderer",
+      "comments": 0
+    },
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17348"
   }
 ]

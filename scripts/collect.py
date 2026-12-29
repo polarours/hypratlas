@@ -361,10 +361,18 @@ def fetch_config_candidates(client: Client, cfg: dict) -> list[dict]:
             break
 
     out = []
+    # A stalled tree/readme/image probe can otherwise burn the whole run: TIMEOUT*RETRIES
+    # per request, times every candidate repo. Cap the stage and shorten the per-call
+    # timeout so a slow repo is skipped instead of blocking the edition.
+    deadline = time.monotonic() + float(cfg.get("budget_s", 150))
     for full, meta in seen.items():
+        if time.monotonic() > deadline:
+            print(f"  ! config budget spent, skipped the remaining {len(seen) - len(out)} repos", file=sys.stderr)
+            break
         tree = client.get(
             f"https://api.github.com/repos/{full}/git/trees/{meta['default_branch']}",
             params={"recursive": 1},
+            timeout=min(TIMEOUT, 12),
         )
         paths = [t["path"] for t in (tree or {}).get("tree", []) if t.get("type") == "blob"]
         lua = [p for p in paths if p.endswith("hyprland.lua")]

@@ -29,7 +29,7 @@
   </a>
   <div class="controls">
     <a class="edition-badge" href="briefs.html" aria-label="Current edition">
-      <span class="zh">第 019 期</span><span class="en">ED. 019</span>
+      <span class="zh">第 020 期</span><span class="en">ED. 020</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="index.html" class="nav-link active">
@@ -61,7 +61,7 @@
 <main id="main">
 <section class="hero">
   <p class="eyebrow">
-<span class="zh">第 019 期 · 每日测绘 · PRESS START</span><span class="en">ED. 019 · DAILY SURVEY · PRESS START</span>  </p>
+<span class="zh">第 020 期 · 每日测绘 · PRESS START</span><span class="en">ED. 020 · DAILY SURVEY · PRESS START</span>  </p>
   <h1><span class="zh">Hyprland 生态，<br>每天重测。</span><span class="en">Map the Hyprland ecosystem,<br>one survey a day.</span></h1>
   <p class="hero-sub"><span class="bi zh">配置、问题、版本与迁移。一张每天更新的索引，每条都带来源与适用版本。</span><span class="bi en">Configs, issues, releases and migrations. A daily index where every entry carries a source and the version it applies to.</span></p>
   <div class="hero-actions">
@@ -71,25 +71,25 @@
 </section>
 
 <section class="hud" aria-label="Edition statistics">
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>174</strong></div>
-  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>150</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">收录</span><span class="bi en">ENTRIES</span></span><strong>182</strong></div>
+  <div class="hud-cell"><span class="hud-label"><span class="bi zh">问题与讨论</span><span class="bi en">THREADS</span></span><strong>158</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">配置</span><span class="bi en">LOADOUTS</span></span><strong>10</strong></div>
   <div class="hud-cell"><span class="hud-label"><span class="bi zh">迁移对照</span><span class="bi en">PATCHES</span></span><strong>13</strong></div>
 </section>
 
 <section class="stage-card">
   <div>
-    <p class="stage-code">STG-019 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-28</p>
-    <h2><span class="bi zh">一条 15 个提交的补丁串认领了 17 个老报告，另外四条是代码里本来就缺的那一步</span><span class="bi en">One fifteen-commit patch series claims seventeen old reports, and four other threads describe a step the code never takes</span></h2>
-    <p class="lede"><span class="bi zh">今天 10 条：9 条 discussions、1 条 wiki 提交，配置库没有新仓库（采集到 16 个，已入库 10 个），已收录的 14 条 issue 全部仍在 open 列表，没有状态要改。跳过 1 条（#16841，报告人自己改过源码的自编译版本，AI 评论已被 strike，无法判断是上游问题还是他的 build）。
+    <p class="stage-code">STG-020 · <span class="bi zh">本期关卡</span><span class="bi en">THIS EDITION</span> · 2026-12-29</p>
+    <h2><span class="bi zh">今天两条崩溃线都不是新毛病：是代码里一直没写的那一步，被人踩到了</span><span class="bi en">Neither crash thread today is new: each is a step the code has never taken, found by someone who walked into it</span></h2>
+    <p class="lede"><span class="bi zh">今天 8 条，全部是 discussions；配置库没有新仓库。已收录的 issue 全部仍在 open 列表里，没有状态要改。跳过 2 条：同一作者在几分钟内发了两遍、又自己撤回的 DRM 报告（#17349、#17350），两条都指向 Aquamarine 的 #531。
 
-今天的主线是 vaxerski 12-26 贴出的 PR #17338：15 个提交、18 个文件，「A few S tier fixes for recent bugs」，正文写明由 Claude 调查、他本人审过，Fixes 列表里挂着 17 个编号。帖子里被点名的四条（togglefloating 尺寸、镜像转扩展、XWayland 拖放、键盘 fd/SIGBUS）今天都值得单独读，因为它们各自带一句可核的代码事实。另外四条没有进这份 PR：关掉的输出不还显存、重载换布局时清空键盘 fd、groupbar 标题每帧重建、两个修饰键的组合绑定看松手顺序。
+主线是「复位之后怎么办」这个问题被两个不同的人同时问到。AMD 上那条老崩溃（#14847）今天补了一台 Navi 10、八天六次的数据，日志里是 connector 扫描加一次 `eglDupNativeFenceFDANDROID` 失败；我在 0.57.2 的 `CHyprOpenGLImpl::begin()` 里核到，它一进门就查 `glGetGraphicsResetStatus()`，任何复位直接 `RASSERT(false, ... Cannot continue until proper GPU reset handling is implemented.)`——退出是设计出来的结果，不是偶发。另一条（#17354）更日常：窗口用 `wl_surface.attach(NULL)` 把自己藏起来，全屏记录没被清，下一次切焦点就在 `CFocusState::fullWindowFocus` 里崩。两条共同点是「状态没清 / 恢复没写」，这也正是它们到现在都零回复的原因：都不是某一行写错，而是一段流程没写完。
 
-补丁串本身的状态也要写清楚：`mergeable` 为 true，`mergeable_state` 是 blocked，erstarr 的 review 被 dismissed，15 个提交里没有一条动 `IKeyboard.cpp`——所以「Fixes #15804、#14924」这两条在合并前只能算声明。</span><span class="bi en">Ten entries today: nine discussions and one wiki commit, no new repositories for the gallery (sixteen seen, ten indexed already), and no status changes — all fourteen indexed issues are still open. One candidate skipped: #16841, where the reporter runs a self-compiled build with local source edits and the replies have been struck under the AI-content policy, leaving no way to tell an upstream bug from his build.
+另外四条值得单独看。四指张开绑全屏之后，浏览器总是先缩放（#17353）——绑定要等 0.1 的缩放量，客户端从第一帧就收到捏合，属于合成器没做手势仲裁，不是配置错。VRR 那条请求（#17348）把「为什么一条通知就打断了 VRR」讲清楚了：`no_break_fs_vrr` 只管光标。会话恢复（#13981）一年后终于能用：有人写了 `xdg-session-management-v1` 的插件，把 Firefox 窗口放回各自工作区，代价是工作区内尺寸和顺序不恢复。</span><span class="bi en">Eight entries today, all discussions, and nothing new for the config gallery. Every indexed issue is still open, so no status changes were needed. Two candidates were skipped: the same author posted a DRM report twice within minutes and then withdrew both (#17349, #17350), each pointing at Aquamarine issue #531.
 
-The day&#39;s spine is PR #17338, posted by vaxerski on 26 December: fifteen commits across eighteen files, “A few S tier fixes for recent bugs”, investigated by Claude and reviewed by him, with seventeen issue numbers in the Fixes list. The four threads he answered — floating window size, mirror-to-extend, XWayland drag and drop, keyboard fd and SIGBUS — are each worth reading on their own, because each carries a code fact that can be checked. Four other entries are not in that PR at all: VRAM held by disabled outputs, keymap fds cleared mid-reload, groupbar titles rebuilt every frame, and modifier-combo binds that depend on release order.
+The day&#39;s spine is one question asked by two different people: what happens after a reset. The long-running AMD crash thread (#14847) gained a Navi 10 system and six aborts in eight days, with a connector scan and a failed `eglDupNativeFenceFDANDROID` in the log; `CHyprOpenGLImpl::begin()` on 0.57.2 checks `glGetGraphicsResetStatus()` on entry and aborts on any reset with `RASSERT(false, ... Cannot continue until proper GPU reset handling is implemented.)`, so giving up is the designed outcome rather than an accident. The other (#17354) is more ordinary: a window hides itself with `wl_surface.attach(NULL)`, the fullscreen record is never cleared, and the next focus switch dies in `CFocusState::fullWindowFocus`. Both are missing cleanup or missing recovery — which is also why both still have zero replies: neither is a wrong line, each is an unfinished path.
 
-The series&#39; own state belongs in the record too: `mergeable` true, `mergeable_state` blocked, erstarr&#39;s review dismissed, and not one of the fifteen commits touches `IKeyboard.cpp` — so “Fixes #15804” and “Fixes #14924” remain claims until it merges.</span></p>
+Four more are worth reading on their own. After binding a four-finger spread to fullscreen, browsers zoom first (#17353), because the binding waits for a tenth of scale change while the client hears every pinch update — an arbitration gap, not a config mistake. The VRR request (#17348) explains why one notification interrupts VRR: `no_break_fs_vrr` only covers cursors. Session restore (#13981) finally has something usable: a plugin implementing `xdg-session-management-v1` puts Firefox windows back on their workspaces, at the cost of not restoring size or order within one.</span></p>
   </div>
   <div class="stage-side">
     <div>
