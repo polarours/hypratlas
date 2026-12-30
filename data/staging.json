@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29",
- "generated_at": "2026-12-29T03:13:47Z",
+ "date": "2026-12-30",
+ "generated_at": "2026-12-30T00:03:57Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,171 +9,167 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 101,
+ "dropped_older_than_window": 99,
  "items": [
   {
-   "id": "gh-discussion-17355",
-   "kind": "discussion",
-   "number": 17355,
-   "title": "Dragging with mouse button held down across menus does not work in XWayland games that lock the cursor inside their window",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17355",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T18:59:37Z",
-   "updated_at": "2026-12-28T18:59:37Z",
-   "category": "Bugs - XWayland",
-   "answered": false,
-   "comments": 0,
+   "id": "forum-2207",
+   "kind": "forum",
+   "title": "Hyprlauncher v0.1.8 doesn't process empty properties in .desktop files",
+   "url": "https://forum.hypr.land/t/hyprlauncher-v0-1-8-doesnt-process-empty-properties-in-desktop-files/2207",
+   "source": "forum.hypr.land",
+   "created_at": "2026-12-29T21:49:35.055Z",
+   "updated_at": "2026-12-29T21:49:35.077Z",
+   "replies": 0,
+   "views": 2,
    "tags": [
-    "xwayland",
-    "input"
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 21,
+     "name": "bug",
+     "slug": "bug"
+    },
+    {
+     "id": 37,
+     "name": "other",
+     "slug": "other"
+    }
    ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 13
+   },
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17353",
+   "id": "gh-discussion-16636",
    "kind": "discussion",
-   "number": 17353,
-   "title": "Four-finger spread zooms the page before the browser window enters fullscreen",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17353",
+   "number": 16636,
+   "title": "Focus stays on an invisible window after refocus over a layer",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16636",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T15:47:25Z",
-   "updated_at": "2026-12-28T17:10:01Z",
+   "created_at": "2026-10-23T13:26:08Z",
+   "updated_at": "2026-12-29T18:24:11Z",
    "category": "Bugs - Input",
    "answered": false,
    "comments": 1,
-   "tags": [
-    "monitors"
-   ],
+   "tags": [],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17354",
+   "id": "gh-discussion-10681",
    "kind": "discussion",
-   "number": 17354,
-   "title": "Hyprland crushing because of \"hasfullscreen\" flag beeing active after the window is gone using wl_surface.attach(NULL)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17354",
+   "number": 10681,
+   "title": "crash randomly in warframe (over steam proton)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/10681",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T16:58:36Z",
-   "updated_at": "2026-12-28T16:58:36Z",
+   "created_at": "2025-06-08T12:38:25Z",
+   "updated_at": "2026-12-29T17:00:36Z",
    "category": "Bugs - Crashes",
    "answered": false,
-   "comments": 0,
+   "comments": 3,
    "tags": [
-    "monitors"
+    "performance"
    ],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17155",
+   "id": "gh-discussion-17357",
    "kind": "discussion",
-   "number": 17155,
-   "title": "Ladybird alpha's viewport follows window properties",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17155",
+   "number": 17357,
+   "title": "`hyprctl` lists `layouts` as an option, but it's not wired.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17357",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-03T10:44:04Z",
-   "updated_at": "2026-12-28T14:27:11Z",
-   "category": "Bugs - Renderer",
+   "created_at": "2026-12-29T16:29:58Z",
+   "updated_at": "2026-12-29T16:58:26Z",
+   "category": "Bugs - Other",
    "answered": false,
    "comments": 1,
    "tags": [],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-14847",
+   "id": "forum-2206",
+   "kind": "forum",
+   "title": "Steam doesn't show",
+   "url": "https://forum.hypr.land/t/steam-doesnt-show/2206",
+   "source": "forum.hypr.land",
+   "created_at": "2026-12-29T06:51:31.668Z",
+   "updated_at": "2026-12-29T06:51:31.690Z",
+   "replies": 0,
+   "views": 4,
+   "tags": [
+    {
+     "id": 7,
+     "name": "hyprland",
+     "slug": "hyprland"
+    },
+    {
+     "id": 4,
+     "name": "help",
+     "slug": "help"
+    }
+   ],
+   "raw": {
+    "excerpt": null,
+    "category_id": 11
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-issue-16329",
+   "kind": "issue",
+   "number": 16329,
+   "title": "Add a per-output reference luminance setting",
+   "url": "https://github.com/hyprwm/Hyprland/issues/16329",
+   "source": "hyprwm/Hyprland",
+   "created_at": "2026-09-21T17:19:56Z",
+   "updated_at": "2026-12-29T06:44:14Z",
+   "comments": 1,
+   "reactions": 12,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "tags": [],
+   "raw": {
+    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/14999\n\n## Description\n\nCurrently it's hard-coded."
+   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17347",
    "kind": "discussion",
-   "number": 14847,
-   "title": "Hyprland crash (SIGABRT) on AMD RX 7600 linked to aquamarine eglDupNativeFenceFDANDROID",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/14847",
+   "number": 17347,
+   "title": "Crash after a floating window that was maximized and then fullscreen unmaps without destroying its toplevel",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17347",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-05-28T02:01:02Z",
-   "updated_at": "2026-12-28T05:48:48Z",
+   "created_at": "2026-12-28T01:59:12Z",
+   "updated_at": "2026-12-28T01:59:28Z",
    "category": "Bugs - Crashes",
    "answered": false,
-   "comments": 6,
+   "comments": 2,
    "tags": [
+    "monitors",
     "performance"
    ],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17352",
+   "id": "gh-discussion-16841",
    "kind": "discussion",
-   "number": 17352,
-   "title": "0.57.2 hangs during config reload while reconfiguring HDMI-A-1 with active Hyprland headless outputs (aquamarine DRM connector scan stops mid-line)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17352",
+   "number": 16841,
+   "title": "The shadow in the bottom-left corner of the display flickers, and both sides of the mirrored display flickers.",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16841",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T04:48:03Z",
-   "updated_at": "2026-12-28T04:48:18Z",
+   "created_at": "2026-11-04T08:06:23Z",
+   "updated_at": "2026-12-27T17:58:18Z",
    "category": "Bugs - DRM",
    "answered": false,
    "comments": 2,
-   "tags": [
-    "lua-migration",
-    "performance"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-13981",
-   "kind": "discussion",
-   "number": 13981,
-   "title": "xdg-session-management implementation",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/13981",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-04-04T12:52:29Z",
-   "updated_at": "2026-12-28T02:55:06Z",
-   "category": "Feature requests - Protocols / Integrations",
-   "answered": false,
-   "comments": 4,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17349",
-   "kind": "discussion",
-   "number": 17349,
-   "title": "Withdrawn",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17349",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T02:37:57Z",
-   "updated_at": "2026-12-28T02:49:58Z",
-   "category": "Bugs - DRM",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "monitors"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17350",
-   "kind": "discussion",
-   "number": 17350,
-   "title": "Withdrawn",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17350",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T02:41:20Z",
-   "updated_at": "2026-12-28T02:46:25Z",
-   "category": "Bugs - DRM",
-   "answered": false,
-   "comments": 0,
-   "tags": [
-    "monitors"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17348",
-   "kind": "discussion",
-   "number": 17348,
-   "title": "`cursor:no_break_fs_vrr` should pace more than just cursors",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17348",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T02:16:14Z",
-   "updated_at": "2026-12-28T02:19:14Z",
-   "category": "Feature requests - Renderer",
-   "answered": false,
-   "comments": 0,
    "tags": [
     "monitors"
    ],
@@ -182,6 +178,7 @@
  ],
  "configs": [],
  "open_issue_numbers": [
+  16329,
   17066,
   17306,
   11462,
@@ -200,7 +197,6 @@
   16883,
   14509,
   15670,
-  16329,
   9894,
   8424,
   10546,

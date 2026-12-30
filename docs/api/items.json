@@ -22,7 +22,7 @@
   "kind_zh": "公告",
   "kind_en": "Announcement",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "release-v0.55.3",
@@ -47,7 +47,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "release-v0.56.0",
@@ -72,7 +72,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "release-v0.57.0",
@@ -98,7 +98,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "release-v0.57.2",
@@ -124,7 +124,7 @@
   "kind_zh": "版本",
   "kind_en": "Release",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-issue-8424",
@@ -151,7 +151,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-issue-10515",
@@ -179,7 +179,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-issue-16883",
@@ -207,7 +207,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-issue-17066",
@@ -235,7 +235,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-issue-16783",
@@ -263,7 +263,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-issue-17126",
@@ -291,7 +291,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-17199",
@@ -319,7 +319,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-17183",
@@ -346,7 +346,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-17171",
@@ -373,7 +373,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-17185",
@@ -400,7 +400,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-17175",
@@ -427,7 +427,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-17035",
@@ -454,7 +454,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-17200",
@@ -484,7 +484,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "gh-discussion-15590",
@@ -514,7 +514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-1583",
@@ -544,7 +544,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-2163",
@@ -574,7 +574,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-2089",
@@ -602,7 +602,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-2157",
@@ -629,7 +629,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-2164",
@@ -657,7 +657,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-2156",
@@ -685,7 +685,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-2152",
@@ -712,7 +712,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "forum-2161",
@@ -740,7 +740,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "wiki-b414d710",
@@ -767,7 +767,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "wiki-c749e445",
@@ -794,7 +794,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "id": "wiki-bd104c02",
@@ -821,7 +821,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "first_seen": "2026-12-10",
@@ -850,7 +850,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -879,7 +879,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -908,7 +908,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -939,7 +939,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -968,7 +968,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -996,7 +996,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -1024,7 +1024,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -1053,7 +1053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -1081,7 +1081,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -1109,7 +1109,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "first_seen": "2026-12-10",
@@ -1136,7 +1136,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "first_seen": "2026-12-10",
@@ -1164,7 +1164,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "first_seen": "2026-12-10",
@@ -1191,7 +1191,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-09",
-  "ago": 20
+  "ago": 21
  },
  {
   "first_seen": "2026-12-10",
@@ -1219,7 +1219,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-08",
-  "ago": 21
+  "ago": 22
  },
  {
   "first_seen": "2026-12-10",
@@ -1250,7 +1250,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-10",
-  "ago": 19
+  "ago": 20
  },
  {
   "id": "gh-discussion-17213",
@@ -1281,7 +1281,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-17016",
@@ -1310,7 +1310,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-17215",
@@ -1341,7 +1341,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-17216",
@@ -1369,7 +1369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-16586",
@@ -1399,7 +1399,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-17212",
@@ -1430,7 +1430,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-17211",
@@ -1460,7 +1460,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-16765",
@@ -1487,7 +1487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-12789",
@@ -1514,7 +1514,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "forum-2199",
@@ -1543,7 +1543,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "wiki-fc8390bf",
@@ -1570,7 +1570,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "wiki-24888582",
@@ -1597,7 +1597,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "wiki-8e5b9d90",
@@ -1626,7 +1626,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-11",
-  "ago": 18
+  "ago": 19
  },
  {
   "id": "gh-discussion-16801",
@@ -1656,7 +1656,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-16780",
@@ -1684,7 +1684,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-17217",
@@ -1712,7 +1712,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-issue-12485",
@@ -1746,7 +1746,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-12591",
@@ -1777,7 +1777,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-17209",
@@ -1805,7 +1805,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-17201",
@@ -1835,7 +1835,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-17210",
@@ -1862,7 +1862,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-17207",
@@ -1890,7 +1890,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-16593",
@@ -1919,7 +1919,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-12",
-  "ago": 17
+  "ago": 18
  },
  {
   "id": "gh-discussion-13150",
@@ -1948,7 +1948,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17230",
@@ -1978,7 +1978,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-14964",
@@ -2001,7 +2001,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17227",
@@ -2030,7 +2030,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-10092",
@@ -2053,7 +2053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-15220",
@@ -2076,7 +2076,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17226",
@@ -2100,7 +2100,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17225",
@@ -2128,7 +2128,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17224",
@@ -2156,7 +2156,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-12474",
@@ -2180,7 +2180,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17242",
@@ -2208,7 +2208,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-11883",
@@ -2238,7 +2238,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-13838",
@@ -2267,7 +2267,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-17235",
@@ -2296,7 +2296,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-17002",
@@ -2329,7 +2329,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-16858",
@@ -2362,7 +2362,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-17237",
@@ -2393,7 +2393,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-17222",
@@ -2426,7 +2426,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-17233",
@@ -2457,7 +2457,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "gh-discussion-14116",
@@ -2487,7 +2487,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-14",
-  "ago": 15
+  "ago": 16
  },
  {
   "id": "wiki-54c7cd39",
@@ -2516,7 +2516,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-13",
-  "ago": 16
+  "ago": 17
  },
  {
   "id": "gh-discussion-17256",
@@ -2549,7 +2549,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17255",
@@ -2578,7 +2578,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-issue-15883",
@@ -2608,7 +2608,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17246",
@@ -2640,7 +2640,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17244",
@@ -2672,7 +2672,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-16607",
@@ -2703,7 +2703,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-13336",
@@ -2735,7 +2735,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17234",
@@ -2765,7 +2765,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-11744",
@@ -2797,7 +2797,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-15",
-  "ago": 14
+  "ago": 15
  },
  {
   "id": "gh-discussion-17263",
@@ -2828,7 +2828,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-16720",
@@ -2861,7 +2861,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17258",
@@ -2893,7 +2893,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-14723",
@@ -2925,7 +2925,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-16",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "forum-2177",
@@ -2957,7 +2957,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-16",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "gh-discussion-17272",
@@ -2989,7 +2989,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17270",
@@ -3020,7 +3020,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17271",
@@ -3048,7 +3048,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17265",
@@ -3078,7 +3078,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-16211",
@@ -3111,7 +3111,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "gh-discussion-17266",
@@ -3144,7 +3144,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-17",
-  "ago": 12
+  "ago": 13
  },
  {
   "id": "wiki-e0f3892f",
@@ -3175,7 +3175,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "wiki-cdf111e0",
@@ -3206,7 +3206,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-16",
-  "ago": 13
+  "ago": 14
  },
  {
   "id": "forum-2201",
@@ -3235,7 +3235,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17276",
@@ -3266,7 +3266,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17277",
@@ -3298,7 +3298,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17278",
@@ -3331,7 +3331,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17275",
@@ -3361,7 +3361,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17274",
@@ -3394,7 +3394,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-17078",
@@ -3425,7 +3425,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-issue-16623",
@@ -3460,7 +3460,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-16942",
@@ -3493,7 +3493,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "wiki-27783e78",
@@ -3522,7 +3522,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-18",
-  "ago": 11
+  "ago": 12
  },
  {
   "id": "gh-discussion-13428",
@@ -3557,7 +3557,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-issue-16466",
@@ -3594,7 +3594,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-19",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-16360",
@@ -3630,7 +3630,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17283",
@@ -3662,7 +3662,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-20",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17280",
@@ -3693,7 +3693,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-20",
-  "ago": 9
+  "ago": 10
  },
  {
   "id": "gh-discussion-17281",
@@ -3726,7 +3726,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-19",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "wiki-bb9e9355",
@@ -3758,7 +3758,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-19",
-  "ago": 10
+  "ago": 11
  },
  {
   "id": "gh-discussion-17291",
@@ -3794,7 +3794,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17292",
@@ -3828,7 +3828,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17293",
@@ -3867,7 +3867,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-12494",
@@ -3900,7 +3900,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-11984",
@@ -3936,7 +3936,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-issue-9064",
@@ -3974,7 +3974,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17297",
@@ -4007,7 +4007,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-13243",
@@ -4040,7 +4040,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-11406",
@@ -4074,7 +4074,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-15484",
@@ -4107,7 +4107,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-21",
-  "ago": 8
+  "ago": 9
  },
  {
   "id": "gh-discussion-17298",
@@ -4138,7 +4138,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17299",
@@ -4169,7 +4169,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "forum-2202",
@@ -4200,7 +4200,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-issue-17306",
@@ -4234,7 +4234,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17302",
@@ -4266,7 +4266,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17303",
@@ -4298,7 +4298,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-issue-11462",
@@ -4336,7 +4336,7 @@
   "kind_zh": "GitHub Issue",
   "kind_en": "GitHub Issue",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-11472",
@@ -4369,7 +4369,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "forum-2158",
@@ -4402,7 +4402,7 @@
   "kind_zh": "论坛",
   "kind_en": "Forum",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "wiki-ed87e1df",
@@ -4433,7 +4433,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-22",
-  "ago": 7
+  "ago": 8
  },
  {
   "id": "gh-discussion-17295",
@@ -4465,7 +4465,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-13784",
@@ -4501,7 +4501,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17311",
@@ -4535,7 +4535,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17313",
@@ -4573,7 +4573,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17310",
@@ -4606,7 +4606,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-16751",
@@ -4641,7 +4641,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17309",
@@ -4674,7 +4674,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-17307",
@@ -4710,7 +4710,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "wiki-b557374b",
@@ -4741,7 +4741,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "wiki-41bd8bf0",
@@ -4772,7 +4772,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-23",
-  "ago": 6
+  "ago": 7
  },
  {
   "id": "gh-discussion-16835",
@@ -4807,7 +4807,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-24",
-  "ago": 5
+  "ago": 6
  },
  {
   "id": "gh-discussion-17324",
@@ -4840,7 +4840,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-25",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17322",
@@ -4873,7 +4873,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-25",
-  "ago": 4
+  "ago": 5
  },
  {
   "id": "gh-discussion-17329",
@@ -4906,7 +4906,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-26",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17327",
@@ -4946,7 +4946,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-26",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-12974",
@@ -4984,7 +4984,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-26",
-  "ago": 3
+  "ago": 4
  },
  {
   "id": "gh-discussion-17346",
@@ -5018,7 +5018,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-16860",
@@ -5053,7 +5053,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-12398",
@@ -5090,7 +5090,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17343",
@@ -5127,7 +5127,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-15804",
@@ -5163,7 +5163,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-17332",
@@ -5196,7 +5196,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-16286",
@@ -5236,7 +5236,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-11179",
@@ -5275,7 +5275,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "gh-discussion-14924",
@@ -5309,7 +5309,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "id": "wiki-8ba6949e",
@@ -5341,7 +5341,7 @@
   "kind_zh": "文档变更",
   "kind_en": "Wiki change",
   "date": "2026-12-26",
-  "ago": 3
+  "ago": 4
  },
  {
   "kind": "discussion",
@@ -5373,7 +5373,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "kind": "discussion",
@@ -5406,7 +5406,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "kind": "discussion",
@@ -5439,7 +5439,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "kind": "discussion",
@@ -5471,7 +5471,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "kind": "discussion",
@@ -5510,7 +5510,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "kind": "discussion",
@@ -5543,7 +5543,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "kind": "discussion",
@@ -5579,7 +5579,7 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
-  "ago": 1
+  "ago": 2
  },
  {
   "kind": "discussion",
@@ -5611,6 +5611,181 @@
   "kind_zh": "讨论",
   "kind_en": "Discussion",
   "date": "2026-12-28",
+  "ago": 2
+ },
+ {
+  "id": "gh-discussion-16636",
+  "kind": "discussion",
+  "number": 16636,
+  "title": "Focus stays on an invisible window after refocus over a layer",
+  "title_zh": "窗口藏进特殊工作区、画面没了，键盘焦点却还挂在它身上",
+  "summary_zh": "0.56.2 报出的问题，今天被另一个人用最朴素的配置在 0.57.2（`11cbc6c`）上确认了：桌面上只有一层壁纸（layer-shell 背景），打开一个放着窗口的特殊工作区，再把它关掉，底下的空工作区回到屏幕，`hyprctl activewindow` 仍然指着那个已经看不见的窗口。链路我在 main 上走了一遍：`CMonitor::setSpecialWorkspace()` 的关闭路径只在底层工作区有「上次聚焦窗口」时才传焦点，否则调 `Input::mgr()->refocus()`（`src/output/Monitor.cpp:1455-1463`）；`refocus()` 就是 `mouseMoveUnified(0, true, false, ...)`（`src/input/InputManager.cpp:1645-1647`），而那里清键盘焦点是有条件的——只有光标下**什么 surface 都没有**才走 `rawWindowFocus(nullptr, ...)`（:618-627）。光标压在一张不接收键盘的背景层上时，`foundSurface` 非空、`pFoundWindow` 为空，两件事都没发生：焦点不被清，也不交给别人。同一文件里还能看到另一处同样的取舍：`refocusLastWindow()` 命中「光标下的 surface 不接受键盘」时，会把上一个窗口重新 `fullWindowFocus()` 一遍（:1698-1700），全程不检查那个窗口是否还在可见工作区。影响不止是「看着别扭」：`wlr-foreign-toplevel-management` 的 `ACTIVATED` 状态就是按 `focusState()->window()` 算的，壁纸引擎之类的客户端会一直以为有窗口盖着屏幕而暂停。作者给的补丁只存在于自己的 fork（`loureq177/Hyprland@22b4db2`，2026-10-23，提交信息就是 `input: don't keep focus on an invisible window on refocus over a layer`），上游既没有对应 PR，也搜不到相关条目。",
+  "summary_en": "Filed on 0.56.2 and confirmed today on 0.57.2 (`11cbc6c`) with nothing but a wallpaper: open a special workspace that holds a window, toggle it off so the empty workspace underneath is back, and `hyprctl activewindow` still names the window nobody can see. Walking the path on main: the close branch of `CMonitor::setSpecialWorkspace()` only hands focus to a last-focused window of the underlying workspace, and otherwise calls `Input::mgr()->refocus()` (`src/output/Monitor.cpp:1455-1463`), which is `mouseMoveUnified(0, true, false, ...)` (`src/input/InputManager.cpp:1645-1647`). Clearing the keyboard focus there is conditional: only when no surface at all sits under the cursor does it call `rawWindowFocus(nullptr, ...)` (`:618-627`). With the pointer over a background layer that does not take keyboard input, `foundSurface` is set and `pFoundWindow` is not, so neither branch runs — the focus is neither cleared nor moved. A second instance of the same trade-off sits a little further down: when the surface under the cursor is not keyboard-focusable, `refocusLastWindow()` re-runs `fullWindowFocus()` on the previous window (`:1698-1700`) without ever asking whether that window is still on a visible workspace. The cost is not cosmetic: `ACTIVATED` in `wlr-foreign-toplevel-management` is computed from `focusState()->window()`, so wallpaper engines and other clients that pause on focus keep believing a window covers the screen. The author's patch exists only in his fork (`loureq177/Hyprland@22b4db2`, 23 October, subject line `input: don't keep focus on an invisible window on refocus over a layer`); there is no upstream PR and no issue mentioning it.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/16636",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "focus",
+   "layers",
+   "workspaces"
+  ],
+  "status": "open",
+  "affected_version": "0.56.2, 0.57.2",
+  "first_seen": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "updated_at": "2026-12-29T18:24:11Z",
+  "meta": {
+   "author": "loureq177",
+   "category": "Bugs - Input",
+   "comments": 1,
+   "fork_fix": "loureq177/Hyprland@22b4db21",
+   "reconfirmed_by": "AakrishtSP on 0.57.2 (11cbc6c)"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-29",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-17357",
+  "kind": "discussion",
+  "number": 17357,
+  "title": "`hyprctl` lists `layouts` as an option, but it's not wired.",
+  "title_zh": "`hyprctl layouts` 还在帮助里写着，背后却已经没有处理函数",
+  "summary_zh": "0.57.0 上一个很小的落差：`hyprctl layouts` 回 `unknown request`，可帮助文本里还挂着这一条。报告人自己定位到 v0.54 的布局重构：功能没被重新接回去。我核了两端——帮助确实还在，`hyprctl/src/Strings.hpp` 里那行是 `layouts → Lists all layouts available (including plugin'd ones)`；而 `src/ipc/s1/Commands.cpp` 的注册列表里没有任何名为 `layouts` 的命令，只有键盘的 `switchxkblayout`，文件里出现的 `layouts` 字样全是布局名输出与 xkb 布局索引，跟这条命令无关。也就是说 `unknown request` 不是拼错，也不是配置问题，是文档承诺了一个不再存在的命令。影响在脚本上：从 v0.53 起就有人的脚本按 help 去调它。回复建议二选一——把处理函数接回来，或者先把帮助行删掉；接回来更好，因为旧脚本已经在调。零维护者回复，报的是 0.57.0，main 上仍是这个状态。",
+  "summary_en": "A minor mismatch from 0.57.0: `hyprctl layouts` answers `unknown request` while the help text still advertises it. The reporter traced it to the v0.54 layout rework, where the command was never re-hooked. Both ends check out: the help line is alive in `hyprctl/src/Strings.hpp` (`layouts → Lists all layouts available (including plugin'd ones)`), and `src/ipc/s1/Commands.cpp` registers no command by that name — the only keyboard-related entry there is `switchxkblayout`, and every other `layouts` occurrence in the file is layout-name output or an xkb layout index. So `unknown request` is neither a typo nor a config problem; the documentation promises a command that does not exist. The practical cost lands on scripts: people have been calling it from help text since v0.53. The one reply offers two clean options — restore the handler, or drop the help line — and argues for restoring it because existing scripts already call it. No maintainer has answered, and main still looks the same.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/17357",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "hyprctl",
+   "tooling",
+   "layouts"
+  ],
+  "status": "open",
+  "affected_version": "0.57.0",
+  "first_seen": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "updated_at": "2026-12-29T16:58:26Z",
+  "meta": {
+   "author": "erwinvaneijk",
+   "category": "Bugs - Other",
+   "comments": 1,
+   "verified": "help line in hyprctl/src/Strings.hpp; no `layouts` handler in src/ipc/s1/Commands.cpp"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-29",
+  "ago": 1
+ },
+ {
+  "id": "gh-discussion-10681",
+  "kind": "discussion",
+  "number": 10681,
+  "title": "crash randomly in warframe (over steam proton)",
+  "title_zh": "Warframe 去年被判定「自己关了 Hyprland」，今天补上了一份真正的崩溃报告",
+  "summary_zh": "这条 2025-06 的帖子今天多了一条新证据，而它的前史恰好说明「复现材料够不够」有多重要：2025 年 vaxerski 看完附件只说了一句——日志里是 `Hyprland received signal 15`，那是你自己 SIGTERM 关掉了合成器，附件里没有任何崩溃痕迹。今天（2026-12-29）另一位用户在同一标题下贴了一份完全不同的数据点：Artix、内核 7.3.10、RTX 5070 加 Radeon 610M，v0.57.2（`11cbc6c`），Hyprland 收到 signal 6（ABRT），回溯落在 `assertImpl<std::string&>` → `CHyprOpenGLImpl::begin` → `beginRenderInternal` → `beginRender` → `renderMonitor` → `CMonitorFrameScheduler::onFrame`，调用方是 aquamarine 的 `CDRMBackend::handlePageFlip`（经 `drmHandleEvent`），日志尾部还有一次 `eglDupNativeFenceFDANDROID` 的 `EGL_BAD_PARAMETER (0x12300)` 和一句 `drm: Ignoring a stale pf event, flip 1 on crtc 381`。这几条线索指向的不是游戏，而是渲染入口的 GPU 复位检查：0.57.2 的 `begin()` 一进门就 `glGetGraphicsResetStatus()`，任何复位直接 `RASSERT(false, \"Aborting, glGetGraphicsResetStatus returned {}...\")`（`src/render/OpenGL.cpp:733-745`），而 main 已把这段抽成 `checkResetStatus()`（同文件 :716-730）；文件里唯一带格式化字符串参数的 RASSERT 就是它，与回溯里 `assertImpl<std::string&>` 那一帧对得上。换句话说，这与 #14847 那条 AMD 上的 SIGABRT 是同一族：dup 原生 fence 失败、GL 上下文复位、按设计退出——只是今天换到了 NVIDIA 上、换了个游戏当引子。",
+  "summary_en": "This June 2025 thread gained a new data point today, and its earlier history is the point: in 2025 vaxerski read the attachments and answered that the log showed `Hyprland received signal 15` — the compositor had been closed with SIGTERM by the reporter — and that there was no crash evidence in the files at all. Today (29 December) a different user appended something else entirely: Artix on kernel 7.3.10, an RTX 5070 beside a Radeon 610M, Hyprland v0.57.2 (`11cbc6c`), signal 6 (ABRT), with the frames running `assertImpl<std::string&>` → `CHyprOpenGLImpl::begin` → `beginRenderInternal` → `beginRender` → `renderMonitor` → `CMonitorFrameScheduler::onFrame`, entered from aquamarine's `CDRMBackend::handlePageFlip` via `drmHandleEvent`. The log tail adds `EGL_BAD_PARAMETER (0x12300)` from `eglDupNativeFenceFDANDROID` and a line about ignoring a stale pf event on crtc 381. Those clues point away from the game and at the GPU-reset test in the render entry: on 0.57.2 `begin()` calls `glGetGraphicsResetStatus()` before anything else and aborts on any reset with `RASSERT(false, \"Aborting, glGetGraphicsResetStatus returned {}...\")` (`src/render/OpenGL.cpp:733-745`); main has since factored that into `checkResetStatus()` (same file, :716-730). It is the only RASSERT in the file that takes a formatted string, which matches the `assertImpl<std::string&>` frame. In other words this is the same family as the AMD SIGABRT in #14847 — a failed native-fence dup, a reset GL context, and a designed exit — now with NVIDIA hardware and a different game as the trigger.",
+  "url": "https://github.com/hyprwm/Hyprland/discussions/10681",
+  "source": "hyprwm/Hyprland/discussions",
+  "tags": [
+   "crashes",
+   "gpu",
+   "gaming",
+   "nvidia"
+  ],
+  "status": "open",
+  "affected_version": "0.49.0, 0.57.2",
+  "first_seen": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "updated_at": "2026-12-29T17:00:36Z",
+  "meta": {
+   "author": "egnrse",
+   "category": "Bugs - Crashes",
+   "comments": 3,
+   "latest_report": "0.57.2 (11cbc6c), ABRT in CHyprOpenGLImpl::begin",
+   "same_family_as": "https://github.com/hyprwm/Hyprland/discussions/14847"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "讨论",
+  "kind_en": "Discussion",
+  "date": "2026-12-29",
+  "ago": 1
+ },
+ {
+  "id": "gh-issue-16329",
+  "kind": "issue",
+  "number": 16329,
+  "title": "Add a per-output reference luminance setting",
+  "title_zh": "HDR 屏上的参考白被写死成 203 尼特，彩色管理的浏览器因此比桌面暗一档",
+  "summary_zh": "vaxerski 自己在 2026-09-21 开的请求，正文只有两句（「现在这是硬编码的」+ 指回讨论 #14999），标签 `0: low prio` 与 `type: renderer`，12 个 heart、零维护者回复。今天补上来的评论把现象钉住了：0.57.2、OLED eDP、`cm = hdredid`、`bitdepth = 10`、`sdr_max_luminance = 500`，未标记与 XWayland 的 SDR 表面按 500 尼特正确显示，而开了 `WaylandWpColorManagerV1` 的 Chromium/Vivaldi 仍然按 ~203 尼特画 SDR 界面，明显暗一档；`WAYLAND_DEBUG=1` 里客户端拿到的正是 `luminances(6, 1015, 203)` / `set_luminances(0, 1000, 203)`。代码侧对得上：`src/helpers/cm/ColorManagement.hpp:21` 就是 `#define HDR_REF_LUMINANCE 203.0f`，`getTFRefLuminance()` 在 Windows 线性传输下直接返回它（:326-340），几组 HDR 图像描述预设的 `.reference` 也写死 203（:419、:428、:437），SDR 那组是 80。所以症状不是浏览器不听话，而是合成器对外宣布的参考白与它自己内部用的 `sdr_max_luminance` 不是同一个数。评论给的绕过是给浏览器加 `--disable-features=WaylandWpColorManagerV1`，代价是浏览器内的 HDR 视频与 canvas 一起没了。要真正修，需要一个按输出可配的 `reference_luminance`，或者让 `sdr_max_luminance` 同时更新对外宣布的值。",
+  "summary_en": "Filed by vaxerski himself on 21 September 2026 with two lines of body (the value is hard-coded, plus a pointer to discussion #14999), labelled `0: low prio` and `type: renderer`, holding 12 hearts and no maintainer reply. The comment added today pins the symptom down: 0.57.2 on an OLED eDP panel with `cm = hdredid`, `bitdepth = 10` and `sdr_max_luminance = 500`, where untagged and XWayland SDR surfaces render correctly at 500 nits, while Chromium and Vivaldi with `WaylandWpColorManagerV1` enabled still draw their SDR UI near 203 nits and look a stop too dark. Under `WAYLAND_DEBUG=1` the client receives exactly `luminances(6, 1015, 203)` and `set_luminances(0, 1000, 203)`. The source agrees: `src/helpers/cm/ColorManagement.hpp:21` is `#define HDR_REF_LUMINANCE 203.0f`, `getTFRefLuminance()` returns it outright for the Windows linear transfer function (`:326-340`), and several HDR image-description presets hard-code `.reference = 203` (`:419`, `:428`, `:437`) while the SDR presets use 80. The browser is not disobeying; the compositor advertises one reference white and maps SDR with another. The offered bypass is `--disable-features=WaylandWpColorManagerV1` on the browser, at the cost of in-browser HDR video and canvas. A real fix needs a per-output `reference_luminance`, or `sdr_max_luminance` also updating what gets advertised.",
+  "url": "https://github.com/hyprwm/Hyprland/issues/16329",
+  "source": "hyprwm/Hyprland",
+  "tags": [
+   "color-management",
+   "hdr",
+   "renderer"
+  ],
+  "status": "workaround",
+  "affected_version": "0.57.2",
+  "workaround_zh": "给浏览器加 `--disable-features=WaylandWpColorManagerV1` 启动参数，SDR 页面亮度就和桌面其余部分一致；代价是浏览器内的 HDR 视频与 canvas 一并失效。",
+  "workaround_en": "Launch the browser with `--disable-features=WaylandWpColorManagerV1`. SDR pages then match the rest of the desktop, at the price of losing in-browser HDR video and canvas.",
+  "first_seen": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "updated_at": "2026-12-29T06:44:14Z",
+  "meta": {
+   "author": "vaxerski",
+   "comments": 1,
+   "reactions": 12,
+   "labels": [
+    "0: low prio",
+    "type: renderer"
+   ],
+   "linked_discussion": 14999
+  },
+  "status_zh": "有绕行方案",
+  "status_en": "Workaround",
+  "kind_zh": "GitHub Issue",
+  "kind_en": "GitHub Issue",
+  "date": "2026-12-29",
+  "ago": 1
+ },
+ {
+  "id": "forum-2207",
+  "kind": "forum",
+  "title": "Hyprlauncher v0.1.8 doesn't process empty properties in .desktop files",
+  "title_zh": "`.desktop` 里留一行空的 `Path=`，Hyprlauncher 就把它当成当前工作目录去 `cd`",
+  "summary_zh": "论坛上一条低调的 bug 报告：`.desktop` 文件里留着 `Path=`（等号后面什么都没有），Hyprlauncher v0.1.8 会试着 `cd PreferNon...`（报告人打字时把后面那行截了一半），结果当然是启动失败。机制我在源码里找到了，而且比「没处理空值」更具体：`CDesktopFinder::cacheEntry()` 的 `extract()` 在读到 `Path=` 之后，会把等号后面的空白**一并吃掉**（`src/finders/desktop/DesktopFinder.cpp:345-369`，`while (begins < DATA.size() && std::isspace(DATA[begins]))`），而 `std::isspace('\\n')` 为真——于是换行被吞，取值一路走到下一行，`Path=` 的「值」变成紧跟着的 `PrefersNonDefaultGPU=false`。这个值随后被当成目录：`run()` 拼命令时是 `cd <m_execPath> && exec <m_exec>`（:65-67），交给 `/bin/sh -c` 执行。中间空一行的话会连吞多行，同一个解析器对 `Icon=`、`Name=` 空值也一样。对下游的影响是启动器里混进一批「点了没反应」的条目，而桌面文件本身是合法的（规范没有禁止空键）。绕开的办法是在 `.desktop` 里删掉空的 `Path=` 行（或者填一个真实目录）；真正的修法是让解析器在遇到空值时不跨行取值。Hyprlauncher 仓库（`hyprwm/hyprlauncher`，BSD-3-Clause，384 星，12-29 仍在推）目前没有对应的 issue 或 PR，帖子里也零回复。",
+  "summary_en": "A quiet bug report from the forum: a `.desktop` file with a bare `Path=` (nothing after the equals sign) makes Hyprlauncher v0.1.8 try `cd PreferNon...`, and the launch dies. The mechanism in the source is more specific than \"empty values are not handled\": the `extract()` lambda inside `CDesktopFinder::cacheEntry()` skips whitespace after the equals sign with `while (begins < DATA.size() && std::isspace(DATA[begins]))` (`src/finders/desktop/DesktopFinder.cpp:345-369`), and `std::isspace('\\n')` is true — so the newline is swallowed, the scan continues onto the next line, and `Path=` ends up valued `PrefersNonDefaultGPU=false`. That string is then treated as a directory: `run()` builds `cd <m_execPath> && exec <m_exec>` (`:65-67`) and hands it to `/bin/sh -c`. A blank line in between swallows more, and the same lambda serves `Icon=`, `Name=` and `Exec=`. What users see is a batch of entries in the launcher that do nothing when picked, even though the desktop file itself is valid — the spec does not forbid empty keys. Deleting the empty `Path=` line (or giving it a real directory) avoids it; the real fix is a parser that stops at the newline instead of skipping past it. The repository (`hyprwm/hyprlauncher`, BSD-3-Clause, 384 stars, still pushed on 29 December) has no matching issue or PR, and the thread has no replies.",
+  "url": "https://forum.hypr.land/t/hyprlauncher-v0-1-8-doesnt-process-empty-properties-in-desktop-files/2207",
+  "source": "forum.hypr.land",
+  "tags": [
+   "hyprlauncher",
+   "desktop-entries",
+   "launcher"
+  ],
+  "status": "open",
+  "affected_version": "hyprlauncher v0.1.8",
+  "workaround_zh": "在 `.desktop` 里删掉空的 `Path=` 行，或给它填一个真实目录；也可以先在终端里把该条目的 `Exec` 跑一遍，确认是桌面文件的问题还是启动器的问题。",
+  "workaround_en": "Delete the empty `Path=` line from the `.desktop` file or put a real directory there. Running the entry's `Exec` from a terminal is the quickest way to separate a broken desktop file from a launcher bug.",
+  "first_seen": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "updated_at": "2026-12-29T21:49:35Z",
+  "meta": {
+   "author": "saessugo",
+   "posts": 1,
+   "views": 2,
+   "verified": "DesktopFinder.cpp:345-369 skips the newline; :65-67 builds `cd <Path> && exec <Exec>`"
+  },
+  "status_zh": "开放",
+  "status_en": "Open",
+  "kind_zh": "论坛",
+  "kind_en": "Forum",
+  "date": "2026-12-29",
   "ago": 1
  }
 ]
