@@ -42,5 +42,17 @@
     "url": "https://github.com/hyprwm/Hyprland/discussions/16841",
     "reason": "Reporter built Hyprland himself at Ubuntu 25.04 with GCC/glibc compatibility edits and says the flicker appears in every build he made back to v0.53, so the report cannot be attributed to upstream. The only reply is an AI-style isolation checklist that drew a strike 1/3 from fxzzi. Not indexed.",
     "date": "2026-12-30"
+  },
+  {
+    "id": "gh-discussion-17363",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17363",
+    "reason": "Feature request for bitdepth 12/16 drafted by an LLM agent (its own body states it was filed by Claude Opus 4.6 via Claude Code). Maintainer wabarTM issued strike 1/3 under the Acceptable Use policy and the discussion was auto-closed; struck drafts are not indexed, and the technical claims (a fork PR, an Apple Studio Display XDR setup) cannot be verified from any upstream merge.",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "gh-discussion-17360",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17360",
+    "reason": "Same reporter, same crash as #17361, posted twenty minutes earlier in the wrong format and auto-closed by the format bot one minute after posting (strike 1/3). #17361 is the compliant re-report and is indexed instead.",
+    "date": "2026-12-31"
   }
 ]

@@ -4665,5 +4665,95 @@
       "views": 2,
       "verified": "DesktopFinder.cpp:345-369 skips the newline; :65-67 builds `cd <Path> && exec <Exec>`"
     }
+  },
+  {
+    "id": "gh-discussion-17361",
+    "kind": "discussion",
+    "number": 17361,
+    "title": "Session dies (abort in libgallium) after eglCreateImageKHR EGL_BAD_MATCH on Intel",
+    "title_zh": "客户端一块 dma-buf 导不进来，整场会话就跟着 Mesa 一起 abort",
+    "summary_zh": "12-30 09:52 报的：在 Vibe Desktop（Electron）里打开任意一个项目，30 到 70 秒后 Hyprland 直接死掉，会话从登录界面重新开始，没存的东西全没了。两天 6 次，其中两次紧挨着登录；换项目、换 Mesa 版本都一样，26.3.1 与 26.2.5 都复现，所以不是新版 Mesa 的回归。环境是 Omarchy 4.6.3 上的 0.57.2（`11cbc6c`）、aquamarine 0.16.0、Iris Xe（`8086:46a6`）单 eDP-1 1920×1080@144，机器上的 RTX 4060 空闲，没有任何客户端挂在它上面。崩之前的日志只有一条反复出现的标记：aquamarine 的 `[EGL] Command eglCreateImageKHR errored out with EGL_BAD_MATCH ... createImageFromDmaBufs failed`，出现一到三次之后 SIGABRT。同一个二进制加 `--disable-gpu` 启动，几小时零崩溃，那行 dma-buf 报错也不再出现——所以触发点是客户端送进来的那块 buffer 导不进去，跟具体打开了哪个项目无关。报告人自己把复现条件抽出来了：要复现的不是 Vibe，而是「任何 GPU 客户端送来一块导不进来的 dma-buf」。\n回复只有一条，来自 ItsOhen（在本仓库有合并记录的贡献者，最近几条是 #16974、#16834、#16314）：他判断是那个应用把 GPU 驱动搞崩、触发了复位，而 Hyprland 既不会从 GPU 复位里恢复，也不能没有 GPU 继续跑，于是跟着一起死。这句话不是推脱，代码就写在那儿：`CHyprOpenGLImpl::checkResetStatus()` 拿到 `glGetGraphicsResetStatus()` 的非零结果后直接 `RASSERT(false, \"Aborting, glGetGraphicsResetStatus returned {}. Cannot continue until proper GPU reset handling is implemented.\")`（`src/render/OpenGL.cpp:716-729`，main 与 0.57.2 同），`end()` 路径遇到 `GL_CONTEXT_LOST` 也是同一句话（:960-961）。也就是说「GPU 复位之后 compositor 必然退出」是当前设计，不是这条报告独有的 bug。\n来源里给了能用的临时出路，所以状态记 workaround：Electron 客户端用 `--disable-gpu` 起，几天下来零崩溃；报告人另提醒 Mesa 那边 `dri_create_fence_fd` 直接 `abort()` 的失败路径本身也值得单独提一条。",
+    "summary_en": "Filed on 30 December a little after 09:00Z: open any project in Vibe Desktop (Electron) and between thirty and seventy seconds later Hyprland is gone — the session restarts from the login greeter and unsaved work with it. Six such deaths in two days, twice of them immediately after logging in, three different projects, and nothing beforehand looks wrong on screen. The reporter moved the stack and the skew does not follow it: Mesa 26.3.1 and 26.2.5 abort identically, so this is not a regression in the newest Mesa. The machine is Omarchy 4.6.3 with Hyprland 0.57.2 (`11cbc6c`), aquamarine 0.16.0, a single eDP-1 at 1920×1080@144 on Iris Xe (`8086:46a6`); the RTX 4060 in the box is idle with no client attached. The log carries exactly one marker before the abort, repeated one to three times within milliseconds: aquamarine printing `[EGL] Command eglCreateImageKHR errored out with EGL_BAD_MATCH ... createImageFromDmaBufs failed`. Start the same binary with `--disable-gpu` and the marker disappears and so do the crashes, for hours. The trigger is therefore the client's buffer being unimportable, not the project inside it, and the reporter states the reproduction in those terms: the thing to reproduce is any GPU client presenting a dma-buf that cannot be imported.\nOne reply, from ItsOhen, a contributor with merged commits here (#16974, #16834, #16314 among the recent ones): in his reading the application takes the GPU driver down, that triggers a reset, and Hyprland neither recovers from a reset nor survives without a GPU, so it dies alongside. That is not a brush-off — the code says so outright. `CHyprOpenGLImpl::checkResetStatus()` reads `glGetGraphicsResetStatus()`, and on any non-zero status immediately hits `RASSERT(false, \"Aborting, glGetGraphicsResetStatus returned {}. Cannot continue until proper GPU reset handling is implemented.\")` (`src/render/OpenGL.cpp:716-729`, identical on main and v0.57.2); the `GL_CONTEXT_LOST` branch in `end()` does the same at :960-961. A reset ending in compositor exit is the current design, not a defect peculiar to this report.\nThe source documents a usable stopgap, so the entry carries a workaround: launch the Electron client with `--disable-gpu`, which has held for several hours without a single abort. The reporter adds that Mesa's own `dri_create_fence_fd` abort path deserves a separate report.",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17361",
+    "source": "hyprwm/Hyprland/discussions",
+    "tags": [
+      "crashes",
+      "gpu",
+      "renderer"
+    ],
+    "status": "workaround",
+    "affected_version": "0.57.2",
+    "workaround_zh": "让送坏 dma-buf 的那个客户端用 `--disable-gpu` 启动（报告里 Vibe Desktop 这样跑了几小时零崩溃），代价是应用自己不再走 GPU 合成。",
+    "workaround_en": "Start the offending client with `--disable-gpu`; the reporter ran Vibe Desktop that way for hours with no abort, at the cost of the app no longer using GPU composition.",
+    "first_seen": "2026-12-31",
+    "last_checked": "2026-12-31",
+    "updated_at": "2026-12-30T15:21:55Z",
+    "meta": {
+      "author": "Loocist23",
+      "category": "Bugs - Crashes",
+      "comments": 1,
+      "replier": "ItsOhen (contributor)",
+      "environment": "Omarchy 4.6.3, Iris Xe (8086:46a6), aquamarine 0.16.0, Mesa 26.3.1 and 26.2.5"
+    }
+  },
+  {
+    "id": "gh-discussion-13902",
+    "kind": "discussion",
+    "number": 13902,
+    "title": "High GPU usage when mouse move",
+    "title_zh": "光标一动 GPU 就翻倍：七个月的老帖，原楼主带着 0.57.0 的自家实测回来了",
+    "summary_zh": "这条是 2026-03-29 开的老帖（当时 0.54.0、3440×1440@160、Logitech Anywhere 3S 蓝牙鼠标），12-30 14:52 被楼主 lfdominguez 自己顶起来，于是重新落进今天的新鲜窗口，值得记的是那条新回复里的数据，不是七个月前的抱怨。\n他在 0.57.0 上重做了一遍测量（RTX 3060 Laptop、驱动 620.73.04、同为 3440×1440@160、硬件光标、blur 与阴影全关）：`nvtop` 里移动鼠标仍然 >20%，但把 `nvidia-smi` 的抽样摊开看，结论就不一样了——光标静止压在 kitty 上 15.1 W / 7% / 296 MHz，在空工作区移动 15.3 W / 9% / 270 MHz，压在 kitty 上移动 16.0 W / 16% / 373 MHz；`pmon` 二十次抽样里 Hyprland 在空工作区只占 1.35%，压在 kitty 上是 4.7%，而同一时刻 kitty 自己就有 9%。他还提醒了一个容易读错的地方：GPU 百分比是相对当前频率算的，卡在 210/2100 MHz 附近空转时一点小活也会显示成大数字，功耗与时钟更可信。他自己没复制出来的部分也写清了（@leiserfg 的全屏场景他测到移动 9% / 16.1 W、静止 0% / 14.4 W），并且没有用同样的方法测过 0.54，所以不下「后来修好了」的结论。12-30 11:46 与 11:49，notwafel 在 4070 Ti 上附和并两次 @ vaxerski，没有回应。同一楼里另有 NicolasDorier（0.54.3：帧率 100 掉到 30，键盘切焦点也能复现，所以他不认为和光标有关）、leiserfg（AMD 核显同样）与 Ezall2001（RTX 2060M：屏幕上任何东西一动就冲到 40%，早先版本没有）三个独立数据点。\n他对机制的猜测只对了一半，我按 main 与 v0.57.2 读了同一条防线。`IHyprRenderer::renderMonitor()` 的头一段是 `if (!pMonitor->m_output->needsFrame && pMonitor->m_forceFullFrames == 0 && !pMonitor->m_damage.hasChanged()) return;`（`src/render/Renderer.cpp`，两个版本一致），所以「什么都没发生」的帧在拿 buffer 之前就被丢掉，不会建 fence、也不会翻页。真正走完整条路径的是**被排上**的帧：`InputManager` 在光标被软件锁或落在 pointer-constraints 下时调 `CURSOR_MONITOR->scheduleFrame(AQ_SCHEDULE_CURSOR_MOVE)`，`setHWCursorBuffer()` 换光标形状时排 `AQ_SCHEDULE_CURSOR_SHAPE`，只有 `shouldSkipScheduleFrameOnMouseEvent()` 成立才不排——而那需要 adaptiveSync 打开、且光标隐藏或全屏 VRR 命中 `cursor:no_break_fs_vrr`（`src/output/Monitor.cpp`）。帧事件进来后 `CMonitorFrameScheduler::onFrame()` 无条件调 `renderMonitor()`（`src/output/MonitorFrameScheduler.cpp`），此时 needsFrame 为真、防线放行，buffer、fence、翻页一个不少。反过来说，普通的指针移动若没触发这两个 schedule，剩下的只有光标下那个客户端自己重绘产生的 damage——这正好对上楼主测到的「压在 kitty 上才涨」。",
+    "summary_en": "A thread opened on 29 March 2026, when the reporter was on 0.54.0 with a single 3440×1440@160 panel and a Bluetooth mouse, was pushed back into today's window by its own author at 14:52Z on 30 December. What earns it a line is the reply he added, not the seven-month-old complaint.\nHe re-ran the measurement on 0.57.0 — RTX 3060 Laptop, driver 620.73.04, same panel, hardware cursors, blur and shadows off. `nvtop` still reports over 20% while the pointer travels, but the `nvidia-smi` samples tell a finer story: parked over kitty it sits at 15.1 W, 7%, 296 MHz; moving across an empty workspace 15.3 W, 9%, 270 MHz; moving over kitty 16.0 W, 16%, 373 MHz. Over twenty `pmon` samples Hyprland's own share is 1.35% on the empty workspace and 4.7% over kitty, while kitty itself accounts for 9% in the same window. He also flags the trap in reading those numbers: GPU percentage is relative to the clock currently in use, and a card idling near 210 of 2100 MHz makes any small job look enormous, so power draw and clocks are the honest signals. He is equally clear about what he could not reproduce (leiserfg's fullscreen case measured 9% and 16.1 W moving, 0% and 14.4 W still), and he did not measure 0.54 the same way, so he draws no conclusion about a fix landing in between. At 11:46 and again at 11:49 on 30 December, notwafel added a 4070 Ti datapoint and pinged vaxerski twice; there is no answer. The same thread already holds three more independent reports: NicolasDorier on 0.54.3 seeing frame rate collapse from 100 to 30 and reproducing it by switching focus from the keyboard, so he doubts the pointer is the cause; leiserfg on an AMD integrated GPU; and Ezall2001 on an RTX 2060M where anything moving on screen — waybar, a focus change — pushes usage to 40%, which earlier versions did not do.\nHis hypothesis about the mechanism is half right, which I checked against the same guard on main and v0.57.2. `IHyprRenderer::renderMonitor()` opens with `if (!pMonitor->m_output->needsFrame && pMonitor->m_forceFullFrames == 0 && !pMonitor->m_damage.hasChanged()) return;` (`src/render/Renderer.cpp`, byte-identical on both), so a frame event with nothing pending is dropped before any buffer is touched — no fence, no page flip. The frames that do walk the whole path are the ones that were scheduled: `InputManager` calls `CURSOR_MONITOR->scheduleFrame(AQ_SCHEDULE_CURSOR_MOVE)` when the cursor is software-locked or under pointer constraints, and `setHWCursorBuffer()` schedules `AQ_SCHEDULE_CURSOR_SHAPE` whenever the shape changes, unless `shouldSkipScheduleFrameOnMouseEvent()` holds — which requires adaptiveSync plus either a hidden cursor or a fullscreen VRR window matching `cursor:no_break_fs_vrr` (`src/output/Monitor.cpp`). Once the frame event arrives, `CMonitorFrameScheduler::onFrame()` calls `renderMonitor()` unconditionally (`src/output/MonitorFrameScheduler.cpp`); needsFrame is set, the guard passes, and the buffer, fence and page flip all happen. A plain pointer move that triggers neither schedule leaves only the damage the client under the cursor produces by redrawing itself — which is exactly the correlation the reporter measured over kitty.",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/13902",
+    "source": "hyprwm/Hyprland/discussions",
+    "tags": [
+      "input",
+      "nvidia",
+      "performance",
+      "cursor"
+    ],
+    "status": "open",
+    "affected_version": "0.54.0–0.57.0",
+    "first_seen": "2026-12-31",
+    "last_checked": "2026-12-31",
+    "updated_at": "2026-12-30T14:52:30Z",
+    "meta": {
+      "author": "lfdominguez",
+      "category": "Bugs - Other",
+      "comments": 9,
+      "thread_created": "2026-03-29",
+      "last_reply": "lfdominguez 2026-12-30 (retest on 0.57.0)",
+      "reconfirmed_by": "notwafel on RTX 4070 Ti, Ezall2001 on RTX 2060M"
+    }
+  },
+  {
+    "id": "gh-discussion-17359",
+    "kind": "discussion",
+    "number": 17359,
+    "title": "Shotline for Hyprland — capture, annotate, and drag screenshots into chat",
+    "title_zh": "Shotline：一个二进制做完截图、标注、打码、贴进聊天窗，绑定时只占一行 Lua",
+    "summary_zh": "12-30 09:07 的 Show and tell，作者 IvanKosk0v，零回复。工具是单个可执行文件：选区截图、内置编辑器标注与打码、进剪贴板、导出 PNG，另外多了一个「钉住」的动作——把带标注的截图浮在其它窗口上方，直接从钉层拖进聊天窗（他说在 Discord 与 ChatGPT Desktop 上试过），拖失败时钉层还在，可以重开原图接着改并保留撤销历史；`shotline monitor --stdout` 还能把 PNG 字节直接喂给脚本。绑定只用一行：`hl.bind(\"Print\", hl.dsp.exec_cmd(\"shotline region\"))`，不依赖截图 portal，也不用另装桌面 shell，省掉的正是「截图工具 + 选区器 + 编辑器」拼起来的那条链。\n我核了仓库，因为 show-and-tell 的可信度基本等于仓库状态。`IvanKosk0v/shotline`：C++，MIT，2026-12-27 建、12-30 最后 push，2 个 star；三个 release 全在一周内（v0.1.2 12-27、v0.2.0 12-28、v0.3.0 12-30）；站点 `ivankosk0v.github.io/shotline/` 现在返回 200，demo 与实际发行包都在上面。三天大的仓库给到这个规格算是完整（demo、源码、MIT、Linux x86-64 包），但历史也就三天——当生态条目收着，态度是「能用，但没人替你踩过坑」比较合适。",
+    "summary_en": "A Show and tell posted on 30 December at 09:07Z by IvanKosk0v, with no replies yet. One executable covers the whole path: select a region or a monitor, annotate and redact in a built-in editor, copy to the clipboard, export PNG. The part that is not a straight union of existing tools is pinning — the marked-up capture floats above the other windows and can be dragged out of that pin straight into a chat window (tested in Discord and ChatGPT Desktop), and if the drop fails the pin survives, reopening with the original crop, editable markup and its undo history. `shotline monitor --stdout` hands PNG bytes to scripts instead. Wiring it up costs a single line, `hl.bind(\"Print\", hl.dsp.exec_cmd(\"shotline region\"))`, with no screenshot portal and no shell to install, which is the chain it set out to replace: a capture tool plus a region selector plus an editor.\nI checked the repository, because for a Show and tell the repository is the whole argument. `IvanKosk0v/shotline` is C++, MIT-licensed, created 27 December and last pushed on 30 December, with two stars; its three releases all landed inside a week (v0.1.2 on the 27th, v0.2.0 on the 28th, v0.3.0 on the 30th); and the linked site `ivankosk0v.github.io/shotline/` answers 200 with both the ten-second demo and the Linux x86-64 package. For a three-day-old project the packaging is unusually complete — demo, source, licence, binary — but three days is also all the history there is, so it belongs in the ecosystem column filed as usable and untested by anyone but its author.",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17359",
+    "source": "hyprwm/Hyprland/discussions",
+    "tags": [
+      "ecosystem",
+      "tooling",
+      "clipboard"
+    ],
+    "status": "released",
+    "first_seen": "2026-12-31",
+    "last_checked": "2026-12-31",
+    "meta": {
+      "author": "IvanKosk0v",
+      "category": "Show and tell",
+      "comments": 0,
+      "repo": "IvanKosk0v/shotline",
+      "repo_stars": 2,
+      "license": "MIT",
+      "repo_pushed_at": "2026-12-30",
+      "latest_release": "v0.3.0 (2026-12-30)",
+      "site": "https://ivankosk0v.github.io/shotline/"
+    }
   }
 ]

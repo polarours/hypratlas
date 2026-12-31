@@ -1,6 +1,6 @@
 {
- "date": "2026-12-30",
- "generated_at": "2026-12-30T00:03:57Z",
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T00:04:30Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,86 +9,85 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 99,
+ "dropped_older_than_window": 98,
  "items": [
   {
-   "id": "forum-2207",
-   "kind": "forum",
-   "title": "Hyprlauncher v0.1.8 doesn't process empty properties in .desktop files",
-   "url": "https://forum.hypr.land/t/hyprlauncher-v0-1-8-doesnt-process-empty-properties-in-desktop-files/2207",
-   "source": "forum.hypr.land",
-   "created_at": "2026-12-29T21:49:35.055Z",
-   "updated_at": "2026-12-29T21:49:35.077Z",
-   "replies": 0,
-   "views": 2,
-   "tags": [
-    {
-     "id": 7,
-     "name": "hyprland",
-     "slug": "hyprland"
-    },
-    {
-     "id": 21,
-     "name": "bug",
-     "slug": "bug"
-    },
-    {
-     "id": 37,
-     "name": "other",
-     "slug": "other"
-    }
-   ],
-   "raw": {
-    "excerpt": null,
-    "category_id": 13
-   },
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-16636",
+   "id": "gh-discussion-17363",
    "kind": "discussion",
-   "number": 16636,
-   "title": "Focus stays on an invisible window after refocus over a layer",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/16636",
+   "number": 17363,
+   "title": "Feature request: bitdepth values beyond 10 (12bpc, 16bpc)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17363",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-10-23T13:26:08Z",
-   "updated_at": "2026-12-29T18:24:11Z",
-   "category": "Bugs - Input",
+   "created_at": "2026-12-30T19:15:53Z",
+   "updated_at": "2026-12-30T20:32:20Z",
+   "category": "Feature requests - Renderer",
    "answered": false,
-   "comments": 1,
+   "comments": 5,
    "tags": [],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-10681",
+   "id": "gh-discussion-17361",
    "kind": "discussion",
-   "number": 10681,
-   "title": "crash randomly in warframe (over steam proton)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/10681",
+   "number": 17361,
+   "title": "Session dies (abort in libgallium) after eglCreateImageKHR EGL_BAD_MATCH on Intel",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17361",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2025-06-08T12:38:25Z",
-   "updated_at": "2026-12-29T17:00:36Z",
+   "created_at": "2026-12-30T09:52:37Z",
+   "updated_at": "2026-12-30T15:21:55Z",
    "category": "Bugs - Crashes",
    "answered": false,
-   "comments": 3,
+   "comments": 1,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-13902",
+   "kind": "discussion",
+   "number": 13902,
+   "title": "High GPU usage when mouse move",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/13902",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-03-29T19:25:19Z",
+   "updated_at": "2026-12-30T14:52:30Z",
+   "category": "Bugs - Other",
+   "answered": false,
+   "comments": 9,
    "tags": [
-    "performance"
+    "input"
    ],
    "needs_summary": true
   },
   {
-   "id": "gh-discussion-17357",
+   "id": "gh-discussion-17360",
    "kind": "discussion",
-   "number": 17357,
-   "title": "`hyprctl` lists `layouts` as an option, but it's not wired.",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17357",
+   "number": 17360,
+   "title": "Compositor aborts (SIGABRT) in Mesa dri_create_fence_fd after a failed dma-buf import",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17360",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-29T16:29:58Z",
-   "updated_at": "2026-12-29T16:58:26Z",
-   "category": "Bugs - Other",
+   "created_at": "2026-12-30T09:21:51Z",
+   "updated_at": "2026-12-30T09:22:23Z",
+   "category": "Bugs - Crashes",
    "answered": false,
-   "comments": 1,
+   "comments": 2,
    "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17359",
+   "kind": "discussion",
+   "number": 17359,
+   "title": "Shotline for Hyprland — capture, annotate, and drag screenshots into chat",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17359",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-12-30T09:07:14Z",
+   "updated_at": "2026-12-30T09:07:14Z",
+   "category": "Show and tell",
+   "answered": false,
+   "comments": 0,
+   "tags": [
+    "monitors"
+   ],
    "needs_summary": true
   },
   {
@@ -100,7 +99,7 @@
    "created_at": "2026-12-29T06:51:31.668Z",
    "updated_at": "2026-12-29T06:51:31.690Z",
    "replies": 0,
-   "views": 4,
+   "views": 6,
    "tags": [
     {
      "id": 7,
@@ -117,62 +116,6 @@
     "excerpt": null,
     "category_id": 11
    },
-   "needs_summary": true
-  },
-  {
-   "id": "gh-issue-16329",
-   "kind": "issue",
-   "number": 16329,
-   "title": "Add a per-output reference luminance setting",
-   "url": "https://github.com/hyprwm/Hyprland/issues/16329",
-   "source": "hyprwm/Hyprland",
-   "created_at": "2026-09-21T17:19:56Z",
-   "updated_at": "2026-12-29T06:44:14Z",
-   "comments": 1,
-   "reactions": 12,
-   "labels": [
-    "0: low prio",
-    "type: renderer"
-   ],
-   "tags": [],
-   "raw": {
-    "body": "### Discussion link\n\nhttps://github.com/hyprwm/Hyprland/discussions/14999\n\n## Description\n\nCurrently it's hard-coded."
-   },
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17347",
-   "kind": "discussion",
-   "number": 17347,
-   "title": "Crash after a floating window that was maximized and then fullscreen unmaps without destroying its toplevel",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17347",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-28T01:59:12Z",
-   "updated_at": "2026-12-28T01:59:28Z",
-   "category": "Bugs - Crashes",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "monitors",
-    "performance"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-16841",
-   "kind": "discussion",
-   "number": 16841,
-   "title": "The shadow in the bottom-left corner of the display flickers, and both sides of the mirrored display flickers.",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/16841",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-11-04T08:06:23Z",
-   "updated_at": "2026-12-27T17:58:18Z",
-   "category": "Bugs - DRM",
-   "answered": false,
-   "comments": 2,
-   "tags": [
-    "monitors"
-   ],
    "needs_summary": true
   }
  ],
