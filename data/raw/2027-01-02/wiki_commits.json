@@ -1,0 +1,146 @@
+[
+ {
+  "id": "wiki-85ff0b62",
+  "kind": "wiki",
+  "title": "theme/toc: drop internal Hugo field access, fixes build on new Hugo",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/85ff0b6264d46e9e35f21d5d3fe0607ddec5e327",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-5aac718a",
+  "kind": "wiki",
+  "title": "configuring/core/blur-variants: add comparison screenshots",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/5aac718aa4a8c89cf86f23119d2432ae5b05caae",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-8ae61ed2",
+  "kind": "wiki",
+  "title": "configuring/core/blur-variants: list frost as using glass options",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/8ae61ed2b3a85a954e97849341e5865cd8689761",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-2e034616",
+  "kind": "wiki",
+  "title": "configuring/core: fix page order, remove dead comment",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/2e034616507582e46c1e217cf72d7e9d91187505",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-1a54f255",
+  "kind": "wiki",
+  "title": "contributing: link to the wiki for issue guidelines and coredumps",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/1a54f255a6fdc9f26fe0bef6a3c5e98df3a068b2",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-43f37c4b",
+  "kind": "wiki",
+  "title": "configuring/extra/performance: expand power saving tips",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/43f37c4b23417fd0322a7cf5042e221986ac4b68",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-30df828b",
+  "kind": "wiki",
+  "title": "hypr-ecosystem: list hyprscreenshot and hypriv",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/30df828bb0aad305f4ec6d5f66bd4368e6a7e435",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-a9ddb134",
+  "kind": "wiki",
+  "title": "useful-utilities: remove stub pages",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/a9ddb13446f4bb155d1ca6eacf4fa8fb0545cd83",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-83c61439",
+  "kind": "wiki",
+  "title": "configuring/core: move blur variants to their own page",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/83c614395b80f09d0fd10a2ab87e91d51671f549",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-ac1225a3",
+  "kind": "wiki",
+  "title": "installation: drop EOL Ubuntu 24.10, move VM guide to its own page",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/ac1225a3a549e6673f716b431aa1ec8898552298",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-7ebc9518",
+  "kind": "wiki",
+  "title": "preconfigured-setups: remove outdated configurations",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/7ebc9518180d69adef22cbb48cced11fac858665",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ },
+ {
+  "id": "wiki-9662dbfe",
+  "kind": "wiki",
+  "title": "faq: group by topic, merge duplicates, remove outdated advice",
+  "url": "https://github.com/hyprwm/hyprland-wiki/commit/9662dbfe3ab294d81a6331f507747c183055b8e2",
+  "source": "hyprwm/hyprland-wiki/commits",
+  "published": "2027-01-01",
+  "author": "Vaxry",
+  "tags": [
+   "hyprland"
+  ]
+ }
+]

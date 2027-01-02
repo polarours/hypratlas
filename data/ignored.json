@@ -54,5 +54,11 @@
     "url": "https://github.com/hyprwm/Hyprland/discussions/17360",
     "reason": "Same reporter, same crash as #17361, posted twenty minutes earlier in the wrong format and auto-closed by the format bot one minute after posting (strike 1/3). #17361 is the compliant re-report and is indexed instead.",
     "date": "2026-12-31"
+  },
+  {
+    "id": "gh-discussion-17117",
+    "url": "https://github.com/hyprwm/Hyprland/discussions/17117",
+    "reason": "Body drafted with an LLM and struck 2/3 under the Acceptable Use policy by maintainer erstarr on 2026-11-27 (a near match of the already-AI-submitted #17116); struck drafts are not indexed. The underlying gap is real and I verified it independently (Shm.cpp advertises six 8888/2101010 formats only, alphaFormat has no FP16/UNORM16 cases), and a human user confirmed on 0.57.2 on 2027-01-01 that Darktable 5.8 fails with 'wl_shm formats ABGR16161616F and ABGR16161616 not advertised' — but the thread of record is the struck one, so it stays out of the index.",
+    "date": "2027-01-02"
   }
 ]

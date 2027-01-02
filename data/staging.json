@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31",
- "generated_at": "2026-12-31T00:04:30Z",
+ "date": "2027-01-02",
+ "generated_at": "2027-01-02T00:02:14Z",
  "counts": {
   "releases": 8,
   "issues": 50,
@@ -9,113 +9,124 @@
   "news": 14,
   "wiki_commits": 12
  },
- "dropped_older_than_window": 98,
+ "dropped_older_than_window": 99,
  "items": [
   {
-   "id": "gh-discussion-17363",
+   "id": "gh-discussion-17381",
    "kind": "discussion",
-   "number": 17363,
-   "title": "Feature request: bitdepth values beyond 10 (12bpc, 16bpc)",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17363",
+   "number": 17381,
+   "title": "Popups Invisible in an Unfocused Tiled Window",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17381",
    "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-30T19:15:53Z",
-   "updated_at": "2026-12-30T20:32:20Z",
-   "category": "Feature requests - Renderer",
-   "answered": false,
-   "comments": 5,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17361",
-   "kind": "discussion",
-   "number": 17361,
-   "title": "Session dies (abort in libgallium) after eglCreateImageKHR EGL_BAD_MATCH on Intel",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17361",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-30T09:52:37Z",
-   "updated_at": "2026-12-30T15:21:55Z",
-   "category": "Bugs - Crashes",
-   "answered": false,
-   "comments": 1,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-13902",
-   "kind": "discussion",
-   "number": 13902,
-   "title": "High GPU usage when mouse move",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/13902",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-03-29T19:25:19Z",
-   "updated_at": "2026-12-30T14:52:30Z",
-   "category": "Bugs - Other",
-   "answered": false,
-   "comments": 9,
-   "tags": [
-    "input"
-   ],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17360",
-   "kind": "discussion",
-   "number": 17360,
-   "title": "Compositor aborts (SIGABRT) in Mesa dri_create_fence_fd after a failed dma-buf import",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17360",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-30T09:21:51Z",
-   "updated_at": "2026-12-30T09:22:23Z",
-   "category": "Bugs - Crashes",
-   "answered": false,
-   "comments": 2,
-   "tags": [],
-   "needs_summary": true
-  },
-  {
-   "id": "gh-discussion-17359",
-   "kind": "discussion",
-   "number": 17359,
-   "title": "Shotline for Hyprland — capture, annotate, and drag screenshots into chat",
-   "url": "https://github.com/hyprwm/Hyprland/discussions/17359",
-   "source": "hyprwm/Hyprland/discussions",
-   "created_at": "2026-12-30T09:07:14Z",
-   "updated_at": "2026-12-30T09:07:14Z",
-   "category": "Show and tell",
+   "created_at": "2027-01-01T20:34:14Z",
+   "updated_at": "2027-01-01T20:40:55Z",
+   "category": "Bugs - Renderer",
    "answered": false,
    "comments": 0,
+   "tags": [],
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-16147",
+   "kind": "discussion",
+   "number": 16147,
+   "title": "VRR jumps randomly",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/16147",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-09-04T21:50:29Z",
+   "updated_at": "2027-01-01T19:46:01Z",
+   "category": "Bugs - Renderer",
+   "answered": false,
+   "comments": 1,
    "tags": [
     "monitors"
    ],
    "needs_summary": true
   },
   {
-   "id": "forum-2206",
-   "kind": "forum",
-   "title": "Steam doesn't show",
-   "url": "https://forum.hypr.land/t/steam-doesnt-show/2206",
-   "source": "forum.hypr.land",
-   "created_at": "2026-12-29T06:51:31.668Z",
-   "updated_at": "2026-12-29T06:51:31.690Z",
-   "replies": 0,
-   "views": 6,
+   "id": "gh-discussion-17378",
+   "kind": "discussion",
+   "number": 17378,
+   "title": "Expose virtual keyboard ownership in hyprctl devices",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17378",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2027-01-01T18:25:05Z",
+   "updated_at": "2027-01-01T18:25:05Z",
+   "category": "Feature requests - Protocols / Integrations",
+   "answered": false,
+   "comments": 0,
    "tags": [
-    {
-     "id": 7,
-     "name": "hyprland",
-     "slug": "hyprland"
-    },
-    {
-     "id": 4,
-     "name": "help",
-     "slug": "help"
-    }
+    "keybinds"
    ],
-   "raw": {
-    "excerpt": null,
-    "category_id": 11
-   },
+   "needs_summary": true
+  },
+  {
+   "id": "gh-discussion-17117",
+   "kind": "discussion",
+   "number": 17117,
+   "title": "Support 16-bit HDR formats (FP16 & UNORM16) in wl_shm and FormatUtils::alphaFormat (Darktable & HDR)",
+   "url": "https://github.com/hyprwm/Hyprland/discussions/17117",
+   "source": "hyprwm/Hyprland/discussions",
+   "created_at": "2026-11-27T09:28:31Z",
+   "updated_at": "2027-01-01T15:22:04Z",
+   "category": "Feature requests - Protocols / Integrations",
+   "answered": false,
+   "comments": 3,
+   "tags": [
+    "monitors"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-85ff0b62",
+   "kind": "wiki",
+   "title": "theme/toc: drop internal Hugo field access, fixes build on new Hugo",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/85ff0b6264d46e9e35f21d5d3fe0607ddec5e327",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2027-01-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-5aac718a",
+   "kind": "wiki",
+   "title": "configuring/core/blur-variants: add comparison screenshots",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/5aac718aa4a8c89cf86f23119d2432ae5b05caae",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2027-01-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-8ae61ed2",
+   "kind": "wiki",
+   "title": "configuring/core/blur-variants: list frost as using glass options",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/8ae61ed2b3a85a954e97849341e5865cd8689761",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2027-01-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
+   "needs_summary": true
+  },
+  {
+   "id": "wiki-2e034616",
+   "kind": "wiki",
+   "title": "configuring/core: fix page order, remove dead comment",
+   "url": "https://github.com/hyprwm/hyprland-wiki/commit/2e034616507582e46c1e217cf72d7e9d91187505",
+   "source": "hyprwm/hyprland-wiki/commits",
+   "published": "2027-01-01",
+   "author": "Vaxry",
+   "tags": [
+    "hyprland"
+   ],
    "needs_summary": true
   }
  ],
